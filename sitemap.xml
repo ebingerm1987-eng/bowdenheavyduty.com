@@ -1,39 +1,98 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <!-- Root Hub Dashboard -->
     <url>
-        <loc>https://app.jmihub.org/</loc>
-        <lastmod>2026-08-13</lastmod>
+        <loc>https://computersandwebsitespanamacityfl.online/hub.html</loc>
+        <lastmod>2026-08-14</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
     </url>
     <url>
-        <loc>https://app.jmihub.org/SurveysGames/financialhelp.html</loc>
-        <lastmod>2026-08-13</lastmod>
+        <loc>https://computersandwebsitespanamacityfl.online/index.html</loc>
+        <lastmod>2026-08-14</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
+
+    <!-- Source / Home Services Section -->
     <url>
-        <loc>https://app.jmihub.org/Source/plumbing.html</loc>
-        <lastmod>2026-08-13</lastmod>
+        <loc>https://computersandwebsitespanamacityfl.online/Source/index.html</loc>
+        <lastmod>2026-08-14</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://app.jmihub.org/Source/hvac.html</loc>
-        <lastmod>2026-08-13</lastmod>
+        <loc>https://computersandwebsitespanamacityfl.online/Source/hvac.html</loc>
+        <lastmod>2026-08-14</lastmod>
         <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://computersandwebsitespanamacityfl.online/Source/pest-control.html</loc>
+        <lastmod>2026-08-14</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://computersandwebsitespanamacityfl.online/Source/plumbing.html</loc>
+        <lastmod>2026-08-14</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://computersandwebsitespanamacityfl.online/Source/solar.html</loc>
+        <lastmod>2026-08-14</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://computersandwebsitespanamacityfl.online/Source/treeservice.html</loc>
+        <lastmod>2026-08-14</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+
+    <!-- Surveys & Games Section -->
+    <url>
+        <loc>https://computersandwebsitespanamacityfl.online/SurveysGames/index.html</loc>
+        <lastmod>2026-08-14</lastmod>
+        <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://app.jmihub.org/Source/solar.html</loc>
-        <lastmod>2026-08-13</lastmod>
-        <changefreq>monthly</changefreq>
+        <loc>https://computersandwebsitespanamacityfl.online/SurveysGames/visa-sweepstakes.html</loc>
+        <lastmod>2026-08-14</lastmod>
+        <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://app.jmihub.org/Source/pest-control.html</loc>
-        <lastmod>2026-08-13</lastmod>
+        <loc>https://computersandwebsitespanamacityfl.online/SurveysGames/creditscore.html</loc>
+        <lastmod>2026-08-14</lastmod>
         <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://computersandwebsitespanamacityfl.online/SurveysGames/financialhelp.html</loc>
+        <lastmod>2026-08-14</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://computersandwebsitespanamacityfl.online/SurveysGames/healthinsurance.html</loc>
+        <lastmod>2026-08-14</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://computersandwebsitespanamacityfl.online/SurveysGames/mcdonalds.html</loc>
+        <lastmod>2026-08-14</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://computersandwebsitespanamacityfl.online/SurveysGames/surveyoo.html</loc>
+        <lastmod>2026-08-14</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
     </url>
 </urlset>
