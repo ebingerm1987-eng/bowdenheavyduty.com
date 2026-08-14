@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketing Campaigns Hub | JMIHub</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-primary: #3b82f6;
+            --accent-hover: #2563eb;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            width: 100%;
+            flex: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #60a5fa, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            color: #cbd5e1;
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-primary);
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-primary);
+            color: white;
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-align: center;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Marketing Hub Dashboard</h1>
+            <p>Central directory for local service sites and active sweepstakes campaigns.</p>
+        </header>
+
+        <!-- Surveys & Games Section -->
+        <div class="section-title">🎮 Surveys & Sweepstakes Offers</div>
+        <div class="grid">
+            <div class="card">
+                <h3>PayPal Prepaid Card</h3>
+                <p>Targeted US $1,000 sweepstakes CPL campaign offer page.</p>
+                <a href="./SurveysGames/index.html" class="btn">View Campaign</a>
+            </div>
+            <div class="card">
+                <h3>Credit Score</h3>
+                <p>Financial education and credit monitoring lead gen page.</p>
+                <a href="./SurveysGames/creditscore.html" class="btn">View Page</a>
+            </div>
+            <div class="card">
+                <h3>Financial Help</h3>
+                <p>Relief and assistance services resource page.</p>
+                <a href="./SurveysGames/financialhelp.html" class="btn">View Page</a>
+            </div>
+            <div class="card">
+                <h3>Health Insurance</h3>
+                <p>Policy matching and health coverage inquiry form.</p>
+                <a href="./SurveysGames/healthinsurance.html" class="btn">View Page</a>
+            </div>
+            <div class="card">
+                <h3>McDonald's Offer</h3>
+                <p>Consumer reward and gift card promotion page.</p>
+                <a href="./SurveysGames/mcdonalds.html" class="btn">View Page</a>
+            </div>
+            <div class="card">
+                <h3>Surveyoo</h3>
+                <p>Market research and user feedback lead capture.</p>
+                <a href="./SurveysGames/surveyoo.html" class="btn">View Page</a>
+            </div>
+        </div>
+
+        <!-- Home Services Section -->
+        <div class="section-title">🏠 Local Home Services (Source)</div>
+        <div class="grid">
+            <div class="card">
+                <h3>HVAC Services</h3>
+                <p>Heating, ventilation, and air conditioning contractor page.</p>
+                <a href="./Source/hvac.html" class="btn">View Page</a>
+            </div>
+            <div class="card">
+                <h3>Pest Control</h3>
+                <p>Extermination and local pest management solutions.</p>
+                <a href="./Source/pest-control.html" class="btn">View Page</a>
+            </div>
+            <div class="card">
+                <h3>Plumbing Services</h3>
+                <p>Emergency repairs, piping, and maintenance landing page.</p>
+                <a href="./Source/plumbing.html" class="btn">View Page</a>
+            </div>
+            <div class="card">
+                <h3>Solar Installation</h3>
+                <p>Clean energy solutions and residential solar quotes.</p>
+                <a href="./Source/solar.html" class="btn">View Page</a>
+            </div>
+            <div class="card">
+                <h3>Tree Service</h3>
+                <p>Removal, trimming, and land clearing layout.</p>
+                <a href="./Source/treeservice.html" class="btn">View Page</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Marketing Portfolio &bull; Local Development Environment</p>
+    </footer>
+
+</body>
+</html>
