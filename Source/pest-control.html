@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fast Local Pest & Wildlife Control | JMI Savings Hub</title>
+    <style>
+        :root {
+            --primary: #10b981;
+            --primary-hover: #059669;
+            --accent: #f59e0b;
+            --bg: #0b1329;
+            --card-bg: #1e293b;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+        body { background-color: var(--bg); color: var(--text); display: flex; flex-direction: column; min-height: 100vh; }
+
+        header {
+            padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid #334155; background-color: rgba(15, 23, 42, 0.95);
+            position: sticky; top: 0; z-index: 100;
+        }
+
+        .logo { font-weight: 800; font-size: 1.25rem; color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; }
+        .logo span { color: var(--primary); }
+
+        .live-status {
+            display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; font-weight: 700;
+            color: var(--primary); background: rgba(16, 185, 129, 0.12); padding: 0.35rem 0.75rem;
+            border-radius: 9999px; border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .pulse-dot { width: 8px; height: 8px; background-color: var(--primary); border-radius: 50%; animation: pulse-ring 1.5s infinite; }
+        @keyframes pulse-ring { 0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); } 70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); } 100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); } }
+
+        main { max-width: 800px; margin: 0 auto; padding: 2.5rem 1rem 4rem; width: 100%; }
+
+        .urgency-banner {
+            background-color: rgba(245, 158, 11, 0.15); border: 1px solid var(--accent); color: var(--accent);
+            padding: 0.75rem 1rem; border-radius: 8px; text-align: center; font-weight: 700; font-size: 0.95rem; margin-bottom: 2rem;
+        }
+
+        .hero { text-align: center; margin-bottom: 2.5rem; }
+        .hero h1 { font-size: 2.4rem; font-weight: 900; line-height: 1.2; margin-bottom: 1rem; }
+        .hero h1 span { color: var(--primary); }
+        .hero p { font-size: 1.15rem; color: var(--text-muted); line-height: 1.5; }
+
+        .cta-card {
+            background-color: var(--card-bg); border: 2px solid var(--primary); border-radius: 16px;
+            padding: 2rem 1.5rem; text-align: center; box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.2); margin-bottom: 3rem;
+        }
+
+        .btn-call {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem; width: 100%; max-width: 450px;
+            background-color: var(--primary); color: #000; font-size: 1.4rem; font-weight: 900; padding: 1.1rem 1.5rem;
+            border-radius: 12px; text-decoration: none; transition: transform 0.15s ease;
+        }
+        .btn-call:hover { background-color: var(--primary-hover); transform: scale(1.02); }
+
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.25rem; }
+        .feature-item { background-color: var(--card-bg); border: 1px solid #334155; padding: 1.25rem; border-radius: 10px; }
+
+        footer { border-top: 1px solid #334155; padding: 2rem 1rem; background-color: #070d1e; text-align: center; font-size: 0.8rem; color: var(--text-muted); margin-top: auto; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="/" class="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            JMI <span>Savings Hub</span>
+        </a>
+        <div class="live-status">
+            <span class="pulse-dot"></span> Pest Techs Available
+        </div>
+    </header>
+
+    <main>
+        <div class="urgency-banner">
+            🐜 Same-Day Inspection Notice: Licensed exterminators taking calls now.
+        </div>
+
+        <section class="hero">
+            <h1>Protect Your Home From <span>Pests & Rodents</span></h1>
+            <p>Connect with licensed exterminators for immediate removal of termites, ants, rodents, wasps, bed bugs, and general household pests.</p>
+        </section>
+
+        <div class="cta-card">
+            <h2>Speak With a Pest Control Specialist</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Free inspection quotes • Safe pet-friendly options</p>
+            
+            <!-- REPLACE WITH MARKETCALL PEST CONTROL TRACKING NUMBER -->
+            <a href="tel:18005550199" class="btn-call">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                Call (800) 555-0199
+            </a>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-item">
+                <h3>🐀 Rodent & Wildlife Control</h3>
+                <p>Complete removal and exclusion sealing for mice, rats, squirrels, and attic pests.</p>
+            </div>
+            <div class="feature-item">
+                <h3>🪵 Termite Defense</h3>
+                <p>Comprehensive property inspections and long-term barrier treatments to prevent structural damage.</p>
+            </div>
+            <div class="feature-item">
+                <h3>🐜 General Pest Barriers</h3>
+                <p>Seasonal extermination for spiders, roaches, ants, wasps, and crawling insects.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p><strong>JMI Savings Hub</strong> connects homeowners directly with third-party extermination professionals.</p>
+    </footer>
+
+</body>
+</html>
