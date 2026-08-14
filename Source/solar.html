@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lock In Lower Electric Bills | JMI Savings Hub</title>
+    <style>
+        :root {
+            --primary: #10b981;
+            --primary-hover: #059669;
+            --accent: #f59e0b;
+            --bg: #0b1329;
+            --card-bg: #1e293b;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #334155;
+            background-color: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 800;
+            font-size: 1.25rem;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .live-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--primary);
+            background: rgba(16, 185, 129, 0.12);
+            padding: 0.35rem 0.75rem;
+            border-radius: 9999px;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            animation: pulse-ring 1.5s infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        main {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2.5rem 1rem 4rem;
+            width: 100%;
+        }
+
+        .urgency-banner {
+            background-color: rgba(245, 158, 11, 0.15);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Call CTA Box */
+        .cta-card {
+            background-color: var(--card-bg);
+            border: 2px solid var(--primary);
+            border-radius: 16px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.2);
+            margin-bottom: 3rem;
+        }
+
+        .cta-card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .cta-card p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .btn-call {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            width: 100%;
+            max-width: 450px;
+            background-color: var(--primary);
+            color: #000;
+            font-size: 1.4rem;
+            font-weight: 900;
+            padding: 1.1rem 1.5rem;
+            border-radius: 12px;
+            text-decoration: none;
+            transition: transform 0.15s ease, background-color 0.15s ease;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-call:hover {
+            background-color: var(--primary-hover);
+            transform: scale(1.02);
+        }
+
+        .btn-subtext {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 0.85rem;
+        }
+
+        /* Value Features */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 3rem;
+        }
+
+        .feature-item {
+            background-color: var(--card-bg);
+            border: 1px solid #334155;
+            padding: 1.25rem;
+            border-radius: 10px;
+        }
+
+        .feature-item h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .feature-item p {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            line-height: 1.4;
+        }
+
+        footer {
+            border-top: 1px solid #334155;
+            padding: 2rem 1rem;
+            background-color: #070d1e;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="/" class="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            JMI <span>Savings Hub</span>
+        </a>
+        <div class="live-status">
+            <span class="pulse-dot"></span> Specialists On Standby
+        </div>
+    </header>
+
+    <main>
+        <div class="urgency-banner">
+            ⚡ High Demand Notice: Solar specialists are actively taking calls in your area.
+        </div>
+
+        <section class="hero">
+            <h1>Stop Overpaying for Electricity. <span>Save Money Today.</span></h1>
+            <p>Connect immediately with licensed solar energy specialists to cut your monthly utility costs and see how much you can save with zero out-of-pocket costs.</p>
+        </section>
+
+        <!-- Direct Call Box -->
+        <div class="cta-card">
+            <h2>Speak With a Solar Specialist Now</h2>
+            <p>Technicians are standing by to review local programs and lock in your savings.</p>
+            
+            <!-- REPLACE PHONE NUMBER BELOW WITH YOUR MARKETCALL TRACKING NUMBER -->
+            <a href="tel:18005550199" class="btn-call">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+                Call (800) 555-0199
+            </a>
+
+            <div class="btn-subtext">
+                Free Toll-Free Call • Instant Connection • No Obligation
+            </div>
+        </div>
+
+        <!-- Benefits Grid -->
+        <div class="features-grid">
+            <div class="feature-item">
+                <h3>💰 Lower Power Bills</h3>
+                <p>Lock in predictable solar energy rates and protect yourself against rising utility company rate hikes.</p>
+            </div>
+            <div class="feature-item">
+                <h3>⚡ Fast Service Response</h3>
+                <p>Our network of specialists gets to your quote immediately so you start saving as quickly as possible.</p>
+            </div>
+            <div class="feature-item">
+                <h3>🏠 Zero Down Options</h3>
+                <p>Explore programs that let you upgrade your home to solar power with $0 upfront costs.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p><strong>JMI Savings Hub</strong> is an independent referral network connecting consumers with solar providers. Standard carrier phone charges may apply.</p>
+        <p style="margin-top: 0.5rem;">&copy; <script>document.write(new Date().getFullYear())</script> JMI Savings Hub. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
