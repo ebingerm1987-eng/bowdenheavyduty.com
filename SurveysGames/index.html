@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surveys & Games Portal - JMIHub</title>
+    <style>
+        :root {
+            --primary: #00d2ff;
+            --primary-hover: #3a86ff;
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 750px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            padding: 2.5rem 2rem 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(0, 210, 255, 0.15);
+            color: var(--primary);
+            padding: 0.35rem 0.85rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.025em;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.5;
+        }
+
+        .content {
+            padding: 2rem;
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .portal-card {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .portal-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(0, 210, 255, 0.3);
+        }
+
+        .portal-card h2 {
+            font-size: 1.25rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .portal-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        .btn-link {
+            align-self: flex-start;
+            background: rgba(0, 210, 255, 0.1);
+            color: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .btn-link:hover {
+            background: var(--primary);
+            color: #0f172a;
+        }
+
+        footer {
+            margin-top: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            line-height: 1.4;
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <span class="badge">JMIHub Directory</span>
+            <h1>Surveys & Rewards Portal</h1>
+            <p class="subtitle">Explore featured assistance programs, paid surveys, and online reward opportunities.</p>
+        </div>
+
+        <div class="content">
+            <div class="portal-card">
+                <h2>Financial Assistance Grants <span style="color: var(--accent); font-size: 0.9rem;">Featured</span></h2>
+                <p>Check eligibility for day-to-day bill assistance, going back to school, or starting a new business venture through US grant programs.</p>
+                <a href="./financialhelp.html" class="btn-link">Open Financial Help &rarr;</a>
+            </div>
+
+            <div class="portal-card">
+                <h2>Surveoo Rewards Program <span style="color: var(--primary); font-size: 0.9rem;">New</span></h2>
+                <p>Share your feedback, answer daily polls, and complete paid surveys on major brand products to earn supplemental monthly income.</p>
+                <a href="./surveyoo.html" class="btn-link">Open Surveoo Offer &rarr;</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 JMIHub. Independent Publisher Network.<br>All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
