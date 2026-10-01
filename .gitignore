@@ -1,0 +1,17 @@
+# dependencies and tooling output
+node_modules/
+.wrangler/
+.vercel/
+.netlify/
+
+# secrets and local files
+.env
+.env.*
+*.local
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/

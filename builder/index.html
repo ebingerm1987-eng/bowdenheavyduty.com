@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Outreach builder | JMI Hub</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script src="/assets/js/config.js" defer></script>
+  <script src="/assets/js/common.js" defer></script>
+  <script src="/assets/js/trades.js" defer></script>
+  <script src="/assets/js/builder.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="/" aria-label="Back to the site">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2563eb"/><path d="M20 8v10a5 5 0 0 1-10 0" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="10" cy="8" r="2" fill="#fbbf24"/></svg>
+        <span data-brand>JMI Hub</span>
+      </a>
+      <a class="btn btn-ghost btn-sm" style="margin-left:auto" href="/">Back to site</a>
+    </div>
+  </header>
+
+  <div class="page-head">
+    <div class="container">
+      <div>
+        <h1>Outreach builder</h1>
+        <p>Make a free preview link for a prospect, then copy a ready-to-send message.</p>
+      </div>
+      <span class="pill">Internal tool &middot; not linked from the site</span>
+    </div>
+  </div>
+
+  <main class="container b-grid">
+    <!-- ===== Inputs ===== -->
+    <form class="form-card" id="b-form" autocomplete="off">
+      <h2>The prospect</h2>
+      <div class="field">
+        <label for="b-name">Business name</label>
+        <input id="b-name" name="name" maxlength="80" placeholder="e.g. Bayside Plumbing">
+      </div>
+      <div class="field">
+        <label for="b-trade">Trade</label>
+        <select id="b-trade" name="trade"></select>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="b-first">Owner's first name</label>
+          <input id="b-first" name="first" maxlength="40" placeholder="Optional">
+        </div>
+        <div class="field">
+          <label for="b-city">City</label>
+          <input id="b-city" name="city" maxlength="60" placeholder="Panama City, FL">
+        </div>
+      </div>
+      <div class="field">
+        <label for="b-phone">Their phone <span class="opt">(optional)</span></label>
+        <input id="b-phone" name="phone" type="tel" placeholder="(850) 555-0100">
+      </div>
+      <div class="field">
+        <span class="field-label">Brand color <span class="opt">(optional)</span></span>
+        <div class="colorrow">
+          <input id="b-color" name="color" type="color" value="#0369a1" aria-label="Brand color" disabled>
+          <label class="check"><input type="checkbox" name="auto" checked> Use the trade's default color</label>
+        </div>
+      </div>
+
+      <hr>
+      <h2>You <span class="opt">(saved in this browser only)</span></h2>
+      <div class="field">
+        <label for="b-me">Your name</label>
+        <input id="b-me" name="me" maxlength="60" placeholder="e.g. Mike">
+      </div>
+      <div class="field">
+        <label for="b-contact">Your phone or email</label>
+        <input id="b-contact" name="contact" maxlength="80" placeholder="Shown in message signatures">
+      </div>
+      <div class="field">
+        <label for="b-address">Mailing address</label>
+        <input id="b-address" name="address" maxlength="120" placeholder="Required in marketing emails">
+      </div>
+      <details>
+        <summary>Advanced</summary>
+        <div class="field">
+          <label for="b-base">Link base URL</label>
+          <input id="b-base" name="base" maxlength="120">
+          <span class="fine" style="margin:0">Defaults to this site's address. Change it if you want links on another domain.</span>
+        </div>
+      </details>
+    </form>
+
+    <!-- ===== Output ===== -->
+    <div>
+      <section class="b-block" aria-labelledby="b-link-h">
+        <h2 id="b-link-h">Preview link</h2>
+        <div class="linkbox">
+          <input id="b-link" type="text" readonly placeholder="Type a business name to create the link" aria-label="Preview link">
+          <button class="btn btn-outline btn-sm" type="button" id="b-copy" disabled><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg>Copy</button>
+          <a class="btn btn-primary btn-sm" id="b-open" href="#" target="_blank" rel="noopener" hidden>Open <svg class="i" aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
+        </div>
+        <div class="b-preview" id="b-preview" hidden>
+          <div class="phone">
+            <div class="phone-screen" data-frame-w="390" inert aria-hidden="true">
+              <iframe id="b-frame" title="" tabindex="-1"></iframe>
+            </div>
+          </div>
+          <p>This is what they'll see on their phone. Tap <b>Open</b> to check the desktop version, then send the link.</p>
+        </div>
+      </section>
+
+      <h2 style="margin:28px 0 14px">Messages</h2>
+      <div class="msgs" id="b-msgs"></div>
+
+      <aside class="tips">
+        <h3>Before you hit send</h3>
+        <ul>
+          <li>Stick to walk-ins, calls to a business line, email and DMs. Don't mass-text cell phones; that's how people end up with TCPA complaints.</li>
+          <li>Marketing emails must say who you are, include a real mailing address and give a clear way to opt out (CAN-SPAM). The email template covers this. Honor opt-outs right away.</li>
+          <li>Never promise rankings, income or "guaranteed" results, and don't use their logo or photos without permission.</li>
+          <li>This isn't legal advice. If you plan to email or call at scale, check the rules for your state.</li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
