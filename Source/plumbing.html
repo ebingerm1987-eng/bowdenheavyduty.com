@@ -85,7 +85,7 @@
         }
 
         main {
-            max-width: 800px;
+            max-width: 850px;
             margin: 0 auto;
             padding: 2.5rem 1rem 4rem;
             width: 100%;
@@ -105,7 +105,7 @@
 
         .hero {
             text-align: center;
-            margin-bottom: 2.5rem;
+            margin-bottom: 2rem;
         }
 
         .hero h1 {
@@ -123,6 +123,41 @@
             font-size: 1.15rem;
             color: var(--text-muted);
             line-height: 1.5;
+        }
+
+        /* Campaign Image Banner / Creative Showcase */
+        .creative-banner {
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 2.5rem;
+            border: 1px solid #334155;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        .creative-banner img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+            filter: brightness(0.85);
+        }
+
+        .banner-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(11, 19, 41, 0.95), transparent);
+            padding: 1.5rem 1rem 1rem;
+            text-align: center;
+        }
+
+        .banner-overlay span {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--text);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
         }
 
         /* Call CTA Box */
@@ -176,7 +211,7 @@
             margin-top: 0.85rem;
         }
 
-        /* Value Features */
+        /* Value Features Grid */
         .features-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -210,9 +245,26 @@
             padding: 2rem 1rem;
             background-color: #070d1e;
             text-align: center;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             color: var(--text-muted);
             margin-top: auto;
+            line-height: 1.5;
+        }
+
+        .footer-disclaimers {
+            max-width: 850px;
+            margin: 0 auto;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .footer-bottom {
+            margin-top: 1.25rem;
+            padding-top: 1rem;
+            border-top: 1px solid #1e293b;
+            text-align: center;
         }
     </style>
 </head>
@@ -239,6 +291,14 @@
             <h1>Fast, Reliable Plumbing Repairs. <span>Done Right Today.</span></h1>
             <p>Connect immediately with licensed plumbers in your local area for emergency leak fixes, drain cleaning, water heaters, and routine plumbing maintenance.</p>
         </section>
+
+        <!-- Professional Campaign Visual Creative / Image Element -->
+        <div class="creative-banner">
+            <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=80" alt="Professional Plumber Working on Pipe Repairs">
+            <div class="banner-overlay">
+                <span>🛠️ Certified Local Technicians Ready for Dispatch</span>
+            </div>
+        </div>
 
         <!-- Direct Call Box -->
         <div class="cta-card">
@@ -275,8 +335,15 @@
     </main>
 
     <footer>
-        <p><strong>JMI Services Hub</strong> is an independent referral network connecting consumers with local plumbing professionals. Standard carrier phone charges may apply.</p>
-        <p style="margin-top: 0.5rem;">&copy; <script>document.write(new Date().getFullYear())</script> JMI Services Hub. All rights reserved.</p>
+        <div class="footer-disclaimers">
+            <p><strong>Disclaimer:</strong> JMI Services Hub is a free service to assist homeowners in connecting with local service providers. All contractors/providers are independent and JMI Services Hub does not warrant or guarantee any work performed. It is the responsibility of the homeowner to verify that the hired contractor furnishes the necessary license and insurance required for the work being performed. All persons depicted in a photo or video are actors or models and not contractors listed on JMI Services Hub.</p>
+            
+            <p><strong>Availability Notice:</strong> Same-day and 24/7 emergency services are subject to provider participation, location, technician availability, and demand. Availability is not guaranteed and may vary by market and appointment capacity.</p>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; <script>document.write(new Date().getFullYear())</script> JMI Services Hub. All rights reserved.</p>
+        </div>
     </footer>
 
 </body>
