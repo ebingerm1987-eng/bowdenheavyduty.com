@@ -1,0 +1,416 @@
+/* ============================================================
+   JM Interactive — Services
+   Shared stylesheet (dark, coastal-modern theme)
+   ============================================================ */
+
+:root {
+  --bg: #0b1220;
+  --bg-soft: #0f172a;
+  --card: #131e33;
+  --card-border: #22304d;
+  --text: #e6edf7;
+  --text-dim: #9fb0c9;
+  --accent: #2dd4bf;
+  --accent-strong: #14b8a6;
+  --accent-2: #38bdf8;
+  --amber: #fbbf24;
+  --radius: 14px;
+  --maxw: 1080px;
+  --shadow: 0 10px 30px rgba(2, 8, 23, 0.45);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: var(--accent-2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.wrap {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---------- Header / Nav ---------- */
+
+header.site {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(11, 18, 32, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--card-border);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  max-width: var(--maxw);
+  margin: 0 auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--text);
+  letter-spacing: 0.2px;
+}
+.brand:hover { text-decoration: none; }
+
+.brand .mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  color: #06281f;
+  font-weight: 900;
+}
+
+.brand small {
+  display: block;
+  font-weight: 500;
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  letter-spacing: 0.4px;
+}
+
+nav.links {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+nav.links a {
+  color: var(--text-dim);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+nav.links a:hover, nav.links a.active {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nav .phone-btn {
+  background: var(--accent);
+  color: #06281f;
+  font-weight: 800;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+.nav .phone-btn:hover { background: var(--accent-strong); text-decoration: none; }
+
+/* ---------- Hero ---------- */
+
+.hero {
+  padding: 72px 0 56px;
+  background:
+    radial-gradient(1100px 500px at 80% -10%, rgba(56, 189, 248, 0.14), transparent 60%),
+    radial-gradient(900px 420px at 10% 0%, rgba(45, 212, 191, 0.12), transparent 55%);
+}
+
+.hero .kicker {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+
+.hero h1 {
+  font-size: clamp(1.9rem, 4.5vw, 3rem);
+  line-height: 1.15;
+  font-weight: 850;
+  max-width: 760px;
+}
+
+.hero p.lead {
+  margin-top: 16px;
+  font-size: 1.1rem;
+  color: var(--text-dim);
+  max-width: 680px;
+}
+
+.cta-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-weight: 750;
+  font-size: 0.98rem;
+  border: 1px solid transparent;
+}
+.btn:hover { text-decoration: none; transform: translateY(-1px); }
+
+.btn-primary { background: var(--accent); color: #06281f; }
+.btn-primary:hover { background: var(--accent-strong); }
+
+.btn-ghost { border-color: var(--card-border); color: var(--text); background: rgba(19, 30, 51, 0.6); }
+.btn-ghost:hover { border-color: var(--accent); }
+
+.btn-amber { background: var(--amber); color: #3b2503; }
+.btn-amber:hover { background: #f59e0b; }
+
+/* ---------- Trust bar ---------- */
+
+.trustbar {
+  border-top: 1px solid var(--card-border);
+  border-bottom: 1px solid var(--card-border);
+  background: var(--bg-soft);
+}
+.trustbar .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 34px;
+  padding: 14px 20px;
+  font-size: 0.88rem;
+  color: var(--text-dim);
+  font-weight: 600;
+}
+.trustbar span b { color: var(--text); }
+
+/* ---------- Sections ---------- */
+
+section { padding: 64px 0; }
+section.alt { background: var(--bg-soft); border-top: 1px solid var(--card-border); border-bottom: 1px solid var(--card-border); }
+
+.section-head { max-width: 720px; margin-bottom: 36px; }
+.section-head .kicker {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--accent-2);
+}
+.section-head h2 {
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 800;
+  margin-top: 8px;
+  line-height: 1.2;
+}
+.section-head p { margin-top: 10px; color: var(--text-dim); }
+
+/* ---------- Cards ---------- */
+
+.grid { display: grid; gap: 20px; }
+.grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 26px;
+  box-shadow: var(--shadow);
+}
+
+.card h3 { font-size: 1.15rem; margin: 12px 0 8px; }
+.card p { color: var(--text-dim); font-size: 0.95rem; }
+
+.card .icon {
+  font-size: 1.7rem;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: rgba(45, 212, 191, 0.12);
+  border: 1px solid rgba(45, 212, 191, 0.3);
+}
+
+.card ul { margin: 12px 0 0; padding-left: 20px; color: var(--text-dim); font-size: 0.94rem; }
+.card ul li { margin-bottom: 6px; }
+
+.card a.more { display: inline-block; margin-top: 16px; font-weight: 700; font-size: 0.92rem; }
+
+/* ---------- Pricing ---------- */
+
+.price-tag {
+  font-size: 1.9rem;
+  font-weight: 850;
+  color: var(--accent);
+}
+.price-tag small { font-size: 0.85rem; color: var(--text-dim); font-weight: 600; }
+
+.card.featured {
+  border-color: var(--accent);
+  outline: 2px solid rgba(45, 212, 191, 0.25);
+  outline-offset: 3px;
+}
+.badge {
+  display: inline-block;
+  background: rgba(45, 212, 191, 0.14);
+  color: var(--accent);
+  border: 1px solid rgba(45, 212, 191, 0.35);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+/* ---------- Steps ---------- */
+
+.steps { counter-reset: step; display: grid; gap: 20px; grid-template-columns: repeat(3, 1fr); }
+.step { position: relative; background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 26px; }
+.step::before {
+  counter-increment: step;
+  content: "0" counter(step);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 10px;
+}
+.step h3 { font-size: 1.05rem; margin-bottom: 8px; }
+.step p { color: var(--text-dim); font-size: 0.93rem; }
+
+/* ---------- FAQ ---------- */
+
+.faq details {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 18px 22px;
+  margin-bottom: 12px;
+}
+.faq summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1rem;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+}
+.faq summary::after { content: "+"; color: var(--accent); font-weight: 800; font-size: 1.2rem; }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { margin-top: 12px; color: var(--text-dim); font-size: 0.95rem; }
+
+/* ---------- Forms ---------- */
+
+form.jmi {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 30px;
+  display: grid;
+  gap: 16px;
+}
+
+form.jmi label { font-weight: 700; font-size: 0.88rem; display: block; margin-bottom: 6px; }
+
+form.jmi input, form.jmi select, form.jmi textarea {
+  width: 100%;
+  background: var(--bg-soft);
+  border: 1px solid var(--card-border);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+form.jmi input:focus, form.jmi select:focus, form.jmi textarea:focus {
+  outline: 2px solid var(--accent);
+  border-color: transparent;
+}
+form.jmi textarea { min-height: 130px; resize: vertical; }
+form.jmi .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+form.jmi button {
+  justify-self: start;
+  border: none;
+  cursor: pointer;
+}
+.form-note { font-size: 0.82rem; color: var(--text-dim); }
+
+/* ---------- Callout band ---------- */
+
+.callout {
+  background: linear-gradient(120deg, rgba(45, 212, 191, 0.12), rgba(56, 189, 248, 0.12));
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 36px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.callout h2 { font-size: 1.4rem; }
+.callout p { color: var(--text-dim); margin-top: 6px; max-width: 560px; }
+
+/* ---------- Footer ---------- */
+
+footer.site {
+  border-top: 1px solid var(--card-border);
+  background: var(--bg-soft);
+  padding: 48px 0 30px;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+footer.site .cols {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 32px;
+}
+footer.site h4 { color: var(--text); font-size: 0.95rem; margin-bottom: 12px; }
+footer.site ul { list-style: none; }
+footer.site li { margin-bottom: 8px; }
+footer.site a { color: var(--text-dim); }
+footer.site a:hover { color: var(--text); }
+footer .bottom {
+  margin-top: 36px;
+  padding-top: 18px;
+  border-top: 1px solid var(--card-border);
+  font-size: 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 860px) {
+  .grid.cols-3, .steps { grid-template-columns: 1fr; }
+  .grid.cols-2 { grid-template-columns: 1fr; }
+  form.jmi .row2 { grid-template-columns: 1fr; }
+  footer.site .cols { grid-template-columns: 1fr; }
+  .nav { flex-wrap: wrap; }
+  .hero { padding: 48px 0 40px; }
+}
