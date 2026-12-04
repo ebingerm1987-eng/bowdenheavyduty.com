@@ -25,6 +25,11 @@
 - The Lab: https://ebingerworks.com/work.html
 - About: https://ebingerworks.com/about.html
 - Field Notes: https://ebingerworks.com/notes.html
+- Free Tools: https://ebingerworks.com/tools.html
+- The Useful Test: https://ebingerworks.com/tools/useful-test.html
+- Workflow Audit: https://ebingerworks.com/tools/workflow-audit.html
+- Website Preflight: https://ebingerworks.com/tools/website-preflight.html
+- Search: https://ebingerworks.com/search.html
 - Contact: https://ebingerworks.com/contact.html
 
 ## Content note

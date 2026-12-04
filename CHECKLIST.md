@@ -51,6 +51,7 @@
 - [x] **[ME]** Add social sharing image, favicon, sitemap, robots rules, and security headers.
 - [x] **[ME]** Prepare Netlify deployment configuration.
 - [x] **[ME]** Create the editable Google Doc checklist in Drive.
+- [x] **[ME]** Build the free diagnostic tools, work-order generator, search, and downloadable resources.
 - [ ] **[YOU]** Create a Netlify account.
 - [ ] **[TOGETHER]** Import the GitHub repository into Netlify with build command blank and publish directory `.`.
 - [ ] **[TOGETHER]** Add `ebingerworks.com` as the custom domain in Netlify.
@@ -58,6 +59,9 @@
 - [ ] **[TOGETHER]** Enable Netlify Forms notifications for the work-order form.
 - [ ] **[TOGETHER]** Submit a real test inquiry and confirm it arrives.
 - [ ] **[TOGETHER]** Check every page and link on phone and desktop.
+- [x] **[ME]** Test the core diagnostic flows, calculations, reports, search, and contact prefill in a simulated browser.
+- [ ] **[TOGETHER]** Test all three diagnostic tools, downloads, search, and the contact prefill on real desktop and mobile browsers.
+- [ ] **[TOGETHER]** Validate the RSS feed and social sharing metadata.
 - [ ] **[YOU]** Add the site to Google Search Console and submit the sitemap.
 - [ ] **[YOU]** Add the site to Bing Webmaster Tools.
 
@@ -86,6 +90,7 @@
 - [ ] **[YOU]** Create the social profiles you will actually maintain — do not create accounts just to check a box.
 - [ ] **[YOU]** Join the local chamber or another credible Bay County business group.
 - [ ] **[YOU]** Write a simple launch announcement with the new domain and offer.
+- [ ] **[YOU]** Include the free Useful Test or Website Preflight in relevant outreach.
 - [ ] **[YOU]** Send 10 personalized outreach messages to businesses that fit the Ideal Client profile.
 - [ ] **[YOU]** Ask every satisfied client for an honest review or testimonial.
 

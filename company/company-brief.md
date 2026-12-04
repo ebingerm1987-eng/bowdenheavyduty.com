@@ -58,7 +58,7 @@ A modern workshop manual: warm paper, dark green ink, safety orange, ruled lines
 
 ## Business model
 
-Primary revenue comes from fixed-scope website projects and workflow builds. Recurring revenue comes from the Care Desk. The Tech Tune-Up is a simple entry offer for local customers.
+Primary revenue comes from fixed-scope website projects and workflow builds. Recurring revenue comes from the Care Desk. The Tech Tune-Up is a simple entry offer for local customers. The free diagnostic tools create useful first contact, qualify inquiries, and generate structured briefs without an email gate.
 
 ## First-year focus
 

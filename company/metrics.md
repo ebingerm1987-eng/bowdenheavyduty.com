@@ -12,6 +12,7 @@ The goal is not to track everything. It is to know whether the business is creat
 | Fit conversations held |  |  |
 | Proposals sent |  |  |
 | Projects sold |  |  |
+| Tool-led inquiries |  |  |
 | Revenue collected | $ |  |
 
 ## Per project

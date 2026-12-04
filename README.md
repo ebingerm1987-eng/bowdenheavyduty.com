@@ -8,8 +8,12 @@ A complete launch-ready company website and operating kit for **Michael Ebinger 
 
 - A fast, responsive, dependency-free website
 - Home, services, lab, about, field notes, contact, privacy, terms, thank-you, and 404 pages
-- Three original field-note articles
+- Three original field-note articles plus an RSS feed
 - A custom workshop-manual visual identity
+- Three free diagnostic tools: The Useful Test, Workflow Audit, and Website Preflight
+- A work-order generator that prefills the contact form with a diagnostic brief
+- Client-side search across pages, tools, notes, and resources
+- Downloadable project brief, workflow worksheet, preflight checklist, and handoff checklist
 - Social sharing image and favicon
 - Netlify deployment and security configuration
 - An interactive Launch HQ checklist at `launch.html`
@@ -33,9 +37,15 @@ No package installation is required. The site is plain HTML, CSS, and JavaScript
 
 ```bash
 npm run check
+npm test
+npm run audit
 ```
 
-This checks local links and catches leftover references to the old brand.
+- `check` validates local links, required files, old-brand references, and the search index.
+- `test` exercises the diagnostic scoring and report logic.
+- `audit` checks HTML titles, metadata, landmarks, skip links, duplicate IDs, balanced tags, and JSON-LD.
+
+The same checks run in GitHub Actions on every push and pull request. The CI workflow also syntax-checks every browser script and the social-image generator.
 
 ## Deploy to Netlify
 
@@ -77,6 +87,9 @@ Full instructions: `company/domain-and-launch.md`.
 | Lab concepts | `work.html` |
 | Founder story | `about.html` |
 | Articles | `notes/*.html` |
+| Free tools | `tools/*.html`, `assets/diagnostics.js`, `assets/tools.js` |
+| Search | `search.html`, `search-index.json`, `assets/search.js` |
+| Downloadable resources | `resources/*.md` |
 | Contact details | Every page footer and `contact.html` |
 | Brand colors and type | `assets/style.css` |
 | Domain URLs | Every public HTML page, `sitemap.xml`, `robots.txt`, `llms.txt` |

@@ -97,6 +97,13 @@
       if (matchingOption) interestSelect.value = requestedInterest;
     }
 
+    var savedBrief = "";
+    try { savedBrief = sessionStorage.getItem("ebinger-works-brief") || ""; } catch (error) { savedBrief = ""; }
+    var messageField = contactForm.querySelector("#message");
+    if (savedBrief && messageField && !messageField.value) {
+      messageField.value = savedBrief + "\n\nAdditional context: ";
+    }
+
     var host = window.location.hostname;
     var isPreview = host === "localhost" || host === "127.0.0.1" || host === "0.0.0.0" ||
       host.indexOf(".e2b.app") !== -1 || window.location.protocol === "file:";

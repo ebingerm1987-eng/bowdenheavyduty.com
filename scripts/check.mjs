@@ -58,6 +58,16 @@ const required = [
   "about.html",
   "contact.html",
   "notes.html",
+  "tools.html",
+  "tools/useful-test.html",
+  "tools/workflow-audit.html",
+  "tools/website-preflight.html",
+  "search.html",
+  "search-index.json",
+  "assets/diagnostics.js",
+  "assets/tools.js",
+  "assets/search.js",
+  "feed.xml",
   "launch.html",
   "privacy.html",
   "terms.html",
@@ -77,8 +87,18 @@ for (const file of required) {
 }
 
 const sitemap = readFileSync(resolve(root, "sitemap.xml"), "utf8");
-if (!sitemap.includes("https://ebingerworks.com/sitemap.xml") && !sitemap.includes("<urlset")) {
+if (!sitemap.includes("<urlset")) {
   errors.push("sitemap.xml does not look like a sitemap");
+}
+
+try {
+  const searchIndex = JSON.parse(readFileSync(resolve(root, "search-index.json"), "utf8"));
+  for (const entry of searchIndex) {
+    if (!entry.title || !entry.url || !entry.type) errors.push(`Search index entry is incomplete: ${JSON.stringify(entry)}`);
+    if (entry.url && !existsSync(resolve(root, entry.url))) errors.push(`Search index points to missing file: ${entry.url}`);
+  }
+} catch (error) {
+  errors.push(`search-index.json is invalid: ${error.message}`);
 }
 
 if (errors.length) {

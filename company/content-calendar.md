@@ -13,7 +13,7 @@ Build trust through useful thinking, not volume. One field note per week, plus d
 
 ### Social post
 
-> The internet has enough websites. Let’s build something useful. Ebinger Works is open for useful website, workflow, and tech-care work in Panama City and Bay County. Start here: https://ebingerworks.com
+> The internet has enough websites. Let’s build something useful. Ebinger Works is open for useful website, workflow, and tech-care work in Panama City and Bay County. Not sure where to start? Take the free Useful Test: https://ebingerworks.com/tools/useful-test.html
 
 ### Direct actions
 
@@ -30,7 +30,7 @@ Build trust through useful thinking, not volume. One field note per week, plus d
 
 ### Social post
 
-> Before you buy another subscription, spend 20 minutes finding the task that actually deserves attention. New field note from Ebinger Works: [link]
+> Before you buy another subscription, spend 20 minutes finding the task that actually deserves attention. The free Workflow Audit calculates the time cost and gives you an action plan: https://ebingerworks.com/tools/workflow-audit.html
 
 ### Direct actions
 
@@ -61,7 +61,7 @@ Build trust through useful thinking, not volume. One field note per week, plus d
 
 ### Social post
 
-> What we’re building this month: [ONE-LINE PROBLEM] → [ONE-LINE USEFUL CHANGE]. Clear scope, direct communication, plain-English handoff.
+> Does your website need a tune-up or a rebuild? Run the free 12-point Website Preflight and get a prioritized fix list: https://ebingerworks.com/tools/website-preflight.html
 
 ### Direct actions
 

@@ -65,7 +65,25 @@ Michael Ebinger
 Ebinger Works  
 (850) 462-3556
 
-## 5. One follow-up
+## 5. Useful-tool note
+
+**Subject:** A free 12-point check for [BUSINESS NAME]’s website
+
+Hi [NAME],
+
+I put together a free Website Preflight for small businesses. It checks clarity, trust, mobile usability, accessibility, ownership, and measurement, then gives you a prioritized fix list.
+
+Thought it might be useful for [BUSINESS NAME]: https://ebingerworks.com/tools/website-preflight.html
+
+No email required, and there is no pitch attached to the result.
+
+Michael Ebinger
+
+Ebinger Works
+
+(850) 462-3556
+
+## 6. One follow-up
 
 Hi [NAME],
 

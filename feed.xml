@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Ebinger Works — Field Notes</title>
+    <link>https://ebingerworks.com/notes.html</link>
+    <description>Useful thinking about websites, workflow, and keeping technology in its proper place.</description>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 04 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <atom:link href="https://ebingerworks.com/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>A website is a tool, not a trophy.</title>
+      <link>https://ebingerworks.com/notes/website-is-a-tool.html</link>
+      <guid>https://ebingerworks.com/notes/website-is-a-tool.html</guid>
+      <description>The best site is not the one with the most motion. It is the one that helps the right person take the right next step.</description>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>The 20-minute workflow audit.</title>
+      <link>https://ebingerworks.com/notes/workflow-audit.html</link>
+      <guid>https://ebingerworks.com/notes/workflow-audit.html</guid>
+      <description>Find the one repetitive task worth fixing before you buy another subscription.</description>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>AI is a draft horse, not the foreman.</title>
+      <link>https://ebingerworks.com/notes/ai-draft-horse.html</link>
+      <guid>https://ebingerworks.com/notes/ai-draft-horse.html</guid>
+      <description>Use the tool. Keep the judgment. Take responsibility for the result.</description>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

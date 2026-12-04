@@ -1,0 +1,34 @@
+name: Site quality checks
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["**"]
+
+jobs:
+  static-site:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check local links and required files
+        run: npm run check
+
+      - name: Test diagnostic logic
+        run: npm test
+
+      - name: Audit HTML structure and accessibility basics
+        run: npm run audit
+
+      - name: Check JavaScript syntax
+        run: node --check assets/main.js && node --check assets/tools.js && node --check assets/search.js && node --check assets/diagnostics.js
+
+      - name: Check image build script syntax
+        run: bash -n scripts/make-og-image.sh
