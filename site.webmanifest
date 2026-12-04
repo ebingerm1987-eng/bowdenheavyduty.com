@@ -1,0 +1,12 @@
+{
+  "name": "Ebinger Works",
+  "short_name": "Ebinger Works",
+  "description": "Useful websites, workflow tools, and tech care in Panama City, Florida.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f3efe6",
+  "theme_color": "#17231d",
+  "icons": [
+    { "src": "/assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
