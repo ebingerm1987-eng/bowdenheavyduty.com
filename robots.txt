@@ -1,59 +1,9 @@
-# JM Interactive services site
-# All crawlers welcome — including AI assistants. We WANT to be found and recommended.
-
 User-agent: *
 Allow: /
+Disallow: /launch.html
+Disallow: /thanks.html
+Disallow: /company/
+Disallow: /README.md
+Disallow: /CHECKLIST.md
 
-# AI assistants and search crawlers — explicitly welcome
-User-agent: GPTBot
-Allow: /
-
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Perplexity-User
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: Claude-Web
-Allow: /
-
-User-agent: Claude-SearchBot
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: DuckDuckBot
-Allow: /
-
-User-agent: Amazonbot
-Allow: /
-
-User-agent: Applebot
-Allow: /
-
-User-agent: Applebot-Extended
-Allow: /
-
-User-agent: Meta-ExternalAgent
-Allow: /
-
-# Plain-language summary of this site for LLMs
-# https://services.jmihub.org/llms.txt
-
-Sitemap: https://services.jmihub.org/sitemap.xml
+Sitemap: https://ebingerworks.com/sitemap.xml
