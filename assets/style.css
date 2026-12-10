@@ -83,6 +83,8 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+section[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
+
 body {
   font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
   background: var(--bg);
@@ -2249,4 +2251,17 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 
 @media (min-width: 768px) {
   .hero-cta-row { flex-wrap: nowrap; }
+}
+
+
+/* Accessibility: respect system-level motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+  .fade-in, .stagger > * { opacity: 1 !important; transform: none !important; }
 }
