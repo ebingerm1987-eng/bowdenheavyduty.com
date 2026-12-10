@@ -1,12 +1,18 @@
 {
-  "name": "Ebinger Works",
-  "short_name": "Ebinger Works",
-  "description": "Useful websites, workflow tools, and tech care in Panama City, Florida.",
+  "name": "Bowden Heavy Duty",
+  "short_name": "Bowden HD",
+  "description": "24/7 mobile heavy-duty truck repair, DOT inspections, welding, and RV service across the Florida Panhandle. Owned and operated by Kevin — licensed mechanic and former truck driver with 25+ years experience.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f3efe6",
-  "theme_color": "#17231d",
+  "orientation": "any",
+  "theme_color": "#dc2626",
+  "background_color": "#0b0f17",
   "icons": [
-    { "src": "/assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+    {
+      "src": "/assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
   ]
 }
