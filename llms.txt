@@ -81,7 +81,7 @@ Pages:
 - /services.html — All services (6 service categories with detailed descriptions)
 - /repairs.html — Detailed repair capabilities (6 repair categories)
 - /about.html — About us (story, team, milestones, certifications)
-- /reviews.html — Customer reviews (8 detailed testimonials)
+- /reviews.html — Customer reviews (25 Google review excerpts supplied by the owner)
 - /careers.html — Careers / job openings (4 positions + benefits)
 - /contact.html — Contact page with service request form
 - /articles/ — Articles & tips (blog listing, 5 articles)
