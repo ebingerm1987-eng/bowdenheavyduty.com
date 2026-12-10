@@ -2,6 +2,123 @@
   publish = "."
   command = "echo 'Static site — no build step'"
 
+# Keep the former public URL hierarchy usable while the rebuilt pages use
+# a smaller set of verified, original destination pages.
+[[redirects]]
+  from = "/service"
+  to = "/services.html"
+  status = 301
+
+[[redirects]]
+  from = "/company/about"
+  to = "/about.html"
+  status = 301
+
+[[redirects]]
+  from = "/company/careers"
+  to = "/careers.html"
+  status = 301
+
+[[redirects]]
+  from = "/company/privacy-policy"
+  to = "/privacy.html"
+  status = 301
+
+[[redirects]]
+  from = "/services/auto-repair"
+  to = "/services.html#auto-repair"
+  status = 301
+
+[[redirects]]
+  from = "/services/mobile-truck-repair"
+  to = "/services.html#mobile-truck"
+  status = 301
+
+[[redirects]]
+  from = "/services/roadside-assistance"
+  to = "/services.html#roadside"
+  status = 301
+
+[[redirects]]
+  from = "/services/preventive-maintenance"
+  to = "/services.html#preventive-maintenance"
+  status = 301
+
+[[redirects]]
+  from = "/services/rv-repair"
+  to = "/services.html#rv-repair"
+  status = 301
+
+[[redirects]]
+  from = "/services/specific-truck-modifications"
+  to = "/services.html#services-body"
+  status = 301
+
+[[redirects]]
+  from = "/services/bus-repair"
+  to = "/services.html#services-body"
+  status = 301
+
+[[redirects]]
+  from = "/repairs/tire-repair"
+  to = "/repairs.html#tires-wheels"
+  status = 301
+
+[[redirects]]
+  from = "/repairs/suspension-repair"
+  to = "/repairs.html#drivetrain-chassis"
+  status = 301
+
+[[redirects]]
+  from = "/repairs/diagnostics-electrical-repair"
+  to = "/repairs.html#electrical-diagnostics"
+  status = 301
+
+[[redirects]]
+  from = "/repairs/hydraulics-repair"
+  to = "/repairs.html#hydraulics"
+  status = 301
+
+[[redirects]]
+  from = "/repairs/oil-fluid"
+  to = "/repairs.html#oil-fluid-changes"
+  status = 301
+
+[[redirects]]
+  from = "/repairs/engine-repair-overhaul"
+  to = "/repairs.html#engine-emissions"
+  status = 301
+
+[[redirects]]
+  from = "/repairs/egr-dpf-repair"
+  to = "/repairs.html#engine-emissions"
+  status = 301
+
+[[redirects]]
+  from = "/repairs/transmission-clutch-repair"
+  to = "/repairs.html#drivetrain-chassis"
+  status = 301
+
+[[redirects]]
+  from = "/repairs/coolant-system-repair"
+  to = "/repairs.html#engine-emissions"
+  status = 301
+
+[[redirects]]
+  from = "/repairs/axle-repair"
+  to = "/repairs.html#drivetrain-chassis"
+  status = 301
+
+[[redirects]]
+  from = "/repairs/express-lube"
+  to = "/repairs.html#oil-fluid-changes"
+  status = 301
+
+[[redirects]]
+  from = "/articles/when-should-you-call-roadside-services-for-suspension-problems"
+  to = "/repairs.html#drivetrain-chassis"
+  status = 301
+
 [[redirects]]
   from = "/services"
   to = "/services.html"

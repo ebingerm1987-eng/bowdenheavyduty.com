@@ -83,6 +83,8 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+section[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
+
 body {
   font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
   background: var(--bg);
@@ -2251,6 +2253,17 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   .hero-cta-row { flex-wrap: nowrap; }
 }
 
+/* Accessibility: respect system-level motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+  .fade-in, .stagger > * { opacity: 1 !important; transform: none !important; }
+
 /* ── Photo Gallery ────────────────────────────────────────────────────── */
 .gallery-section { background: var(--surface); padding: var(--sp-10) 0 var(--sp-12); }
 .gallery-section .section-label { color: var(--yellow); }
@@ -2382,4 +2395,5 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 @media (max-width: 540px) {
   .gallery-grid { grid-template-columns: 1fr; }
   .gallery-card { aspect-ratio: 4 / 3; }
+
 }

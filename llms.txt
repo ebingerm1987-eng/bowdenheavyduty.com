@@ -34,8 +34,6 @@ Commercial semi-trucks, fleets, trailers, buses, heavy equipment (skid steers, e
   Scheduled PM, oil/fluid changes, grease service, fleet lube Express
 - Federal DOT Inspections — /services.html#dot-inspections
   Annual DOT and pre-trip inspections for interstate fleets and owner-operators
-- Mobile Welding, Fabrication & Custom Truck Mods — /services.html#welding
-  On-site welding, fabrication, frame repair, exhaust, custom upfit work
 - RV & Motorhome Diagnostics & Repair — /services.html#rv-repair
   Electrical, plumbing, appliances, HVAC, slide-outs, general RV service
 - Mobile Auto Repair (Light-Duty) — /services.html#auto-repair
@@ -80,13 +78,13 @@ Commercial semi-trucks, fleets, trailers, buses, heavy equipment (skid steers, e
 ## WEBSITE STRUCTURE
 Pages:
 - / — Home (hero, services overview, about teaser, reviews teaser, contact form)
-- /services.html — All services (7 service categories with detailed descriptions)
+- /services.html — All services (6 service categories with detailed descriptions)
 - /repairs.html — Detailed repair capabilities (6 repair categories)
 - /about.html — About us (story, team, milestones, certifications)
-- /reviews.html — Customer reviews (9 detailed testimonials)
+- /reviews.html — Customer reviews (8 detailed testimonials)
 - /careers.html — Careers / job openings (4 positions + benefits)
 - /contact.html — Contact page with service request form
-- /articles/ — Articles & tips (blog listing, 6 articles)
+- /articles/ — Articles & tips (blog listing, 5 articles)
 - /thanks.html — Thank you confirmation page
 - /privacy.html — Privacy Policy
 - /terms.html — Terms of Service
