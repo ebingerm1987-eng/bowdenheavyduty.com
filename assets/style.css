@@ -2767,3 +2767,162 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   .nav-links.open .nav-cta .nav-phone { display: flex; }
   .hamburger { display: flex; }
 }
+
+/* Homepage enhancements: discounts, GPS location and service-radius checker */
+.discount-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  max-width: 540px;
+  margin: var(--sp-4) 0 var(--sp-5);
+  padding: 0.8rem 1rem;
+  color: #fff7d6;
+  background: linear-gradient(110deg, rgba(180, 83, 9, .32), rgba(220, 38, 38, .16));
+  border: 1px solid rgba(251, 191, 36, .55);
+  border-radius: var(--r);
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+}
+.discount-banner strong { color: #fbbf24; }
+.discount-banner-icon { color: #fbbf24; font-size: 1.25rem; flex: 0 0 auto; }
+.coverage-checker {
+  margin-top: var(--sp-6);
+  padding: var(--sp-5);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+}
+.coverage-checker h3 { margin: 0 0 var(--sp-2); font-size: var(--fs-lg); }
+.coverage-checker > p { color: var(--text-dim); font-size: var(--fs-sm); margin-bottom: var(--sp-3); }
+.coverage-form { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.coverage-form input {
+  flex: 1 1 130px;
+  min-width: 0;
+  padding: .7rem .85rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  font: inherit;
+}
+.coverage-form input:focus { outline: 2px solid var(--red); outline-offset: 2px; }
+.coverage-form .btn { padding: .65rem .9rem; font-size: var(--fs-xs); }
+.coverage-result { min-height: 2.8em; margin: var(--sp-3) 0 !important; font-size: var(--fs-xs) !important; }
+.coverage-result[data-state="inside"] { color: var(--green) !important; }
+.coverage-result[data-state="outside"] { color: var(--yellow) !important; }
+.coverage-cities { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.location-input-row { display: flex; align-items: stretch; gap: var(--sp-2); }
+.location-input-row input { min-width: 0; flex: 1 1 auto; }
+.gps-button { flex: 0 0 auto; padding: .65rem .8rem; font-size: var(--fs-xs); white-space: nowrap; }
+.optional-label { margin-left: .35rem; color: var(--muted); font-size: var(--fs-xs); font-weight: 400; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@media (max-width: 520px) {
+  .location-input-row { align-items: stretch; flex-direction: column; }
+  .gps-button { width: 100%; white-space: normal; }
+  .coverage-form .btn { flex: 1 1 100%; }
+}
+
+/* Flagship homepage trust and service-area components */
+.trust-strip {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(105deg, #151d29, #1b2532 55%, #151d29);
+  border-top: 1px solid rgba(251, 191, 36, .22);
+  border-bottom: 1px solid var(--border);
+}
+.trust-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding-top: var(--sp-5);
+  padding-bottom: var(--sp-5);
+}
+.trust-strip-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3);
+  min-width: 0;
+  padding: var(--sp-2) var(--sp-3);
+  border-right: 1px solid var(--border);
+}
+.trust-strip-item:last-child { border-right: 0; }
+.trust-strip-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  color: var(--yellow);
+  background: rgba(251, 191, 36, .1);
+  border: 1px solid rgba(251, 191, 36, .32);
+  border-radius: 50%;
+  font-weight: 900;
+}
+.trust-strip-item strong, .trust-strip-item small { display: block; }
+.trust-strip-item strong { color: var(--text); font-size: var(--fs-sm); line-height: 1.3; }
+.trust-strip-item small { color: var(--muted); font-size: var(--fs-xs); line-height: 1.35; margin-top: 2px; }
+.coverage-visual-wrap {
+  position: relative;
+  margin: var(--sp-4) 0;
+  overflow: hidden;
+  background: linear-gradient(145deg, #141d29, #202b38);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+}
+.coverage-visual { display: block; width: 100%; height: auto; min-height: 170px; }
+.coverage-radius { fill: rgba(220, 38, 38, .11); stroke: rgba(251, 191, 36, .72); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.coverage-radius-inner { fill: none; stroke: rgba(220, 38, 38, .22); stroke-width: 1; }
+.coverage-road { fill: none; stroke: rgba(229, 231, 235, .36); stroke-width: 2; stroke-dasharray: 6 4; }
+.coverage-road.secondary { stroke: rgba(251, 191, 36, .45); }
+.coverage-city-dot { fill: var(--yellow); stroke: #111827; stroke-width: 1.5; }
+.coverage-base-dot { fill: var(--red); stroke: #fff; stroke-width: 2; }
+.coverage-label { fill: #e5e7eb; font: 10px Inter, Arial, sans-serif; }
+.coverage-label.base { fill: #fff; font-weight: 700; }
+.coverage-radius-label { fill: #fbbf24; font: 700 10px Inter, Arial, sans-serif; letter-spacing: 1px; }
+.coverage-road-label { fill: #aab4c2; font: 9px Inter, Arial, sans-serif; }
+.coverage-map-note { display: block; padding: 0 var(--sp-3) var(--sp-2); color: var(--muted); font-size: 10px; text-align: right; }
+.pricing-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-4);
+  margin: 0 0 var(--sp-6);
+  padding: var(--sp-4) var(--sp-5);
+  background: linear-gradient(110deg, rgba(251, 191, 36, .08), rgba(220, 38, 38, .07));
+  border: 1px solid rgba(251, 191, 36, .42);
+  border-left: 4px solid var(--yellow);
+  border-radius: var(--r);
+}
+.pricing-callout-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  color: var(--yellow);
+  background: rgba(251, 191, 36, .12);
+  border-radius: 50%;
+  font-family: "Archivo Black", sans-serif;
+  font-size: 1.15rem;
+}
+.pricing-callout strong { display: block; margin-bottom: 3px; color: var(--text); font-size: var(--fs-base); }
+.pricing-callout p { margin: 0; color: var(--text-dim); font-size: var(--fs-sm); line-height: 1.55; }
+.review-stars { color: var(--yellow); letter-spacing: .12em; font-size: 1.1rem; line-height: 1; }
+
+@media (max-width: 900px) {
+  .trust-strip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trust-strip-item:nth-child(2) { border-right: 0; }
+  .trust-strip-item:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+}
+@media (max-width: 520px) {
+  .trust-strip-grid { padding-top: var(--sp-3); padding-bottom: var(--sp-3); }
+  .trust-strip-item { justify-content: flex-start; gap: var(--sp-2); padding: var(--sp-3) var(--sp-2); }
+  .trust-strip-item strong { font-size: var(--fs-xs); }
+  .trust-strip-item small { font-size: 10px; }
+  .trust-strip-icon { flex-basis: 25px; width: 25px; height: 25px; }
+  .coverage-visual { min-height: 145px; }
+  .coverage-label { font-size: 10px; }
+}
+
+/* Keep one dispatch number alongside the single request CTA; on compact screens
+   these remain available in the existing collapsible navigation. */
+.nav-links > .nav-cta .nav-phone { display: flex; }
