@@ -2748,3 +2748,22 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   .hero-cta-row .btn { font-size: .8rem; padding-inline: .75rem; }
   .career-contact-actions, .career-contact-actions .btn { width: 100%; }
 }
+
+/* Pricing guidance is visible before a service inquiry is submitted. */
+.pricing-callout { margin-bottom: var(--sp-6); padding: var(--sp-4); background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--red); border-radius: 8px; }
+.pricing-callout h3 { font-size: var(--fs-base); margin-bottom: var(--sp-3); }
+.pricing-callout p { font-size: var(--fs-sm); color: var(--text-dim); margin: 0; }
+.pricing-callout p + p { margin-top: var(--sp-3); }
+
+/* The current shared navigation keeps its actions inside the nav element. */
+.nav-links > .nav-cta { display: flex; }
+.nav-links > .nav-cta .nav-phone { display: none; }
+.nav-links > .nav-cta .btn { height: auto; padding: .5rem 1rem; color: #fff; }
+@media (max-width: 1200px) {
+  .nav-links { display: none; }
+  .nav-links.open { display: flex; flex-direction: column; align-items: stretch; height: auto; position: absolute; top: var(--header-h); left: 0; right: 0; background: var(--surface); border-bottom: 1px solid var(--border); padding: var(--sp-4) 0; gap: 0; box-shadow: var(--shadow-lg); }
+  .nav-links.open a { height: auto; padding: var(--sp-3) var(--sp-5); width: 100%; border-radius: 0; }
+  .nav-links.open .nav-cta { display: flex; flex-direction: column; align-items: stretch; margin: var(--sp-2) var(--sp-5); gap: var(--sp-2); }
+  .nav-links.open .nav-cta .nav-phone { display: flex; }
+  .hamburger { display: flex; }
+}
