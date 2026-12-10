@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 64" role="img" aria-label="Bowden Heavy Duty — Mobile Truck and RV Repair">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#111827" stroke="#dc2626" stroke-width="3"/>
+  <text x="32" y="37" font-family="'Archivo Black','Arial Black',Arial,sans-serif" font-size="21" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="0.5">BHD</text>
+  <rect x="15" y="43" width="34" height="5" rx="2.5" fill="#dc2626"/>
+  <g transform="translate(45,7) scale(0.55)" fill="#fbbf24">
+    <path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/>
+  </g>
+  <text x="76" y="30" font-family="'Archivo Black','Arial Black',Arial,sans-serif" font-size="20" font-weight="900" fill="#ffffff" letter-spacing="-0.02em">Bowden Heavy Duty</text>
+  <text x="76" y="48" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" fill="#94a3b8" letter-spacing="0.18em">MOBILE TRUCK &amp; RV REPAIR</text>
+</svg>
