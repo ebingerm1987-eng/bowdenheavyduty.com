@@ -523,12 +523,14 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   margin-bottom: var(--sp-5);
 }
 
-.hero-badge dot {
+.hero-badge .dot {
+  display: inline-block;
+  flex: 0 0 6px;
   width: 6px;
   height: 6px;
   background: var(--red);
   border-radius: 50%;
-  animation: pulse-dot 2s ease-in-out infinite;
+  animation: pulse-dot 2.6s ease-in-out infinite;
 }
 
 @keyframes pulse-dot {
@@ -2595,3 +2597,14 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 }
 
 .about-image-badge { z-index: 1; }
+
+@keyframes hero-image-settle {
+  from { transform: scale(1.065); }
+  to { transform: scale(1.015); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-photo-card img {
+    animation: hero-image-settle 1.15s cubic-bezier(0.2,0.7,0.2,1) both;
+  }
+}
