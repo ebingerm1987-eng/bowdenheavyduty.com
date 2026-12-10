@@ -303,37 +303,51 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   display: flex;
   align-items: center;
   gap: var(--sp-3);
-  font-family: "Archivo Black", "Tungsten", sans-serif;
-  font-size: clamp(1rem, 2vw, 1.2rem);
   color: var(--text);
-  letter-spacing: -0.01em;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
-.site-logo:hover { color: var(--red); }
+.site-logo:hover { color: var(--text); }
 
 .logo-mark {
-  width: 42px;
-  height: 42px;
-  background: #07090d;
-  border: 1px solid rgba(255,255,255,0.58);
-  border-radius: 50%;
+  width: 46px;
+  height: 46px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  overflow: hidden;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.38);
+  filter: drop-shadow(0 3px 10px rgba(0,0,0,0.45));
 }
 
-.logo-mark svg { width: 22px; height: 22px; }
 .logo-mark .logo-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  border-radius: 50%;
-  clip-path: circle(48% at 50% 50%);
+  width: 46px;
+  height: 46px;
+  display: block;
+}
+
+.site-logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+  font-family: "Archivo Black", "Tungsten", sans-serif;
+  font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+  letter-spacing: -0.01em;
+}
+
+.site-logo-tagline {
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+@media (max-width: 480px) {
+  .site-logo-tagline { display: none; }
+  .logo-mark, .logo-mark .logo-img { width: 42px; height: 42px; }
 }
 
 .nav-links {
@@ -380,7 +394,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 }
 
 .nav-phone {
-  display: hidden;
+  display: none;
   align-items: center;
   gap: var(--sp-2);
   padding: 0.5rem 1rem;
@@ -398,8 +412,21 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 
 .nav-phone svg { width: 14px; height: 14px; }
 
+/* Desktop phone in header CTA — visible by default, hidden when crowded */
+.header-inner > .nav-cta .nav-phone { display: inline-flex; }
+
+/* Prevent CTA button text from wrapping (was showing as two lines) */
+.header-inner .btn { white-space: nowrap; }
+
+/* On medium screens, drop the desktop phone so nav + CTA fit cleanly */
+@media (max-width: 1300px) {
+  .header-inner > .nav-cta .nav-phone { display: none; }
+}
+
+.nav-links > .nav-cta { display: none; }
+
 .hamburger {
-  display: flex;
+  display: none;
   flex-direction: column;
   gap: 5px;
   background: none;
@@ -420,11 +447,13 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 .hamburger.open span:nth-child(2) { opacity: 0; }
 .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .nav-links { display: none; }
   .nav-links.open {
     display: flex;
     flex-direction: column;
+    align-items: stretch;
+    height: auto;
     position: absolute;
     top: var(--header-h);
     left: 0;
@@ -441,7 +470,8 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
     width: 100%;
     border-radius: 0;
   }
-  .nav-cta { display: none; }
+  .header-inner > .nav-cta { display: none; }
+  .nav-links > .nav-cta { display: flex; margin: var(--sp-2) var(--sp-5); }
   .nav-phone.mobile-show {
     display: flex;
   }
@@ -2009,24 +2039,27 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 }
 
 .footer-logo-mark {
-  width: 36px;
-  height: 36px;
-  background: var(--red);
-  border-radius: var(--r);
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: var(--shadow-red);
-  margin-bottom: var(--sp-3);
+  flex-shrink: 0;
+  filter: drop-shadow(0 3px 10px rgba(0,0,0,0.45));
 }
 
-.footer-logo-mark svg { width: 20px; height: 20px; }
+.footer-logo-mark .footer-logo-img {
+  width: 44px;
+  height: 44px;
+  display: block;
+}
 
 .footer-logo-text {
   font-family: "Archivo Black", sans-serif;
   font-size: var(--fs-lg);
   color: var(--text);
   letter-spacing: -0.02em;
+  line-height: 1.1;
 }
 
 .footer-col h4 {
@@ -2607,4 +2640,111 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   .hero-photo-card img {
     animation: hero-image-settle 1.15s cubic-bezier(0.2,0.7,0.2,1) both;
   }
+}
+
+/* Customer-facing polish: restrained, readable, and built around the real photography. */
+:root {
+  --text-dim: #b3c0d0;
+  --muted: #9aabc0;
+}
+
+.site-header { box-shadow: 0 8px 28px rgba(0,0,0,.18); }
+.site-logo-tagline { color: #aab8c8; letter-spacing: .12em; }
+.nav-links a { letter-spacing: .01em; }
+.nav-links a:hover { color: #fff; }
+.hamburger { min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+
+.hero {
+  min-height: auto;
+  padding-block: clamp(3.5rem, 7vw, 6.5rem);
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.hero-bg::before {
+  background: radial-gradient(ellipse at 78% 30%, rgba(180,35,35,.16), transparent 43%),
+    linear-gradient(130deg, #0b0f17 5%, #121d2a 70%, #0b1018 100%);
+}
+.hero-grid-overlay { opacity: .65; mask-image: linear-gradient(to bottom, #000, transparent); }
+.hero-badge { color: #ffc4bd; border-color: rgba(255,113,100,.36); background: rgba(171,35,35,.16); }
+.hero-eyebrow { margin-bottom: 1rem; }
+.hero h1 { font-size: clamp(2.75rem, 5.1vw, 4.85rem); line-height: 1.02; letter-spacing: -.045em; }
+.hero h1 .highlight { color: #ff665d; }
+.hero h1 .highlight::after { display: none; }
+.hero-lead { color: #c2cedb; max-width: 520px; }
+.hero-meta { gap: 1rem 2rem; }
+.hero-meta-item .label { color: #a4b5c8; }
+.hero-meta-item svg + svg { display: none; }
+.hero-photo-card { border-radius: 18px; box-shadow: 0 24px 70px rgba(0,0,0,.4), 0 0 0 7px rgba(255,255,255,.025); }
+.hero-photo-card::after { background: linear-gradient(180deg, transparent 30%, rgba(5,8,13,.28) 55%, rgba(5,8,13,.94)); }
+.hero-service-tags { justify-content: flex-start; }
+
+.section-label { color: #ff746c; letter-spacing: .14em; }
+.section-label::before { background: #ed443d; }
+.section-title { text-wrap: balance; letter-spacing: -.035em; }
+.services-section { background: #111925; }
+.service-card, .service-list-item, .review-card, .review-full-card, .repair-category {
+  border-color: rgba(173,192,215,.13);
+  background: linear-gradient(150deg, #1b2838, #141c29);
+  box-shadow: 0 12px 30px rgba(0,0,0,.12);
+}
+.service-card { gap: .9rem; padding: clamp(1.5rem, 2.5vw, 2rem); }
+.service-card h3 { font-size: clamp(1.15rem, 1.5vw, 1.4rem); line-height: 1.24; margin: 0; }
+.service-card p, .sli-body p { color: #bdc9d7; line-height: 1.75; }
+.service-card-icon, .sli-icon, .repair-cat-icon { border-radius: 12px; background: rgba(220,38,38,.12); }
+.service-card-icon svg, .sli-icon svg, .repair-cat-icon svg { color: #ff726a; }
+.service-card-link, .sli-link { color: #ff8b82; }
+.service-card-link svg, .sli-link svg { width: 17px; height: 17px; }
+.sli-title { font-size: 1.3rem; line-height: 1.25; }
+.sli-tag { color: #c6d1de; }
+.reviews-section { background: #101823; }
+.review-card { border-radius: 16px; }
+.review-text { color: #d2dce7; }
+.review-text::before { color: #ff746c; opacity: .75; }
+
+.page-hero { padding: clamp(4rem, 7vw, 6rem) 0 clamp(2.5rem, 4vw, 4rem); border-bottom: 1px solid rgba(255,255,255,.07); }
+.page-hero-bg { background: radial-gradient(ellipse at 80% 25%, rgba(171,35,35,.17), transparent 42%), linear-gradient(125deg, #0b1019, #172332); }
+.page-hero h1 { letter-spacing: -.04em; }
+.page-hero-lead { color: #c2cedb; margin-bottom: 0; }
+.breadcrumb { color: #a7b7c9; }
+.breadcrumb a { color: #c3cfdd; }
+.form-wrap, .contact-info-card { border-color: rgba(173,192,215,.15); box-shadow: 0 18px 45px rgba(0,0,0,.14); }
+.form-group input, .form-group select, .form-group textarea { min-height: 48px; border-color: #52627a; }
+.form-group input::placeholder, .form-group textarea::placeholder { color: #9aabc0; }
+.site-footer { background: #0b111b; border-top-color: rgba(173,192,215,.14); }
+.footer-col a:hover, .footer-legal a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Content remains readable if JavaScript or IntersectionObserver is unavailable. */
+.fade-in, .stagger > * { opacity: 1; transform: none; }
+@media (max-width: 599px) {
+  .hero { padding-block: 3rem 4rem; }
+  .hero h1 { font-size: clamp(2.5rem, 10.5vw, 3.5rem); }
+  .hero-lead { font-size: 1rem; }
+  .hero-cta-row .btn { width: 100%; }
+  .hero-meta { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .hero-meta-item .value { font-size: .9rem; }
+  .service-card, .service-list-item, .repair-category, .form-wrap { padding: 1.4rem; }
+  .contact-fast-actions, .fast-action-btn { min-width: 0; overflow-wrap: anywhere; }
+  .dispatch-bar { padding-bottom: max(.75rem, env(safe-area-inset-bottom)); }
+  body:has(.dispatch-bar) .site-footer { padding-bottom: 6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+.career-contact-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: linear-gradient(135deg, #1b2838, #141c29);
+  border: 1px solid rgba(173,192,215,.16);
+  border-radius: 18px;
+  box-shadow: 0 18px 45px rgba(0,0,0,.18);
+}
+.career-contact-card > div:first-child { max-width: 640px; }
+.career-contact-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+@media (max-width: 599px) {
+  .hero-cta-row .btn { font-size: .8rem; padding-inline: .75rem; }
+  .career-contact-actions, .career-contact-actions .btn { width: 100%; }
 }
