@@ -442,6 +442,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
     border-radius: 0;
   }
   .nav-cta { display: none; }
+  .nav-links.open .nav-cta { display: flex; flex-direction: column; width: 100%; }
   .nav-phone.mobile-show {
     display: flex;
   }
@@ -2608,3 +2609,16 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
     animation: hero-image-settle 1.15s cubic-bezier(0.2,0.7,0.2,1) both;
   }
 }
+
+/* Pricing disclosure stays visible before customers submit a service inquiry. */
+.pricing-callout {
+  margin-bottom: var(--sp-6);
+  padding: var(--sp-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--red);
+  border-radius: 8px;
+}
+.pricing-callout h3 { font-size: var(--fs-base); margin-bottom: var(--sp-3); }
+.pricing-callout p { font-size: var(--fs-sm); color: var(--text-dim); margin: 0; }
+.pricing-callout p + p { margin-top: var(--sp-3); }
