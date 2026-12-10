@@ -2250,3 +2250,136 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 @media (min-width: 768px) {
   .hero-cta-row { flex-wrap: nowrap; }
 }
+
+/* ── Photo Gallery ────────────────────────────────────────────────────── */
+.gallery-section { background: var(--surface); padding: var(--sp-10) 0 var(--sp-12); }
+.gallery-section .section-label { color: var(--yellow); }
+.gallery-section .section-title   { color: var(--text); }
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-4);
+}
+
+.gallery-card {
+  position: relative;
+  border-radius: var(--r);
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  aspect-ratio: 3 / 2;
+}
+.gallery-card:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,0.25); }
+.gallery-card:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
+
+.gallery-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+.gallery-card:hover img { transform: scale(1.06); filter: brightness(0.72); }
+
+.gallery-card-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: var(--sp-3);
+  background: linear-gradient(to top, rgba(10,10,10,0.75) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  color: white;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  pointer-events: none;
+}
+.gallery-card:hover .gallery-card-overlay,
+.gallery-card:focus-visible .gallery-card-overlay { opacity: 1; }
+
+/* ── Lightbox ──────────────────────────────────────────────────────────── */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(8, 8, 8, 0.94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  padding: var(--sp-5);
+}
+.lightbox.active { opacity: 1; pointer-events: all; }
+
+.lightbox-img-wrap {
+  position: relative;
+  max-width: min(92vw, 1100px);
+  max-height: 88vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lightbox-img {
+  max-width: 100%;
+  max-height: 84vh;
+  object-fit: contain;
+  border-radius: var(--r);
+  box-shadow: 0 20px 80px rgba(0,0,0,0.6);
+  transform: scale(0.92);
+  transition: transform 0.25s ease;
+}
+.lightbox.active .lightbox-img { transform: scale(1); }
+
+.lightbox-caption {
+  text-align: center;
+  color: rgba(255,255,255,0.85);
+  font-size: var(--fs-base);
+  margin-top: var(--sp-3);
+  max-width: 600px;
+  line-height: 1.5;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: var(--sp-4);
+  right: var(--sp-4);
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: rgba(255,255,255,0.1);
+  border-radius: 50%;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease;
+  z-index: 1001;
+}
+.lightbox-close:hover { background: rgba(255,255,255,0.22); }
+.lightbox-close:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+.lightbox-close svg { width: 20px; height: 20px; }
+
+/* ── Team Photos ──────────────────────────────────────────────────────── */
+.team-avatar { position: relative; width: 96px; height: 96px; margin: 0 auto var(--sp-3); }
+.team-avatar-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 540px) {
+  .gallery-grid { grid-template-columns: 1fr; }
+  .gallery-card { aspect-ratio: 4 / 3; }
+}
