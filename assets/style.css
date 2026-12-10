@@ -370,7 +370,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 }
 
 .nav-phone {
-  display: hidden;
+  display: none;
   align-items: center;
   gap: var(--sp-2);
   padding: 0.5rem 1rem;
@@ -389,7 +389,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 .nav-phone svg { width: 14px; height: 14px; }
 
 .hamburger {
-  display: flex;
+  display: none;
   flex-direction: column;
   gap: 5px;
   background: none;
