@@ -1,199 +1,189 @@
-/* Ebinger Works — small, dependency-free interactions. */
-(function () {
-  "use strict";
+/* ============================================
+   Bowden Heavy Duty — Main JavaScript
+   ============================================ */
 
-  document.documentElement.classList.add("js");
+document.addEventListener('DOMContentLoaded', () => {
 
-  // Mobile navigation.
-  var toggle = document.querySelector(".nav-toggle");
-  var nav = document.querySelector("#site-nav");
-  if (toggle && nav) {
-    toggle.addEventListener("click", function () {
-      var open = nav.classList.toggle("is-open");
-      toggle.setAttribute("aria-expanded", String(open));
-      toggle.textContent = open ? "Close" : "Menu";
+  // ── Mobile nav toggle ────────────────────────────────────────────
+  const hamburger = document.querySelector('.hamburger');
+  const navLinks  = document.querySelector('.nav-links');
+
+  if (hamburger && navLinks) {
+    hamburger.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      hamburger.classList.toggle('open', isOpen);
     });
 
-    nav.addEventListener("click", function (event) {
-      if (event.target.closest("a")) {
-        nav.classList.remove("is-open");
-        toggle.setAttribute("aria-expanded", "false");
-        toggle.textContent = "Menu";
+    // Close nav when a link is clicked
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        hamburger.classList.remove('open');
+      });
+    });
+
+    // Close nav when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!navLinks.contains(e.target) && !hamburger.contains(e.target)) {
+        navLinks.classList.remove('open');
+        hamburger.classList.remove('open');
       }
     });
   }
 
-  // Current year.
-  document.querySelectorAll("[data-year]").forEach(function (node) {
-    node.textContent = new Date().getFullYear();
-  });
+  // ── Active nav link on scroll (homepage anchor nav) ─────────────
+  const sections = document.querySelectorAll('section[id]');
+  const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
 
-  // Reveal on scroll, but only when the browser supports IntersectionObserver.
-  var revealNodes = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window && revealNodes.length) {
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
+  if (sections.length && navAnchors.length) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
         if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
+          const id = entry.target.id;
+          navAnchors.forEach(a => {
+            a.classList.toggle('active', a.getAttribute('href') === `#${id}`);
+          });
         }
       });
-    }, { threshold: 0.08 });
-    revealNodes.forEach(function (node) { observer.observe(node); });
-  } else {
-    revealNodes.forEach(function (node) { node.classList.add("is-visible"); });
+    }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+
+    sections.forEach(s => observer.observe(s));
   }
 
-  // Problem-to-solution picker.
-  var problemTabs = Array.prototype.slice.call(document.querySelectorAll("[data-problem-tab]"));
-  var problemPanels = Array.prototype.slice.call(document.querySelectorAll("[data-problem-panel]"));
-  problemTabs.forEach(function (tab, index) {
-    tab.addEventListener("click", function () {
-      problemTabs.forEach(function (item) { item.setAttribute("aria-selected", "false"); });
-      problemPanels.forEach(function (panel) { panel.hidden = true; });
-      tab.setAttribute("aria-selected", "true");
-      var target = document.getElementById(tab.getAttribute("aria-controls"));
-      if (target) target.hidden = false;
-    });
+  // ── Scroll-triggered fade-in / stagger ─────────────────────────
+  const fadeEls = document.querySelectorAll('.fade-in, .stagger');
 
-    tab.addEventListener("keydown", function (event) {
-      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
-      event.preventDefault();
-      var direction = event.key === "ArrowRight" ? 1 : -1;
-      var next = (index + direction + problemTabs.length) % problemTabs.length;
-      problemTabs[next].focus();
-      problemTabs[next].click();
+  if (fadeEls.length) {
+    const fadeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          fadeObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    fadeEls.forEach(el => fadeObserver.observe(el));
+  }
+
+  // ── Smooth-scroll for all in-page anchor links ─────────────────
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', (e) => {
+      const targetId = anchor.getAttribute('href');
+      if (targetId === '#') return;
+      const target = document.querySelector(targetId);
+      if (!target) return;
+
+      e.preventDefault();
+      const headerH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 72;
+      const top = target.getBoundingClientRect().top + window.scrollY - headerH - 12;
+
+      window.scrollTo({ top, behavior: 'smooth' });
+
+      // Update URL without jumping
+      history.pushState(null, '', targetId);
     });
   });
 
-  // Copy-to-clipboard helpers.
-  document.querySelectorAll("[data-copy]").forEach(function (button) {
-    button.addEventListener("click", function () {
-      var value = button.getAttribute("data-copy");
-      if (!value) return;
-      var original = button.textContent;
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(value).then(function () {
-          button.textContent = "Copied";
-          window.setTimeout(function () { button.textContent = original; }, 1600);
-        }).catch(function () {
-          window.location.href = "mailto:" + value;
-        });
-      } else {
-        window.location.href = "mailto:" + value;
+  // ── Phone / email tap links (prevent default on non-mobile for tracking) ──
+  document.querySelectorAll('a[href^="tel:"]').forEach(link => {
+    link.addEventListener('click', () => {
+      if (navigator.userAgent.indexOf('Mobile') > -1 ||
+          navigator.userAgent.indexOf('Android') > -1) {
+        // Let mobile handle the call natively
       }
     });
   });
 
-  // Contact form: Netlify handles production. Preview environments open email instead.
-  var contactForm = document.querySelector("#project-form");
-  if (contactForm) {
-    var requestedInterest = new URLSearchParams(window.location.search).get("interest");
-    var interestSelect = contactForm.querySelector("#interest");
-    if (requestedInterest && interestSelect) {
-      var matchingOption = Array.prototype.slice.call(interestSelect.options).filter(function (option) {
-        return option.value === requestedInterest;
-      })[0];
-      if (matchingOption) interestSelect.value = requestedInterest;
-    }
+  // ── Form submission handler ──────────────────────────────────────
+  const forms = document.querySelectorAll('form[data-form]');
 
-    var savedBrief = "";
-    try { savedBrief = sessionStorage.getItem("ebinger-works-brief") || ""; } catch (error) { savedBrief = ""; }
-    var messageField = contactForm.querySelector("#message");
-    if (savedBrief && messageField && !messageField.value) {
-      messageField.value = savedBrief + "\n\nAdditional context: ";
-    }
+  forms.forEach(form => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
 
-    var host = window.location.hostname;
-    var isPreview = host === "localhost" || host === "127.0.0.1" || host === "0.0.0.0" ||
-      host.indexOf(".e2b.app") !== -1 || window.location.protocol === "file:";
+      const formId   = form.getAttribute('data-form');
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalText = submitBtn ? submitBtn.innerHTML : '';
 
-    contactForm.addEventListener("submit", function (event) {
-      if (!isPreview) return;
-      event.preventDefault();
-      if (!contactForm.reportValidity()) return;
+      // Basic validation feedback
+      const requiredFields = form.querySelectorAll('[required]');
+      let allValid = true;
 
-      var data = new FormData(contactForm);
-      var subject = "New work order — " + (data.get("name") || "Ebinger Works");
-      var lines = [];
-      data.forEach(function (value, key) {
-        if (key === "form-name" || key === "bot-field" || !value) return;
-        var label = key.replace(/_/g, " ");
-        label = label.charAt(0).toUpperCase() + label.slice(1);
-        lines.push(label + ": " + value);
+      requiredFields.forEach(field => {
+        if (!field.value.trim()) {
+          field.style.borderColor = 'var(--red)';
+          allValid = false;
+        } else {
+          field.style.borderColor = '';
+        }
       });
-      lines.push("", "Sent from the Ebinger Works website preview.");
-      var mailto = "mailto:ebingerm1987@gmail.com?subject=" + encodeURIComponent(subject) +
-        "&body=" + encodeURIComponent(lines.join("\n"));
-      window.location.href = mailto;
-      var status = contactForm.querySelector(".form-status");
-      if (status) status.textContent = "Your email app should open with the work order ready to send.";
+
+      if (!allValid) {
+        if (submitBtn) {
+          submitBtn.innerHTML = 'Please fill in all required fields';
+          submitBtn.disabled = false;
+          setTimeout(() => { submitBtn.innerHTML = originalText; }, 2500);
+        }
+        return;
+      }
+
+      // Submitting state
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = 'Sending…';
+      }
+
+      // Gather form data
+      const formData = new FormData(form);
+      const data = {};
+      formData.forEach((val, key) => { data[key] = val; });
+
+      // In production, replace this fetch with your real endpoint.
+      // Example: fetch('/api/contact', { method:'POST', body: JSON.stringify(data) })
+      console.log(`[BHD Form ${formId}] Submitting:`, data);
+
+      // Simulated success — replace with real API call
+      setTimeout(() => {
+        if (formId === 'service-request') {
+          window.location.href = '/thanks.html';
+        } else if (formId === 'career-inquiry') {
+          window.location.href = '/thanks.html?type=career';
+        } else {
+          // Show inline success for other forms
+          const msg = document.createElement('div');
+          msg.style.cssText = 'padding:1rem;background:#22c55e22;border:1px solid #22c55e;border-radius:8px;color:#22c55e;font-weight:700;margin-top:1rem;text-align:center;';
+          msg.textContent = '✓ Message sent. We\'ll get back to you shortly.';
+          form.querySelector('.form-submit-row').appendChild(msg);
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalText;
+          }
+        }
+      }, 800);
     });
-  }
+  });
 
-  // Launch checklist with local persistence and owner filters.
-  var checklist = document.querySelector("#launch-checklist");
-  if (checklist) {
-    var storageKey = "ebinger-works-launch-v1";
-    var state = {};
-    try { state = JSON.parse(localStorage.getItem(storageKey) || "{}") || {}; } catch (error) { state = {}; }
-    var boxes = Array.prototype.slice.call(checklist.querySelectorAll("input[type='checkbox'][data-check-id]"));
-    var progressFill = document.querySelector("#progress-fill");
-    var progressTrack = document.querySelector(".progress-track");
-    var progressNumber = document.querySelector("#progress-number");
-    var progressCount = document.querySelector("#progress-count");
-    var filterButtons = Array.prototype.slice.call(document.querySelectorAll("[data-checklist-filter]"));
-
-    function saveState() {
-      try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch (error) { /* Storage may be disabled. */ }
-    }
-
-    function updateProgress() {
-      var done = boxes.filter(function (box) { return box.checked; }).length;
-      var percent = boxes.length ? Math.round((done / boxes.length) * 100) : 0;
-      if (progressFill) progressFill.style.width = percent + "%";
-      if (progressTrack) progressTrack.setAttribute("aria-valuenow", String(percent));
-      if (progressNumber) progressNumber.innerHTML = percent + "<small>%</small>";
-      if (progressCount) progressCount.textContent = done + " of " + boxes.length + " complete";
-      boxes.forEach(function (box) {
-        var item = box.closest(".check-item");
-        if (item) item.classList.toggle("is-done", box.checked);
-      });
-    }
-
-    boxes.forEach(function (box) {
-      var hasSavedState = Object.prototype.hasOwnProperty.call(state, box.dataset.checkId);
-      box.checked = hasSavedState ? Boolean(state[box.dataset.checkId]) : box.defaultChecked;
-      box.addEventListener("change", function () {
-        state[box.dataset.checkId] = box.checked;
-        saveState();
-        updateProgress();
-      });
+  // ── Service area tag click (scrolls to contact) ────────────────
+  document.querySelectorAll('.service-area-tag').forEach(tag => {
+    tag.addEventListener('click', () => {
+      const contact = document.getElementById('contact');
+      if (contact) {
+        const headerH = 72;
+        const top = contact.getBoundingClientRect().top + window.scrollY - headerH - 12;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
     });
+  });
 
-    filterButtons.forEach(function (button) {
-      button.addEventListener("click", function () {
-        var filter = button.dataset.checklistFilter;
-        filterButtons.forEach(function (item) { item.setAttribute("aria-pressed", "false"); });
-        button.setAttribute("aria-pressed", "true");
-        checklist.querySelectorAll(".check-item").forEach(function (item) {
-          var owner = item.dataset.owner;
-          item.hidden = filter !== "all" && owner !== filter;
-        });
-      });
-    });
-
-    var reset = document.querySelector("#reset-checklist");
-    if (reset) {
-      reset.addEventListener("click", function () {
-        if (!window.confirm("Reset every checklist item? This only affects this browser.")) return;
-        state = {};
-        boxes.forEach(function (box) { box.checked = false; });
-        saveState();
-        updateProgress();
-      });
+  // ── Keyboard accessibility: Escape closes mobile nav ────────────
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navLinks && navLinks.classList.contains('open')) {
+      navLinks.classList.remove('open');
+      if (hamburger) hamburger.classList.remove('open');
     }
+  });
 
-    updateProgress();
-  }
-})();
+  // ── Prevent default browser behavior on form reset buttons ──────
+  // (no-op, just clarity)
+});

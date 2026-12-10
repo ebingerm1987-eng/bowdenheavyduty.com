@@ -1,3 +1,2 @@
-Contact: mailto:ebingerm1987@gmail.com
-Preferred-Languages: en
-Canonical: https://ebingerworks.com/.well-known/security.txt
+Contact: bowdenheavyduty@outlook.com
+ encryption: not applicable (static site)

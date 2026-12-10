@@ -1,3 +1,0 @@
-Contact: mailto:ebingerm1987@gmail.com
-Preferred-Languages: en
-Canonical: https://ebingerworks.com/.well-known/security.txt

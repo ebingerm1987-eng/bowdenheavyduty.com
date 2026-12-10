@@ -1,14 +1,12 @@
-/* HUMAN BEHIND THE WORK */
+/* Bowden Heavy Duty — humans.txt */
+/* Teammates */
+Manufacturer: Bowden Heavy Duty
+CEO: Kevin Bowden — Owner & Lead Technician
+COO: Kevin's Wife — Co-Owner & Operations
+Lead Technician: Kevin Bowden (MVAC Certified)
+Location: Youngstown, FL 32466
+Contact: bowdenheavyduty@outlook.com
+Phone: (850) 740-8081
 
-Michael Ebinger
-Ebinger Works
-Panama City, Florida
-
-Email: ebingerm1987@gmail.com
-Phone: (850) 462-3556
-Website: https://ebingerworks.com
-
-/* THE STANDARD */
-
-Useful digital work.
-Human accountability.
+/* Thanks */
+Special thanks: The drivers, fleet owners, and RVers who trust us every day.

@@ -1,9 +1,3 @@
 User-agent: *
 Allow: /
-Disallow: /launch.html
 Disallow: /thanks.html
-Disallow: /company/
-Disallow: /README.md
-Disallow: /CHECKLIST.md
-
-Sitemap: https://ebingerworks.com/sitemap.xml
