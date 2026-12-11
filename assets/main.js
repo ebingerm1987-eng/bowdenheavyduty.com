@@ -107,6 +107,33 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Sticky header scrolled state: tighter padding, blur and shadow past 40px.
+  const header = document.querySelector('.site-header');
+  if (header) {
+    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  // Scroll reveal: fade + slide-up (translateY 14px) once on entering the viewport.
+  const revealEls = document.querySelectorAll('.reveal');
+  if (revealEls.length) {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+      revealEls.forEach((element) => element.classList.add('revealed'));
+    } else {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      revealEls.forEach((element) => revealObserver.observe(element));
+    }
+  }
+
   // ZIP-centroid estimates provide a quick radius check without transmitting
   // the entered ZIP anywhere. Unknown ZIPs are deliberately referred to dispatch.
   const coverageForm = document.getElementById('coverage-form');
@@ -138,22 +165,34 @@ document.addEventListener('DOMContentLoaded', () => {
         coverageInput.setCustomValidity('Enter a five-digit ZIP code.');
         coverageInput.reportValidity();
         coverageInput.setCustomValidity('');
-        coverageResult.textContent = 'Please enter a valid five-digit ZIP code.';
+        coverageResult.dataset.state = 'unknown';
+        coverageResult.innerHTML = `<span class="coverage-badge" data-state="unknown">Invalid ZIP</span>Please enter a valid five-digit ZIP code.`;
+        coverageResult.classList.remove('show');
+        void coverageResult.offsetWidth;
+        coverageResult.classList.add('show');
         return;
       }
       const coordinates = zipCoordinates[zip];
       if (!coordinates) {
-        coverageResult.textContent = 'We do not have an estimate for that ZIP code. Call dispatch at (850) 740-8081 and we’ll confirm availability.';
+        coverageResult.dataset.state = 'unknown';
+        coverageResult.innerHTML = `<span class="coverage-badge" data-state="unknown">Unknown area</span>We do not have an estimate for that ZIP code. Call dispatch at (850) 740-8081 and we’ll confirm availability.`;
+        coverageResult.classList.remove('show');
+        void coverageResult.offsetWidth;
+        coverageResult.classList.add('show');
         return;
       }
       const miles = Math.round(distanceMiles([30.37, -85.54], coordinates));
-      if (miles <= 100) {
-        coverageResult.dataset.state = 'inside';
-        coverageResult.textContent = `This ZIP is approximately ${miles} miles from Youngstown and appears to be within our 100-mile service radius. Call (850) 740-8081 to confirm dispatch availability.`;
-      } else {
-        coverageResult.dataset.state = 'outside';
-        coverageResult.textContent = `This ZIP is approximately ${miles} miles from Youngstown, outside our estimated 100-mile radius. Call (850) 740-8081—we may still be able to help.`;
-      }
+      const inRange = miles <= 100;
+      const state = inRange ? 'inside' : 'outside';
+      const badge = inRange ? 'Within service radius' : 'Extended dispatch';
+      const message = inRange
+        ? `This ZIP is approximately ${miles} miles from Youngstown and appears to be within our 100-mile service radius. Call (850) 740-8081 to confirm dispatch availability.`
+        : `This ZIP is approximately ${miles} miles from Youngstown, outside our estimated 100-mile radius. Call (850) 740-8081—we may still be able to help.`;
+      coverageResult.dataset.state = state;
+      coverageResult.innerHTML = `<span class="coverage-badge" data-state="${state}">${badge}</span>${message}`;
+      coverageResult.classList.remove('show');
+      void coverageResult.offsetWidth; // restart the reveal animation
+      coverageResult.classList.add('show');
     });
   }
 
@@ -242,4 +281,412 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
   });
+})();
+
+/* ── Homepage Reviews Slider / Carousel ─────────────────────────────────── */
+(function () {
+  const slider = document.getElementById('reviews-slider');
+  if (!slider) return;
+  const track = slider.querySelector('.reviews-track');
+  const slides = Array.from(slider.querySelectorAll('.reviews-slide'));
+  if (!track || !slides.length) return;
+
+  const prev = slider.querySelector('.reviews-arrow-prev');
+  const next = slider.querySelector('.reviews-arrow-next');
+  const dotsWrap = slider.querySelector('.reviews-dots');
+
+  // Build dot indicators
+  slides.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'reviews-dot';
+    dot.setAttribute('aria-label', `Go to review ${i + 1}`);
+    dot.addEventListener('click', () => goTo(i));
+    dotsWrap.appendChild(dot);
+  });
+  const dots = Array.from(dotsWrap.children);
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function visibleCount() {
+    // How many slides fit at the current width (1 on mobile, 2 tablet, 3 desktop)
+    if (window.matchMedia('(min-width: 1100px)').matches) return 3;
+    if (window.matchMedia('(min-width: 768px)').matches) return 2;
+    return 1;
+  }
+
+  function currentIndex() {
+    const idx = Math.round(track.scrollLeft / track.clientWidth);
+    return Math.max(0, Math.min(idx, slides.length - 1));
+  }
+
+  function goTo(i) {
+    const idx = Math.max(0, Math.min(i, slides.length - 1));
+    const slideWidth = track.clientWidth;
+    track.scrollTo({ left: idx * slideWidth, behavior: prefersReduced ? 'auto' : 'smooth' });
+  }
+
+  function updateDots() {
+    const idx = currentIndex();
+    dots.forEach((dot, i) => dot.classList.toggle('active', i === idx));
+  }
+
+  if (prev) prev.addEventListener('click', () => goTo(currentIndex() - 1));
+  if (next) next.addEventListener('click', () => goTo(currentIndex() + 1));
+
+  track.addEventListener('scroll', () => {
+    window.requestAnimationFrame(updateDots);
+  }, { passive: true });
+
+  // Touch / swipe support
+  let startX = 0;
+  let startScroll = 0;
+  track.addEventListener('touchstart', (e) => {
+    startX = e.touches[0].clientX;
+    startScroll = track.scrollLeft;
+  }, { passive: true });
+  track.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 40) {
+      goTo(currentIndex() + (dx < 0 ? 1 : -1));
+    }
+  }, { passive: true });
+
+  // Keyboard support
+  slider.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(currentIndex() - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); goTo(currentIndex() + 1); }
+  });
+
+  window.addEventListener('resize', () => { goTo(currentIndex()); updateDots(); });
+  updateDots();
+})();
+
+/* ── Booking Wizard (multi-step service request) ───────────────────────── */
+(function () {
+  const wizard = document.getElementById('booking-wizard');
+  if (!wizard) return;
+
+  const steps = Array.from(wizard.querySelectorAll('.wizard-panel'));
+  const stepDots = Array.from(wizard.querySelectorAll('.wizard-step-dot'));
+  const stepBars = Array.from(wizard.querySelectorAll('.wizard-step-bar'));
+  const progressFill = wizard.querySelector('.wizard-progress-fill');
+  const btnBack = wizard.querySelector('[data-wizard-back]');
+  const btnNext = wizard.querySelector('[data-wizard-next]');
+  const btnSubmit = wizard.querySelector('[data-wizard-submit]');
+  const statusEl = wizard.querySelector('.wizard-status');
+  const form = wizard.querySelector('#booking-form');
+
+  const SERVICES = {
+    'emergency-roadside': '24/7 Emergency Roadside Assistance',
+    'diesel-repair': 'Mobile Diesel & Auto Repair',
+    'fleet-maintenance': 'Preventive Maintenance / Fleet Lube',
+    'dot-inspection': 'DOT Inspection',
+    'rv-repair': 'RV / Motorhome Repair',
+    'other': 'Other / General Inquiry'
+  };
+  const BASE_FEE = 75;       // base dispatch estimate (USD)
+  const EMERGENCY_FEE = 150; // emergency response premium (USD)
+  const MILEAGE_RATE = 1.5;  // per estimated mile (USD)
+  const DEFAULT_MILES = 60;  // assumed distance for estimate display
+
+  let current = 0;
+
+  function showStep(index) {
+    current = Math.max(0, Math.min(index, steps.length - 1));
+    steps.forEach((step, i) => step.classList.toggle('active', i === current));
+    stepDots.forEach((dot, i) => {
+      dot.classList.toggle('active', i === current);
+      dot.classList.toggle('done', i < current);
+    });
+    stepBars.forEach((bar, i) => bar.classList.toggle('done', i < current));
+    if (progressFill) progressFill.style.width = `${((current + 1) / steps.length) * 100}%`;
+    updateSummary();
+  }
+
+  function selected(name) {
+    const el = wizard.querySelector(`input[name="${name}"]`);
+    return el ? el.value : '';
+  }
+
+  function setStatus(message, kind) {
+    if (!statusEl) return;
+    statusEl.textContent = message;
+    statusEl.className = `wizard-status ${kind || ''}`;
+    statusEl.style.display = message ? 'block' : 'none';
+  }
+
+  function updateSummary() {
+    const serviceType = selected('service_type');
+    const urgency = selected('urgency');
+    const serviceLabel = SERVICES[serviceType] || 'General service request';
+    const isEmergency = urgency === 'emergency';
+    const subtotal = BASE_FEE + (isEmergency ? EMERGENCY_FEE : 0);
+    const mileage = Math.round(DEFAULT_MILES) * MILEAGE_RATE;
+    const total = subtotal + mileage;
+
+    const elService = wizard.querySelector('[data-est="service"]');
+    const elUrgency = wizard.querySelector('[data-est="urgency"]');
+    const elSubtotal = wizard.querySelector('[data-est="subtotal"]');
+    const elMileage = wizard.querySelector('[data-est="mileage"]');
+    const elTotal = wizard.querySelector('[data-est="total"]');
+    if (elService) elService.textContent = serviceLabel;
+    if (elUrgency) elUrgency.textContent = isEmergency ? 'Emergency — immediate dispatch' : 'Scheduled service';
+    if (elSubtotal) elSubtotal.textContent = `$${subtotal}`;
+    if (elMileage) elMileage.textContent = `~${DEFAULT_MILES} mi · $${mileage}`;
+    if (elTotal) elTotal.textContent = `~$${total}`;
+  }
+
+  // Treat all wizard inputs as wizard changes
+  wizard.addEventListener('change', () => { updateSummary(); setStatus('', ''); });
+
+  if (btnBack) btnBack.addEventListener('click', () => showStep(current - 1));
+  if (btnNext) btnNext.addEventListener('click', () => {
+    // Validate current step
+    const panel = steps[current];
+    const required = panel.querySelectorAll('[required]');
+    let valid = true;
+    required.forEach((field) => {
+      if (!field.value.trim()) {
+        valid = false;
+        field.classList.add('invalid');
+        field.setAttribute('aria-invalid', 'true');
+      } else {
+        field.classList.remove('invalid');
+        field.removeAttribute('aria-invalid');
+      }
+    });
+    if (!valid) {
+      setStatus('Please fill in the required fields to continue.', 'error');
+      return;
+    }
+    setStatus('', '');
+    showStep(current + 1);
+  });
+
+  if (btnSubmit) btnSubmit.addEventListener('click', async () => {
+    const panel = steps[current];
+    const required = panel.querySelectorAll('[required]');
+    let valid = true;
+    required.forEach((field) => {
+      if (!field.value.trim()) { valid = false; field.classList.add('invalid'); }
+      else field.classList.remove('invalid');
+    });
+    if (!valid) {
+      setStatus('Please fill in the required fields before submitting.', 'error');
+      return;
+    }
+    const submitBtn = btnSubmit;
+    submitBtn.disabled = true;
+    submitBtn.setAttribute('aria-busy', 'true');
+    setStatus('Submitting your service request…', '');
+    try {
+      const data = new FormData(form);
+      const payload = Object.fromEntries(data.entries());
+      const res = await fetch('/api/bookings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const result = await res.json().catch(() => ({}));
+      if (res.ok && (result.ok || result.success)) {
+        setStatus(`Request received — booking #${result.id || result.booking_id || 'received'}. Our dispatch will call you shortly. For emergencies call (850) 740-8081 now.`, 'success');
+        wizard.querySelector('.wizard-success').hidden = false;
+      } else {
+        // Fallback: try Web3Forms if the Function says so
+        if (result.fallback) {
+          const res2 = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            body: new FormData(form)
+          });
+          if (res2.ok) {
+            setStatus('Request received — our dispatch will call you shortly. For emergencies call (850) 740-8081 now.', 'success');
+            wizard.querySelector('.wizard-success').hidden = false;
+          } else {
+            setStatus('We could not submit online. Call dispatch at (850) 740-8081 right now to secure your slot.', 'error');
+          }
+        } else {
+          setStatus((result.message || 'Submission failed. Call dispatch at (850) 740-8081 right now.'), 'error');
+        }
+      }
+    } catch (err) {
+      setStatus('Network error — call dispatch at (850) 740-8081 right now to secure your slot.', 'error');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.removeAttribute('aria-busy');
+    }
+  });
+
+  // GPS location helper for step 3
+  const gpsBtn = wizard.querySelector('#booking-gps');
+  const gpsInput = wizard.querySelector('#booking-location');
+  const gpsStatus = wizard.querySelector('#booking-gps-status');
+  if (gpsBtn && gpsInput && gpsStatus) {
+    gpsBtn.addEventListener('click', () => {
+      if (!('geolocation' in navigator)) {
+        gpsStatus.textContent = 'Location sharing is not supported by this browser. Please enter your location manually.';
+        return;
+      }
+      gpsBtn.disabled = true;
+      gpsBtn.setAttribute('aria-busy', 'true');
+      gpsStatus.textContent = 'Requesting your location…';
+      navigator.geolocation.getCurrentPosition((position) => {
+        const { latitude, longitude, accuracy } = position.coords;
+        gpsInput.value = `GPS coordinates: ${latitude.toFixed(6)}, ${longitude.toFixed(6)} (accuracy about ${Math.round(accuracy)} m)`;
+        gpsStatus.textContent = 'GPS coordinates added. You can edit this field before submitting.';
+        gpsBtn.disabled = false;
+        gpsBtn.removeAttribute('aria-busy');
+      }, (error) => {
+        const messages = {
+          1: 'Location permission was denied. You can enter your location manually.',
+          2: 'Your location is unavailable right now. Please enter it manually.',
+          3: 'Getting your location timed out. Please try again or enter it manually.'
+        };
+        gpsStatus.textContent = messages[error.code] || 'Could not get your location. Please enter it manually.';
+        gpsBtn.disabled = false;
+        gpsBtn.removeAttribute('aria-busy');
+      }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+    });
+  }
+
+  showStep(0);
+  updateSummary();
+})();
+
+/* ── Dispatch Admin (PIN-protected booking dashboard) ─────────────────── */
+(function () {
+  const guard = document.getElementById('dispatch-guard');
+  const dashboard = document.getElementById('dispatch-dashboard');
+  if (!guard || !dashboard) return;
+
+  const pinInput = document.getElementById('dispatch-pin');
+  const pinForm = document.getElementById('dispatch-pin-form');
+  const pinError = document.getElementById('dispatch-pin-error');
+  const tableBody = document.getElementById('booking-rows');
+  const countNew = document.getElementById('count-new');
+  const countDispatched = document.getElementById('count-dispatched');
+  const countCompleted = document.getElementById('count-completed');
+  const filterButtons = Array.from(document.querySelectorAll('.dispatch-filter'));
+  const refreshBtn = document.getElementById('dispatch-refresh');
+  const status = document.getElementById('dispatch-status');
+
+  const STATUSES = ['new', 'dispatched', 'completed'];
+  let currentFilter = 'all';
+  let bookings = [];
+
+  function setStatusMsg(msg, kind) {
+    if (!status) return;
+    status.textContent = msg || '';
+    status.className = `wizard-status ${kind || ''}`;
+    status.style.display = msg ? 'block' : 'none';
+  }
+
+  function escapeHtml(value) {
+    const div = document.createElement('div');
+    div.textContent = value == null ? '' : String(value);
+    return div.innerHTML;
+  }
+
+  function render() {
+    if (!bookings.length) {
+      tableBody.innerHTML = `<tr><td colspan="6" class="dispatch-empty">No bookings yet.</td></tr>`;
+    } else {
+      const filtered = currentFilter === 'all' ? bookings : bookings.filter((b) => b.status === currentFilter);
+      if (!filtered.length) {
+        tableBody.innerHTML = `<tr><td colspan="6" class="dispatch-empty">No bookings with status “${currentFilter}”.</td></tr>`;
+      } else {
+        tableBody.innerHTML = filtered.map((b) => `
+          <tr data-id="${escapeHtml(b.id)}">
+            <td>${escapeHtml(b.id)}</td>
+            <td>${escapeHtml(b.name || '—')}${b.phone ? `<br><small>${escapeHtml(b.phone)}</small>` : ''}</td>
+            <td>${escapeHtml(b.service || '—')}<br><small>${b.urgency === 'emergency' ? 'EMERGENCY' : 'Scheduled'}</small></td>
+            <td>${escapeHtml(b.vehicle || '—')}<br><small>${escapeHtml(b.date || '—')}</small></td>
+            <td>${escapeHtml(b.location || '—')}</td>
+            <td><span class="status-badge ${escapeHtml(b.status)}">${escapeHtml(b.status)}</span>
+              <select class="status-select" data-status-for="${escapeHtml(b.id)}" aria-label="Update status for booking ${escapeHtml(b.id)}">
+                ${STATUSES.map((s) => `<option value="${s}" ${b.status === s ? 'selected' : ''}>${s[0].toUpperCase() + s.slice(1)}</option>`).join('')}
+              </select></td>
+          </tr>`).join('');
+      }
+    }
+    const counts = { new: 0, dispatched: 0, completed: 0 };
+    bookings.forEach((b) => { if (counts[b.status] != null) counts[b.status]++; });
+    if (countNew) countNew.textContent = counts.new;
+    if (countDispatched) countDispatched.textContent = counts.dispatched;
+    if (countCompleted) countCompleted.textContent = counts.completed;
+  }
+
+  async function loadBookings() {
+    try {
+      const res = await fetch('/api/bookings', { headers: { 'Accept': 'application/json' } });
+      if (res.status === 401) {
+        dashboard.hidden = true;
+        guard.hidden = false;
+        return;
+      }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      bookings = Array.isArray(data.bookings) ? data.bookings : [];
+      render();
+    } catch (err) {
+      setStatusMsg(`Could not load bookings: ${err.message}. Check the D1 binding or Web3Forms fallback.`, 'error');
+    }
+  }
+
+  tableBody.addEventListener('change', async (e) => {
+    const select = e.target.closest('.status-select');
+    if (!select) return;
+    const id = select.dataset.statusFor;
+    const newStatus = select.value;
+    try {
+      const res = await fetch('/api/bookings', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ id, status: newStatus })
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const booking = bookings.find((b) => b.id === id);
+      if (booking) booking.status = newStatus;
+      render();
+      setStatusMsg(`Booking #${id} marked as ${newStatus}.`, 'success');
+    } catch (err) {
+      setStatusMsg(`Failed to update booking #${id}: ${err.message}`, 'error');
+    }
+  });
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      currentFilter = btn.dataset.filter;
+      filterButtons.forEach((b) => b.classList.toggle('active', b === btn));
+      render();
+    });
+  });
+
+  if (refreshBtn) refreshBtn.addEventListener('click', loadBookings);
+
+  if (pinForm) {
+    pinForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pin = pinInput.value;
+      if (!pin) return;
+      try {
+        const res = await fetch('/api/bookings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ dispatch_pin: pin, action: 'auth' })
+        });
+        if (res.ok) {
+          guard.hidden = true;
+          dashboard.hidden = false;
+          await loadBookings();
+        } else {
+          pinError.textContent = 'Incorrect dispatch PIN.';
+          pinError.style.display = 'block';
+        }
+      } catch (err) {
+        pinError.textContent = 'Could not verify the dispatch PIN. Try again.';
+        pinError.style.display = 'block';
+      }
+    });
+  }
 })();
