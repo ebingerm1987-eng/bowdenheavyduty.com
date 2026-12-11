@@ -5,6 +5,8 @@
   "start_url": "/",
   "display": "standalone",
   "orientation": "any",
+  "scope": "/",
+  "lang": "en-US",
   "theme_color": "#dc2626",
   "background_color": "#0b0f17",
   "icons": [
