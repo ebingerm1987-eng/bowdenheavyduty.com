@@ -4308,6 +4308,96 @@ body.receipt-modal-open { overflow: hidden; }
   .work-item { aspect-ratio: 4 / 3; }
 }
 
+/* Visual consistency pass: refine the industrial palette and shared component surfaces.
+   Existing layouts and all animation, motion, and carousel rules remain untouched. */
+:root {
+  --bg: #090e15;
+  --surface: #111a25;
+  --surface-2: #192635;
+  --border: rgba(177, 196, 218, .16);
+  --border-2: #52657b;
+  --red: #d94d46;
+  --red-dark: #b83a34;
+  --red-glow: #ee655d;
+  --yellow: #edbd68;
+  --yellow-dim: #d19c49;
+  --text: #f4f6f8;
+  --text-dim: #becbd8;
+  --muted: #93a3b6;
+}
+
+body { background-color: var(--bg); }
+.site-header {
+  background: rgba(9, 14, 21, .97);
+  border-bottom: 1px solid rgba(177, 196, 218, .12);
+}
+.site-logo-text { letter-spacing: -.025em; }
+.nav-links > a { font-weight: 600; }
+
+.section-label { color: #f08a70; }
+.section-label::before { background: var(--red); }
+
+.btn { border-radius: 9px; }
+.btn-primary { box-shadow: 0 8px 22px rgba(217, 77, 70, .18); }
+.btn-outline { border-width: 1px; }
+
+.hero { border-bottom-color: rgba(177, 196, 218, .1); }
+.hero-badge { border-radius: 999px; }
+.hero-meta-item .value { color: #f4f6f8; }
+.hero-photo-card { border: 1px solid rgba(255, 255, 255, .16); }
+
+/* Keep existing trust-strip and assurance layouts; refine only their existing surfaces. */
+.trust-strip-icon { color: #f5cc82; background: rgba(237, 189, 104, .12); border-color: rgba(237, 189, 104, .3); }
+
+/* Shared content cards read as one family across service, repair, and editorial pages. */
+.service-card,
+.service-list-item,
+.repair-category,
+.review-card,
+.review-full-card,
+.article-card {
+  border-color: rgba(177, 196, 218, .16);
+  border-radius: 18px;
+  background: linear-gradient(150deg, #1a2736 0%, #131c28 100%);
+}
+.service-card-media { border-bottom: 1px solid rgba(177, 196, 218, .1); }
+.service-card-kicker { color: #f3ca83; }
+.service-card-head .service-card-icon {
+  background: #111a25;
+  border-color: rgba(217, 77, 70, .55);
+}
+.service-card-link, .sli-link { color: #f08a70; }
+
+
+/* Form controls and contact panels get clearer separation from the page canvas. */
+.form-wrap,
+.contact-info-card,
+.coverage-checker {
+  background: linear-gradient(155deg, #151f2c, #101822);
+  border-color: rgba(177, 196, 218, .17);
+  border-radius: 18px;
+}
+.form-group input,
+.form-group select,
+.form-group textarea,
+.coverage-form input {
+  color: var(--text);
+  background: #0b121b;
+  border-color: #52657b;
+  border-radius: 9px;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus,
+.coverage-form input:focus {
+  border-color: #e27b6e;
+  outline-color: #e27b6e;
+}
+
+.site-footer { background: #080d13; }
+.footer-col h4 { color: #f4f6f8; }
+.footer-bottom { border-top-color: rgba(177, 196, 218, .15); }
+
 /* VISUAL FINISH — balanced rhythm, clearer proof points, and tactile surfaces */
 .section-title {
   max-width: 30ch;
@@ -4329,7 +4419,7 @@ body.receipt-modal-open { overflow: hidden; }
   z-index: 3;
   inset: auto 0 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(251,191,36,.28) 24%, rgba(255,255,255,.08) 70%, transparent);
+  background: linear-gradient(90deg, transparent, rgba(237,189,104,.28) 24%, rgba(255,255,255,.08) 70%, transparent);
   pointer-events: none;
 }
 
@@ -4358,7 +4448,7 @@ body.receipt-modal-open { overflow: hidden; }
   min-width: 0;
   min-height: 68px;
   padding: .7rem .75rem;
-  border: 1px solid rgba(173,192,215,.14);
+  border: 1px solid rgba(177,196,218,.14);
   border-radius: 14px;
   background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.015));
 }
@@ -4371,9 +4461,9 @@ body.receipt-modal-open { overflow: hidden; }
   height: 32px;
   margin: 0;
   padding: 7px;
-  color: #ffd97a;
-  background: rgba(251,191,36,.08);
-  border: 1px solid rgba(251,191,36,.2);
+  color: #f3ca83;
+  background: rgba(237,189,104,.08);
+  border: 1px solid rgba(237,189,104,.2);
   border-radius: 9px;
 }
 
@@ -4383,7 +4473,7 @@ body.receipt-modal-open { overflow: hidden; }
 
 .hero-photo-card {
   border-color: rgba(255,255,255,.19);
-  box-shadow: 0 28px 74px rgba(0,0,0,.46), 0 0 0 1px rgba(251,191,36,.07);
+  box-shadow: 0 28px 74px rgba(0,0,0,.46), 0 0 0 1px rgba(237,189,104,.07);
 }
 
 .hero-photo-card::before {
@@ -4406,29 +4496,29 @@ body.receipt-modal-open { overflow: hidden; }
 
 .trust-strip-item {
   padding-block: .85rem;
-  border-color: rgba(173,192,215,.16);
+  border-color: rgba(177,196,218,.16);
 }
 
 .services-section {
   background:
     radial-gradient(ellipse 65% 24% at 50% 0%, rgba(255,255,255,.035), transparent 72%),
-    linear-gradient(180deg, #111925 0%, #101722 100%);
+    linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
 }
 
 .services-grid { gap: clamp(1rem, 2vw, 1.5rem); }
 
 .services-grid .service-card {
   min-width: 0;
-  border-color: rgba(173,192,215,.15);
+  border-color: rgba(177,196,218,.15);
   border-radius: 18px;
-  background: linear-gradient(155deg, #202d3d 0%, #151e2b 72%);
+  background: linear-gradient(155deg, var(--surface-2) 0%, var(--surface) 72%);
   box-shadow: 0 16px 34px rgba(0,0,0,.2);
   transition: transform 260ms ease, border-color 260ms ease, box-shadow 260ms ease;
 }
 
 .services-grid .service-card:focus-within {
-  border-color: rgba(251,191,36,.52);
-  box-shadow: 0 18px 40px rgba(0,0,0,.28), 0 0 0 1px rgba(251,191,36,.12);
+  border-color: rgba(237,189,104,.52);
+  box-shadow: 0 18px 40px rgba(0,0,0,.28), 0 0 0 1px rgba(237,189,104,.12);
 }
 
 .service-card-media { aspect-ratio: 16 / 9; }
@@ -4461,7 +4551,7 @@ body.receipt-modal-open { overflow: hidden; }
   bottom: 0;
   left: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(251,191,36,.28) 32%, rgba(255,255,255,.08) 74%, transparent);
+  background: linear-gradient(90deg, transparent, rgba(237,189,104,.28) 32%, rgba(255,255,255,.08) 74%, transparent);
   pointer-events: none;
 }
 
@@ -4477,19 +4567,19 @@ body.receipt-modal-open { overflow: hidden; }
   max-width: 100%;
   flex-wrap: wrap;
   padding: .45rem .8rem;
-  border: 1px solid rgba(173,192,215,.13);
+  border: 1px solid rgba(177,196,218,.13);
   border-radius: var(--r-pill);
   background: rgba(255,255,255,.035);
   font-size: .78rem;
 }
 
-.breadcrumb a:hover { color: #ffd97a; }
+.breadcrumb a:hover { color: #f3ca83; }
 
 .form-wrap,
 .contact-info-card {
-  border-color: rgba(173,192,215,.17);
+  border-color: rgba(177,196,218,.17);
   border-radius: 22px;
-  background: linear-gradient(150deg, #1a2635 0%, #111923 88%);
+  background: linear-gradient(150deg, var(--surface-2) 0%, var(--surface) 88%);
   box-shadow: 0 22px 52px rgba(0,0,0,.24), inset 0 1px rgba(255,255,255,.035);
 }
 
@@ -4505,7 +4595,7 @@ body.receipt-modal-open { overflow: hidden; }
   left: 1.5rem;
   right: 1.5rem;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255,114,106,.5), transparent);
+  background: linear-gradient(90deg, transparent, rgba(238,101,93,.5), transparent);
   pointer-events: none;
 }
 
@@ -4513,16 +4603,16 @@ body.receipt-modal-open { overflow: hidden; }
 .form-group select,
 .form-group textarea {
   min-height: 52px;
-  border-color: #40516a;
+  border-color: #52657b;
   border-radius: 10px;
-  background-color: #0e1520;
+  background-color: #0b121b;
 }
 
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
   border-color: var(--yellow);
-  box-shadow: 0 0 0 3px rgba(251,191,36,.15);
+  box-shadow: 0 0 0 3px rgba(237,189,104,.15);
 }
 
 .form-group input:focus-visible,
@@ -4535,9 +4625,9 @@ body.receipt-modal-open { overflow: hidden; }
 .form-group textarea { min-height: 130px; }
 
 .coverage-checker {
-  border-color: rgba(173,192,215,.17);
+  border-color: rgba(177,196,218,.17);
   border-radius: 16px;
-  background: linear-gradient(145deg, rgba(31,43,58,.92), rgba(18,26,37,.96));
+  background: linear-gradient(145deg, rgba(25,38,53,.92), rgba(17,26,37,.96));
 }
 
 .coverage-visual-wrap { border-radius: 12px; }
@@ -4592,7 +4682,7 @@ body.receipt-modal-open { overflow: hidden; }
   .repair-category:hover,
   .review-full-card:hover {
     transform: translateY(-4px);
-    border-color: rgba(255,114,106,.45);
+    border-color: rgba(238,101,93,.45);
     box-shadow: 0 22px 46px rgba(0,0,0,.3);
   }
 }
