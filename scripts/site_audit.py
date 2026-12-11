@@ -332,6 +332,8 @@ def main() -> int:
             "x-frame-options": "SAMEORIGIN",
             "referrer-policy": "strict-origin-when-cross-origin",
             "permissions-policy": "geolocation=(), microphone=(), camera=()",
+            "cross-origin-opener-policy": "same-origin",
+            "x-permitted-cross-domain-policies": "none",
         }
         configured_headers = {
             name.lower(): value
@@ -340,6 +342,8 @@ def main() -> int:
         for name, expected_value in required_headers.items():
             if configured_headers.get(name) != expected_value:
                 errors.append(f"_headers: required global security header missing or changed: {name}")
+        if pages_headers.get("/assets/photos/*", {}).get("Cache-Control") != "public, max-age=86400":
+            errors.append("_headers: photo cache policy missing or changed")
     except (OSError, KeyError, tomllib.TOMLDecodeError) as exc:
         errors.append(f"deployment config mirror: cannot compare Netlify and Pages rules: {exc}")
 
