@@ -1,16 +1,8 @@
-# Cloudflare Pages redirects — a loop-free subset of netlify.toml's legacy routes.
-#
-# Cloudflare Pages natively serves /about from about.html and answers a request
-# for /about.html with a 308 redirect to /about (its HTML canonicalization).
-# A rule such as "/about /about.html 301" therefore bounces forever
-# (308 -> 301 -> 308 -> ...) and every link to that page fails with
-# ERR_TOO_MANY_REDIRECTS. All extensionless <-> .html pairs are intentionally
-# NOT listed here: Pages already resolves both directions natively.
-# netlify.toml keeps the full legacy set for Netlify, which does not
-# canonicalize .html URLs. scripts/site_audit.py enforces this loop-free
-# subset and verifies that every dropped route still resolves natively.
-#
-# The rules below are genuine cross-page/legacy moves that Pages cannot infer.
+# Cloudflare Pages redirects. Keep these mirrored with netlify.toml.
+# Cloudflare Pages and Netlify serve matching `name.html` files at clean `/name`
+# URLs. Do not 301 a clean URL to the same page's `.html` path: host URL
+# normalization can send that request back to the clean URL and create a loop.
+# Keep only aliases that actually change the destination or add a hub fragment.
 /service /services.html 301
 /company/about /about.html 301
 /company/careers /careers.html 301
