@@ -1199,3 +1199,70 @@ document.addEventListener('DOMContentLoaded', () => {
     window.print();
   });
 })();
+
+/* ── Subtle motion layer ────────────────────────────────────────────────── */
+/* Pointer-tracked highlight on cards, one-time count-up on stat numbers, and
+   a guard so nothing animates for visitors who ask for reduced motion.      */
+(function () {
+  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const prefersReduced = () => motionQuery.matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // A soft highlight follows the cursor across service/repair cards.
+  if (finePointer && !prefersReduced() && CSS.supports('background', 'radial-gradient(circle at 0 0, #000, transparent)')) {
+    const cards = document.querySelectorAll(
+      '.service-card, .service-list-item, .repair-category, .review-full-card, .trust-strip-item'
+    );
+    cards.forEach((card) => {
+      let frame = 0;
+      card.addEventListener('pointermove', (event) => {
+        if (frame) return;
+        frame = window.requestAnimationFrame(() => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+          card.style.setProperty('--my', `${event.clientY - rect.top}px`);
+          card.classList.add('pointer-lit');
+          frame = 0;
+        });
+      }, { passive: true });
+      card.addEventListener('pointerleave', () => {
+        if (frame) { window.cancelAnimationFrame(frame); frame = 0; }
+        card.classList.remove('pointer-lit');
+      }, { passive: true });
+    });
+  }
+
+  // Count-up for the "25+ Years" style trust metrics — runs once, on view.
+  const counters = Array.from(document.querySelectorAll('[data-count]')).filter((el) => !el.dataset.countDone);
+  if (counters.length && 'IntersectionObserver' in window && !prefersReduced()) {
+    const runCount = (el) => {
+      const target = parseInt(el.dataset.count, 10);
+      if (!Number.isFinite(target)) return;
+      const suffix = el.dataset.countSuffix || '';
+      const duration = 900;
+      const start = performance.now();
+      const step = (now) => {
+        const progress = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = `${Math.round(target * eased)}${suffix}`;
+        if (progress < 1) window.requestAnimationFrame(step);
+      };
+      el.dataset.countDone = 'true';
+      window.requestAnimationFrame(step);
+    };
+    const countObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        runCount(entry.target);
+        countObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach((el) => countObserver.observe(el));
+  }
+
+  // If the visitor flips "reduce motion" on mid-session, stop in-flight effects.
+  motionQuery.addEventListener?.('change', (event) => {
+    if (!event.matches) return;
+    document.querySelectorAll('.pointer-lit').forEach((el) => el.classList.remove('pointer-lit'));
+  });
+})();
