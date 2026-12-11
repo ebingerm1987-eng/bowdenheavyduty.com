@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bowdenheavyduty.com/sitemap.xml
+Sitemap: https://www.bowdenheavyduty.com/sitemap.xml

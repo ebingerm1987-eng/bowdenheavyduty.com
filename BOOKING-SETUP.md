@@ -1,9 +1,9 @@
 # Booking & Dispatch System — Cloudflare Pages Setup
 
-The site now includes a multi-step booking wizard (on `index.html` and
-`contact.html`), a Cloudflare Pages Function backend at
-`/functions/api/bookings.js`, and a PIN-protected dispatch dashboard at
-`/dispatch.html`.
+The site includes a multi-step booking wizard (on `index.html` and
+`contact.html`), a fleet account application (`fleet.html`), a Cloudflare
+Pages Function backend at `/functions/api/bookings.js`, and a PIN-protected
+dispatch dashboard with printable work orders at `/dispatch.html`.
 
 ## Required Cloudflare bindings
 
@@ -61,12 +61,14 @@ to call dispatch at (850) 740-8081.
 | --- | --- |
 | `POST /api/bookings` | Public — creates a booking. Returns `{ ok, id, status }` on success. |
 | `POST /api/bookings` with `{ "action": "auth", "dispatch_pin": "..." }` | Verifies the dispatch PIN (used by the dashboard login). |
-| `GET /api/bookings?pin=<pin>` | Lists bookings, newest first (PIN required). |
-| `PATCH /api/bookings` with `{ id, status }` | Updates a booking status — `new`, `dispatched`, or `completed` (PIN required). |
+| `GET /api/bookings` with the `X-Dispatch-PIN` header | Lists bookings, newest first (PIN required; the legacy `?pin=` query is also accepted). |
+| `PATCH /api/bookings` with the `X-Dispatch-PIN` header and `{ id, status }` | Updates a booking status — `new`, `dispatched`, or `completed` (PIN required). |
 
-The front-end wizard on the homepage and contact page submits to
-`/api/bookings`. The dispatch dashboard calls the same endpoint to list
-and update bookings.
+The front-end wizard on the homepage and contact page, plus the Fleet
+Account Application, submit to `/api/bookings`. The dispatch dashboard keeps
+the entered PIN in page memory while it lists and updates bookings. The
+work-order editor calculates a customer receipt in the browser and opens the
+browser print dialog; receipt line items are not stored in D1.
 
 ## Verifying the setup
 

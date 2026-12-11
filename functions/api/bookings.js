@@ -10,13 +10,12 @@
  * to Web3Forms so the site keeps collecting requests without any downtime.
  *
  * Endpoints:
- *   GET    /api/bookings?pin=<pin>            → list bookings (auth required)
- *   POST   /api/bookings                       → create booking (public)
- *   POST   /api/bookings  { dispatch_pin, action: "auth" } → verify dispatch PIN
- *   PATCH  /api/bookings                       → update booking status (auth required)
+ *   GET    /api/bookings (X-Dispatch-PIN header; legacy ?pin= also accepted) → list bookings
+ *   POST   /api/bookings                                              → create booking (public)
+ *   POST   /api/bookings { dispatch_pin, action: "auth" }             → verify dispatch PIN
+ *   PATCH  /api/bookings (X-Dispatch-PIN header)                       → update booking status
  */
 
-const ACCESS_KEY_PLACEHOLDER = 'YOUR_WEB3FORMS_ACCESS_KEY';
 const WEB3FORMS_URL = 'https://api.web3forms.com/submit';
 const MAX_BOOKINGS = 500;
 
@@ -132,8 +131,10 @@ async function updateBooking(db, id, status) {
  * the D1 binding is not configured yet.
  */
 async function forwardToWeb3Forms(payload, env) {
-  const accessKey = (env && env.WEB3FORMS_ACCESS_KEY) || ACCESS_KEY_PLACEHOLDER;
-  if (!accessKey || accessKey === ACCESS_KEY_PLACEHOLDER) {
+  const accessKey = env && typeof env.WEB3FORMS_ACCESS_KEY === 'string'
+    ? env.WEB3FORMS_ACCESS_KEY.trim()
+    : '';
+  if (!accessKey) {
     return { ok: false, fallback: false, message: 'No D1 binding and no Web3Forms access key configured.' };
   }
   try {
@@ -168,17 +169,17 @@ export default async function handler(request, ctx) {
   const corsHeaders = {
     'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Methods': 'GET, POST, PATCH, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, Accept',
+    'Access-Control-Allow-Headers': 'Content-Type, Accept, X-Dispatch-PIN',
   };
 
   if (method === 'OPTIONS') {
-    return new Response('OK', { status: 204, headers: corsHeaders });
+    return new Response(null, { status: 204, headers: corsHeaders });
   }
 
   // ── Dispatch PIN authentication (GET list / PATCH update) ──────────────
   if (method === 'GET' || method === 'PATCH') {
     const url = new URL(request.url);
-    const providedPin = url.searchParams.get('pin') || '';
+    const providedPin = request.headers.get('X-Dispatch-PIN') || url.searchParams.get('pin') || '';
     const expectedPin = env.DISPATCH_PIN ? String(env.DISPATCH_PIN) : '';
     if (!expectedPin || !pinMatches(providedPin, expectedPin)) {
       return new Response(

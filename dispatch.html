@@ -6,15 +6,15 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Dispatch Dashboard — Bowden Heavy Duty</title>
   <meta name="description" content="Internal dispatch dashboard for Bowden Heavy Duty service bookings.">
-  <link rel="canonical" href="/dispatch.html">
+  <link rel="canonical" href="https://www.bowdenheavyduty.com/dispatch.html">
   <link rel="icon" href="/assets/photos/logo/bowden-heavy-duty-real-logo.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
-  <header class="site-header" role="banner">
+  <header class="site-header" aria-label="Dispatch dashboard header">
     <div class="container header-inner">
       <a href="/" class="site-logo" aria-label="Bowden Heavy Duty — Home">
         <span class="logo-mark" aria-hidden="true"><img class="logo-img" src="/assets/photos/logo/bowden-heavy-duty-real-logo.webp" alt="" width="58" height="58" loading="eager"></span><span class="site-logo-text">Bowden Heavy Duty<span class="site-logo-tagline">Dispatch Dashboard</span></span>
@@ -35,7 +35,7 @@
         <form id="dispatch-pin-form" novalidate>
           <div class="form-group">
             <label for="dispatch-pin">Dispatch PIN</label>
-            <input id="dispatch-pin" name="dispatch_pin" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter dispatch PIN" required aria-required="true" style="max-width:280px;">
+            <input id="dispatch-pin" name="dispatch_pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Enter dispatch PIN" required aria-required="true" style="max-width:280px;">
           </div>
           <p class="wizard-status error" id="dispatch-pin-error" role="status" aria-live="polite" style="display:none;"></p>
           <button type="submit" class="btn btn-primary">Unlock Dashboard</button>
@@ -65,16 +65,17 @@
         <table class="booking-table">
           <thead>
             <tr>
-              <th>Booking</th>
-              <th>Customer</th>
-              <th>Service</th>
-              <th>Vehicle / Date</th>
-              <th>Location</th>
-              <th>Status</th>
+              <th scope="col">Booking</th>
+              <th scope="col">Customer</th>
+              <th scope="col">Service</th>
+              <th scope="col">Vehicle / Date</th>
+              <th scope="col">Location</th>
+              <th scope="col">Status</th>
+              <th scope="col">Work Order</th>
             </tr>
           </thead>
           <tbody id="booking-rows">
-            <tr><td colspan="6" class="dispatch-empty">Loading…</td></tr>
+            <tr><td colspan="7" class="dispatch-empty">Loading…</td></tr>
           </tbody>
         </table>
       </div>
@@ -82,8 +83,57 @@
   </main>
 
   <footer class="site-footer" style="border-top:1px solid var(--border);margin-top:var(--sp-10);padding:var(--sp-6) 0;text-align:center;color:var(--text-dim);font-size:var(--fs-xs);">
-    Bowden Heavy Duty — Internal Dispatch Dashboard · <a href="/" style="color:var(--red);">Back to site</a>
+    Bowden Heavy Duty — Internal Dispatch Dashboard · <a href="/" style="color:var(--red);">Back to site</a> · <a href="/fleet.html" style="color:var(--red);">Fleet Accounts</a>
   </footer>
+
+
+  <div class="work-order-modal" id="work-order-modal" hidden>
+    <div class="work-order-backdrop" data-receipt-close aria-hidden="true"></div>
+    <section class="work-order-dialog" role="dialog" aria-modal="true" aria-labelledby="work-order-title" aria-describedby="work-order-intro" tabindex="-1">
+      <div class="receipt-editor">
+        <header class="work-order-modal-header">
+          <div><div class="section-label">Dispatch tools</div><h2 id="work-order-title">Generate Work Order / Customer Receipt</h2><p id="work-order-intro">Review the booking, enter approved labor and materials, then print or save a customer copy.</p></div>
+          <button type="button" class="work-order-close" aria-label="Close work order" data-receipt-close>&times;</button>
+        </header>
+        <div class="receipt-booking-summary" id="receipt-booking-summary"></div>
+        <form id="receipt-form" class="receipt-form" novalidate>
+          <div class="receipt-section-heading"><h3>Work order details</h3><span>Enter confirmed service information</span></div>
+          <div class="form-row three receipt-fields-grid">
+            <div class="form-group"><label for="receipt-date">Service date</label><input id="receipt-date" type="date" required></div>
+            <div class="form-group"><label for="receipt-unit">Unit / fleet number</label><input id="receipt-unit" type="text" maxlength="80" placeholder="Optional unit ID"></div>
+            <div class="form-group"><label for="receipt-odometer">Odometer / hours</label><input id="receipt-odometer" type="text" maxlength="80" placeholder="Optional reading"></div>
+          </div>
+          <div class="form-row two receipt-fields-grid">
+            <div class="form-group"><label for="receipt-vin">VIN / serial number</label><input id="receipt-vin" type="text" maxlength="80" placeholder="Optional vehicle identifier"></div>
+            <div class="form-group"><label for="receipt-labor-hours">Labor hours</label><input id="receipt-labor-hours" type="number" min="0" step="0.25" inputmode="decimal" value="0"></div>
+            <div class="form-group"><label for="receipt-hourly-rate">Hourly rate ($)</label><input id="receipt-hourly-rate" type="number" min="0" step="0.01" inputmode="decimal" value="0"></div>
+            <div class="form-group"><label for="receipt-shop-supplies">Shop supplies ($)</label><input id="receipt-shop-supplies" type="number" min="0" step="0.01" inputmode="decimal" value="0"></div>
+          </div>
+          <div class="receipt-section-heading receipt-parts-heading"><div><h3>Parts &amp; materials</h3><span>Add each item and quantity used</span></div><button type="button" class="btn btn-outline btn-sm" id="receipt-add-part">Add line item</button></div>
+          <div class="receipt-parts-list" id="receipt-parts-list" aria-live="polite"></div>
+          <template id="receipt-part-template">
+            <div class="receipt-part-row">
+              <div class="form-group receipt-part-description"><label>Description</label><input type="text" data-part-description aria-label="Parts or materials description" maxlength="160" placeholder="Part or material"></div>
+              <div class="form-group receipt-part-quantity"><label>Qty</label><input type="number" data-part-quantity aria-label="Parts or materials quantity" min="0" step="0.01" value="1" inputmode="decimal"></div>
+              <div class="form-group receipt-part-price"><label>Unit price ($)</label><input type="number" data-part-price aria-label="Parts or materials unit price" min="0" step="0.01" value="0" inputmode="decimal"></div>
+              <button type="button" class="receipt-remove-part" data-remove-part aria-label="Remove line item">Remove</button>
+            </div>
+          </template>
+          <div class="form-group receipt-notes-group"><label for="receipt-tech-notes">Technician notes / work performed</label><textarea id="receipt-tech-notes" rows="4" maxlength="2000" placeholder="Describe diagnosis, maintenance performed, and follow-up recommendations"></textarea></div>
+          <div class="receipt-calculation" aria-live="polite" aria-atomic="true">
+            <div><span>Labor</span><strong id="receipt-labor-total">$0.00</strong></div>
+            <div><span>Parts &amp; materials</span><strong id="receipt-parts-total">$0.00</strong></div>
+            <div><span>Shop supplies</span><strong id="receipt-supplies-total">$0.00</strong></div>
+            <div class="receipt-grand-total"><span>Work order total</span><strong id="receipt-grand-total">$0.00</strong></div>
+          </div>
+          <p class="receipt-status" id="receipt-status" role="status" aria-live="polite"></p>
+          <div class="receipt-actions"><button type="button" class="btn btn-outline" data-receipt-close>Cancel</button><button type="submit" class="btn btn-primary btn-lg" id="receipt-print">Print / Save Customer Receipt</button></div>
+          <p class="receipt-editor-note">Totals are calculated from the values entered and do not add tax. Confirm all charges and record details before printing.</p>
+        </form>
+      </div>
+      <article class="receipt-print-area" id="receipt-print-area" aria-label="Printable Bowden Heavy Duty customer receipt and maintenance record"></article>
+    </section>
+  </div>
 
   <script src="/assets/main.js"></script>
 </body>

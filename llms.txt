@@ -1,10 +1,10 @@
 # Bowden Heavy Duty — llms.txt
 # Full site content for AI/LLM crawlers — Mobile Heavy-Duty Truck Repair
-# Last updated: 2025
+# Last updated: 2026
 
 ## SITE INFORMATION
 - Name: Bowden Heavy Duty
-- URL: https://bowdenheavyduty.com
+- URL: https://www.bowdenheavyduty.com
 - Phone (24/7 Dispatch): (850) 740-8081
 - Email: bowdenheavyduty@outlook.com
 - Address: 748 Greyhound Ln, Youngstown, FL 32466
@@ -40,18 +40,20 @@ Commercial semi-trucks, fleets, trailers, buses, heavy equipment (skid steers, e
   Brakes, suspension, steering, batteries, alternators, light-duty diagnostics
 
 ## REPAIRS (detailed, with page anchors)
-- Engine & Emissions — /repairs.html#engine
+- Engine & Emissions — /repairs.html#engine-emissions
   Diesel engine repair/overhaul, ECM tuning, exhaust systems, EGR/DPF repairs, cooling/HVAC
-- Electrical & Diagnostics — /repairs.html#electrical
+- Electrical & Diagnostics — /repairs.html#electrical-diagnostics
   Computer diagnostics (OBD/computers), electrical system repair, sensor/gauge repair, alternator/starter/battery
-- Drivetrain & Chassis — /repairs.html#drivetrain
+- Drivetrain & Chassis — /repairs.html#drivetrain-chassis
   Transmission & clutch work, driveline/axle repair, brake systems (air & hydraulic), suspension repair (air ride, springs, shocks)
 - Hydraulics — /repairs.html#hydraulics
   Hydraulic hose repair, cylinder service, pump diagnosis, heavy equipment hydraulics
-- Tires & Wheels — /repairs.html#tires
+- Tires & Wheels — /repairs.html#tires-wheels
   Mobile tire repair/replacement (commercial truck, trailer, RV), lug nut service, wheel bearing service
-- Oil & Fluid Changes — /repairs.html#fluids
+- Oil & Fluid Changes — /repairs.html#oil-fluid-changes
   Oil changes (diesel & gas), transmission fluid, coolant flush, power steering fluid, DEF fill, grease/lubing
+- Commercial Fleet Accounts — /fleet.html
+  PM program tiers for owner-operators, regional fleets, and enterprise fleets; maintenance recordkeeping support; consolidated billing by agreement and Net-30 terms subject to account review and written approval
 
 ## TEAM
 - Kevin Bowden: Owner & Lead Technician — Licensed mechanic, former truck driver, 25+ years experience, MVAC-certified
@@ -77,12 +79,13 @@ Commercial semi-trucks, fleets, trailers, buses, heavy equipment (skid steers, e
 
 ## WEBSITE STRUCTURE
 Pages:
-- / — Home (hero, services overview, about teaser, reviews teaser, contact form)
+- / — Home (service overview, breakdown triage and planning ETA estimator, coverage checker, booking wizard, reviews and service request)
 - /services.html — All services (6 service categories with detailed descriptions)
 - /repairs.html — Detailed repair capabilities (6 repair categories)
 - /about.html — About us (story, team, milestones, certifications)
 - /reviews.html — Customer reviews (25 Google review excerpts supplied by the owner)
 - /careers.html — Careers / job openings (4 positions + benefits)
+- /fleet.html — Fleet account inquiry, preventive maintenance program tiers, service recordkeeping support, and commercial billing review
 - /contact.html — Contact page with service request form
 - /articles/ — Articles & tips (blog listing, 5 articles)
 - /thanks.html — Thank you confirmation page
