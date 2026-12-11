@@ -402,9 +402,10 @@
           <p>A 2-hour minimum labor charge applies to standard mobile service calls. Before booking, call <a href="tel:+18507408081">(850) 740-8081</a> to confirm the current hourly labor rate and any service-call or travel charges for your location. Ask how the minimum applies to a short diagnostic visit or a visit where no repair is needed.</p>
           <p>Confirm charges with dispatch before authorizing a callout. Submitting this form is a service inquiry, not a confirmed booking; parts and materials are additional.</p>
         </aside>
-        <form name="service-request" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field">
-          <input type="hidden" name="form-name" value="service-request">
-          <p hidden><label>Leave this field empty: <input name="bot-field"></label></p>
+        <form name="service-request" method="POST" action="https://api.web3forms.com/submit">
+          <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+          <input type="hidden" name="redirect" value="https://www.bowdenheavyduty.com/thanks.html">
+          <input type="hidden" name="subject" value="New 24/7 Service Request - Bowden Heavy Duty">
           <div class="form-row two">
             <div class="form-group"><label for="f_name">Your Full Name <span class="req" aria-hidden="true">*</span></label><input id="f_name" name="name" type="text" required aria-required="true" autocomplete="name" placeholder="John Doe"></div>
             <div class="form-group"><label for="f_phone">Phone Number <span class="req" aria-hidden="true">*</span></label><input id="f_phone" name="phone" type="tel" required aria-required="true" autocomplete="tel" placeholder="(850) 555-0123"></div>
