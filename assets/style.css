@@ -116,7 +116,7 @@ ul, ol { list-style: none; }
 
 ::selection {
   background: var(--red);
-  color: var(--white);
+  color: #0b0f17;
 }
 
 /* ============================================
@@ -216,6 +216,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   align-items: center;
   justify-content: center;
   gap: var(--sp-2);
+  min-height: 44px;
   padding: 0.75rem 1.5rem;
   border: none;
   border-radius: var(--r);
@@ -233,7 +234,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 .btn:active { transform: scale(0.97); }
 
 .btn-primary {
-  background: var(--red);
+  background: var(--red-dark);
   color: var(--white);
   border: 1px solid rgba(255,255,255,0.12);
   box-shadow: var(--shadow-red);
@@ -411,7 +412,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   align-items: center;
   gap: var(--sp-2);
   padding: 0.5rem 1rem;
-  background: var(--red);
+  background: var(--red-dark);
   color: var(--white);
   border-radius: var(--r);
   font-weight: 700;
@@ -524,12 +525,14 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 .hero-grid-overlay {
   position: absolute;
   inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: .65;
   background-image:
     linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
   background-size: 60px 60px;
-  z-index: 1;
-  pointer-events: none;
+  mask-image: linear-gradient(to bottom, #000, transparent);
 }
 
 .hero-content {
@@ -574,7 +577,10 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   background: var(--green);
   border-radius: 50%;
   box-shadow: 0 0 0 0 rgba(34,197,94,0.55);
-  animation: pulse-dot 2.2s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-badge .dot { animation: pulse-dot 2.2s ease-out infinite; }
 }
 
 @keyframes pulse-dot {
@@ -950,28 +956,11 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   border: 1px solid var(--border);
 }
 
-.about-image-placeholder {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--sp-4);
-  background:
-    radial-gradient(circle at 50% 50%, rgba(220,38,38,0.08), transparent 60%),
-    var(--surface);
-}
-
-.about-image-placeholder svg { width: 64px; height: 64px; color: var(--red); opacity: 0.6; }
-
-.about-image-placeholder .phi { font-size: var(--fs-lg); color: var(--text-dim); font-weight: 600; }
-
 .about-image-badge {
   position: absolute;
   bottom: var(--sp-4);
   left: var(--sp-4);
-  background: var(--red);
+  background: var(--red-dark);
   color: var(--white);
   padding: var(--sp-2) var(--sp-3);
   border-radius: var(--r);
@@ -1675,20 +1664,34 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 .story-content p { margin-bottom: var(--sp-4); }
 
 .story-image {
-  border-radius: var(--r-xl);
+  position: relative;
+  margin: 0;
   overflow: hidden;
   aspect-ratio: 4/3;
-  background: var(--surface);
   border: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--sp-4);
+  border-radius: var(--r-xl);
+  background: var(--surface);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, .28);
 }
 
-.story-image svg { width: 64px; height: 64px; color: var(--red); opacity: 0.5; }
-.story-image .phi { font-size: var(--fs-lg); color: var(--text-dim); font-weight: 600; }
+.story-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.story-image figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 2.4rem var(--sp-5) var(--sp-4);
+  color: #fff;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  line-height: 1.45;
+  background: linear-gradient(transparent, rgba(5, 10, 16, .88));
+}
 
 .milestones {
   display: flex;
@@ -1989,19 +1992,6 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   overflow: hidden;
 }
 
-.article-img-placeholder {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background:
-    radial-gradient(circle at 50% 50%, rgba(220,38,38,0.08), transparent 60%),
-    var(--surface-2);
-}
-
-.article-img-placeholder svg { width: 40px; height: 40px; color: var(--red); opacity: 0.5; }
-
 .article-body {
   padding: var(--sp-5);
   display: flex;
@@ -2186,7 +2176,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   left: 0;
   right: 0;
   z-index: 999;
-  background: var(--red);
+  background: var(--red-dark);
   padding: 0.75rem var(--sp-4);
   box-shadow: 0 -4px 24px rgba(0,0,0,0.5);
   align-items: center;
@@ -2284,61 +2274,6 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 .ty-summary-row .value { font-weight: 600; color: var(--text); }
 
 /* ============================================
-   PAGE TRANSITIONS / ANIMATIONS
-   ============================================ */
-
-/* SAFE REVEAL STATES ------------------------------------------------------------
-   Elements are fully visible by default. The hidden state only exists once JS
-   has confirmed it can observe the element and has added html.reveal-enabled.
-   If the script fails, is blocked, or the observer never fires, everything is
-   simply visible — never a page of invisible cards. */
-.js-reveal {
-  transition: opacity 420ms cubic-bezier(.22,.68,.24,1),
-              transform 420ms cubic-bezier(.22,.68,.24,1);
-}
-
-html.reveal-enabled .fade-in,
-html.reveal-enabled .reveal,
-html.reveal-enabled .stagger > * {
-  opacity: 0;
-  transform: translateY(14px);
-}
-
-html.reveal-enabled .reveal.revealed,
-html.reveal-enabled .fade-in.visible,
-html.reveal-enabled .fade-in.revealed,
-html.reveal-enabled .stagger.visible > * {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Photos never hide. Any reveal target that contains an image (hero photo,
-   service cards, gallery/about imagery) is exempt from the hidden state so it
-   renders immediately and stays visible after load even if the observer never
-   fires. `:has()` is progressive: browsers without it fall back to the
-   observed-and-revealed flow, which already restores these elements. */
-html.reveal-enabled .reveal:has(img),
-html.reveal-enabled .fade-in:has(img),
-html.reveal-enabled .stagger:has(img) > * {
-  opacity: 1 !important;
-  transform: none !important;
-}
-
-/* Stagger children delays */
-
-.stagger > * { transition-delay: 0ms; }
-.stagger.visible > *:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0ms; }
-.stagger.visible > *:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 80ms; }
-.stagger.visible > *:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 160ms; }
-.stagger.visible > *:nth-child(4) { opacity: 1; transform: translateY(0); transition-delay: 240ms; }
-.stagger.visible > *:nth-child(5) { opacity: 1; transform: translateY(0); transition-delay: 320ms; }
-.stagger.visible > *:nth-child(6) { opacity: 1; transform: translateY(0); transition-delay: 400ms; }
-.stagger.visible > *:nth-child(7) { opacity: 1; transform: translateY(0); transition-delay: 480ms; }
-.stagger.visible > *:nth-child(8) { opacity: 1; transform: translateY(0); transition-delay: 560ms; }
-.stagger.visible > *:nth-child(9) { opacity: 1; transform: translateY(0); transition-delay: 640ms; }
-.stagger.visible > *:nth-child(10) { opacity: 1; transform: translateY(0); transition-delay: 720ms; }
-
-/* ============================================
    RESPONSIVE TWEAKS
    ============================================ */
 
@@ -2360,13 +2295,14 @@ html.reveal-enabled .stagger:has(img) > * {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+    animation: none !important;
+    transition: none !important;
     scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
   }
-  html.reveal-enabled .fade-in, html.reveal-enabled .stagger > *, html.reveal-enabled .reveal,
-  .fade-in, .stagger > *, .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  *:hover, *:hover::before, *:hover::after,
+  *:active, *:active::before, *:active::after {
+    transform: none !important;
+  }
 }
 
 /* ── Photo Gallery ────────────────────────────────────────────────────── */
@@ -2409,15 +2345,12 @@ html.reveal-enabled .stagger:has(img) > * {
   align-items: flex-end;
   padding: var(--sp-3);
   background: linear-gradient(to top, rgba(10,10,10,0.75) 0%, transparent 50%);
-  opacity: 0;
-  transition: opacity 0.25s ease;
+  opacity: 1;
   color: white;
   font-size: var(--fs-sm);
-  font-weight: 500;
+  font-weight: 600;
   pointer-events: none;
 }
-.gallery-card:hover .gallery-card-overlay,
-.gallery-card:focus-visible .gallery-card-overlay { opacity: 1; }
 
 /* ── Lightbox ──────────────────────────────────────────────────────────── */
 .lightbox {
@@ -2617,11 +2550,6 @@ html.reveal-enabled .stagger:has(img) > * {
   box-shadow: 0 18px 42px rgba(0,0,0,0.25), 0 0 24px rgba(220,38,38,0.07);
 }
 
-/* Gallery captions are visible on touch devices where hover is unavailable. */
-@media (hover: none) {
-  .gallery-card-overlay { opacity: 1; }
-}
-
 @media (max-width: 899px) {
   .hero-photo-card { aspect-ratio: 1.5; min-height: 300px; }
 }
@@ -2678,7 +2606,6 @@ html.reveal-enabled .stagger:has(img) > * {
   background: radial-gradient(ellipse at 78% 30%, rgba(180,35,35,.16), transparent 43%),
     linear-gradient(130deg, #0b0f17 5%, #121d2a 70%, #0b1018 100%);
 }
-.hero-grid-overlay { opacity: .65; mask-image: linear-gradient(to bottom, #000, transparent); }
 .hero-badge { color: #ffc4bd; border-color: rgba(255,113,100,.36); background: rgba(171,35,35,.16); }
 .hero-eyebrow { margin-bottom: 1rem; }
 .hero h1 { font-size: clamp(2.75rem, 5.1vw, 4.85rem); line-height: 1.02; letter-spacing: -.045em; }
@@ -2727,8 +2654,6 @@ html.reveal-enabled .stagger:has(img) > * {
 .site-footer { background: #0b111b; border-top-color: rgba(173,192,215,.14); }
 .footer-col a:hover, .footer-legal a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
 
-/* Content remains readable if JavaScript or IntersectionObserver is unavailable. */
-.fade-in, .stagger > * { opacity: 1; transform: none; }
 @media (max-width: 599px) {
   .hero { padding-block: 3rem 4rem; }
   .hero h1 { font-size: clamp(2.5rem, 10.5vw, 3.5rem); }
@@ -2741,10 +2666,6 @@ html.reveal-enabled .stagger:has(img) > * {
   .dispatch-bar { padding-bottom: max(.75rem, env(safe-area-inset-bottom)); }
   body:has(.dispatch-bar) .site-footer { padding-bottom: 6rem; }
 }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-}
-
 .career-contact-card {
   display: flex;
   flex-wrap: wrap;
@@ -2822,8 +2743,7 @@ html.reveal-enabled .stagger:has(img) > * {
 }
 .coverage-form input:focus { outline: 2px solid var(--red); outline-offset: 2px; }
 .coverage-form .btn { padding: .65rem .9rem; font-size: var(--fs-xs); }
-.coverage-result { min-height: 2.8em; margin: var(--sp-3) 0 !important; font-size: var(--fs-xs) !important; opacity: 0; transform: translateY(6px); transition: opacity 220ms ease, transform 220ms ease; }
-.coverage-result.show { opacity: 1; transform: translateY(0); }
+.coverage-result { min-height: 2.8em; margin: var(--sp-3) 0 !important; font-size: var(--fs-xs) !important; }
 .coverage-result[data-state="inside"] { color: var(--green) !important; }
 .coverage-result[data-state="outside"] { color: var(--yellow) !important; }
 .coverage-result[data-state="unknown"] { color: var(--text-dim) !important; }
@@ -2882,26 +2802,107 @@ html.reveal-enabled .stagger:has(img) > * {
 .trust-strip-item strong, .trust-strip-item small { display: block; }
 .trust-strip-item strong { color: var(--text); font-size: var(--fs-sm); line-height: 1.3; }
 .trust-strip-item small { color: var(--muted); font-size: var(--fs-xs); line-height: 1.35; margin-top: 2px; }
-.coverage-visual-wrap {
-  position: relative;
+.i10-route-visual {
   margin: var(--sp-4) 0;
+  padding: 1rem .95rem .8rem;
   overflow: hidden;
-  background: linear-gradient(145deg, #141d29, #202b38);
-  border: 1px solid var(--border);
-  border-radius: var(--r);
+  border: 1px solid rgba(240, 112, 91, .28);
+  border-radius: 14px;
+  background: linear-gradient(135deg, #0d1722, #182637 58%, #111a26);
+  box-shadow: inset 0 1px rgba(255,255,255,.035);
 }
-.coverage-visual { display: block; width: 100%; height: auto; min-height: 170px; }
-.coverage-radius { fill: rgba(220, 38, 38, .11); stroke: rgba(251, 191, 36, .72); stroke-width: 1.5; stroke-dasharray: 4 3; }
-.coverage-radius-inner { fill: none; stroke: rgba(220, 38, 38, .22); stroke-width: 1; }
-.coverage-road { fill: none; stroke: rgba(229, 231, 235, .36); stroke-width: 2; stroke-dasharray: 6 4; }
-.coverage-road.secondary { stroke: rgba(251, 191, 36, .45); }
-.coverage-city-dot { fill: var(--yellow); stroke: #111827; stroke-width: 1.5; }
-.coverage-base-dot { fill: var(--red); stroke: #fff; stroke-width: 2; }
-.coverage-label { fill: #e5e7eb; font: 10px Inter, Arial, sans-serif; }
-.coverage-label.base { fill: #fff; font-weight: 700; }
-.coverage-radius-label { fill: #fbbf24; font: 700 10px Inter, Arial, sans-serif; letter-spacing: 1px; }
-.coverage-road-label { fill: #aab4c2; font: 9px Inter, Arial, sans-serif; }
-.coverage-map-note { display: block; padding: 0 var(--sp-3) var(--sp-2); color: var(--muted); font-size: 10px; text-align: right; }
+.i10-route-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+.i10-route-heading strong {
+  color: var(--text);
+  font-size: var(--fs-sm);
+  letter-spacing: .02em;
+}
+.i10-route-heading span {
+  color: #f2c875;
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.i10-route-stops {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: .2rem;
+  margin: 1.15rem 0 .75rem;
+  padding: 0;
+  list-style: none;
+}
+.i10-route-stops::before {
+  content: "";
+  position: absolute;
+  top: .34rem;
+  left: 7%;
+  right: 7%;
+  height: 2px;
+  background: linear-gradient(90deg, #e44842, #f2c875);
+}
+.i10-route-stops li {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: .48rem;
+  color: var(--text-dim);
+  font-size: clamp(.58rem, .95vw, .72rem);
+  line-height: 1.25;
+  text-align: center;
+}
+.i10-route-dot {
+  width: .78rem;
+  height: .78rem;
+  flex: 0 0 .78rem;
+  border: 2px solid #f2c875;
+  border-radius: 50%;
+  background: #142131;
+  box-shadow: 0 0 0 4px rgba(20, 33, 49, .95);
+}
+.i10-route-stops li:first-child .i10-route-dot,
+.i10-route-stops li:last-child .i10-route-dot {
+  border-color: #fff;
+  background: #e44842;
+}
+.i10-route-note {
+  margin: .55rem 0 0 !important;
+  color: var(--muted) !important;
+  font-size: .72rem !important;
+  line-height: 1.45;
+}
+@media (max-width: 520px) {
+  .i10-route-stops {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .78rem;
+    margin: .95rem 0 .7rem;
+  }
+  .i10-route-stops::before {
+    top: .35rem;
+    right: auto;
+    bottom: .35rem;
+    left: .34rem;
+    width: 2px;
+    height: auto;
+    background: linear-gradient(180deg, #e44842, #f2c875);
+  }
+  .i10-route-stops li {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: .75rem;
+    font-size: .88rem;
+    text-align: left;
+  }
+}
 .pricing-callout {
   display: block;
   margin: 0 0 var(--sp-6);
@@ -2938,8 +2939,6 @@ html.reveal-enabled .stagger:has(img) > * {
   .trust-strip-item strong { font-size: var(--fs-xs); }
   .trust-strip-item small { font-size: 10px; }
   .trust-strip-icon { flex-basis: 25px; width: 25px; height: 25px; }
-  .coverage-visual { min-height: 145px; }
-  .coverage-label { font-size: 10px; }
 }
 
 /* Keep one dispatch number alongside the single request CTA; on compact screens
@@ -3120,7 +3119,7 @@ html.reveal-enabled .stagger:has(img) > * {
   cursor: pointer;
   transition: background 200ms ease, border-color 200ms ease, color 200ms ease, transform 200ms ease;
 }
-.reviews-arrow:hover:not(:disabled) { background: var(--red); border-color: var(--red); color: var(--white); transform: scale(1.08); }
+.reviews-arrow:hover:not(:disabled) { background: var(--red-dark); border-color: var(--red-dark); color: var(--white); transform: scale(1.08); }
 .reviews-arrow:active { transform: scale(0.95); }
 .reviews-arrow svg { width: 18px; height: 18px; }
 
@@ -3157,7 +3156,7 @@ html.reveal-enabled .stagger:has(img) > * {
   font-size: var(--fs-sm);
   transition: background 200ms ease, border-color 200ms ease, color 200ms ease;
 }
-.wizard-step-dot.active .wizard-step-num { background: var(--red); border-color: var(--red); color: var(--white); }
+.wizard-step-dot.active .wizard-step-num { background: var(--red-dark); border-color: var(--red-dark); color: var(--white); }
 .wizard-step-dot.done .wizard-step-num { background: var(--green); border-color: var(--green); color: #0b0f17; }
 .wizard-step-bar { flex: 1 1 24px; height: 2px; background: var(--border); min-width: 12px; }
 .wizard-step-bar.done { background: var(--green); }
@@ -3228,7 +3227,7 @@ html.reveal-enabled .stagger:has(img) > * {
   cursor: pointer;
   transition: background 200ms ease, color 200ms ease, border-color 200ms ease;
 }
-.dispatch-filter.active { background: var(--red); color: var(--white); border-color: var(--red); }
+.dispatch-filter.active { background: var(--red-dark); color: var(--white); border-color: var(--red-dark); }
 .booking-table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
 .booking-table th, .booking-table td { padding: var(--sp-3); text-align: left; border-bottom: 1px solid var(--border); }
 .booking-table th { color: var(--text-dim); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.06em; }
@@ -3756,67 +3755,10 @@ body.receipt-modal-open { overflow: hidden; }
 }
 
 /* ============================================
-   MOTION POLISH — subtle, GPU-friendly, opt-in
-   Every effect degrades to the static layout when
-   the visitor prefers reduced motion.
+   MOTION POLISH — subtle and opt-in
+   Decorative motion and hover lifts only run when
+   the visitor has not requested reduced motion.
    ============================================ */
-
-/* Keep the marquee layer on its own compositor layer. */
-.hero-grid-overlay {
-  will-change: transform;
-  backface-visibility: hidden;
-}
-
-/* Slow drift on the hero grid: an industrial "road lines" feel, no
-   distracting motion. Only runs for visitors who allow motion. */
-@keyframes grid-drift {
-  from { transform: translate3d(0, 0, 0); }
-  to   { transform: translate3d(0, -60px, 0); }
-}
-
-/* Idle pulse on the "open 24/7" status dot — reuses the live-dot idea. */
-@keyframes status-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.45); }
-  50%      { box-shadow: 0 0 0 5px rgba(34, 197, 94, 0); }
-}
-
-/* Gentle float for the hero photo card so the fold feels alive. */
-@keyframes card-float {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-6px); }
-}
-
-/* Interior-page hero text entrance (the homepage hero is intentionally static). */
-@keyframes hero-rise {
-  from { opacity: 0; transform: translateY(18px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  /* The drift rides on a pseudo-element so the faint grid lines themselves
-     stay perfectly crisp while the layer translates by exactly one tile. */
-  .hero-grid-overlay { animation: none; }
-  .hero-grid-overlay::before {
-    content: "";
-    position: absolute;
-    inset: -60px 0 0;
-    background: inherit;
-    background-image: inherit;
-    background-size: inherit;
-    animation: grid-drift 20s linear infinite;
-  }
-  .hero-badge .dot { animation: status-pulse 2.8s ease-out infinite; }
-}
-
-/* Page-hero (interior pages): one restrained fade-rise for the heading block. */
-@media (prefers-reduced-motion: no-preference) {
-  .page-hero-content > * { animation: hero-rise 520ms cubic-bezier(.22,.68,.24,1) both; }
-  .page-hero-content > *:nth-child(2) { animation-delay: 90ms; }
-  .page-hero-content > *:nth-child(3) { animation-delay: 160ms; }
-  .page-hero-content > *:nth-child(4) { animation-delay: 220ms; }
-  .page-hero-content > *:nth-child(5) { animation-delay: 280ms; }
-  .page-hero-content > *:nth-child(n+6) { animation-delay: 320ms; }
-}
 
 /* Cards lift a touch further on hover, and the icon tile gets a soft glow. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -3834,10 +3776,6 @@ body.receipt-modal-open { overflow: hidden; }
   .trust-strip-item strong { transition: color var(--t-fast); }
   .trust-strip-item:hover strong { color: var(--yellow); }
 }
-
-/* Scroll-reveal timing: slightly softer and staggered for grouped cards. */
-.reveal { transition: opacity 480ms cubic-bezier(.22,.68,.24,1), transform 480ms cubic-bezier(.22,.68,.24,1); }
-.fade-in { transition: opacity 420ms cubic-bezier(.22,.68,.24,1), transform 420ms cubic-bezier(.22,.68,.24,1); }
 
 /* Heading anchor pop */
 @media (prefers-reduced-motion: no-preference) {
@@ -4258,20 +4196,19 @@ body.receipt-modal-open { overflow: hidden; }
 
 @media (max-width: 640px) {
   .work-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .work-item:nth-child(n+5) { display: none; }
   .work-item:nth-child(n) { margin-top: 0; }
   .work-item { aspect-ratio: 4 / 3; }
 }
 
 /* Visual consistency pass: refine the industrial palette and shared component surfaces.
-   Existing layouts and all animation, motion, and carousel rules remain untouched. */
+   Content is never gated by entrance animation; purposeful controls keep their own motion. */
 :root {
   --bg: #090e15;
   --surface: #111a25;
   --surface-2: #192635;
   --border: rgba(177, 196, 218, .16);
   --border-2: #52657b;
-  --red: #d94d46;
+  --red: #e86660;
   --red-dark: #b83a34;
   --red-glow: #ee655d;
   --yellow: #edbd68;
@@ -4584,8 +4521,6 @@ body { background-color: var(--bg); }
   border-radius: 16px;
   background: linear-gradient(145deg, rgba(25,38,53,.92), rgba(17,26,37,.96));
 }
-
-.coverage-visual-wrap { border-radius: 12px; }
 
 @media (min-width: 820px) {
   .hero-content {

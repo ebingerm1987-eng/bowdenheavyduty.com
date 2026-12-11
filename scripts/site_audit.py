@@ -19,36 +19,79 @@ VOID_ELEMENTS = {
     "area", "base", "br", "col", "embed", "hr", "img", "input",
     "link", "meta", "param", "source", "track", "wbr",
 }
+CSS_URL_RE = re.compile(r"url\(\s*(['\"]?)(.*?)\1\s*\)", re.IGNORECASE)
 
 
 class PageAudit(HTMLParser):
-    """Collect IDs and local-resource references without rewriting the HTML."""
+    """Collect IDs, local-resource references, and basic accessibility metadata."""
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.ids: list[str] = []
+        self.idrefs: list[tuple[str, str]] = []
+        self.label_for_ids: set[str] = set()
+        self.form_controls: list[tuple[dict[str, str | None], bool]] = []
+        self.legacy_visibility_classes: set[str] = set()
+        self._label_depth = 0
         self.refs: list[tuple[str, str]] = []
+        self.images: list[dict[str, str | None]] = []
         self.json_ld: list[str] = []
         self.robots: list[str] = []
         self.canonicals: list[str] = []
+        self.metadata: dict[str, list[str]] = {}
+        self.titles: list[str] = []
         self.noscript_text: list[str] = []
         self.noscript_phones: list[str] = []
+        self._inside_title = False
+        self._title_data: list[str] = []
         self._inside_json_ld = False
         self._inside_noscript = False
         self._json_data: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
+        self.legacy_visibility_classes.update(
+            set((values.get("class") or "").split()) & {"reveal", "fade-in", "stagger"}
+        )
+        if tag == "label":
+            self._label_depth += 1
+            label_target = values.get("for")
+            if label_target:
+                self.label_for_ids.add(label_target)
+        if tag in {"input", "select", "textarea"}:
+            control_type = (values.get("type") or "").lower()
+            if tag != "input" or control_type not in {"hidden", "submit", "button", "reset", "image"}:
+                self.form_controls.append((values, self._label_depth > 0))
+
         element_id = values.get("id")
         if element_id:
             self.ids.append(element_id)
 
-        for attr in ("href", "src", "action", "poster", "srcset", "imagesrcset"):
+        for attr in ("aria-labelledby", "aria-describedby", "aria-controls", "aria-owns", "aria-activedescendant", "for", "headers"):
+            value = values.get(attr)
+            if value:
+                self.idrefs.extend((attr, target) for target in value.split())
+
+        for attr in ("href", "src", "action", "poster", "srcset", "imagesrcset", "data-fullsize"):
             value = values.get(attr)
             if value:
                 self.refs.append((attr, value))
 
+        if tag == "img":
+            self.images.append(values)
+
+        if tag == "title":
+            self._inside_title = True
+            self._title_data = []
+
         meta_name = (values.get("name") or "").lower()
+        meta_property = (values.get("property") or "").lower()
+        meta_key = meta_name or meta_property
+        if tag == "meta" and meta_key:
+            content = values.get("content") or ""
+            self.metadata.setdefault(meta_key, []).append(content)
+            if meta_key in {"og:image", "twitter:image", "twitter:image:src"} and content:
+                self.refs.append(("meta image", content))
         if tag == "meta" and meta_name in {"robots", "googlebot"}:
             self.robots.append((values.get("content") or "").lower())
 
@@ -74,12 +117,20 @@ class PageAudit(HTMLParser):
             self.handle_endtag(tag)
 
     def handle_data(self, data: str) -> None:
+        if self._inside_title:
+            self._title_data.append(data)
         if self._inside_json_ld:
             self._json_data.append(data)
         if self._inside_noscript:
             self.noscript_text.append(data)
 
     def handle_endtag(self, tag: str) -> None:
+        if tag == "label":
+            self._label_depth = max(0, self._label_depth - 1)
+        if tag == "title" and self._inside_title:
+            self.titles.append(" ".join("".join(self._title_data).split()))
+            self._title_data = []
+            self._inside_title = False
         if tag == "script" and self._inside_json_ld:
             self.json_ld.append("".join(self._json_data))
             self._json_data = []
@@ -89,13 +140,26 @@ class PageAudit(HTMLParser):
 
 
 def local_target(page: Path, raw_url: str) -> tuple[Path, str] | None:
-    """Map a same-site URL to a file in the checkout; external URLs are ignored."""
+    """Map a local or canonical same-site URL to a checkout file."""
     raw_url = raw_url.strip()
     if not raw_url:
         return None
     parsed = urlsplit(raw_url)
     if parsed.scheme or parsed.netloc or raw_url.startswith("//"):
-        return None
+        scheme = parsed.scheme.lower() or ("https" if raw_url.startswith("//") else "")
+        try:
+            port = parsed.port
+        except ValueError:
+            return None
+        allowed_port = port is None or (scheme == "https" and port == 443) or (scheme == "http" and port == 80)
+        if (
+            scheme not in {"http", "https"}
+            or (parsed.hostname or "").lower() != EXPECTED_CANONICAL_ORIGIN[1]
+            or parsed.username is not None
+            or parsed.password is not None
+            or not allowed_port
+        ):
+            return None
 
     path_text = unquote(parsed.path)
     if path_text.startswith("/"):
@@ -114,6 +178,28 @@ def local_target(page: Path, raw_url: str) -> tuple[Path, str] | None:
     except ValueError:
         raise ValueError(f"reference escapes repository: {raw_url}") from None
     return target, unquote(parsed.fragment)
+
+
+def iter_json_objects(value: object):
+    """Yield every object nested inside a decoded JSON-LD value."""
+    if isinstance(value, dict):
+        yield value
+        for child in value.values():
+            yield from iter_json_objects(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from iter_json_objects(child)
+
+
+def contrast_ratio(foreground: str, background: str) -> float:
+    """Calculate WCAG contrast for six-digit hexadecimal CSS colors."""
+    def luminance(color: str) -> float:
+        channels = [int(color[index:index + 2], 16) / 255 for index in (1, 3, 5)]
+        linear = [channel / 12.92 if channel <= 0.04045 else ((channel + 0.055) / 1.055) ** 2.4 for channel in channels]
+        return sum(weight * channel for weight, channel in zip((0.2126, 0.7152, 0.0722), linear))
+
+    lighter, darker = sorted((luminance(foreground), luminance(background)), reverse=True)
+    return (lighter + 0.05) / (darker + 0.05)
 
 
 def parse_pages_headers(path: Path) -> dict[str, dict[str, str]]:
@@ -179,15 +265,47 @@ def main() -> int:
         duplicate_ids = sorted(value for value, count in Counter(parser.ids).items() if count > 1)
         if duplicate_ids:
             errors.append(f"{page.relative_to(ROOT)}: duplicate IDs: {', '.join(duplicate_ids)}")
+        if parser.legacy_visibility_classes:
+            classes = ", ".join(sorted(parser.legacy_visibility_classes))
+            errors.append(f"{page.relative_to(ROOT)}: obsolete reveal/animation classes remain: {classes}")
+        page_ids = set(parser.ids)
+        for relation, target_id in parser.idrefs:
+            if target_id not in page_ids:
+                errors.append(f"{page.relative_to(ROOT)}: {relation} references missing ID #{target_id}")
+        for control, has_wrapping_label in parser.form_controls:
+            control_id = control.get("id")
+            has_accessible_name = (
+                has_wrapping_label
+                or bool(control_id and control_id in parser.label_for_ids)
+                or bool((control.get("aria-label") or "").strip())
+                or bool((control.get("aria-labelledby") or "").strip())
+            )
+            if not has_accessible_name:
+                errors.append(
+                    f"{page.relative_to(ROOT)}: form control needs a label or accessible name"
+                )
 
         for block_number, block in enumerate(parser.json_ld, start=1):
             json_ld_count += 1
             try:
-                json.loads(block)
+                data = json.loads(block)
             except json.JSONDecodeError as exc:
                 errors.append(
                     f"{page.relative_to(ROOT)}: invalid JSON-LD block {block_number}: {exc}"
                 )
+                continue
+            for entity in iter_json_objects(data):
+                entity_type = entity.get("@type", [])
+                types = entity_type if isinstance(entity_type, list) else [entity_type]
+                if any(kind in {"AutoRepair", "EmergencyService", "LocalBusiness"} for kind in types):
+                    if entity.get("telephone") != "+1-850-740-8081":
+                        errors.append(
+                            f"{page.relative_to(ROOT)}: local business JSON-LD must use the dispatch number"
+                        )
+                if any(kind in {"Review", "AggregateRating"} for kind in types):
+                    errors.append(
+                        f"{page.relative_to(ROOT)}: review/rating JSON-LD needs explicit verified approval"
+                    )
 
         for kind, raw_url in parser.refs:
             if kind in {"srcset", "imagesrcset"}:
@@ -198,6 +316,71 @@ def main() -> int:
                         add_local_reference_errors(page, kind, fields[0], audits, errors)
             else:
                 add_local_reference_errors(page, kind, raw_url, audits, errors)
+
+    unique_titles: dict[str, Path] = {}
+    unique_descriptions: dict[str, Path] = {}
+    unique_canonicals: dict[str, Path] = {}
+    required_og = ("og:title", "og:description", "og:url", "og:image")
+    for page in html_files:
+        page_audit = audits[page.resolve()]
+        relative = page.relative_to(ROOT)
+        if len(page_audit.titles) != 1 or not page_audit.titles[0]:
+            errors.append(f"{relative}: expected exactly one non-empty page title")
+        if len(page_audit.metadata.get("description", [])) != 1 or not page_audit.metadata["description"][0].strip():
+            errors.append(f"{relative}: expected exactly one non-empty meta description")
+
+        for image_number, image in enumerate(page_audit.images, start=1):
+            src = image.get("src", "(missing src)")
+            if "alt" not in image:
+                errors.append(f"{relative}: image {image_number} ({src}) is missing alt text")
+            for dimension in ("width", "height"):
+                value = image.get(dimension, "")
+                if not value or not value.isdigit() or int(value) <= 0:
+                    errors.append(f"{relative}: image {image_number} ({src}) needs a positive {dimension}")
+            if image.get("loading") not in {"lazy", "eager"}:
+                errors.append(f"{relative}: image {image_number} ({src}) needs loading=lazy or loading=eager")
+            if image.get("decoding") != "async":
+                errors.append(f"{relative}: image {image_number} ({src}) needs decoding=async")
+
+        is_noindex = any(
+            "noindex" in re.split(r"[\s,]+", directive.lower())
+            for directive in page_audit.robots
+        )
+        if is_noindex:
+            continue
+
+        title = page_audit.titles[0].strip() if page_audit.titles else ""
+        description = page_audit.metadata.get("description", [""])[0].strip()
+        for label, value, seen in (
+            ("title", title, unique_titles),
+            ("meta description", description, unique_descriptions),
+        ):
+            if value in seen:
+                errors.append(f"{relative}: duplicate indexable {label} also used by {seen[value].relative_to(ROOT)}")
+            elif value:
+                seen[value] = page
+
+        if len(page_audit.canonicals) != 1:
+            errors.append(f"{relative}: indexable page must have exactly one canonical URL")
+        else:
+            canonical = page_audit.canonicals[0]
+            parsed_canonical = urlsplit(canonical)
+            if parsed_canonical.scheme.lower() != "https" or parsed_canonical.netloc.lower() != "www.bowdenheavyduty.com" or parsed_canonical.query or parsed_canonical.fragment:
+                errors.append(f"{relative}: canonical must use the canonical HTTPS site origin")
+            if canonical in unique_canonicals:
+                errors.append(f"{relative}: duplicate indexable canonical also used by {unique_canonicals[canonical].relative_to(ROOT)}")
+            else:
+                unique_canonicals[canonical] = page
+            if page_audit.metadata.get("og:url", [None])[0] != canonical:
+                errors.append(f"{relative}: og:url must match the canonical URL")
+
+        for key in required_og:
+            if len(page_audit.metadata.get(key, [])) != 1 or not page_audit.metadata[key][0].strip():
+                errors.append(f"{relative}: indexable page needs exactly one non-empty {key} tag")
+        og_image = page_audit.metadata.get("og:image", [""])[0]
+        image_url = urlsplit(og_image)
+        if image_url.scheme.lower() != "https" or not image_url.netloc:
+            errors.append(f"{relative}: og:image must be an absolute HTTPS URL")
 
     sitemap = ROOT / "sitemap.xml"
     try:
@@ -425,12 +608,63 @@ def main() -> int:
             errors.append(f"{relative_path}: hide the JavaScript-only booking wizard when scripts are disabled")
 
     main_js = (ROOT / "assets/main.js").read_text(encoding="utf-8", errors="replace")
+    style_path = ROOT / "assets/style.css"
+    style_css = style_path.read_text(encoding="utf-8", errors="replace")
+    for match in CSS_URL_RE.finditer(style_css):
+        add_local_reference_errors(style_path, "CSS url", match.group(2), audits, errors)
+    for page in html_files:
+        page_text = page.read_text(encoding="utf-8", errors="replace")
+        for match in CSS_URL_RE.finditer(page_text):
+            add_local_reference_errors(page, "inline CSS url", match.group(2), audits, errors)
+    css_colors = {
+        name: re.findall(rf"--{re.escape(name)}\s*:\s*(#[0-9a-fA-F]{{6}})\b", style_css)
+        for name in ("red", "red-dark", "bg", "surface", "surface-2", "white")
+    }
+    contrast_pairs = (("red", "bg"), ("red", "surface"), ("red", "surface-2"), ("red-dark", "white"))
+    for foreground_name, background_name in contrast_pairs:
+        foreground_values = css_colors[foreground_name]
+        background_values = css_colors[background_name]
+        if not foreground_values or not background_values:
+            errors.append(f"assets/style.css: missing color token for contrast check ({foreground_name}/{background_name})")
+        elif contrast_ratio(foreground_values[-1], background_values[-1]) < 4.5:
+            errors.append(f"assets/style.css: {foreground_name} on {background_name} is below 4.5:1 text contrast")
+    if "reveal-enabled" in main_js or "reveal-enabled" in style_css:
+        errors.append("scroll-reveal code must not hide page content behind JavaScript/observer state")
+    if re.search(r"\.page-hero-content[^{}]*\{[^}]*animation\s*:", style_css, flags=re.S):
+        errors.append("subpage hero content must not depend on an opacity entrance animation")
+    coverage_rule = re.search(r"\.coverage-result\s*\{([^}]*)\}", style_css, flags=re.S)
+    if coverage_rule and re.search(r"opacity\s*:\s*0\b", coverage_rule.group(1)):
+        errors.append("ZIP coverage guidance must remain visible before a lookup is submitted")
+    if re.search(r"\.work-item:nth-child\(n\+5\)[^{]*\{\s*display\s*:\s*none", style_css):
+        errors.append("mobile layout must not silently hide the later homepage work photos")
+    gallery_caption_rule = re.search(r"\.gallery-card-overlay\s*\{([^}]*)\}", style_css, flags=re.S)
+    if not gallery_caption_rule or not re.search(r"opacity\s*:\s*1\b", gallery_caption_rule.group(1)):
+        errors.append("photo captions must remain visible without hover")
     for zip_code in ("32578", "32536", "32501", "32301", "32304", "32327", "36301"):
         if re.search(rf"['\"]{zip_code}['\"]\s*:", main_js):
             errors.append(f"assets/main.js: unapproved ZIP {zip_code} is in the lookup")
     for obsolete in ("navigator.geolocation", "bowdenPrefillBooking"):
         if obsolete.lower() in main_js.lower():
             errors.append(f"assets/main.js: obsolete GPS/triage code found ({obsolete})")
+
+    conversion_pages = {
+        "services/dot-inspection.html": "DOT inspection",
+        "services/preventive-maintenance.html": "preventive maintenance",
+        "services/rv-repair.html": "RV repair",
+    }
+    for relative_path, label in conversion_pages.items():
+        page_audit = audits.get((ROOT / relative_path).resolve())
+        hrefs = {value for kind, value in page_audit.refs if kind == "href"} if page_audit else set()
+        if "tel:+18507408081" not in hrefs:
+            errors.append(f"{relative_path}: {label} page must provide a direct dispatch call link")
+        if "/contact.html#service-form" not in hrefs:
+            errors.append(f"{relative_path}: {label} page must link to the service request form")
+
+    fleet_audit = audits.get((ROOT / "fleet.html").resolve())
+    if not fleet_audit or "fleet-account-form" not in fleet_audit.ids:
+        errors.append("fleet.html: fleet inquiry form target is missing")
+    elif "tel:+18507408081" not in {value for kind, value in fleet_audit.refs if kind == "href"}:
+        errors.append("fleet.html: fleet inquiry page must provide a direct dispatch call link")
 
     roadside_text = (ROOT / "services/roadside-assistance.html").read_text(encoding="utf-8", errors="replace")
     if "realistic arrival window" in roadside_text.lower():
@@ -448,7 +682,7 @@ def main() -> int:
             print(f"  - {error}")
         return 1
 
-    print("PASS: HTML references/fragments, JSON-LD, canonical sitemap/noindex, deployment mirrors, redirect-loop guardrails, security headers, no-JS phone fallbacks, coverage guardrails, and responsive-image usage.")
+    print("PASS: internal links/ARIA/form-label references, assets/CSS URLs/fragments, image alt/dimensions/loading/decoding, key palette contrast, unique SEO metadata, Open Graph/canonicals, JSON-LD business phone/policy checks, sitemap/noindex, deployment mirrors, security headers, no-JS phone fallbacks, coverage guardrails, and no legacy reveal classes.")
     return 0
 
 

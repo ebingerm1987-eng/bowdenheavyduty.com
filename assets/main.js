@@ -49,58 +49,8 @@ document.addEventListener('DOMContentLoaded', () => {
     sections.forEach((section) => observer.observe(section));
   }
 
-  // SAFE REVEALS -----------------------------------------------------------------
-  // Content is visible by default. Only after we know the observer exists do we
-  // arm the hidden state (html.reveal-enabled), then reveal on view. Any failure
-  // path leaves content fully visible rather than stuck at opacity: 0.
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const canObserve = 'IntersectionObserver' in window;
-
-  function armReveals() {
-    if (!canObserve || prefersReducedMotion.matches) return;
-    const targets = Array.from(
-      document.querySelectorAll('.reveal, .fade-in, .stagger')
-    ).filter((el) => {
-      // Anything inside a horizontally scrolling rail (the review carousel) is
-      // off-screen for reasons the observer cannot see — never gate it.
-      if (el.closest('.reviews-track')) return false;
-      // Never hide anything that is already in the viewport on load — that is
-      // exactly the flash/pop-in people notice, and it is unsafe on short pages.
-      const rect = el.getBoundingClientRect();
-      return rect.top > window.innerHeight * 0.92;
-    });
-    if (!targets.length) return;
-    document.documentElement.classList.add('reveal-enabled');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('revealed', 'visible');
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: 0.08, rootMargin: '0px 0px -8% 0px' });
-    targets.forEach((el) => observer.observe(el));
-
-    // Belt and braces: if anything is still hidden after the page settles
-    // (observer never fired, element moved, browser quirk), show it.
-    const safety = window.setTimeout(() => {
-      targets.forEach((el) => {
-        const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight) { el.classList.add('revealed', 'visible'); }
-      });
-    }, 2500);
-    window.addEventListener('pagehide', () => window.clearTimeout(safety), { once: true });
-  }
-
-  // If the visitor turns on reduced motion mid-session, drop every hidden state.
-  prefersReducedMotion.addEventListener?.('change', (event) => {
-    if (!event.matches) return;
-    document.documentElement.classList.remove('reveal-enabled');
-    document.querySelectorAll('.reveal, .fade-in, .stagger').forEach((el) => {
-      el.classList.add('revealed', 'visible');
-    });
-  });
-
-  armReveals();
+  // Scroll-reveal hiding is intentionally disabled: page content must remain
+  // visible even if an observer, animation, or client script fails.
 
   // Sticky header scrolled state: tighter padding, blur and shadow past 40px.
   const header = document.querySelector('.site-header');
@@ -141,18 +91,12 @@ document.addEventListener('DOMContentLoaded', () => {
         coverageInput.setCustomValidity('');
         coverageResult.dataset.state = 'unknown';
         coverageResult.innerHTML = `<span class="coverage-badge" data-state="unknown">Invalid ZIP</span>Please enter a valid five-digit ZIP code.`;
-        coverageResult.classList.remove('show');
-        void coverageResult.offsetWidth;
-        coverageResult.classList.add('show');
         return;
       }
       const coordinates = zipCoordinates[zip];
       if (!coordinates) {
         coverageResult.dataset.state = 'unknown';
         coverageResult.innerHTML = `<span class="coverage-badge" data-state="unknown">No ZIP estimate</span>We do not have a distance estimate for that ZIP. If you’re broken down on I-10 between Pensacola and Tallahassee, that corridor is a priority—call (850) 740-8081 with your nearest exit or mile marker to confirm availability and ETA.`;
-        coverageResult.classList.remove('show');
-        void coverageResult.offsetWidth;
-        coverageResult.classList.add('show');
         return;
       }
       const straightLineMiles = distanceMiles([30.37, -85.54], coordinates);
@@ -165,9 +109,6 @@ document.addEventListener('DOMContentLoaded', () => {
         : `The estimated ZIP location is about ${miles} straight-line miles from Youngstown and falls outside the approximate base radius. This estimate does not assess the I-10 priority corridor. If you’re broken down on I-10 between Pensacola and Tallahassee, call (850) 740-8081 with your nearest exit or mile marker to confirm availability and ETA.`;
       coverageResult.dataset.state = state;
       coverageResult.innerHTML = `<span class="coverage-badge" data-state="${state}">${badge}</span>${message}`;
-      coverageResult.classList.remove('show');
-      void coverageResult.offsetWidth; // restart the reveal animation
-      coverageResult.classList.add('show');
     });
   }
 

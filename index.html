@@ -35,7 +35,7 @@
   <link rel="preload" as="image" href="/assets/photos/shop/shop-002.webp" imagesrcset="/assets/photos/shop/responsive/shop-002-600.webp 600w, /assets/photos/shop/shop-002.webp 1200w" imagesizes="(max-width: 700px) calc(100vw - 2rem), 600px" fetchpriority="high">
   <link rel="preload" as="image" href="/assets/photos/logo/logo-128.webp" fetchpriority="high">
   <link rel="stylesheet" href="/assets/style.css">
-  <noscript id="reveal-noscript"><style>.fade-in,.reveal,.stagger>*{opacity:1!important;transform:none!important}#booking-wizard{display:none!important}</style></noscript>
+  <noscript><style>#booking-wizard{display:none!important}</style></noscript>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -365,9 +365,9 @@
 </section>
 <section class="trust-strip" aria-label="Why choose Bowden Heavy Duty">
   <div class="container trust-strip-grid">
-    <div class="trust-strip-item reveal"><span class="trust-strip-icon" aria-hidden="true">✓</span><span><strong><span data-count="25" data-count-suffix="+">25+</span> Years</strong><small>Experience</small></span></div>
-    <div class="trust-strip-item reveal"><span class="trust-strip-icon" aria-hidden="true">✓</span><span><strong>MVAC Certified</strong><small>Technicians</small></span></div>
-    <div class="trust-strip-item reveal"><span class="trust-strip-icon" aria-hidden="true">✓</span><span><strong>Family &amp; Woman-Owned</strong><small>Local, hands-on service</small></span></div>
+    <div class="trust-strip-item"><span class="trust-strip-icon" aria-hidden="true">✓</span><span><strong><span data-count="25" data-count-suffix="+">25+</span> Years</strong><small>Experience</small></span></div>
+    <div class="trust-strip-item"><span class="trust-strip-icon" aria-hidden="true">✓</span><span><strong>MVAC Certified</strong><small>Technicians</small></span></div>
+    <div class="trust-strip-item"><span class="trust-strip-icon" aria-hidden="true">✓</span><span><strong>Family &amp; Woman-Owned</strong><small>Local, hands-on service</small></span></div>
   </div>
 </section>
 <section class="section services-section" id="services" aria-labelledby="services-heading">
@@ -375,8 +375,8 @@
     <div class="section-label">What We Do</div>
     <h2 class="section-title" id="services-heading">Full-Service Mobile Repair<br>for Heavy-Duty Rigs &amp; RVs</h2>
     <p class="section-sub">From roadside assistance to preventive maintenance, Bowden Heavy Duty brings mobile service to your location.</p>
-    <div class="services-grid stagger">
-      <article class="service-card reveal">
+    <div class="services-grid">
+      <article class="service-card">
         <a class="service-card-media" href="/services.html#roadside" tabindex="-1" aria-hidden="true">
           <img src="/assets/photos/work/work-011-md.webp" alt="" width="700" height="467" loading="lazy" decoding="async">
           <span class="service-card-kicker">Emergency</span>
@@ -391,7 +391,7 @@
           <a href="/services.html#roadside" class="service-card-link">Learn more <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
         </div>
       </article>
-      <article class="service-card reveal">
+      <article class="service-card">
         <a class="service-card-media" href="/services.html#mobile-truck" tabindex="-1" aria-hidden="true">
           <img src="/assets/photos/work/work-008-md.webp" alt="" width="700" height="467" loading="lazy" decoding="async">
           <span class="service-card-kicker">Mobile shop</span>
@@ -406,7 +406,7 @@
           <a href="/services.html#mobile-truck" class="service-card-link">Learn more <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
         </div>
       </article>
-      <article class="service-card reveal">
+      <article class="service-card">
         <a class="service-card-media" href="/services.html#preventive-maintenance" tabindex="-1" aria-hidden="true">
           <img src="/assets/photos/work/work-012-md.webp" alt="" width="700" height="467" loading="lazy" decoding="async">
           <span class="service-card-kicker">Fleets</span>
@@ -421,7 +421,7 @@
           <a href="/services.html#preventive-maintenance" class="service-card-link">Learn more <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
         </div>
       </article>
-      <article class="service-card reveal">
+      <article class="service-card">
         <a class="service-card-media" href="/services.html#dot-inspections" tabindex="-1" aria-hidden="true">
           <img src="/assets/photos/work/work-005-md.webp" alt="" width="700" height="467" loading="lazy" decoding="async">
           <span class="service-card-kicker">Compliance</span>
@@ -436,7 +436,7 @@
           <a href="/services.html#dot-inspections" class="service-card-link">Learn more <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
         </div>
       </article>
-      <article class="service-card reveal">
+      <article class="service-card">
         <a class="service-card-media" href="/services.html#rv-repair" tabindex="-1" aria-hidden="true">
           <img src="/assets/photos/work/work-015-md.webp" alt="" width="700" height="467" loading="lazy" decoding="async">
           <span class="service-card-kicker">RVs</span>
@@ -452,7 +452,7 @@
         </div>
       </article>
     </div>
-    <div class="fade-in" style="text-align:center; margin-top: var(--sp-8);">
+    <div  style="text-align:center; margin-top: var(--sp-8);">
       <a href="/services.html" class="btn btn-outline btn-lg">View All Services <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
     </div>
   </div>
@@ -460,14 +460,14 @@
 <section class="section about-section" id="about" aria-labelledby="about-heading">
   <div class="container">
     <div class="about-grid">
-      <div class="about-image-wrap fade-in">
+      <div class="about-image-wrap">
         <img class="about-photo" src="/assets/photos/shop/shop-009.webp" srcset="/assets/photos/shop/responsive/shop-009-600.webp 600w, /assets/photos/shop/shop-009.webp 1200w" sizes="(max-width: 700px) calc(100vw - 2rem), 600px" alt="Bowden Heavy Duty technician working on a heavy-duty truck engine in the service bay" width="1200" height="800" loading="lazy" decoding="async">
         <div class="about-image-badge" aria-label="Family-owned and woman-owned business">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>
           Family-Owned &amp; Woman-Owned
         </div>
       </div>
-      <div class="about-content fade-in">
+      <div class="about-content">
         <div class="section-label">Our Story</div>
         <h2 class="section-title" id="about-heading">Built on Respect,<br>Honest Pricing &amp; Real Experience</h2>
         <p class="lead">Kevin and Melony Bowden built Bowden Heavy Duty on years of hands-on experience and a shared commitment to keeping drivers moving. Before launching full-time mobile repair in 2025, they ran Terra Firma dump trucks together for five years. Kevin brings more than 25 years in trucking and mechanical work; Melony helps lead the family- and woman-owned business.</p>
@@ -500,7 +500,7 @@
     <img src="/assets/photos/work/work-002-md.webp" alt="" width="700" height="467" loading="lazy" decoding="async">
   </div>
   <div class="container work-band-inner">
-    <div class="work-band-copy reveal">
+    <div class="work-band-copy">
       <div class="section-label">Real Rigs, Real Repairs</div>
       <h2 class="section-title" id="work-heading">Where the Work Happens</h2>
       <p class="section-sub">No waiting room. No courtesy shuttle. Just a fully equipped mobile shop backed up to your rig — roadside, in the yard, or at the jobsite.</p>
@@ -590,7 +590,7 @@
         <div class="reviews-dots" role="tablist" aria-label="Choose review"></div>
         <button type="button" class="reviews-arrow reviews-arrow-next" aria-label="Next review"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
       </div>
-    <div class="fade-in" style="text-align:center; margin-top: var(--sp-8); display:flex; flex-direction:column; align-items:center; gap: var(--sp-4);">
+    <div  style="text-align:center; margin-top: var(--sp-8); display:flex; flex-direction:column; align-items:center; gap: var(--sp-4);">
       <a href="/reviews.html" class="btn btn-outline btn-lg">Read All Reviews <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
       <a href="https://www.google.com/search?q=bowden+heavy+duty+reviews" class="btn btn-primary btn-lg" rel="noopener noreferrer">Leave Us a Review on Google <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
     </div>
@@ -600,12 +600,12 @@
 <section class="section contact-section" id="contact" aria-labelledby="contact-heading">
   <div class="container">
     <div class="contact-grid">
-      <div class="contact-info-card fade-in">
+      <div class="contact-info-card">
         <div class="section-label">Get in Touch</div>
         <h2 class="section-title" id="contact-heading">Request Service<br>or Call Anytime</h2>
         <p class="lead">Our dispatch is open 24/7. For emergencies call immediately — for scheduled service or questions, use the form and we'll get back to you promptly.</p>
         <div class="contact-fast-actions">
-          <a href="tel:+18507408081" class="fast-action-btn reveal"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><div><strong>24/7 Dispatch:</strong> (850) 740-8081<br><small>Emergency roadside, breakdown, urgent repair</small></div></a>
+          <a href="tel:+18507408081" class="fast-action-btn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><div><strong>24/7 Dispatch:</strong> (850) 740-8081<br><small>Emergency roadside, breakdown, urgent repair</small></div></a>
           <a href="mailto:bowdenheavyduty@outlook.com" class="fast-action-btn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:20px;height:20px;"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><div><strong>Email:</strong> bowdenheavyduty@outlook.com<br><small>Non-urgent inquiries, billing, quotes</small></div></a>
         </div>
         <div class="contact-details">
@@ -617,23 +617,19 @@
         <div class="coverage-checker" id="coverage-checker">
           <div class="section-label">I-10 Truck Breakdown Coverage</div>
           <h3>Stuck on I-10? Call 24/7.</h3>
-          <p>Truckers broken down anywhere along I-10 between Pensacola and Tallahassee are our priority, including Cottondale, Grand Ridge, and Ponce de Leon. Call with your direction of travel and nearest exit or mile marker. The map shows an approximate Youngstown-centered radius; ZIP results use straight-line distance to an estimated ZIP-code location—not road mileage or confirmation of service. This is not an I-10 corridor estimate or a confirmed response. Dispatch confirms availability and ETA.</p>
-          <div class="coverage-visual-wrap">
-            <svg class="coverage-visual" viewBox="0 0 360 190" role="img" aria-labelledby="coverage-map-title coverage-map-desc">
-              <title id="coverage-map-title">Approximate Youngstown service radius, separate from the I-10 corridor</title>
-              <desc id="coverage-map-desc">Illustrative radius centered on Youngstown, Florida, not a street map or full service boundary. I-10 corridor coverage between Pensacola and Tallahassee is confirmed by dispatch.</desc>
-              <path class="coverage-road" d="M10 138 C72 116 96 147 156 120 S265 122 350 72"/><path class="coverage-road secondary" d="M184 181 C190 137 182 108 193 70 S218 26 225 9"/>
-              <circle class="coverage-radius" cx="190" cy="100" r="76"/><circle class="coverage-radius-inner" cx="190" cy="100" r="42"/>
-              <circle class="coverage-base-dot" cx="190" cy="100" r="6"/><text class="coverage-label base" x="204" y="108">Youngstown</text>
-              <circle class="coverage-city-dot" cx="130" cy="114" r="3.5"/><text class="coverage-label" x="78" y="129">Panama City</text>
-              <circle class="coverage-city-dot" cx="122" cy="100" r="3.5"/><text class="coverage-label" x="22" y="86">Panama City Beach</text>
-              <circle class="coverage-city-dot" cx="216" cy="142" r="3.5"/><text class="coverage-label" x="222" y="147">Port St. Joe</text>
-              <circle class="coverage-city-dot" cx="233" cy="53" r="3.5"/><text class="coverage-label" x="239" y="55">Marianna</text>
-              <text class="coverage-radius-label" x="190" y="19" text-anchor="middle">YOUNGSTOWN RADIUS</text>
-              <text class="coverage-road-label" x="25" y="159">I-10 corridor</text><text class="coverage-road-label" x="237" y="177">Hwy 231 corridor</text>
-            </svg>
-            <span class="coverage-map-note">Base-radius estimate only; I-10 coverage confirmed by dispatch</span>
-          </div>
+          <p>I-10 between Pensacola and Tallahassee is the priority for truck breakdowns. This schematic highlights corridor communities from west to east. Call with your direction of travel and nearest exit or mile marker. The Youngstown-centered ZIP estimate uses straight-line distance to an estimated ZIP-code location—not road mileage or confirmation of service—and does not determine I-10 dispatch availability. Dispatch confirms current availability and ETA.</p>
+          <figure class="i10-route-visual" aria-labelledby="i10-route-title">
+            <figcaption class="i10-route-heading" id="i10-route-title"><strong>I-10 priority corridor</strong><span>West → East</span></figcaption>
+            <ol class="i10-route-stops" aria-label="Schematic corridor communities, west to east">
+              <li><span class="i10-route-dot" aria-hidden="true"></span><span>Pensacola</span></li>
+              <li><span class="i10-route-dot" aria-hidden="true"></span><span>Ponce de Leon</span></li>
+              <li><span class="i10-route-dot" aria-hidden="true"></span><span>Cottondale</span></li>
+              <li><span class="i10-route-dot" aria-hidden="true"></span><span>Marianna</span></li>
+              <li><span class="i10-route-dot" aria-hidden="true"></span><span>Grand Ridge</span></li>
+              <li><span class="i10-route-dot" aria-hidden="true"></span><span>Tallahassee</span></li>
+            </ol>
+            <p class="i10-route-note">Schematic only, not to scale. Share your direction and nearest exit or mile marker when you call.</p>
+          </figure>
           <form class="coverage-form" id="coverage-form" name="coverage-check" action="#coverage-checker" method="get" novalidate>
             <label class="visually-hidden" for="coverage-zip">Your five-digit ZIP code</label>
             <input id="coverage-zip" name="zip" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" placeholder="Enter ZIP code" aria-describedby="coverage-result" required>
@@ -646,7 +642,7 @@
           </div>
         </div>
       </div>
-      <div class="form-wrap fade-in">
+      <div class="form-wrap">
         <div class="section-label">Service Request</div>
         <h2>Send Us a Service Request</h2>
         <p class="lead">Tell us about your vehicle, location, and the service you need. For an emergency, please call.</p>
@@ -656,8 +652,8 @@
           <p>A 2-hour minimum labor charge applies to standard mobile service calls. Before booking, call <a href="tel:+18507408081">(850) 740-8081</a> to confirm the current hourly labor rate and any service-call or travel charges for your location. Ask how the minimum applies to a short diagnostic visit or a visit where no repair is needed.</p>
           <p>Confirm charges with dispatch before authorizing a callout. Submitting this form is a service inquiry, not a confirmed booking; parts and materials are additional.</p>
         </aside>
-        <div class="booking-wizard reveal" id="booking-wizard">
-      <div class="wizard-steps reveal" role="list" aria-label="Booking progress">
+        <div class="booking-wizard" id="booking-wizard">
+      <div class="wizard-steps" role="list" aria-label="Booking progress">
         <div class="wizard-step-dot active" role="listitem"><span class="wizard-step-num">1</span>Service type</div>
         <div class="wizard-step-bar"></div>
         <div class="wizard-step-dot"><span class="wizard-step-num">2</span>Vehicle &amp; timing</div>
