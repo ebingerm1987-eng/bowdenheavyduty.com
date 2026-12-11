@@ -17,17 +17,18 @@
 Bowden Heavy Duty is owned and operated by Kevin — a licensed mechanic and former truck driver with 25+ years of industry experience — and his wife. The business is built on respect, integrity, honest pricing, and clear communication. We bring the repair shop directly to the roadside, jobsite, or fleet yard to save downtime and get rigs rolling quickly.
 
 ## SERVICE AREA
-Primary Cities: Panama City, Panama City Beach, Lynn Haven, Callaway, Southport, Parker, Cedar Grove, Laguna Beach, Mexico Beach, Port St. Joe, Wewahitchka
-Counties: Bay, Gulf, Washington, Holmes, Jackson, Walton
-Corridors: I-10 corridor (Marianna to Niceville), Highway 231 corridor (Tallahassee/Pensacola/Dothan AL)
-Radius: Approximately 100 miles around Youngstown, FL
+Communities named in visible site copy: Panama City, Panama City Beach, Lynn Haven, Callaway, Port St. Joe, Marianna
+Counties named in visible site copy: Bay, Gulf, Washington, Holmes, Jackson, Walton
+Corridors named in visible site copy: I-10 and Highway 231
+Radius statement: Approximate 100-mile radius centered on Youngstown, FL. ZIP results use estimated straight-line distance only and do not confirm coverage or dispatch availability.
+Coverage and radius remain pending owner verification. Customers should call dispatch to check availability for an exact location.
 
 ## VEHICLE TYPES SERVICED
 Commercial semi-trucks, fleets, trailers, buses, heavy equipment (skid steers, etc.), RVs/motorhomes, tow rigs, light-duty autos
 
 ## SERVICES (with page anchors)
 - 24/7 Emergency Roadside Assistance — /services.html#roadside
-  Breakdown, flat tire, lockout, roadside response any hour
+  24/7 dispatch line; on-site response depends on location, technician availability, and current dispatch volume. Call to confirm availability.
 - Mobile Diesel & Auto Repair — /services.html#mobile-truck
   Engine, transmission, clutch, brakes, electrical, cooling/HVAC, hydraulics
 - Fleet Preventive Maintenance & Express Lube — /services.html#preventive-maintenance
@@ -69,7 +70,7 @@ Commercial semi-trucks, fleets, trailers, buses, heavy equipment (skid steers, e
 1. Honest Pricing — No surprise fees, no bait-and-switch
 2. Respect & Integrity — Every job treated like it matters
 3. Clear Communication — Plain English explanations, no jargon
-4. Mobile-First — Shop comes to you; no towing fees, no waiting bay
+4. Mobile-First — Mobile service at the customer's location, subject to dispatch availability
 
 ## TRUST / SOCIAL PROOF
 - Yelp listing: https://www.yelp.com/biz/bowden-heavy-duty-youngstown
@@ -79,7 +80,7 @@ Commercial semi-trucks, fleets, trailers, buses, heavy equipment (skid steers, e
 
 ## WEBSITE STRUCTURE
 Pages:
-- / — Home (service overview, breakdown triage and planning ETA estimator, coverage checker, booking wizard, reviews and service request)
+- / — Home (service overview, approximate coverage checker, booking wizard, reviews and service request)
 - /services.html — All services (6 service categories with detailed descriptions)
 - /repairs.html — Detailed repair capabilities (6 repair categories)
 - /about.html — About us (story, team, milestones, certifications)
