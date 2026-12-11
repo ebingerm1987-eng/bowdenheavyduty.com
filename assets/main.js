@@ -65,49 +65,6 @@ document.addEventListener('DOMContentLoaded', () => {
     fadeEls.forEach((element) => element.classList.add('visible'));
   }
 
-  // Share precise coordinates only on explicit user action; Netlify includes the
-  // populated location field only if the visitor subsequently submits the form.
-  const gpsFields = [
-    {
-      button: document.getElementById('share-location'),
-      input: document.getElementById('f_location'),
-      status: document.getElementById('gps-status')
-    },
-    {
-      button: document.getElementById('cf-share-location'),
-      input: document.getElementById('cf_location'),
-      status: document.getElementById('cf-gps-status')
-    }
-  ].filter(({ button, input, status }) => button && input && status);
-  gpsFields.forEach(({ button: gpsButton, input: locationInput, status: gpsStatus }) => {
-    gpsButton.addEventListener('click', () => {
-      if (!('geolocation' in navigator)) {
-        gpsStatus.textContent = 'Location sharing is not supported by this browser. Please enter your location manually.';
-        return;
-      }
-      gpsButton.disabled = true;
-      gpsButton.setAttribute('aria-busy', 'true');
-      gpsStatus.textContent = 'Requesting your location…';
-      navigator.geolocation.getCurrentPosition((position) => {
-        const { latitude, longitude, accuracy } = position.coords;
-        locationInput.value = `GPS coordinates: ${latitude.toFixed(6)}, ${longitude.toFixed(6)} (accuracy about ${Math.round(accuracy)} m)`;
-        locationInput.dispatchEvent(new Event('input', { bubbles: true }));
-        gpsStatus.textContent = 'GPS coordinates added. You can edit this field; they are shared only if you submit the form.';
-        gpsButton.disabled = false;
-        gpsButton.removeAttribute('aria-busy');
-      }, (error) => {
-        const messages = {
-          1: 'Location permission was denied. You can enter your location manually.',
-          2: 'Your location is unavailable right now. Please enter it manually.',
-          3: 'Getting your location timed out. Please try again or enter it manually.'
-        };
-        gpsStatus.textContent = messages[error.code] || 'Could not get your location. Please enter it manually.';
-        gpsButton.disabled = false;
-        gpsButton.removeAttribute('aria-busy');
-      }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
-    });
-  });
-
   // Sticky header scrolled state: tighter padding, blur and shadow past 40px.
   const header = document.querySelector('.site-header');
   if (header) {
@@ -381,15 +338,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const statusEl = wizard.querySelector('.wizard-status');
   const form = wizard.querySelector('#booking-form');
 
-  const SERVICES = {
-    'emergency-roadside': '24/7 Emergency Roadside Assistance',
-    'diesel-repair': 'Mobile Diesel & Auto Repair',
-    'fleet-maintenance': 'Preventive Maintenance / Fleet Lube',
-    'dot-inspection': 'DOT Inspection',
-    'rv-repair': 'RV / Motorhome Repair',
-    'other': 'Other / General Inquiry'
-  };
-
   let current = 0;
 
   function showStep(index) {
@@ -401,15 +349,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     stepBars.forEach((bar, i) => bar.classList.toggle('done', i < current));
     if (progressFill) progressFill.style.width = `${((current + 1) / steps.length) * 100}%`;
-  }
-
-  function selected(name) {
-    if (name === 'urgency') {
-      const checked = wizard.querySelector(`input[name="${name}"]:checked`);
-      return checked ? checked.value : '';
-    }
-    const el = wizard.querySelector(`[name="${name}"]`);
-    return el ? el.value : '';
   }
 
   function setStatus(message, kind) {
@@ -476,7 +415,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       const result = await res.json().catch(() => ({}));
       if (res.ok && (result.ok || result.success)) {
-        setStatus(`Request received — booking #${result.id || result.booking_id || 'received'}. Our dispatch will call you shortly. For emergencies call (850) 740-8081 now.`, 'success');
+        setStatus(`Request received — booking #${result.id || result.booking_id || 'received'}. Dispatch will review your request and follow up. For emergencies call (850) 740-8081 now.`, 'success');
         wizard.querySelector('.wizard-success').hidden = false;
       } else {
         // Fallback: try Web3Forms if the Function says so
@@ -486,207 +425,25 @@ document.addEventListener('DOMContentLoaded', () => {
             body: new FormData(form)
           });
           if (res2.ok) {
-            setStatus('Request received — our dispatch will call you shortly. For emergencies call (850) 740-8081 now.', 'success');
+            setStatus('Request received — dispatch will review your request and follow up. For emergencies call (850) 740-8081 now.', 'success');
             wizard.querySelector('.wizard-success').hidden = false;
           } else {
-            setStatus('We could not submit online. Call dispatch at (850) 740-8081 right now to secure your slot.', 'error');
+            setStatus('We could not submit online. Call dispatch at (850) 740-8081 to discuss service availability.', 'error');
           }
         } else {
           setStatus((result.message || 'Submission failed. Call dispatch at (850) 740-8081 right now.'), 'error');
         }
       }
     } catch (err) {
-      setStatus('Network error — call dispatch at (850) 740-8081 right now to secure your slot.', 'error');
+      setStatus('Network error — call dispatch at (850) 740-8081 for help submitting your request.', 'error');
     } finally {
       submitBtn.disabled = false;
       submitBtn.removeAttribute('aria-busy');
     }
   });
 
-  // GPS location helper for step 3
-  const gpsBtn = wizard.querySelector('#booking-gps');
-  const gpsInput = wizard.querySelector('#booking-location');
-  const gpsStatus = wizard.querySelector('#booking-gps-status');
-  if (gpsBtn && gpsInput && gpsStatus) {
-    gpsBtn.addEventListener('click', () => {
-      if (!('geolocation' in navigator)) {
-        gpsStatus.textContent = 'Location sharing is not supported by this browser. Please enter your location manually.';
-        return;
-      }
-      gpsBtn.disabled = true;
-      gpsBtn.setAttribute('aria-busy', 'true');
-      gpsStatus.textContent = 'Requesting your location…';
-      navigator.geolocation.getCurrentPosition((position) => {
-        const { latitude, longitude, accuracy } = position.coords;
-        gpsInput.value = `GPS coordinates: ${latitude.toFixed(6)}, ${longitude.toFixed(6)} (accuracy about ${Math.round(accuracy)} m)`;
-        gpsStatus.textContent = 'GPS coordinates added. You can edit this field before submitting.';
-        gpsBtn.disabled = false;
-        gpsBtn.removeAttribute('aria-busy');
-      }, (error) => {
-        const messages = {
-          1: 'Location permission was denied. You can enter your location manually.',
-          2: 'Your location is unavailable right now. Please enter it manually.',
-          3: 'Getting your location timed out. Please try again or enter it manually.'
-        };
-        gpsStatus.textContent = messages[error.code] || 'Could not get your location. Please enter it manually.';
-        gpsBtn.disabled = false;
-        gpsBtn.removeAttribute('aria-busy');
-      }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
-    });
-  }
-
   showStep(0);
   window.bowdenShowBookingStep = showStep;
-})();
-
-/* ── Breakdown triage, booking prefill, and fleet account inquiries ─────── */
-(function () {
-  const bookingWizard = document.getElementById('booking-wizard');
-
-  function prefillBooking(details) {
-    if (!bookingWizard || !details) return false;
-    const service = bookingWizard.querySelector('#w_service');
-    const vehicle = bookingWizard.querySelector('#w_vehicle');
-    const issue = bookingWizard.querySelector('#w_issue');
-    const location = bookingWizard.querySelector('#booking-location');
-    const urgencyValue = details.urgency || (details.service === 'dot-inspection' ? 'scheduled' : 'emergency');
-    const urgency = bookingWizard.querySelector(`input[name="urgency"][value="${urgencyValue}"]`);
-
-    if (urgency) urgency.checked = true;
-    if (service && details.service) service.value = details.service;
-    if (vehicle && details.vehicle) vehicle.value = details.vehicle;
-    if (issue && details.notes) issue.value = details.notes;
-    if (location && details.location) location.value = details.location;
-
-    bookingWizard.querySelectorAll('.invalid[aria-invalid="true"]').forEach((field) => {
-      field.classList.remove('invalid');
-      field.removeAttribute('aria-invalid');
-    });
-    const successMessage = bookingWizard.querySelector('.wizard-success');
-    if (successMessage) successMessage.hidden = true;
-    if (typeof window.bowdenShowBookingStep === 'function') window.bowdenShowBookingStep(0);
-    bookingWizard.dispatchEvent(new Event('change', { bubbles: true }));
-    bookingWizard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    window.setTimeout(() => {
-      if (service) service.focus({ preventScroll: true });
-    }, 350);
-    return true;
-  }
-
-  window.bowdenPrefillBooking = prefillBooking;
-  if (bookingWizard) {
-    const params = new URLSearchParams(window.location.search);
-    if (params.has('triage_service')) {
-      prefillBooking({
-        urgency: params.get('triage_urgency') || '',
-        service: params.get('triage_service') || '',
-        vehicle: params.get('triage_vehicle') || '',
-        location: params.get('triage_location') || '',
-        notes: params.get('triage_notes') || ''
-      });
-    }
-  }
-
-  const rigs = {
-    semi: { label: 'Class 8 Semi', vehicle: 'Semi-truck / Commercial diesel' },
-    medium: { label: 'Box / Medium Duty', vehicle: 'Fleet vehicle' },
-    rv: { label: 'RV / Motorhome', vehicle: 'RV / Motorhome' },
-    equipment: { label: 'Heavy Equipment', vehicle: 'Heavy equipment (skid steer, etc.)' }
-  };
-  const symptoms = {
-    electrical: {
-      label: 'Won’t Start / Electrical', service: 'diesel-repair', urgency: 'emergency',
-      tier: 'Mobile Electrical Diagnostics', note: 'Best starting point for a no-start, charging, or electrical concern.',
-      gear: 'Diagnostic scanner, multimeter, battery and starting-system test equipment, and common electrical service tools.'
-    },
-    brakes: {
-      label: 'Air Brake / Chassis', service: 'emergency-roadside', urgency: 'emergency',
-      tier: 'Roadside Safety Assessment', note: 'If the brake or chassis issue affects safe operation, do not continue driving; call dispatch.',
-      gear: 'Air-system diagnostic tools, chassis inspection equipment, and mobile repair tooling appropriate to the reported concern.'
-    },
-    engine: {
-      label: 'Engine / Derate / Emissions', service: 'diesel-repair', urgency: 'emergency',
-      tier: 'Mobile Diesel Diagnostics', note: 'A scan and symptom review help determine the next repair step.',
-      gear: 'Heavy-duty diagnostic scanner, electrical test equipment, and common engine and emissions service tools.'
-    },
-    tire: {
-      label: 'Tire / Wheel Hub', service: 'emergency-roadside', urgency: 'emergency',
-      tier: 'Roadside Tire & Wheel Assessment', note: 'Dispatch will confirm wheel, tire, and roadside service availability for your location.',
-      gear: 'Mobile tire and wheel service tooling, lifting equipment, and inspection tools matched to the vehicle and access conditions.'
-    },
-    ac: {
-      label: 'A/C / MVAC', service: 'diesel-repair', urgency: 'scheduled',
-      tier: 'Mobile MVAC / HVAC Service', note: 'MVAC-certified technicians can diagnose HVAC concerns and discuss a service window.',
-      gear: 'MVAC service and leak-check equipment, HVAC diagnostic tools, and temperature and electrical test instruments.'
-    },
-    dot: {
-      label: 'DOT Inspection', service: 'dot-inspection', urgency: 'scheduled',
-      tier: 'Scheduled DOT Inspection', note: 'Choose a scheduled inspection; dispatch will confirm inspector availability and scope.',
-      gear: 'Inspection checklists, lighting and brake inspection tools, and documentation for the requested inspection.'
-    }
-  };
-  const corridors = {
-    youngstown: { label: 'Youngstown / Hwy 231', location: 'Youngstown / Hwy 231 corridor', eta: '30–60 minutes' },
-    'panama-city': { label: 'Panama City / PCB', location: 'Panama City / Panama City Beach', eta: '45–90 minutes' },
-    marianna: { label: 'Marianna / I-10', location: 'Marianna / I-10 corridor', eta: '60–120 minutes' },
-    chipley: { label: 'Chipley / DeFuniak', location: 'Chipley / DeFuniak Springs corridor', eta: '60–120 minutes' },
-    'port-st-joe': { label: 'Port St. Joe / Apalachicola', location: 'Port St. Joe / Apalachicola corridor', eta: '60–120 minutes' }
-  };
-
-  document.querySelectorAll('[data-triage-form]').forEach((form) => {
-    const root = form.closest('.triage-card');
-    const rigInput = form.querySelector('[data-triage-rig]');
-    const symptomInput = form.querySelector('[data-triage-symptom]');
-    const corridorInput = form.querySelector('[data-triage-corridor]');
-    const prefillButton = root && root.querySelector('[data-triage-prefill]');
-    if (!root || !rigInput || !symptomInput || !corridorInput || !prefillButton) return;
-
-    const output = (key) => root.querySelector(`[data-triage-output="${key}"]`);
-    function updateTriage() {
-      const rig = rigs[rigInput.value];
-      const symptom = symptoms[symptomInput.value];
-      const corridor = corridors[corridorInput.value];
-      const etaEl = output('eta');
-      const tierEl = output('tier');
-      const tierNoteEl = output('tier-note');
-      const gearEl = output('gear');
-
-      if (etaEl) etaEl.textContent = corridor ? `${corridor.eta} · ${corridor.label}` : 'Choose your area to see a planning window';
-      if (tierEl) tierEl.textContent = symptom ? symptom.tier : 'Select a symptom for a recommendation';
-      if (tierNoteEl) tierNoteEl.textContent = symptom ? symptom.note : 'For an active roadside emergency, call dispatch now.';
-      if (gearEl) gearEl.textContent = symptom ? symptom.gear : 'Choose a symptom to view a relevant starting kit';
-      prefillButton.disabled = !(rig && symptom && corridor);
-    }
-
-    form.addEventListener('change', updateTriage);
-    prefillButton.addEventListener('click', () => {
-      const rig = rigs[rigInput.value];
-      const symptom = symptoms[symptomInput.value];
-      const corridor = corridors[corridorInput.value];
-      if (!rig || !symptom || !corridor) return;
-      const notes = `Reported symptom: ${symptom.label}. Rig category: ${rig.label}. Nearest corridor/town: ${corridor.label}. Dispatch to confirm response time and service availability.`;
-      const details = {
-        urgency: symptom.urgency,
-        service: symptom.service,
-        vehicle: rig.vehicle,
-        location: corridor.location,
-        notes
-      };
-      if (bookingWizard && typeof window.bowdenPrefillBooking === 'function') {
-        window.bowdenPrefillBooking(details);
-        return;
-      }
-      const params = new URLSearchParams({
-        triage_urgency: details.urgency,
-        triage_service: details.service,
-        triage_vehicle: details.vehicle,
-        triage_location: details.location,
-        triage_notes: details.notes
-      });
-      window.location.assign(`/contact.html?${params.toString()}#booking-wizard`);
-    });
-    updateTriage();
-  });
 })();
 
 (function () {
