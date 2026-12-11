@@ -35,7 +35,7 @@
   <link rel="preload" as="image" href="/assets/photos/shop/shop-002.webp" fetchpriority="high">
   <link rel="preload" as="image" href="/assets/photos/logo/logo-128.webp" fetchpriority="high">
   <link rel="stylesheet" href="/assets/style.css">
-  <noscript><style>.fade-in,.reveal,.stagger>*{opacity:1!important;transform:none!important}</style></noscript>
+  <noscript id="reveal-noscript"><style>.fade-in,.reveal,.stagger>*{opacity:1!important;transform:none!important}</style></noscript>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -360,11 +360,81 @@
     <h2 class="section-title" id="services-heading">Full-Service Mobile Repair<br>for Heavy-Duty Rigs &amp; RVs</h2>
     <p class="section-sub">From roadside assistance to preventive maintenance, Bowden Heavy Duty brings mobile service to your location.</p>
     <div class="services-grid stagger">
-      <article class="service-card reveal"><div class="service-card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><h3>24/7 Emergency Roadside Assistance</h3><p>For a breakdown, flat tire, or lockout, call Bowden Heavy Duty for mobile roadside assistance.</p><a href="/services.html#roadside" class="service-card-link">Learn more <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></article>
-      <article class="service-card reveal"><div class="service-card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v6m0 0c-4 0-8 2-8 6v2c0 4 4 6 8 6s8-2 8-6v-2c0-4-4-6-8-6z M12 14v4m-4-2h8M8 22h8"/></svg></div><h3>Mobile Diesel &amp; Auto Repair</h3><p>From diesel engine diagnosis to clutch and transmission work — we bring the shop to you. MVAC-certified techs handle it all on-site.</p><a href="/services.html#mobile-truck" class="service-card-link">Learn more <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></article>
-      <article class="service-card reveal"><div class="service-card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3z M7 4v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2 M12 12h.01"/></svg></div><h3>Fleet Preventive Maintenance &amp; Express Lube</h3><p>Keep your fleet road-ready with scheduled PM visits, oil and fluid changes, grease/service work, and fleet lube Express. Minimize downtime, maximize uptime.</p><a href="/services.html#preventive-maintenance" class="service-card-link">Learn more <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></article>
-      <article class="service-card reveal"><div class="service-card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 9h9l-7 4 3 9-9-5-9 5 3-9-7-4h9z"/></svg></div><h3>Federal DOT Inspections</h3><p>Annual DOT inspections and pre-trip inspections for interstate fleets and owner-operators. Keep your paperwork current and your rig compliant.</p><a href="/services.html#dot-inspections" class="service-card-link">Learn more <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></article>
-      <article class="service-card reveal"><div class="service-card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h1m14 0h1M3 7h1m14 0h1M5 7h1m12 0h1M5 17h1m12 0h1M8 10h8"/></svg></div><h3>RV &amp; Motorhome Diagnostics &amp; Repair</h3><p>Electrical diagnostics, plumbing, appliance service, HVAC, and general RV repair for motorhomes and towable rigs. We handle it at your campsite or driveway.</p><a href="/services.html#rv-repair" class="service-card-link">Learn more <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></article>
+      <article class="service-card reveal">
+        <a class="service-card-media" href="/services.html#roadside" tabindex="-1" aria-hidden="true">
+          <img src="/assets/photos/work/work-011-md.webp" alt="" width="700" height="467" loading="lazy" decoding="async">
+          <span class="service-card-kicker">Emergency</span>
+        </a>
+        <div class="service-card-body">
+          <div class="service-card-head">
+            <span class="service-card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
+            <span class="service-card-num" aria-hidden="true">01</span>
+          </div>
+          <h3>24/7 Emergency Roadside Assistance</h3>
+          <p>For a breakdown, flat tire, or lockout, call Bowden Heavy Duty for mobile roadside assistance.</p>
+          <a href="/services.html#roadside" class="service-card-link">Learn more <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </article>
+      <article class="service-card reveal">
+        <a class="service-card-media" href="/services.html#mobile-truck" tabindex="-1" aria-hidden="true">
+          <img src="/assets/photos/work/work-008-md.webp" alt="" width="700" height="467" loading="lazy" decoding="async">
+          <span class="service-card-kicker">Mobile shop</span>
+        </a>
+        <div class="service-card-body">
+          <div class="service-card-head">
+            <span class="service-card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6m0 0c-4 0-8 2-8 6v2c0 4 4 6 8 6s8-2 8-6v-2c0-4-4-6-8-6z M12 14v4m-4-2h8M8 22h8"/></svg></span>
+            <span class="service-card-num" aria-hidden="true">02</span>
+          </div>
+          <h3>Mobile Diesel &amp; Auto Repair</h3>
+          <p>From diesel engine diagnosis to clutch and transmission work — we bring the shop to you. MVAC-certified techs handle it all on-site.</p>
+          <a href="/services.html#mobile-truck" class="service-card-link">Learn more <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </article>
+      <article class="service-card reveal">
+        <a class="service-card-media" href="/services.html#preventive-maintenance" tabindex="-1" aria-hidden="true">
+          <img src="/assets/photos/work/work-012-md.webp" alt="" width="700" height="467" loading="lazy" decoding="async">
+          <span class="service-card-kicker">Fleets</span>
+        </a>
+        <div class="service-card-body">
+          <div class="service-card-head">
+            <span class="service-card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M7 4v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2 M12 12h.01"/></svg></span>
+            <span class="service-card-num" aria-hidden="true">03</span>
+          </div>
+          <h3>Fleet Preventive Maintenance &amp; Express Lube</h3>
+          <p>Scheduled PM visits, oil and fluid changes, grease/service work and fleet lube Express. Minimize downtime, maximize uptime.</p>
+          <a href="/services.html#preventive-maintenance" class="service-card-link">Learn more <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </article>
+      <article class="service-card reveal">
+        <a class="service-card-media" href="/services.html#dot-inspections" tabindex="-1" aria-hidden="true">
+          <img src="/assets/photos/work/work-005-md.webp" alt="" width="700" height="467" loading="lazy" decoding="async">
+          <span class="service-card-kicker">Compliance</span>
+        </a>
+        <div class="service-card-body">
+          <div class="service-card-head">
+            <span class="service-card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14 M22 4l-9.5 9.5-4.5-4.5"/></svg></span>
+            <span class="service-card-num" aria-hidden="true">04</span>
+          </div>
+          <h3>Federal DOT Inspections</h3>
+          <p>Annual DOT inspections and pre-trip inspections for interstate fleets and owner-operators. Keep your paperwork current and compliant.</p>
+          <a href="/services.html#dot-inspections" class="service-card-link">Learn more <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </article>
+      <article class="service-card reveal">
+        <a class="service-card-media" href="/services.html#rv-repair" tabindex="-1" aria-hidden="true">
+          <img src="/assets/photos/work/work-015-md.webp" alt="" width="700" height="467" loading="lazy" decoding="async">
+          <span class="service-card-kicker">RVs</span>
+        </a>
+        <div class="service-card-body">
+          <div class="service-card-head">
+            <span class="service-card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h1m14 0h1M3 7h1m14 0h1M5 7h1m12 0h1M5 17h1m12 0h1M8 10h8"/></svg></span>
+            <span class="service-card-num" aria-hidden="true">05</span>
+          </div>
+          <h3>RV &amp; Motorhome Diagnostics &amp; Repair</h3>
+          <p>Electrical diagnostics, plumbing, appliance service, HVAC and general RV repair for motorhomes and towable rigs — at your campsite.</p>
+          <a href="/services.html#rv-repair" class="service-card-link">Learn more <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </article>
     </div>
     <div class="fade-in" style="text-align:center; margin-top: var(--sp-8);">
       <a href="/services.html" class="btn btn-outline btn-lg">View All Services <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
@@ -408,6 +478,50 @@
     </div>
   </div>
 </section>
+
+<section class="work-band" id="our-work" aria-labelledby="work-heading">
+  <div class="work-band-bg" data-parallax aria-hidden="true">
+    <img src="/assets/photos/work/work-002-md.webp" alt="" width="700" height="467" loading="lazy" decoding="async">
+  </div>
+  <div class="container work-band-inner">
+    <div class="work-band-copy reveal">
+      <div class="section-label">Real Rigs, Real Repairs</div>
+      <h2 class="section-title" id="work-heading">Where the Work Happens</h2>
+      <p class="section-sub">No waiting room. No courtesy shuttle. Just a fully equipped mobile shop backed up to your rig — roadside, in the yard, or at the jobsite.</p>
+      <div class="work-band-stats">
+        <div><strong>24/7</strong><span>Dispatch</span></div>
+        <div><strong>100 mi</strong><span>Service radius</span></div>
+        <div><strong>6</strong><span>Counties covered</span></div>
+      </div>
+    </div>
+    <div class="work-strip" data-parallax-scope>
+      <figure class="work-item" data-depth="0.16">
+        <img src="/assets/photos/work/work-002-md.webp" alt="Bowden Heavy Duty roadside mechanic truck parked at the Youngstown, FL shop" width="700" height="467" loading="lazy" decoding="async">
+        <figcaption>Mobile service truck</figcaption>
+      </figure>
+      <figure class="work-item" data-depth="0.06">
+        <img src="/assets/photos/work/work-005-md.webp" alt="Service bay at Bowden Heavy Duty with a truck in for repair" width="700" height="467" loading="lazy" decoding="async">
+        <figcaption>In the bay</figcaption>
+      </figure>
+      <figure class="work-item" data-depth="0.22">
+        <img src="/assets/photos/work/work-012-md.webp" alt="Fully stocked mobile repair van ready to roll" width="700" height="467" loading="lazy" decoding="async">
+        <figcaption>Stocked &amp; ready</figcaption>
+      </figure>
+      <figure class="work-item" data-depth="0.10">
+        <img src="/assets/photos/work/work-008-md.webp" alt="Heavy-duty diesel truck serviced on site at the shop" width="700" height="467" loading="lazy" decoding="async">
+        <figcaption>On the job</figcaption>
+      </figure>
+      <figure class="work-item" data-depth="0.18">
+        <img src="/assets/photos/work/work-013-md.webp" alt="Mobile mechanic changing a truck tire on site" width="700" height="467" loading="lazy" decoding="async">
+        <figcaption>Roadside tire</figcaption>
+      </figure>
+      <figure class="work-item" data-depth="0.04">
+        <img src="/assets/photos/work/work-017-md.webp" alt="Shop equipment and tooling at Bowden Heavy Duty" width="700" height="467" loading="lazy" decoding="async">
+        <figcaption>The tooling</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
 <section class="section reviews-section" id="reviews" aria-labelledby="reviews-heading">
   <div class="container">
     <div class="section-label">What People Say</div>
@@ -415,7 +529,7 @@
     <p class="section-sub">A few recent Google reviews shared by Bowden Heavy Duty customers.</p>
     <div class="reviews-slider" id="reviews-slider" aria-roledescription="carousel" aria-label="Customer reviews">
       <div class="reviews-track">
-      <div class="reviews-slide reveal">
+      <div class="reviews-slide">
       <div class="review-card">
         <p class="review-text">I had the tie rod ends, drag link and drivers side hub/ wheel bearing replaced on my son’s 2017 f-250. Mr Bowden got it taken care of very quickly and at a great price. If you need anything I highly recommend giving him a call, he’s one of the best at what he does</p>
         <div class="review-author">
@@ -424,7 +538,7 @@
         </div>
       </div>
       </div>
-      <div class="reviews-slide reveal">
+      <div class="reviews-slide">
       <div class="review-card">
         <p class="review-text">I am so happy with the work Bowden Heavy Duty has done on our bus, they are so kind and knowledgeable!</p>
         <div class="review-author">
@@ -433,7 +547,7 @@
         </div>
       </div>
       </div>
-      <div class="reviews-slide reveal">
+      <div class="reviews-slide">
       <div class="review-card">
         <div class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
         <p class="review-text">The Bowden duo are the best people you can get in the mechanic industry, I have a 2008 international bus and I was losing my mind on an interlock issue locking up my air brakes. They got right to the problem and bypassed it and even took the time to point out additional future issues like the Serpentine belt tensioner pulley that is going bad and showed me how to replace it when I get the part. Great people, they won’t waste your time or your money!</p>
@@ -442,15 +556,17 @@
           <div class="review-author-info"><div class="name">Grace Clinard</div><div class="meta">Google review · 5 stars</div></div>
         </div>
       </div>
-            <div class="review-card" style="margin-top:var(--sp-5);">
+      </div>
+      <div class="reviews-slide">
+      <div class="review-card">
         <div class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
-        <p class="review-text">Very professional, Real Mechanis. Husband and wife team. Compressor installed in a pilot parking lot on a Kentworth Paccar.</p>
+        <p class="review-text">Very professional, Real Mechanic. Husband and wife team. Compressor installed in a pilot parking lot on a Kenworth Paccar.</p>
         <div class="review-author">
           <div class="review-avatar" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
           <div class="review-author-info"><div class="name">Daryl Naramore</div><div class="meta">Google review · 5 stars</div></div>
         </div>
       </div>
-    </div>
+      </div>
       </div>
       </div>
       <div class="reviews-nav">
