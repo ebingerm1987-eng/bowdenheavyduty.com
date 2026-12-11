@@ -2317,6 +2317,18 @@ html.reveal-enabled .stagger.visible > * {
   transform: translateY(0);
 }
 
+/* Photos never hide. Any reveal target that contains an image (hero photo,
+   service cards, gallery/about imagery) is exempt from the hidden state so it
+   renders immediately and stays visible after load even if the observer never
+   fires. `:has()` is progressive: browsers without it fall back to the
+   observed-and-revealed flow, which already restores these elements. */
+html.reveal-enabled .reveal:has(img),
+html.reveal-enabled .fade-in:has(img),
+html.reveal-enabled .stagger:has(img) > * {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
 /* Stagger children delays */
 
 .stagger > * { transition-delay: 0ms; }
