@@ -25,6 +25,151 @@
   <link rel="icon" href="/assets/favicon.png" type="image/png">
   <link rel="canonical" href="https://bowdenheavyduty.com/">
   <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "AutoRepair",
+        "EmergencyService"
+      ],
+      "@id": "https://bowdenheavyduty.com/#business",
+      "name": "Bowden Heavy Duty",
+      "url": "https://bowdenheavyduty.com/",
+      "telephone": "+1-850-740-8081",
+      "email": "bowdenheavyduty@outlook.com",
+      "description": "24/7 mobile heavy-duty truck repair, emergency roadside assistance, DOT inspections, and RV service across the Florida Panhandle. We come to your rig \u2014 no towing needed.",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "748 Greyhound Ln",
+        "addressLocality": "Youngstown",
+        "addressRegion": "FL",
+        "postalCode": "32466",
+        "addressCountry": "US"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 30.37,
+        "longitude": -85.54
+      },
+      "openingHours": "Mo-Su 00:00-23:59",
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Panama City",
+          "addressRegion": "FL",
+          "addressCountry": "US"
+        },
+        {
+          "@type": "City",
+          "name": "Youngstown",
+          "addressRegion": "FL",
+          "addressCountry": "US"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Florida Panhandle"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Bay County, FL"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Gulf County, FL"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Washington County, FL"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Holmes County, FL"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Jackson County, FL"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Walton County, FL"
+        }
+      ],
+      "sameAs": [
+        "https://facebook.com/BowdenHeavyDuty"
+      ],
+      "founder": [
+        {
+          "@type": "Person",
+          "name": "Kevin Bowden"
+        },
+        {
+          "@type": "Person",
+          "name": "Melony Bowden"
+        }
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Mobile Truck & RV Repair Services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "24/7 Emergency Roadside Assistance"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Mobile Heavy-Duty Truck & Fleet Repair"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Fleet Preventive Maintenance & Express Lube"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Federal DOT Inspections"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "RV & Motorhome Repair"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Mobile Welding & Structural Fabrication"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://bowdenheavyduty.com/#website",
+      "url": "https://bowdenheavyduty.com/",
+      "name": "Bowden Heavy Duty",
+      "publisher": {
+        "@id": "https://bowdenheavyduty.com/#business"
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body class="homepage">
 <header class="site-header" role="banner">
@@ -261,11 +406,11 @@
           <input type="hidden" name="form-name" value="service-request">
           <p hidden><label>Leave this field empty: <input name="bot-field"></label></p>
           <div class="form-row two">
-            <div class="form-group"><label for="f_name">Your Full Name <span class="req" aria-hidden="true">*</span></label><input id="f_name" name="name" type="text" required placeholder="John Doe"></div>
-            <div class="form-group"><label for="f_phone">Phone Number <span class="req" aria-hidden="true">*</span></label><input id="f_phone" name="phone" type="tel" required placeholder="(850) 555-0123"></div>
+            <div class="form-group"><label for="f_name">Your Full Name <span class="req" aria-hidden="true">*</span></label><input id="f_name" name="name" type="text" required aria-required="true" autocomplete="name" placeholder="John Doe"></div>
+            <div class="form-group"><label for="f_phone">Phone Number <span class="req" aria-hidden="true">*</span></label><input id="f_phone" name="phone" type="tel" required aria-required="true" autocomplete="tel" placeholder="(850) 555-0123"></div>
           </div>
           <div class="form-row two">
-            <div class="form-group"><label for="f_email">Email Address</label><input id="f_email" name="email" type="email" placeholder="you@example.com"></div>
+            <div class="form-group"><label for="f_email">Email Address</label><input id="f_email" name="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
             <div class="form-group"><label for="f_vehicle_type">Vehicle Type</label>
               <select id="f_vehicle_type" name="vehicle_type">
                 <option value="">Select vehicle type…</option>
@@ -286,7 +431,7 @@
           </div>
           <div class="form-row two">
             <div class="form-group"><label for="f_service_needed">Service Needed <span class="req" aria-hidden="true">*</span></label>
-              <select id="f_service_needed" name="service_needed" required>
+              <select id="f_service_needed" name="service_needed" required aria-required="true">
                 <option value="">Select service…</option>
                 <option value="24/7 Emergency Roadside Assistance">24/7 Emergency Roadside Assistance</option>
                 <option value="Mobile Diesel &amp; Auto Repair">Mobile Diesel &amp; Auto Repair</option>
@@ -296,7 +441,7 @@
                 <option value="Other / Not sure">Other / Not sure</option>
               </select>
             </div>
-            <div class="form-group"><label for="f_location">Current Location / City <span class="req" aria-hidden="true">*</span></label><div class="location-input-row"><input id="f_location" name="location" type="text" required placeholder="e.g. I-10 near Marianna, or my yard in Lynn Haven"><button type="button" class="btn btn-outline gps-button" id="share-location" title="Use your current GPS location to fill this field">Share Current GPS Location</button></div><p class="form-note" id="gps-status" role="status" aria-live="polite">Sharing is optional. Your location is only included when you submit this request.</p></div>
+            <div class="form-group"><label for="f_location">Current Location / City <span class="req" aria-hidden="true">*</span></label><div class="location-input-row"><input id="f_location" name="location" type="text" required aria-required="true" placeholder="e.g. I-10 near Marianna, or my yard in Lynn Haven"><button type="button" class="btn btn-outline gps-button" id="share-location" title="Use your current GPS location to fill this field">Share Current GPS Location</button></div><p class="form-note" id="gps-status" role="status" aria-live="polite">Sharing is optional. Your location is only included when you submit this request.</p></div>
           </div>
           <div class="form-row">
             <div class="form-group"><label for="f_issue">Describe the Problem</label><textarea id="f_issue" name="issue_description" placeholder="Engine won't start, strange noise, warning light, scheduled PM, etc."></textarea></div>
