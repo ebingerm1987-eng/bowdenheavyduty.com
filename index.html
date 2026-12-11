@@ -6,6 +6,7 @@
   <title>Bowden Heavy Duty — 24/7 Mobile Truck &amp; RV Repair | Youngstown, FL</title>
   <meta name="description" content="Bowden Heavy Duty provides 24/7 mobile truck repair, roadside assistance, DOT inspections, and RV service across the Florida Panhandle. Owned &amp; operated by Kevin — licensed mechanic and former truck driver. Call (850) 740-8081.">
   <meta name="robots" content="index, follow">
+  <meta name="google-site-verification" content="Rq3CZlUNQD3aFncOpoIzu5SaK7DN5LZ4kX8MeM3xUx4">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Bowden Heavy Duty — 24/7 Mobile Truck Repair | Florida Panhandle">
   <meta property="og:description" content="Mobile diesel repair, roadside assistance, DOT inspections, RV service — we come to your rig. Serving the Florida Panhandle 24/7.">
@@ -21,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon.png" type="image/png">
   <link rel="canonical" href="https://bowdenheavyduty.com/">
   <link rel="stylesheet" href="/assets/style.css">
 </head>
@@ -29,7 +30,7 @@
 <header class="site-header" role="banner">
   <div class="container header-inner">
     <a href="/" class="site-logo" aria-label="Bowden Heavy Duty — Home">
-      <span class="logo-mark" aria-hidden="true"><img class="logo-img" src="/assets/logo-mark.svg" alt="" width="46" height="46" loading="eager"></span><span class="site-logo-text">Bowden Heavy Duty<span class="site-logo-tagline">Mobile Truck &amp; RV Repair</span></span>
+      <span class="logo-mark" aria-hidden="true"><img class="logo-img" src="/assets/photos/logo/bowden-heavy-duty-real-logo.webp" alt="" width="58" height="58" loading="eager"></span><span class="site-logo-text">Bowden Heavy Duty<span class="site-logo-tagline">Mobile Truck &amp; RV Repair</span></span>
     </a>
     <nav class="nav-links" id="nav" aria-label="Primary navigation">
       <a href="#services">Services</a>
@@ -235,11 +236,12 @@
             </svg>
             <span class="coverage-map-note">Illustrative radius — not a street map</span>
           </div>
-          <form class="coverage-form" id="coverage-form" novalidate>
+          <form class="coverage-form" id="coverage-form" name="coverage-check" action="#coverage-checker" method="get" novalidate>
             <label class="visually-hidden" for="coverage-zip">Your five-digit ZIP code</label>
             <input id="coverage-zip" name="zip" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" placeholder="Enter ZIP code" aria-describedby="coverage-result" required>
             <button type="submit" class="btn btn-primary">Check coverage</button>
           </form>
+          <noscript><p class="coverage-noscript">ZIP lookup requires JavaScript. Call dispatch at <a href="tel:+18507408081">(850) 740-8081</a> to confirm coverage.</p></noscript>
           <p class="coverage-result" id="coverage-result" role="status" aria-live="polite">Coverage includes Bay, Gulf, Washington, Holmes, Jackson and Walton counties and nearby I-10 / Hwy 231 corridors. Exact availability is confirmed by dispatch.</p>
           <div class="coverage-cities" aria-label="Nearby communities served">
             <span class="service-area-tag">Panama City</span><span class="service-area-tag">Panama City Beach</span><span class="service-area-tag">Lynn Haven</span><span class="service-area-tag">Callaway</span><span class="service-area-tag">Port St. Joe</span><span class="service-area-tag">Marianna</span><span class="service-area-tag">Niceville</span>
@@ -323,7 +325,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <div style="display:flex;align-items:center;gap:var(--sp-3);">
-          <div class="footer-logo-mark" aria-hidden="true"><img class="footer-logo-img" src="/assets/logo-mark.svg" alt="" width="44" height="44" loading="eager"></div>
+          <div class="footer-logo-mark" aria-hidden="true"><img class="footer-logo-img" src="/assets/photos/logo/bowden-heavy-duty-real-logo.webp" alt="" width="56" height="56" loading="eager"></div>
           <div class="footer-logo-text">Bowden Heavy Duty</div>
         </div>
         <p>24/7 mobile heavy-duty truck repair, DOT inspections, and RV service across the Florida Panhandle. We come to your rig — any hour, any day.</p>
