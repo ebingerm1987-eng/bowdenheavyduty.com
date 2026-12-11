@@ -26,27 +26,27 @@
 
 [[redirects]]
   from = "/services/auto-repair"
-  to = "/services.html#auto-repair"
+  to = "/services/auto-repair.html"
   status = 301
 
 [[redirects]]
   from = "/services/mobile-truck-repair"
-  to = "/services.html#mobile-truck"
+  to = "/services/mobile-truck-repair.html"
   status = 301
 
 [[redirects]]
   from = "/services/roadside-assistance"
-  to = "/services.html#roadside"
+  to = "/services/roadside-assistance.html"
   status = 301
 
 [[redirects]]
   from = "/services/preventive-maintenance"
-  to = "/services.html#preventive-maintenance"
+  to = "/services/preventive-maintenance.html"
   status = 301
 
 [[redirects]]
   from = "/services/rv-repair"
-  to = "/services.html#rv-repair"
+  to = "/services/rv-repair.html"
   status = 301
 
 [[redirects]]
@@ -56,12 +56,12 @@
 
 [[redirects]]
   from = "/services/bus-repair"
-  to = "/services.html#services-body"
+  to = "/services/bus-repair.html"
   status = 301
 
 [[redirects]]
   from = "/repairs/tire-repair"
-  to = "/repairs.html#tires-wheels"
+  to = "/repairs/tire-repair.html"
   status = 301
 
 [[redirects]]
@@ -71,17 +71,17 @@
 
 [[redirects]]
   from = "/repairs/diagnostics-electrical-repair"
-  to = "/repairs.html#electrical-diagnostics"
+  to = "/repairs/diagnostics-electrical-repair.html"
   status = 301
 
 [[redirects]]
   from = "/repairs/hydraulics-repair"
-  to = "/repairs.html#hydraulics"
+  to = "/repairs/hydraulics-repair.html"
   status = 301
 
 [[redirects]]
   from = "/repairs/oil-fluid"
-  to = "/repairs.html#oil-fluid-changes"
+  to = "/repairs/oil-fluid.html"
   status = 301
 
 [[redirects]]
@@ -91,7 +91,7 @@
 
 [[redirects]]
   from = "/repairs/egr-dpf-repair"
-  to = "/repairs.html#engine-emissions"
+  to = "/repairs/egr-dpf-repair.html"
   status = 301
 
 [[redirects]]
@@ -101,22 +101,22 @@
 
 [[redirects]]
   from = "/repairs/coolant-system-repair"
-  to = "/repairs.html#engine-emissions"
+  to = "/repairs/coolant-system-repair.html"
   status = 301
 
 [[redirects]]
   from = "/repairs/axle-repair"
-  to = "/repairs.html#drivetrain-chassis"
+  to = "/repairs/axle-repair.html"
   status = 301
 
 [[redirects]]
   from = "/repairs/express-lube"
-  to = "/repairs.html#oil-fluid-changes"
+  to = "/repairs/express-lube.html"
   status = 301
 
 [[redirects]]
   from = "/articles/when-should-you-call-roadside-services-for-suspension-problems"
-  to = "/repairs.html#drivetrain-chassis"
+  to = "/articles/when-should-you-call-roadside-services-for-suspension-problems.html"
   status = 301
 
 [[redirects]]

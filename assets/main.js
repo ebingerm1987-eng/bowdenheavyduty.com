@@ -529,7 +529,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       const result = await res.json().catch(() => ({}));
       if (res.ok && (result.ok || result.success)) {
-        setStatus(`Request received — booking #${result.id || result.booking_id || 'received'}. Our dispatch will call you shortly. For emergencies call (850) 740-8081 now.`, 'success');
+        setStatus(`Request received — booking #${result.id || result.booking_id || 'received'}. Dispatch will review your request and follow up. For emergencies call (850) 740-8081 now.`, 'success');
         wizard.querySelector('.wizard-success').hidden = false;
       } else {
         // Fallback: try Web3Forms if the Function says so
@@ -539,17 +539,17 @@ document.addEventListener('DOMContentLoaded', () => {
             body: new FormData(form)
           });
           if (res2.ok) {
-            setStatus('Request received — our dispatch will call you shortly. For emergencies call (850) 740-8081 now.', 'success');
+            setStatus('Request received — dispatch will review your request and follow up. For emergencies call (850) 740-8081 now.', 'success');
             wizard.querySelector('.wizard-success').hidden = false;
           } else {
-            setStatus('We could not submit online. Call dispatch at (850) 740-8081 right now to secure your slot.', 'error');
+            setStatus('We could not submit online. Call dispatch at (850) 740-8081 to discuss service availability.', 'error');
           }
         } else {
           setStatus((result.message || 'Submission failed. Call dispatch at (850) 740-8081 right now.'), 'error');
         }
       }
     } catch (err) {
-      setStatus('Network error — call dispatch at (850) 740-8081 right now to secure your slot.', 'error');
+      setStatus('Network error — call dispatch at (850) 740-8081 for help submitting your request.', 'error');
     } finally {
       submitBtn.disabled = false;
       submitBtn.removeAttribute('aria-busy');
