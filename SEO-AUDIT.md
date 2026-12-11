@@ -1,5 +1,7 @@
 # Bowden Heavy Duty — Local SEO, Subpage & Forms Audit
 
+> **Historical audit:** This document records the PR #12/Netlify-era state. Its form, hosting, sitemap-count, and branch notes below are not current deployment guidance. The site now uses a Cloudflare Pages Function for `/api/bookings`; see [`POST-DEPLOY-CHECKLIST.md`](POST-DEPLOY-CHECKLIST.md) and [`BOOKING-SETUP.md`](BOOKING-SETUP.md) for current checks. In particular, the old Netlify `thanks.html` redirect assumptions are superseded.
+
 **Date:** 2026-12-11
 **Branch:** `arena/1f94b56b-bowdenheavyduty-com` (includes PR #12, merged to `main` as `13b3037`)
 **Scope:** Post-PR #12 audit of local SEO schema (AutoRepair / EmergencyService JSON-LD for Youngstown & Panama City, FL), service/repair subpage next steps & image alt text, and service-request forms + `thanks.html` flow.
