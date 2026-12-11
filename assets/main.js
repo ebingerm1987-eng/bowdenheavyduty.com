@@ -48,21 +48,58 @@ document.addEventListener('DOMContentLoaded', () => {
     sections.forEach((section) => observer.observe(section));
   }
 
-  // Reveal decorative content when available; keep it visible without observer support.
-  const fadeEls = document.querySelectorAll('.fade-in, .stagger');
-  if ('IntersectionObserver' in window && fadeEls.length) {
-    const fadeObserver = new IntersectionObserver((entries) => {
+  // SAFE REVEALS -----------------------------------------------------------------
+  // Content is visible by default. Only after we know the observer exists do we
+  // arm the hidden state (html.reveal-enabled), then reveal on view. Any failure
+  // path leaves content fully visible rather than stuck at opacity: 0.
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const canObserve = 'IntersectionObserver' in window;
+
+  function armReveals() {
+    if (!canObserve || prefersReducedMotion.matches) return;
+    const targets = Array.from(
+      document.querySelectorAll('.reveal, .fade-in, .stagger')
+    ).filter((el) => {
+      // Anything inside a horizontally scrolling rail (the review carousel) is
+      // off-screen for reasons the observer cannot see — never gate it.
+      if (el.closest('.reviews-track')) return false;
+      // Never hide anything that is already in the viewport on load — that is
+      // exactly the flash/pop-in people notice, and it is unsafe on short pages.
+      const rect = el.getBoundingClientRect();
+      return rect.top > window.innerHeight * 0.92;
+    });
+    if (!targets.length) return;
+    document.documentElement.classList.add('reveal-enabled');
+    const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          fadeObserver.unobserve(entry.target);
-        }
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('revealed', 'visible');
+        observer.unobserve(entry.target);
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    fadeEls.forEach((element) => fadeObserver.observe(element));
-  } else {
-    fadeEls.forEach((element) => element.classList.add('visible'));
+    }, { threshold: 0.08, rootMargin: '0px 0px -8% 0px' });
+    targets.forEach((el) => observer.observe(el));
+
+    // Belt and braces: if anything is still hidden after the page settles
+    // (observer never fired, element moved, browser quirk), show it.
+    const safety = window.setTimeout(() => {
+      targets.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight) { el.classList.add('revealed', 'visible'); }
+      });
+    }, 2500);
+    window.addEventListener('pagehide', () => window.clearTimeout(safety), { once: true });
   }
+
+  // If the visitor turns on reduced motion mid-session, drop every hidden state.
+  prefersReducedMotion.addEventListener?.('change', (event) => {
+    if (!event.matches) return;
+    document.documentElement.classList.remove('reveal-enabled');
+    document.querySelectorAll('.reveal, .fade-in, .stagger').forEach((el) => {
+      el.classList.add('revealed', 'visible');
+    });
+  });
+
+  armReveals();
 
   // Share precise coordinates only on explicit user action; Netlify includes the
   // populated location field only if the visitor subsequently submits the form.
@@ -113,25 +150,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 40);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-  }
-
-  // Scroll reveal: fade + slide-up (translateY 14px) once on entering the viewport.
-  const revealEls = document.querySelectorAll('.reveal');
-  if (revealEls.length) {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced || !('IntersectionObserver' in window)) {
-      revealEls.forEach((element) => element.classList.add('revealed'));
-    } else {
-      const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('revealed');
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-      revealEls.forEach((element) => revealObserver.observe(element));
-    }
   }
 
   // ZIP-centroid estimates provide a quick radius check without transmitting
@@ -291,78 +309,157 @@ document.addEventListener('DOMContentLoaded', () => {
   const slides = Array.from(slider.querySelectorAll('.reviews-slide'));
   if (!track || !slides.length) return;
 
-  // The navigation controls are siblings of the slider in the homepage markup.
-  const controls = slider.parentElement.querySelector('.reviews-nav') || document;
-  const prev = controls.querySelector('.reviews-arrow-prev');
-  const next = controls.querySelector('.reviews-arrow-next');
-  const dotsWrap = controls.querySelector('.reviews-dots');
-  if (!dotsWrap) return;
+  const nav = slider.parentElement.querySelector('.reviews-nav');
+  const prev = nav && nav.querySelector('.reviews-arrow-prev');
+  const next = nav && nav.querySelector('.reviews-arrow-next');
+  const dotsWrap = nav && nav.querySelector('.reviews-dots');
+  if (!nav || !dotsWrap) return;
 
-  // Build dot indicators
-  slides.forEach((_, i) => {
-    const dot = document.createElement('button');
-    dot.type = 'button';
-    dot.className = 'reviews-dot';
-    dot.setAttribute('aria-label', `Go to review ${i + 1}`);
-    dot.addEventListener('click', () => goTo(i));
-    dotsWrap.appendChild(dot);
-  });
-  const dots = Array.from(dotsWrap.children);
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0;
 
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function visibleCount() {
-    // How many slides fit at the current width (1 on mobile, 2 tablet, 3 desktop)
+  // How many cards fit at once — used to bound the dot count.
+  function perView() {
     if (window.matchMedia('(min-width: 1100px)').matches) return 3;
     if (window.matchMedia('(min-width: 768px)').matches) return 2;
     return 1;
   }
 
-  function currentIndex() {
-    const idx = Math.round(track.scrollLeft / track.clientWidth);
-    return Math.max(0, Math.min(idx, slides.length - 1));
+  function pageCount() {
+    return Math.max(1, Math.ceil(slides.length / perView()));
   }
 
-  function goTo(i) {
-    const idx = Math.max(0, Math.min(i, slides.length - 1));
-    const slideWidth = track.clientWidth;
-    track.scrollTo({ left: idx * slideWidth, behavior: prefersReduced ? 'auto' : 'smooth' });
+  function stepWidth() {
+    const style = window.getComputedStyle(track);
+    const gap = parseFloat(style.columnGap || style.gap || '0') || 0;
+    return slides[0].getBoundingClientRect().width + gap;
   }
 
-  function updateDots() {
-    const idx = currentIndex();
-    dots.forEach((dot, i) => dot.classList.toggle('active', i === idx));
+  function buildDots() {
+    dotsWrap.replaceChildren();
+    for (let i = 0; i < pageCount(); i += 1) {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'reviews-dot';
+      dot.setAttribute('aria-label', `Go to review group ${i + 1} of ${pageCount()}`);
+      dot.addEventListener('click', () => goToPage(i));
+      dotsWrap.appendChild(dot);
+    }
   }
 
-  if (prev) prev.addEventListener('click', () => goTo(currentIndex() - 1));
-  if (next) next.addEventListener('click', () => goTo(currentIndex() + 1));
+  function syncDots() {
+    const index = Math.min(pageCount() - 1, Math.round(track.scrollLeft / (stepWidth() * perView())));
+    current = index;
+    Array.from(dotsWrap.children).forEach((dot, i) => {
+      dot.classList.toggle('active', i === index);
+      dot.setAttribute('aria-current', i === index ? 'true' : 'false');
+    });
+    if (prev) prev.disabled = false;
+    if (next) next.disabled = false;
+  }
 
+  function goToPage(index) {
+    const pages = pageCount();
+    const wrapped = (index + pages) % pages; // loop instead of dead-ending
+    const firstSlide = wrapped * perView();
+    const target = slides[Math.min(firstSlide, slides.length - 1)];
+    if (!target) return;
+    track.scrollTo({ left: target.offsetLeft - track.offsetLeft, behavior: prefersReduced.matches ? 'auto' : 'smooth' });
+  }
+
+  function currentPage() {
+    return Math.min(pageCount() - 1, Math.round(track.scrollLeft / (stepWidth() * perView())));
+  }
+
+  if (prev) prev.addEventListener('click', () => goToPage(currentPage() - 1));
+  if (next) next.addEventListener('click', () => goToPage(currentPage() + 1));
+
+  let ticking = false;
   track.addEventListener('scroll', () => {
-    window.requestAnimationFrame(updateDots);
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(() => { syncDots(); ticking = false; });
   }, { passive: true });
 
-  // Touch / swipe support
+  // Swipe
   let startX = 0;
-  let startScroll = 0;
-  track.addEventListener('touchstart', (e) => {
-    startX = e.touches[0].clientX;
-    startScroll = track.scrollLeft;
+  let startLeft = 0;
+  track.addEventListener('touchstart', (event) => {
+    startX = event.touches[0].clientX;
+    startLeft = track.scrollLeft;
   }, { passive: true });
-  track.addEventListener('touchend', (e) => {
-    const dx = e.changedTouches[0].clientX - startX;
-    if (Math.abs(dx) > 40) {
-      goTo(currentIndex() + (dx < 0 ? 1 : -1));
+  track.addEventListener('touchend', (event) => {
+    const delta = event.changedTouches[0].clientX - startX;
+    if (Math.abs(delta) > 40) {
+      goToPage(currentPage() + (delta < 0 ? 1 : -1));
+    } else {
+      track.scrollTo({ left: startLeft, behavior: 'auto' });
     }
   }, { passive: true });
 
-  // Keyboard support
-  slider.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(currentIndex() - 1); }
-    if (e.key === 'ArrowRight') { e.preventDefault(); goTo(currentIndex() + 1); }
+  // Keyboard while the carousel has focus
+  slider.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') { event.preventDefault(); goToPage(currentPage() - 1); }
+    if (event.key === 'ArrowRight') { event.preventDefault(); goToPage(currentPage() + 1); }
   });
 
-  window.addEventListener('resize', () => { goTo(currentIndex()); updateDots(); });
-  updateDots();
+  let resizeTimer = 0;
+  window.addEventListener('resize', () => {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => { buildDots(); syncDots(); }, 150);
+  });
+
+  buildDots();
+  syncDots();
+})();
+
+/* ── Scroll-driven parallax (homepage photo band) ───────────────────────── */
+(function () {
+  const layers = Array.from(document.querySelectorAll('[data-parallax]'));
+  const items = Array.from(document.querySelectorAll('.work-item'));
+  if (!layers.length && !items.length) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!('IntersectionObserver' in window)) return;
+
+  let ticking = false;
+  let active = false;
+
+  const observer = new IntersectionObserver((entries) => {
+    active = entries.some((entry) => entry.isIntersecting);
+    if (active) update();
+  }, { rootMargin: '200px 0px' });
+
+  document.querySelectorAll('.work-band, .work-strip').forEach((el) => observer.observe(el));
+
+  function update() {
+    const viewport = window.innerHeight;
+    layers.forEach((layer) => {
+      const rect = layer.getBoundingClientRect();
+      if (rect.bottom < -200 || rect.top > viewport + 200) return;
+      // -1 → 1 across the viewport, translated gently so nothing gaps.
+      const progress = (rect.top + rect.height / 2 - viewport / 2) / viewport;
+      const depth = 0.14;
+      layer.style.transform = `translate3d(0, ${(-progress * depth * viewport).toFixed(2)}px, 0)`;
+    });
+    items.forEach((item) => {
+      const rect = item.getBoundingClientRect();
+      if (rect.bottom < -100 || rect.top > viewport + 100) return;
+      const depth = parseFloat(item.dataset.depth || '0.1');
+      const progress = (rect.top + rect.height / 2 - viewport / 2) / viewport;
+      const img = item.querySelector('img');
+      if (img) img.style.transform = `translate3d(0, ${(progress * depth * 90).toFixed(2)}px, 0) scale(1.12)`;
+    });
+  }
+
+  function onScroll() {
+    if (!active || ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(() => { update(); ticking = false; });
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  update();
 })();
 
 /* ── Booking Wizard (multi-step service request) ───────────────────────── */
