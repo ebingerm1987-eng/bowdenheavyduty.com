@@ -319,15 +319,39 @@ def main() -> int:
         errors.append("_redirects: Cloudflare Pages redirect file is missing")
 
     # Keep Netlify and Cloudflare routing/security rules synchronized while both
-    # deployment paths are retained in the repository.
+    # deployment paths are retained in the repository. The Pages _redirects file
+    # is intentionally a SUBSET of netlify.toml: Cloudflare Pages natively serves
+    # /about from about.html and 308-redirects /about.html back to /about, so any
+    # rule pointing an extensionless source at its own .html form loops forever
+    # (308 -> 301 -> 308 ...) and breaks every link to that page.
     try:
         netlify_config = tomllib.loads((ROOT / "netlify.toml").read_text(encoding="utf-8"))
         netlify_redirects = [
             (rule["from"], rule["to"], str(rule.get("status", 301)))
             for rule in netlify_config.get("redirects", [])
         ]
-        if redirect_rules != netlify_redirects:
-            errors.append("_redirects: rules differ from netlify.toml redirects")
+        netlify_rule_set = set(netlify_redirects)
+        for source, destination, status in redirect_rules:
+            if (source, destination, status) not in netlify_rule_set:
+                errors.append(f"_redirects: rule not mirrored in netlify.toml: {source} -> {destination}")
+            destination_path = destination.split("#", 1)[0]
+            if destination_path.endswith(".html") and source == destination_path[: -len(".html")]:
+                errors.append(
+                    f"_redirects: {source} -> {destination} loops on Cloudflare Pages "
+                    "(the .html destination canonicalizes back to the source)"
+                )
+        # Every legacy route dropped from _redirects must still resolve natively
+        # on Pages (extensionless serving of source.html or source/index.html).
+        mirrored_sources = {source for source, _, _ in redirect_rules}
+        for source, _destination, _status in netlify_redirects:
+            if source in mirrored_sources:
+                continue
+            native_html = ROOT / (source.lstrip("/") + ".html")
+            native_index = ROOT / source.lstrip("/") / "index.html"
+            if not native_html.is_file() and not native_index.is_file():
+                errors.append(
+                    f"_redirects: legacy route {source} is not mirrored and Pages cannot serve it natively"
+                )
 
         pages_headers = parse_pages_headers(ROOT / "_headers")
         netlify_headers = {
