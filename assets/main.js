@@ -142,6 +142,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const close = document.getElementById('lightbox-close');
     if (!lb || !img || !cap) return;
     if (img.src !== src) { img.src = src; }
+    img.alt = caption || '';
     cap.textContent = caption || '';
     lb.classList.add('active');
     lb.setAttribute('aria-hidden', 'false');
