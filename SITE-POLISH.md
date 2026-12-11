@@ -137,5 +137,6 @@ use reveal classes.
    logo would remove the visible dark square edge next to the wordmark in the header.
 3. **Review schema:** still intentionally absent — add `Review`/`AggregateRating` only
    with verified Google data and permission.
-4. **Live form test:** unchanged from `SEO-AUDIT.md` §6 — confirm the Netlify/Cloudflare
-   form backend and `thanks.html` redirect on the deployed site.
+4. **Live form test:** use `POST-DEPLOY-CHECKLIST.md` and `BOOKING-SETUP.md`. The current
+   wizard submits via the Cloudflare Pages Function at `/api/bookings` and shows inline
+   success; it does not normally redirect to `thanks.html`.
