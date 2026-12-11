@@ -121,8 +121,8 @@ document.addEventListener('DOMContentLoaded', () => {
       '32405': [30.20, -85.63], '32404': [30.19, -85.55], '32444': [30.25, -85.65],
       '32407': [30.21, -85.88], '32413': [30.24, -85.94], '32410': [29.95, -85.41],
       '32456': [29.81, -85.30], '32465': [30.00, -85.20], '32446': [30.77, -85.23],
-      '32425': [30.79, -85.68], '32428': [30.78, -85.54], '32442': [30.96, -85.52],
-      '32435': [30.72, -86.12]
+      '32425': [30.79, -85.68], '32428': [30.78, -85.54], '32431': [30.80, -85.38],
+      '32442': [30.71, -85.02], '32455': [30.72, -85.94], '32435': [30.72, -86.12]
     };
     const distanceMiles = (a, b) => {
       const rad = (degrees) => degrees * Math.PI / 180;
@@ -149,7 +149,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const coordinates = zipCoordinates[zip];
       if (!coordinates) {
         coverageResult.dataset.state = 'unknown';
-        coverageResult.innerHTML = `<span class="coverage-badge" data-state="unknown">Unknown area</span>We do not have an estimate for that ZIP code. Call dispatch at (850) 740-8081 and we’ll confirm availability.`;
+        coverageResult.innerHTML = `<span class="coverage-badge" data-state="unknown">No ZIP estimate</span>We do not have a distance estimate for that ZIP. If you’re broken down on I-10 between Pensacola and Tallahassee, that corridor is a priority—call (850) 740-8081 with your nearest exit or mile marker to confirm availability and ETA.`;
         coverageResult.classList.remove('show');
         void coverageResult.offsetWidth;
         coverageResult.classList.add('show');
@@ -162,7 +162,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const badge = inRange ? 'Within approx. radius' : 'Outside approx. radius';
       const message = inRange
         ? `The approximate ZIP-code location is about ${miles} straight-line miles from Youngstown and appears within the approximate 100-mile radius. This does not confirm service availability or arrival time. Call (850) 740-8081 to confirm your exact location.`
-        : `The approximate ZIP-code location is about ${miles} straight-line miles from Youngstown and appears outside the approximate 100-mile radius. Call (850) 740-8081 to confirm whether dispatch can help.`;
+        : `The estimated ZIP location is about ${miles} straight-line miles from Youngstown and falls outside the approximate base radius. This estimate does not assess the I-10 priority corridor. If you’re broken down on I-10 between Pensacola and Tallahassee, call (850) 740-8081 with your nearest exit or mile marker to confirm availability and ETA.`;
       coverageResult.dataset.state = state;
       coverageResult.innerHTML = `<span class="coverage-badge" data-state="${state}">${badge}</span>${message}`;
       coverageResult.classList.remove('show');
