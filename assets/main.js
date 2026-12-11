@@ -1,4 +1,5 @@
 /* Bowden Heavy Duty — progressive enhancement and interaction behavior */
+document.documentElement.classList.add('js-enabled');
 document.addEventListener('DOMContentLoaded', () => {
   const hamburger = document.querySelector('.hamburger');
   const navLinks = document.querySelector('.nav-links');
@@ -388,10 +389,6 @@ document.addEventListener('DOMContentLoaded', () => {
     'rv-repair': 'RV / Motorhome Repair',
     'other': 'Other / General Inquiry'
   };
-  const BASE_FEE = 75;       // base dispatch estimate (USD)
-  const EMERGENCY_FEE = 150; // emergency response premium (USD)
-  const MILEAGE_RATE = 1.5;  // per estimated mile (USD)
-  const DEFAULT_MILES = 60;  // assumed distance for estimate display
 
   let current = 0;
 
@@ -404,7 +401,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     stepBars.forEach((bar, i) => bar.classList.toggle('done', i < current));
     if (progressFill) progressFill.style.width = `${((current + 1) / steps.length) * 100}%`;
-    updateSummary();
   }
 
   function selected(name) {
@@ -423,29 +419,8 @@ document.addEventListener('DOMContentLoaded', () => {
     statusEl.style.display = message ? 'block' : 'none';
   }
 
-  function updateSummary() {
-    const serviceType = selected('service_type');
-    const urgency = selected('urgency');
-    const serviceLabel = SERVICES[serviceType] || 'General service request';
-    const isEmergency = urgency === 'emergency';
-    const subtotal = BASE_FEE + (isEmergency ? EMERGENCY_FEE : 0);
-    const mileage = Math.round(DEFAULT_MILES) * MILEAGE_RATE;
-    const total = subtotal + mileage;
-
-    const elService = wizard.querySelector('[data-est="service"]');
-    const elUrgency = wizard.querySelector('[data-est="urgency"]');
-    const elSubtotal = wizard.querySelector('[data-est="subtotal"]');
-    const elMileage = wizard.querySelector('[data-est="mileage"]');
-    const elTotal = wizard.querySelector('[data-est="total"]');
-    if (elService) elService.textContent = serviceLabel;
-    if (elUrgency) elUrgency.textContent = isEmergency ? 'Emergency — immediate dispatch' : 'Scheduled service';
-    if (elSubtotal) elSubtotal.textContent = `$${subtotal}`;
-    if (elMileage) elMileage.textContent = `~${DEFAULT_MILES} mi · $${mileage}`;
-    if (elTotal) elTotal.textContent = `~$${total}`;
-  }
-
   // Treat all wizard inputs as wizard changes
-  wizard.addEventListener('change', () => { updateSummary(); setStatus('', ''); });
+  wizard.addEventListener('change', () => setStatus('', ''));
 
   if (btnBack) btnBack.addEventListener('click', () => showStep(current - 1));
   if (btnNext) btnNext.addEventListener('click', () => {
@@ -472,15 +447,18 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   if (btnSubmit) btnSubmit.addEventListener('click', async () => {
+    if (btnSubmit.disabled) return;
     const panel = steps[current];
     const required = panel.querySelectorAll('[required]');
     let valid = true;
     required.forEach((field) => {
-      if (!field.value.trim()) { valid = false; field.classList.add('invalid'); }
-      else field.classList.remove('invalid');
+      if (!field.value.trim() || !field.checkValidity()) { valid = false; field.classList.add('invalid'); field.setAttribute('aria-invalid', 'true'); }
+      else { field.classList.remove('invalid'); field.removeAttribute('aria-invalid'); }
     });
     if (!valid) {
-      setStatus('Please fill in the required fields before submitting.', 'error');
+      setStatus('Please check the highlighted required fields before submitting.', 'error');
+      const firstInvalid = panel.querySelector('[aria-invalid="true"]');
+      if (firstInvalid) firstInvalid.focus();
       return;
     }
     const submitBtn = btnSubmit;
@@ -493,7 +471,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const res = await fetch('/api/bookings', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(payload),
+        signal: ('AbortSignal' in window && AbortSignal.timeout) ? AbortSignal.timeout(20000) : undefined
       });
       const result = await res.json().catch(() => ({}));
       if (res.ok && (result.ok || result.success)) {
@@ -557,7 +536,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   showStep(0);
-  updateSummary();
   window.bowdenShowBookingStep = showStep;
 })();
 
