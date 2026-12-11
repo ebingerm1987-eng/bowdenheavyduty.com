@@ -32,6 +32,8 @@ class PageAudit(HTMLParser):
         self.label_for_ids: set[str] = set()
         self.form_controls: list[tuple[dict[str, str | None], bool]] = []
         self.legacy_visibility_classes: set[str] = set()
+        self.gallery_cards: list[dict[str, object]] = []
+        self._gallery_stack: list[dict[str, object]] = []
         self._label_depth = 0
         self.refs: list[tuple[str, str]] = []
         self.images: list[dict[str, str | None]] = []
@@ -53,6 +55,18 @@ class PageAudit(HTMLParser):
         self.legacy_visibility_classes.update(
             set((values.get("class") or "").split()) & {"reveal", "fade-in", "stagger"}
         )
+        if tag == "figure" and "gallery-card" in (values.get("class") or "").split():
+            self._gallery_stack.append({
+                "attrs": values,
+                "alt": None,
+                "caption_parts": [],
+                "in_caption": False,
+            })
+        elif tag == "img" and self._gallery_stack:
+            self._gallery_stack[-1]["alt"] = values.get("alt")
+        elif tag == "figcaption" and self._gallery_stack:
+            self._gallery_stack[-1]["in_caption"] = True
+
         if tag == "label":
             self._label_depth += 1
             label_target = values.get("for")
@@ -117,6 +131,10 @@ class PageAudit(HTMLParser):
             self.handle_endtag(tag)
 
     def handle_data(self, data: str) -> None:
+        if self._gallery_stack and self._gallery_stack[-1]["in_caption"]:
+            caption_parts = self._gallery_stack[-1]["caption_parts"]
+            if isinstance(caption_parts, list):
+                caption_parts.append(data)
         if self._inside_title:
             self._title_data.append(data)
         if self._inside_json_ld:
@@ -125,6 +143,10 @@ class PageAudit(HTMLParser):
             self.noscript_text.append(data)
 
     def handle_endtag(self, tag: str) -> None:
+        if tag == "figcaption" and self._gallery_stack:
+            self._gallery_stack[-1]["in_caption"] = False
+        if tag == "figure" and self._gallery_stack:
+            self.gallery_cards.append(self._gallery_stack.pop())
         if tag == "label":
             self._label_depth = max(0, self._label_depth - 1)
         if tag == "title" and self._inside_title:
@@ -283,6 +305,23 @@ def main() -> int:
             if not has_accessible_name:
                 errors.append(
                     f"{page.relative_to(ROOT)}: form control needs a label or accessible name"
+                )
+        for card in parser.gallery_cards:
+            attributes = card.get("attrs")
+            caption_parts = card.get("caption_parts")
+            if not isinstance(attributes, dict) or not isinstance(caption_parts, list):
+                continue
+            caption = " ".join("".join(caption_parts).split())
+            data_caption = (attributes.get("data-caption") or "").strip()
+            accessible_label = (attributes.get("aria-label") or "").strip()
+            image_alt = (card.get("alt") or "").strip()
+            if not caption or caption != data_caption or caption != image_alt:
+                errors.append(
+                    f"{page.relative_to(ROOT)}: gallery image alt, lightbox caption, and visible caption must match"
+                )
+            if accessible_label != f"View photo: {caption}":
+                errors.append(
+                    f"{page.relative_to(ROOT)}: gallery control label must match its visible photo caption"
                 )
 
         for block_number, block in enumerate(parser.json_ld, start=1):
@@ -630,6 +669,8 @@ def main() -> int:
             errors.append(f"assets/style.css: {foreground_name} on {background_name} is below 4.5:1 text contrast")
     if "reveal-enabled" in main_js or "reveal-enabled" in style_css:
         errors.append("scroll-reveal code must not hide page content behind JavaScript/observer state")
+    if "img.alt = caption || '';" not in main_js:
+        errors.append("photo lightbox must expose the active photo caption as its image alternative")
     if re.search(r"\.page-hero-content[^{}]*\{[^}]*animation\s*:", style_css, flags=re.S):
         errors.append("subpage hero content must not depend on an opacity entrance animation")
     coverage_rule = re.search(r"\.coverage-result\s*\{([^}]*)\}", style_css, flags=re.S)
@@ -682,7 +723,7 @@ def main() -> int:
             print(f"  - {error}")
         return 1
 
-    print("PASS: internal links/ARIA/form-label references, assets/CSS URLs/fragments, image alt/dimensions/loading/decoding, key palette contrast, unique SEO metadata, Open Graph/canonicals, JSON-LD business phone/policy checks, sitemap/noindex, deployment mirrors, security headers, no-JS phone fallbacks, coverage guardrails, and no legacy reveal classes.")
+    print("PASS: internal links/ARIA/form-label references, gallery label consistency, assets/CSS URLs/fragments, image alt/dimensions/loading/decoding, key palette contrast, unique SEO metadata, Open Graph/canonicals, JSON-LD business phone/policy checks, sitemap/noindex, deployment mirrors, security headers, no-JS phone fallbacks, coverage guardrails, and no legacy reveal classes.")
     return 0
 
 
