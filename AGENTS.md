@@ -1,0 +1,33 @@
+# Agent instructions for Bowden Heavy Duty
+
+## How to choose work
+
+1. Follow the user's latest explicit request first.
+2. For a broad prompt such as “work on the site,” “improve the website,” or “what should we work on?”, read [`AI-AGENT-ROADMAP.md`](AI-AGENT-ROADMAP.md) and execute the highest-priority item marked **NEXT** or the highest-priority unblocked item. Don't spend the turn only brainstorming when a safe, actionable roadmap item exists.
+3. If a task needs a business fact, price, service promise, credential, or owner decision that is not in the current approved copy, treat it as **BLOCKED** and ask only the specific question needed. Never invent an answer to clear a blocker.
+4. After meaningful work, update the roadmap item's status and notes so the next agent can continue without repeating the audit.
+
+## Site context
+
+- This is a mostly static, root-served HTML/CSS/JavaScript site deployed on Cloudflare Pages. It has no frontend build step. The booking backend is the Pages Function at `functions/api/bookings.js` (`/api/bookings`).
+- Start with `index.html`, `services.html`, `repairs.html`, `contact.html`, and the relevant individual pages under `services/` and `repairs/`. Shared browser code is in `assets/main.js`; site styles are in `assets/style.css`.
+- Read [`POST-DEPLOY-CHECKLIST.md`](POST-DEPLOY-CHECKLIST.md), [`BOOKING-SETUP.md`](BOOKING-SETUP.md), and [`APPROVAL-HOLD.md`](APPROVAL-HOLD.md) when touching deployment, form/dispatch, coverage, pricing, testimonials, or business claims. Some older audit documents describe historical states; verify their claims against current source before acting.
+- The owner's current direction is to prioritize broken-down truckers on I-10 between Pensacola and Tallahassee, including Cottondale, Grand Ridge, and Ponce de Leon. Availability and ETA still need dispatch confirmation; the ZIP/radius estimator is not an I-10 coverage decision.
+
+## Required working practices
+
+- Work only on the current Arena branch. Do not switch or rename branches. Keep changes scoped to the user's request or one coherent roadmap item.
+- Preserve correct local phone CTAs, responsive layouts, accessibility, canonical URLs, structured data validity, and the Cloudflare Pages conventions (`_redirects`, `_headers`, `404.html`, and Functions).
+- Never create unsupported prices, discounts, arrival-time guarantees, coverage boundaries, testimonials, ratings, credentials, or claims about towing fees. Do not restore features listed in `APPROVAL-HOLD.md` without the required owner approval/data.
+- Don't add thin location doorway pages. A new location landing page must have accurate, genuinely useful local content and a clear service/availability caveat.
+- Don't add an analytics or tracking vendor without privacy/consent review. Don't expose dispatch credentials, customer data, or private configuration in code, docs, URLs, or test output.
+- Run at least `python3 scripts/site_audit.py`, `node --check assets/main.js`, and `git diff --check` after relevant edits. If changing the Pages Function, also run `node --input-type=module --check < functions/api/bookings.js`. Validate edited JSON-LD as JSON. Perform a browser/preview check when practical and distinguish static checks from production verification.
+- When asked to open a PR, update an existing PR for this branch if one is already open; otherwise create one from the current branch. Do not merge unless the user explicitly asks.
+
+## Generic-prompt completion loop
+
+1. Check `git status --short --branch` and recent commits/PR context.
+2. Read the roadmap and current source for the selected task.
+3. Implement the smallest complete, testable change; ask only for blocked owner facts.
+4. Run checks, inspect `git diff`, and report what was validated versus what still requires owner or production action.
+5. Update the roadmap status. If the user asked for a PR, push only the current branch and update/create that branch's PR.
