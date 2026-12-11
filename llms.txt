@@ -17,11 +17,12 @@
 Bowden Heavy Duty is owned and operated by Kevin — a licensed mechanic and former truck driver with 25+ years of industry experience — and his wife. The business is built on respect, integrity, honest pricing, and clear communication. We bring the repair shop directly to the roadside, jobsite, or fleet yard to save downtime and get rigs rolling quickly.
 
 ## SERVICE AREA
-Communities named in visible site copy: Panama City, Panama City Beach, Lynn Haven, Callaway, Port St. Joe, Marianna
-Counties named in visible site copy: Bay, Gulf, Washington, Holmes, Jackson, Walton
-Corridors named in visible site copy: I-10 and Highway 231
-Radius statement: Approximate 100-mile radius centered on Youngstown, FL. ZIP results use estimated straight-line distance only and do not confirm coverage or dispatch availability.
-Coverage and radius remain pending owner verification. Customers should call dispatch to check availability for an exact location.
+Priority roadside focus: truckers broken down on I-10 between Pensacola and Tallahassee, Florida. The homepage and contact page name Cottondale, Grand Ridge, and Ponce de Leon; other listed communities include Pensacola, Marianna, Tallahassee, Panama City, Panama City Beach, Lynn Haven, Callaway, and Port St. Joe.
+Counties named elsewhere in site copy: Bay, Gulf, Washington, Holmes, Jackson, and Walton.
+Other corridor named in site copy: Highway 231.
+The owner has directed the public-facing site to emphasize the I-10 corridor priority. This is not a guaranteed response time or availability promise: callers should provide direction of travel and nearest exit or mile marker, and dispatch confirms service availability and ETA.
+The Youngstown-centered map and ZIP tool are separate approximate straight-line estimates; they do not measure the I-10 corridor, road mileage, exact customer addresses, or dispatch eligibility. An “outside radius” or “no ZIP estimate” result is not a reason to assume an I-10 call cannot be served—call dispatch to confirm.
+The exact base radius and call-by-call dispatch availability remain unverified by this file.
 
 ## VEHICLE TYPES SERVICED
 Commercial semi-trucks, fleets, trailers, buses, heavy equipment (skid steers, etc.), RVs/motorhomes, tow rigs, light-duty autos
