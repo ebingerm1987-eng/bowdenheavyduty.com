@@ -4307,3 +4307,93 @@ body.receipt-modal-open { overflow: hidden; }
   .work-item:nth-child(n) { margin-top: 0; }
   .work-item { aspect-ratio: 4 / 3; }
 }
+
+/* Visual consistency pass: refine the industrial palette and shared component surfaces.
+   Existing layouts and all animation, motion, and carousel rules remain untouched. */
+:root {
+  --bg: #090e15;
+  --surface: #111a25;
+  --surface-2: #192635;
+  --border: rgba(177, 196, 218, .16);
+  --border-2: #52657b;
+  --red: #d94d46;
+  --red-dark: #b83a34;
+  --red-glow: #ee655d;
+  --yellow: #edbd68;
+  --yellow-dim: #d19c49;
+  --text: #f4f6f8;
+  --text-dim: #becbd8;
+  --muted: #93a3b6;
+}
+
+body { background-color: var(--bg); }
+.site-header {
+  background: rgba(9, 14, 21, .97);
+  border-bottom: 1px solid rgba(177, 196, 218, .12);
+}
+.site-logo-text { letter-spacing: -.025em; }
+.nav-links > a { font-weight: 600; }
+
+.section-label { color: #f08a70; }
+.section-label::before { background: var(--red); }
+
+.btn { border-radius: 9px; }
+.btn-primary { box-shadow: 0 8px 22px rgba(217, 77, 70, .18); }
+.btn-outline { border-width: 1px; }
+
+.hero { border-bottom-color: rgba(177, 196, 218, .1); }
+.hero-badge { border-radius: 999px; }
+.hero-meta-item .value { color: #f4f6f8; }
+.hero-photo-card { border: 1px solid rgba(255, 255, 255, .16); }
+
+/* Keep existing trust-strip and assurance layouts; refine only their existing surfaces. */
+.trust-strip-icon { color: #f5cc82; background: rgba(237, 189, 104, .12); border-color: rgba(237, 189, 104, .3); }
+
+/* Shared content cards read as one family across service, repair, and editorial pages. */
+.service-card,
+.service-list-item,
+.repair-category,
+.review-card,
+.review-full-card,
+.article-card {
+  border-color: rgba(177, 196, 218, .16);
+  border-radius: 18px;
+  background: linear-gradient(150deg, #1a2736 0%, #131c28 100%);
+}
+.service-card-media { border-bottom: 1px solid rgba(177, 196, 218, .1); }
+.service-card-kicker { color: #f3ca83; }
+.service-card-head .service-card-icon {
+  background: #111a25;
+  border-color: rgba(217, 77, 70, .55);
+}
+.service-card-link, .sli-link { color: #f08a70; }
+
+
+/* Form controls and contact panels get clearer separation from the page canvas. */
+.form-wrap,
+.contact-info-card,
+.coverage-checker {
+  background: linear-gradient(155deg, #151f2c, #101822);
+  border-color: rgba(177, 196, 218, .17);
+  border-radius: 18px;
+}
+.form-group input,
+.form-group select,
+.form-group textarea,
+.coverage-form input {
+  color: var(--text);
+  background: #0b121b;
+  border-color: #52657b;
+  border-radius: 9px;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus,
+.coverage-form input:focus {
+  border-color: #e27b6e;
+  outline-color: #e27b6e;
+}
+
+.site-footer { background: #080d13; }
+.footer-col h4 { color: #f4f6f8; }
+.footer-bottom { border-top-color: rgba(177, 196, 218, .15); }
