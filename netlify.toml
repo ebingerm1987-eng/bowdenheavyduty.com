@@ -154,10 +154,6 @@
   to = "/articles/"
   status = 301
 
-[[redirects]]
-  from = "/articles/"
-  to = "/articles/index.html"
-  status = 301
 
 [[headers]]
   for = "/*"

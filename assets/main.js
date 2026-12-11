@@ -66,10 +66,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Share precise coordinates only on explicit user action; Netlify includes the
   // populated location field only if the visitor subsequently submits the form.
-  const gpsButton = document.getElementById('share-location');
-  const locationInput = document.getElementById('f_location');
-  const gpsStatus = document.getElementById('gps-status');
-  if (gpsButton && locationInput && gpsStatus) {
+  const gpsFields = [
+    {
+      button: document.getElementById('share-location'),
+      input: document.getElementById('f_location'),
+      status: document.getElementById('gps-status')
+    },
+    {
+      button: document.getElementById('cf-share-location'),
+      input: document.getElementById('cf_location'),
+      status: document.getElementById('cf-gps-status')
+    }
+  ].filter(({ button, input, status }) => button && input && status);
+  gpsFields.forEach(({ button: gpsButton, input: locationInput, status: gpsStatus }) => {
     gpsButton.addEventListener('click', () => {
       if (!('geolocation' in navigator)) {
         gpsStatus.textContent = 'Location sharing is not supported by this browser. Please enter your location manually.';
@@ -96,7 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
         gpsButton.removeAttribute('aria-busy');
       }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
     });
-  }
+  });
 
   // ZIP-centroid estimates provide a quick radius check without transmitting
   // the entered ZIP anywhere. Unknown ZIPs are deliberately referred to dispatch.
