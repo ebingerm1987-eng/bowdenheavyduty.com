@@ -304,6 +304,16 @@ def main() -> int:
             redirect_sources.add(source)
             if not re.fullmatch(r"(?:200|301|302|404|410)", status):
                 errors.append(f"_redirects:{line_number}: unexpected status {status}")
+            destination_path = urlsplit(destination).path
+            if (
+                status in {"301", "302"}
+                and destination_path.lower().endswith(".html")
+                and source.rstrip("/").lower() == destination_path[:-5].rstrip("/").lower()
+            ):
+                errors.append(
+                    f"_redirects:{line_number}: {source} redirects to its own .html page; "
+                    "use the host's clean-URL mapping instead to avoid a redirect loop"
+                )
             add_local_reference_errors(ROOT / "index.html", "redirect", destination, audits, errors)
     else:
         errors.append("_redirects: Cloudflare Pages redirect file is missing")
@@ -414,7 +424,7 @@ def main() -> int:
             print(f"  - {error}")
         return 1
 
-    print("PASS: HTML references/fragments, JSON-LD, canonical sitemap/noindex, deployment mirrors/security headers, no-JS phone fallbacks, coverage guardrails, and responsive-image usage.")
+    print("PASS: HTML references/fragments, JSON-LD, canonical sitemap/noindex, deployment mirrors, redirect-loop guardrails, security headers, no-JS phone fallbacks, coverage guardrails, and responsive-image usage.")
     return 0
 
 
