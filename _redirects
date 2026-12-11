@@ -1,0 +1,32 @@
+# Cloudflare Pages equivalent of the legacy Netlify redirects below.
+# Keep destinations aligned with canonical .html pages and existing hub anchors.
+/service /services.html 301
+/company/about /about.html 301
+/company/careers /careers.html 301
+/company/privacy-policy /privacy.html 301
+/services/auto-repair /services/auto-repair.html 301
+/services/mobile-truck-repair /services/mobile-truck-repair.html 301
+/services/roadside-assistance /services/roadside-assistance.html 301
+/services/preventive-maintenance /services/preventive-maintenance.html 301
+/services/rv-repair /services/rv-repair.html 301
+/services/specific-truck-modifications /services.html#services-body 301
+/services/bus-repair /services/bus-repair.html 301
+/repairs/tire-repair /repairs/tire-repair.html 301
+/repairs/suspension-repair /repairs.html#drivetrain-chassis 301
+/repairs/diagnostics-electrical-repair /repairs/diagnostics-electrical-repair.html 301
+/repairs/hydraulics-repair /repairs/hydraulics-repair.html 301
+/repairs/oil-fluid /repairs/oil-fluid.html 301
+/repairs/engine-repair-overhaul /repairs.html#engine-emissions 301
+/repairs/egr-dpf-repair /repairs/egr-dpf-repair.html 301
+/repairs/transmission-clutch-repair /repairs.html#drivetrain-chassis 301
+/repairs/coolant-system-repair /repairs/coolant-system-repair.html 301
+/repairs/axle-repair /repairs/axle-repair.html 301
+/repairs/express-lube /repairs/express-lube.html 301
+/articles/when-should-you-call-roadside-services-for-suspension-problems /articles/when-should-you-call-roadside-services-for-suspension-problems.html 301
+/services /services.html 301
+/repairs /repairs.html 301
+/about /about.html 301
+/reviews /reviews.html 301
+/contact /contact.html 301
+/careers /careers.html 301
+/articles /articles/ 301

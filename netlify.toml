@@ -2,8 +2,9 @@
   publish = "."
   command = "echo 'Static site — no build step'"
 
-# Keep the former public URL hierarchy usable while the rebuilt pages use
-# a smaller set of verified, original destination pages.
+# Cloudflare Pages uses the mirrored rules in root _redirects and _headers.
+# Keep this Netlify configuration for compatible Netlify deployments too.
+# The legacy public URL hierarchy maps to the rebuilt destination pages.
 [[redirects]]
   from = "/service"
   to = "/services.html"
