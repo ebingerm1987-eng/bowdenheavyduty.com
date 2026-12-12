@@ -1,38 +1,24 @@
 # Bowden Heavy Duty — Motion, SEO & Site-Polish Pass
 
 **Date:** 2026-12-11
-**Branch:** `arena/6ff0c279-bowdenheavyduty-com` (from `main` @ `95947db`)
+**Original audit branch:** `arena/6ff0c279-bowdenheavyduty-com` (from `main` @ `95947db`)
 **Scope:** Site-wide review after the SEO audit (`SEO-AUDIT.md`). Adds a subtle motion
 layer, closes remaining crawl/indexing gaps, fixes performance hot spots, and hardens
 accessibility.
 
 ---
 
-## 1. Subtle animation layer
+> **Current source note (2026-12-11):** The experimental reveal and entrance effects described in this original work log were later removed. The unused `.fade-in`, `.reveal`, and `.stagger` marker classes and their redundant no-JavaScript reveal fallbacks have now been removed from page markup; no page content depends on a reveal class or observer. The homepage/contact no-JavaScript booking-wizard guard remains. Subpage hero text is static on first paint. Reduced-motion preferences disable animations, transitions, smooth scrolling, and hover/active transforms. Remaining motion is limited to purposeful UI feedback and homepage work-strip parallax, which opts out for reduced-motion users. Red text accents and solid CTA backgrounds now use contrast-checked palette values. Treat the dated entries below as historical unless they agree with current source.
 
-All effects are opt-in via `prefers-reduced-motion: no-preference`, GPU-friendly
-(`transform`/`opacity` only), and add no layout shift.
+## 1. Current motion and visibility policy
 
-| Effect | Where | Notes |
-|---|---|---|
-| Hero grid drift | `.hero-grid-overlay::before` | 20 s loop translating exactly one 60 px tile, so the grid lines stay crisp (animating the layer itself blurred the hairlines). |
-| Status-dot pulse | `.hero-badge .dot` | Soft green ring, 2.8 s — reinforces "open 24/7". |
-| Hero card float | `.hero-visual` | ±6 px, 9 s, delayed 1.4 s so it starts after the entrance. |
-| Hero text entrance | `.hero-text > *` | 620 ms fade-rise, staggered 60→480 ms. |
-| Interior page-hero entrance | `.page-hero-content > *` | 520 ms fade-rise, staggered. |
-| Card hover lift + icon glow | service / repair / review cards | Hover-capable pointers only. |
-| Pointer spotlight | cards, trust strip | A very low-opacity radial tint follows the cursor (`--mx` / `--my`), rAF-throttled. |
-| Count-up | "25+ Years" trust metric | Counts 0→25 once, on first view. Falls back to the static `25+`. |
-| FAQ accordion | service/repair subpages, services/repairs hubs | `<details>`-based; chevron rotates, answer fades in. |
-| Softer scroll-reveal easing | `.reveal` / `.fade-in` | 420–480 ms custom cubic-bezier instead of the previous 220 ms linear-ish curve. |
+- No page section, card, photo, or text block is hidden pending an `IntersectionObserver` callback.
+- Subpage headings do not depend on opacity entrance animations.
+- Hover lifts and pointer highlights are gated to appropriate input/motion preferences; parallax and count-up code return early for reduced-motion users.
+- The hero status-dot pulse and FAQ open animation run only under `prefers-reduced-motion: no-preference`.
+- The global reduced-motion stylesheet disables animation and transitions outright and removes hover/active transforms. Inactive wizard steps, the closed mobile menu, and the closed photo lightbox are intentional interactive states—not page content hidden by an entrance effect.
 
-**Reduced motion:** the existing global `@media (prefers-reduced-motion: reduce)` block
-now also forces `.reveal` visible (it previously left `.reveal` cards at `opacity: 0`
-until JS ran, which could hide content when the observer was unavailable). A
-`<noscript>` inline style does the same for script-less visitors on all 26 pages that
-use reveal classes.
-
----
+## 1a. Historical animation experiment
 
 ## 2. SEO / indexing
 
@@ -89,8 +75,7 @@ use reveal classes.
   homepage.
 - Decorative logo images marked `alt=""` are now `decoding="async"`; the footer logo
   is `loading="lazy"`.
-- Hero grid animates a pseudo-element instead of the masked grid layer (avoids
-  repainting a masked, full-viewport element).
+- Experimental hero-grid drift, hero-card float, and unused motion keyframes were removed; the static CSS hero grid remains as a non-animated texture, and the homepage lead image retains its explicit high-priority preload.
 
 ---
 
@@ -114,6 +99,12 @@ use reveal classes.
 ---
 
 ## 5. Validation performed
+
+### Current repository audit (latest source)
+
+The extended `scripts/site_audit.py` checks all 38 HTML files for local references and fragments; unique titles/descriptions, Open Graph and canonical consistency on indexable pages; image alt text, dimensions, loading and decoding attributes; JSON-LD syntax, business phone consistency and restricted review/rating schema; conversion links for fleet, DOT, preventive maintenance and RV service; visibility safeguards; and sitemap/redirect/deployment config rules. Latest run passed. This static audit does not replace browser or production checks.
+
+### Historical results from the original pass
 
 | Check | Result |
 |---|---|

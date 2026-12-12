@@ -1,0 +1,139 @@
+# Bowden Heavy Duty — AI Agency Roadmap
+
+**Purpose:** A persistent, prioritized work queue for coding agents acting as a small web agency for Bowden Heavy Duty. Use this file when the owner gives a broad prompt rather than naming a specific task. The goal is more qualified emergency calls and service requests, backed by a trustworthy, accessible, fast, and operationally reliable site—not change for change's sake.
+
+**Last reviewed:** 2026-12-11  
+**Source of current business direction:** The owner's direct instruction is to prioritize truckers broken down on I-10 between Pensacola and Tallahassee, including Cottondale, Grand Ridge, and Ponce de Leon. Public copy currently says dispatch confirms availability and ETA. Do not weaken that focus or turn the ZIP/radius estimate into an I-10 eligibility decision.
+
+## How agents should use this roadmap
+
+- Read [`AGENTS.md`](AGENTS.md) before making changes. For generic prompts, take the highest-priority **NEXT** item that is not blocked and make progress on it.
+- A task is **DONE** only when source changes and the required checks are complete. Mark production/deployment verification separately; repository checks do not prove that the live site, Cloudflare bindings, form notifications, or dispatch process work.
+- Update statuses and notes here after each roadmap task. Keep work on the current Arena branch; update an existing open PR for that branch instead of creating a duplicate.
+- Explicit new owner instructions override this proposed order. Ask before making a factual or commercial commitment that the owner hasn't approved.
+
+## Operating snapshot
+
+- **Platform:** Cloudflare Pages, static files from repository root, no frontend build step. Cloudflare Pages Function at `functions/api/bookings.js` handles `/api/bookings`.
+- **Core conversion paths:** emergency call (`tel:+18507408081`), homepage/contact service-request wizards, and fleet inquiry.
+- **Current local focus:** mobile heavy-duty truck and trailer breakdown support along I-10 between Pensacola and Tallahassee; the homepage also names Cottondale, Grand Ridge, and Ponce de Leon.
+- **Main source files:** `index.html`, `services.html`, `repairs.html`, `contact.html`, `fleet.html`, `assets/main.js`, `assets/style.css`, and individual pages in `services/` and `repairs/`.
+- **Current safeguards:** `scripts/site_audit.py`, `.github/workflows/site-integrity.yml`, `POST-DEPLOY-CHECKLIST.md`, `BOOKING-SETUP.md`, and `APPROVAL-HOLD.md`.
+- **Guidance sync:** The I-10 priority is now mirrored in `llms.txt`, `APPROVAL-HOLD.md`, and the coverage section of `POST-DEPLOY-CHECKLIST.md`. The rest of the older audit/checklist history should still be treated as historical until source-checked.
+
+## Prioritized work queue
+
+Status vocabulary: **NEXT** = recommended next coding task; **READY** = actionable after NEXT; **BLOCKED** = needs owner/production input; **DONE** = completed and validated; **PARKED** = intentionally deferred.
+
+### A1 — Reconcile the new I-10 focus across project guidance and crawler copy
+
+- **Priority:** P0
+- **Status:** DONE — synchronized `llms.txt`, `APPROVAL-HOLD.md`, and the coverage section of `POST-DEPLOY-CHECKLIST.md`; checks passed.
+- **Files:** `llms.txt`, `APPROVAL-HOLD.md`, `POST-DEPLOY-CHECKLIST.md`; possibly the summary in `SEO-AUDIT.md` if it still represents current copy.
+- **Why:** Before this sync, the public pages prioritized I-10 between Pensacola and Tallahassee while older checklist/crawler guidance described those corridor claims as obsolete. The internal source of truth now distinguishes the owner-directed route focus from unverified radius, availability, and ETA claims.
+- **Acceptance criteria:**
+  - Update the AI-crawler summary to the owner-directed I-10 priority and named communities.
+  - Retain the distinction between corridor priority and dispatch-confirmed availability/ETA.
+  - State clearly that the Youngstown-centered ZIP/radius estimate is approximate and does not determine I-10 corridor coverage.
+  - Mark old “do not add corridor” guidance as superseded for this specific owner-approved route, while keeping all unrelated approval holds intact.
+  - Keep deploy checklist language synchronized with current public copy; don't imply that a service area, radius, or dispatch promise was independently verified by code.
+- **Validation:** `python3 scripts/site_audit.py`; check source/docs for contradictory I-10 statements and verify the current owner-approved wording is represented consistently.
+
+### A2 — Production launch and emergency lead-path verification
+
+- **Priority:** P0 — deployment/production access required
+- **Status:** BLOCKED until a deploy is available for production checks
+- **Files:** `POST-DEPLOY-CHECKLIST.md`, `BOOKING-SETUP.md`; no source edits unless a reproducible defect is found.
+- **What to verify:**
+  - Production serves current homepage, `/services.html`, `/contact.html`, `/dispatch.html`, `/robots.txt`, and `/sitemap.xml` over HTTPS; check canonical host and key redirects/404 behavior.
+  - I-10 copy is present on production after merge/deploy.
+  - A marked test service request reaches the booking backend/dispatch notification; remove the test record afterward. Do not use real customer data.
+  - An unauthenticated dispatch request is rejected; dispatch PIN remains private.
+  - Call links are tappable on mobile and dial the exact dispatch number.
+- **Blocker:** A static audit cannot verify Cloudflare account bindings, production DNS/deployment, Web3Forms delivery, actual response/dispatch practices, or live availability. Report these as owner/deploy checks, never as passed based on local source.
+
+### A3 — Service-area / ZIP estimator consistency audit
+
+- **Priority:** P1 — BLOCKED for operational boundaries; safe copy review is READY
+- **Status:** BLOCKED (only the route-priority focus is owner-directed; exact coverage boundary and estimator policy still need confirmation)
+- **Files:** `index.html`, `contact.html`, `assets/main.js`, `APPROVAL-HOLD.md`, `POST-DEPLOY-CHECKLIST.md`.
+- **Objective:** Ensure the map, ZIP estimates, town list, I-10 corridor copy, structured data, and dispatch language do not contradict one another.
+- **Owner input required before changing:** whether the displayed approximate radius remains useful; the actual counties/communities/road segments dispatch will service; how the listed ZIP coordinates should be sourced/maintained; any travel/callout limits.
+- **Rules:** Do not treat an approximate ZIP centroid as a dispatch commitment, derive an ETA, expand service claims from a guessed radius, or tell an I-10 caller they are out of coverage based only on the radius tool. Until confirmed, direct I-10 callers to dispatch.
+
+### A4 — Mobile-first emergency request friction review
+
+- **Priority:** P1 — NEXT (after the P0 document sync)
+- **Status:** NEXT — location prompts now request I-10 direction and exit/mile marker; source audit now verifies accessible names for form controls; responsive browser QA remains
+- **Files:** `index.html`, `contact.html`, `assets/style.css`, `assets/main.js`.
+- **Objective:** Make it effortless for a stopped trucker to call dispatch or submit a useful location and fault description on a phone.
+- **Current source update:** Homepage and contact location prompts now ask I-10 callers for travel direction and the nearest exit or mile marker, and remind users to pull over safely before calling or submitting. Same-destination duplicate links in the mobile dispatch bar were consolidated to one full-width call target, and the sticky bar now uses a labelled `region` rather than duplicating the page's banner landmark; the hero photo's duplicate call button was removed; the reviews-page service CTA now describes its destination rather than saying “Share Your Experience.” A responsive, explicitly not-to-scale I-10 route schematic now replaces the Youngstown-radius map graphic on the homepage and contact page. Shared CTA buttons have a 44 px minimum height for easier tapping.
+- **Review:** 320–390 px and desktop layouts; sticky/dispatch CTA visibility; text contrast; form labels, keyboard flow, error states, offline/network failure messaging, and tap target size. Confirm the long location hint wraps well on narrow screens and remains readable.
+- **Guardrails:** Keep the phone call as the primary emergency action. Do not add GPS collection, automatic location sharing, arrival promises, a price calculator, or a triage diagnosis without owner approval and privacy/business requirements.
+- **Acceptance:** A real browser or preview review with screenshots or a concise findings log; test both JS-enabled and documented no-JS phone fallback behavior. Static audits alone are not a responsive QA sign-off.
+
+### A5 — Local SEO and search appearance measurement
+
+- **Priority:** P1 — Analytics/Search Console access required for measurement; on-page audit READY
+- **Status:** READY for agency-led Google Business Profile alignment; on-page SEO improvements for the I-10 roadside topic are implemented and statically validated. Search Console/analytics measurement still needs an agency-provided export or access path.
+- **Files:** `index.html`, `services.html`, `repairs.html`, `sitemap.xml`, relevant service/repair details, `SEO-AUDIT.md`.
+- **Objective:** Improve organic discovery for heavy-duty roadside breakdowns, the I-10 route, and the explicitly named communities, while maintaining truthful and useful pages.
+- **Plan:** Check titles/descriptions/canonicals/internal links/schema for contradictions; ensure the sitemap contains only canonical indexable pages; use Search Console data to prioritize pages and queries once access is available.
+- **Audit completed:** All 32 indexable HTML pages currently have unique titles and meta descriptions, complete Open Graph fields, canonical-matched `og:url`, and unique canonicals. All JSON-LD parses; local-business phone values match dispatch, and no `Review`/`AggregateRating` schema is present. The static audit now enforces these safeguards.
+- **On-page follow-up (2026-12-11):** Reworked the homepage title, description, and visible H1 toward mobile truck repair on I-10; linked its roadside card directly to the detailed roadside page; added route-specific, dispatch-qualified copy and a contextual internal link on the services hub; and expanded the roadside detail page with corridor-specific guidance and a visible/JSON-LD-matched FAQ. No new city doorway pages or availability promises were added.
+- **Google Business Profile / agency handoff (2026-12-11):** The user says they are the website agency and manage the Business Profile. Treat profile hygiene as an agency-owned, actionable workstream rather than a blocker to owner authorization. In the profile, verify the primary/secondary categories, phone, hours, service-area settings, website destination, existing service list, photos, and review link against current approved business facts. Keep profile services aligned with the website's existing offerings; do not add services, broaden dispatch coverage, or promise availability/ETA. The site currently has business address/phone/hours in local-business JSON-LD, a Google Maps address-search URL in `hasMap`, Google-review excerpts, and a generic Google search CTA. No verified direct Profile/share/review URL is stored in the repo; do not guess a Maps CID or edit `sameAs`/a review CTA until the agency supplies the exact link. Confirm the `www`/apex redirect behavior before setting or tagging the Profile website URL; use campaign parameters only if analytics and privacy handling are already approved.
+- **Agency measurement inputs:** Request a recent Search Console query/page export (clicks, impressions, CTR, average position), Business Profile performance (calls, website clicks, directions, and available search terms), and analytics landing-page/conversion data if already configured. Use these to prioritize existing pages and profile actions; do not include customer phone numbers, exact breakdown locations, or issue details in reports or tracking.
+- **Agency scope/pricing draft:** `OWNER-GROWTH-PLAN.md` now includes optional, capped one-time and monthly scopes with suggested pricing ranges. Treat these as editable planning examples, not market research or guaranteed outcomes. Keep previously agreed build/launch pricing unchanged; get written approval before any additional work.
+- **Guardrails:** Don't generate doorway pages by city or copy the same template into multiple locations. Add a location page only when it can provide distinct, verifiable local information and real customer utility. Never add fabricated review/rating schema or claim Google ranking results without data.
+- **Measurement blocker:** Search Console/analytics access is not configured in-repo; the agency may have access and can provide exports. Do not add a third-party tracking vendor without owner choice, privacy review, and any required consent handling.
+
+### A6 — Visual, accessibility, and performance QA
+
+- **Priority:** P2 — READY
+- **Status:** READY — scroll-reveal and page-hero opacity animations are removed; reduced-motion preferences disable animations and hover transforms. About uses a responsive real business photo, mobile retains all six work photos, CTAs meet a 44 px minimum, and red text/primary CTA color pairs were adjusted for stronger contrast. Responsive browser QA remains outstanding.
+- **Font delivery pass (2026-12-11):** Replaced Google Fonts links on all 37 affected pages with self-hosted, versioned Inter variable and Archivo Black WOFF2 files; preloaded both fonts across all 38 HTML pages; set `font-display: swap`; and added one-year immutable font caching mirrored between Cloudflare Pages and Netlify. Included both SIL Open Font License 1.1 notices. The source audit now guards local font preloads, cache policy, and removal of external Google Fonts requests. This removes cross-origin font stylesheet/font-fetch dependencies; actual LCP/CLS/Core Web Vitals impact still needs browser measurement after deploy.
+- **Files:** shared styles, all key templates, image assets, `SITE-POLISH.md`.
+- **Checks:** Responsive layout and image crop; image requests and dimensions; contrast; keyboard navigation/focus; reduced-motion behavior; headings/landmarks/alt text; no-JS fallback; no horizontal overflow; browser console/network errors.
+- **Current visual fix:** Removed JavaScript-gated scroll-reveal hiding and opacity-based subpage hero entrance animation so headings, cards, and copy render visible immediately across routes. Reduced-motion now disables animations/transitions and hover/active transforms. Replaced the About story placeholder with a responsive photo, retained all six homepage work photos on mobile, and made gallery captions persistently visible. All images now carry explicit alt, dimensions, loading, and async-decoding attributes; the below-fold equipment truck photo is lazy-loaded. The source audit additionally checks local canonical, CSS `url()`, social-image and gallery full-size paths, plus ARIA/label ID references and accessible names for native form controls. The ZIP guidance was also made visible before lookup (removing its remaining default `opacity: 0` state). Removed 77 obsolete `reveal`/`fade-in`/`stagger` class tokens and 24 redundant no-JavaScript reveal fallbacks across the HTML pages while preserving the booking wizard's no-JavaScript guard; the audit now prevents those legacy classes from returning. `dispatch.html` has two H1s in mutually exclusive PIN-guard/dashboard states; the dashboard is hidden until authentication and the guard is hidden on successful unlock. **Fleet conversion polish (2026-12-11):** When a visitor enters fleet size, the already-existing suggested tier highlight now also displays a compact “Suggested” badge on the selected program card, making the form-to-program relationship easier to scan; the existing live-region recommendation remains the accessible text cue. No rates, coverage, or availability claims changed. **Homepage visual refresh (2026-12-11):** Reworked the desktop homepage hero into a full-bleed, locally sourced service-truck photo with a left-to-right readability overlay, preserved the stacked photo layout for tablet/mobile, and enlarged the service photography by moving the desktop service grid to two columns with the final card centered. Existing copy, service links, image alt text, and I-10 priority language are unchanged. Check hero text contrast/cropping, card rhythm, and 320–390 px layout in a real browser before calling visual QA complete.
+- **Photo-label pass (2026-12-11):** Visually reviewed the shop, work, team, equipment, and miscellaneous image assets against page usage. Replaced service-keyword alt text that described work not actually shown with concise visual descriptions; corrected the homepage work-strip and equipment-truck descriptions; synchronized About gallery alt text, visible captions, lightbox captions, and control names; corrected the homepage work-strip captions to match their photos. Removed the unverified Kevin/Melony portrait attributions (one image was a logo) in favor of initials and made the technician-at-work photo descriptive. Existing `srcset`/`sizes` paths were preserved. The audit now checks gallery label/caption consistency; unreferenced source assets were left in place rather than deleted without owner confirmation.
+- **Candidate improvement:** The real logo still has a dark square edge; a clean transparent/cropped source should come from the owner rather than being recreated inaccurately. Only work on this after original artwork is supplied or the owner approves a logo treatment.
+- **Acceptance:** Record browser/device dimensions and the specific pages checked. Don't call this complete based only on CSS inspection.
+- **Current verification note (2026-12-11):** Static audit and syntax/diff checks pass. A text-only public fetch returned readable content for homepage, services, repairs, contact, robots, and sitemap, but it is not browser QA. The fetch tool resolved `www` requests to apex while live robots/sitemap advertise `www`; domain redirect/canonical alignment and Cloudflare custom-domain status are unresolved owner/deploy checks; confirm them before production sign-off.
+
+### A7 — Verify public business claims and remove stale policy drift
+
+- **Priority:** P2 — BLOCKED where owner confirmation is needed
+- **Status:** BLOCKED
+- **Files:** `APPROVAL-HOLD.md`, `POST-DEPLOY-CHECKLIST.md`, `terms.html`, `about.html`, `reviews.html`, service pages, JSON-LD.
+- **Owner to verify:** 24/7 dispatch language, certifications/licensure and years of experience, prices/minimum/callout/travel-charge wording, testimonial source/permission and historical amount/timing context, coverage/map/radius, and any fleet terms.
+- **Policy:** Preserve attributed customer testimonials as testimonials, not current quotes or response guarantees. No `Review`/`AggregateRating`, discount terms, exact prices, “no surprise fees,” guaranteed ETAs, or credentials in schema without reliable source data and permission.
+
+### A8 — Conversion measurement plan
+
+- **Priority:** P3 — BLOCKED on owner preference and privacy approval
+- **Status:** BLOCKED
+- **Goal:** Measure tap-to-call clicks, wizard starts/submits/errors, and fleet inquiries so improvements can be evaluated.
+- **Approach:** First decide whether the owner wants analytics and which provider; document data retention, consent/privacy text, and who can access reports before implementation. Prefer minimal event data; never send phone numbers, precise roadside locations, issue descriptions, PINs, or other customer information into analytics.
+- **Success criteria:** Owner-selected measurement approach is implemented with tested privacy controls and an actual baseline before optimization claims are made.
+
+## Items explicitly on hold
+
+Review [`APPROVAL-HOLD.md`](APPROVAL-HOLD.md) before touching these:
+
+- ETA/arrival-window or interactive roadside triage promises.
+- Assumed dispatch, travel, minimum, or total-price calculator; discounts/promotional eligibility.
+- GPS/autofill/location sharing.
+- Coverage radius, ZIP logic, and dispatch boundary beyond the owner's direct route-priority statement.
+- Review/rating structured data, unverified credentials, claims about fees/towing, or testimonial edits.
+- Analytics/cookie-tracking provider without owner approval and privacy review.
+
+The latest owner instruction specifically approves **I-10 between Pensacola and Tallahassee as a priority service focus** and names Cottondale, Grand Ridge, and Ponce de Leon. It does **not** establish an exact dispatch boundary, response time, price, travel fee, or guarantee of availability; continue to direct callers to dispatch for confirmation.
+
+## Definition of done for agency work
+
+- User objective and acceptance criteria are clear; owner-only facts are either sourced or explicitly flagged.
+- Change is implemented on the current branch and is narrow enough to review.
+- Relevant checks pass: `python3 scripts/site_audit.py`, `node --check assets/main.js`, `git diff --check`; add Function syntax, JSON-LD parsing, and browser checks as applicable.
+- Internal links/fragments and canonical/sitemap behavior remain valid; no unsupported business claims were added.
+- A preview/manual production item is labeled as such rather than conflated with a static check.
+- Roadmap status and follow-up notes are updated. If a PR is requested, update/create it from the current branch; merge only after an explicit user request.
