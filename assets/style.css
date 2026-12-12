@@ -4756,3 +4756,184 @@ body { background-color: var(--bg); }
   .hero-photo-card { min-height: 270px; aspect-ratio: 1.1; }
   .hero-photo-caption strong { font-size: clamp(1.45rem, 7vw, 2rem); }
 }
+
+/* ============================================
+   SERVICE CARD LAYOUT + CTA FIX
+   Keep photo cards on predictable grid tracks and
+   keep each Learn more action above hover layers.
+   ============================================ */
+.services-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.services-grid > .service-card {
+  grid-column: auto;
+  justify-self: stretch;
+  width: auto;
+  min-width: 0;
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 0;
+  gap: 0;
+  border-radius: 18px;
+  background: linear-gradient(155deg, #1b2939 0%, #111a25 100%);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, .2);
+  transition: transform 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
+}
+
+.services-grid > .service-card:hover,
+.services-grid > .service-card:focus-within {
+  z-index: 2;
+  border-color: rgba(238, 101, 93, .62);
+  box-shadow: 0 22px 46px rgba(0, 0, 0, .32), 0 0 0 1px rgba(238, 101, 93, .12);
+}
+
+.services-grid > .service-card::before {
+  z-index: 2;
+  pointer-events: none;
+}
+
+.service-card-media {
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.service-card-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.service-card-media::after { z-index: 0; }
+.service-card-kicker { z-index: 1; }
+
+.services-grid .service-card-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  gap: .9rem;
+  padding: 1.25rem clamp(1.15rem, 2vw, 1.5rem) 1.4rem;
+}
+
+.service-card-head {
+  position: relative;
+  z-index: 2;
+  margin-top: -2.85rem;
+}
+
+.service-card-body h3 {
+  min-width: 0;
+  min-height: 2.5em;
+  font-size: clamp(1.08rem, 1.5vw, 1.3rem);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.services-grid .service-card p {
+  min-width: 0;
+  flex: 1 1 auto;
+  margin: 0;
+  color: #c2cedb;
+  font-size: .9rem;
+  line-height: 1.65;
+}
+
+.services-grid .service-card .service-card-link {
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  margin-top: auto;
+  padding: .62rem .9rem;
+  border: 1px solid rgba(237, 189, 104, .4);
+  border-radius: 9px;
+  background: rgba(237, 189, 104, .09);
+  color: #f5cc82;
+  font-size: .78rem;
+  line-height: 1.2;
+  letter-spacing: .08em;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: inset 0 1px rgba(255,255,255,.04);
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.services-grid .service-card .service-card-link:hover,
+.services-grid .service-card .service-card-link:focus-visible {
+  gap: .6rem;
+  border-color: var(--yellow);
+  background: var(--red-dark);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .24);
+  transform: translateY(-1px);
+}
+
+.services-grid .service-card .service-card-link svg {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  transition: transform 180ms ease;
+}
+
+.services-grid .service-card .service-card-link:hover svg,
+.services-grid .service-card .service-card-link:focus-visible svg {
+  transform: translateX(3px);
+}
+
+@media (min-width: 600px) {
+  .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .services-grid > .service-card:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - clamp(1rem, 2vw, 1.5rem)) / 2);
+  }
+}
+
+@media (min-width: 1100px) {
+  .services-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+
+  .services-grid > .service-card { grid-column: span 2; }
+  .services-grid > .service-card:nth-last-child(2) { grid-column: 2 / span 2; }
+  .services-grid > .service-card:last-child {
+    grid-column: 4 / span 2;
+    justify-self: stretch;
+    width: auto;
+  }
+}
+
+@media (max-width: 599px) {
+  .services-grid > .service-card:last-child {
+    grid-column: auto;
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services-grid > .service-card,
+  .services-grid .service-card .service-card-link,
+  .services-grid .service-card .service-card-link svg {
+    transition: none;
+  }
+}
