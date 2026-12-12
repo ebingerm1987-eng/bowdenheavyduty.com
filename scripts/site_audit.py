@@ -723,7 +723,7 @@ def main() -> int:
             print(f"  - {error}")
         return 1
 
-    print("PASS: internal links/ARIA/form-label references, gallery label consistency, assets/CSS URLs/fragments, image alt/dimensions/loading/decoding, key palette contrast, unique SEO metadata, Open Graph/canonicals, JSON-LD business phone/policy checks, sitemap/noindex, deployment mirrors, security headers, no-JS phone fallbacks, coverage guardrails, and no legacy reveal classes.")
+    print("PASS: internal links/ARIA/form-label references, gallery label consistency, assets/CSS URLs/fragments, self-hosted font preloads/cache, image alt/dimensions/loading/decoding, key palette contrast, unique SEO metadata, Open Graph/canonicals, JSON-LD business phone/policy checks, sitemap/noindex, deployment mirrors, security headers, no-JS phone fallbacks, coverage guardrails, and no legacy reveal classes.")
     return 0
 
 
