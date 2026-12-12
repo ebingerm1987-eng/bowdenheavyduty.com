@@ -1,7 +1,7 @@
 # Bowden Heavy Duty — Customer & Call Growth Plan
 
-**Prepared:** December 12, 2026
-**Purpose:** Owner discussion / proposed next phase
+**Prepared:** December 11, 2026
+**Purpose:** Agency / owner discussion and proposed next phase
 **Scope:** Research and recommendations only. No website or Google Business Profile changes have been made.
 
 ## Executive summary
@@ -23,16 +23,16 @@ Bowden already has a much stronger web foundation than a basic one-page local bu
 ### A few items worth addressing first
 
 1. **The website’s “Leave Us a Review on Google” buttons go to a generic Google search, not a direct review-writing link.** I found this on the homepage and reviews page. It is a small but high-value conversion fix: generate the official review link from the verified Business Profile and use that same link on the site, thank-you messages, and any printed QR card. Google provides a review link/QR flow and permits asking all customers for an honest review; incentives and selective solicitation are prohibited. [2](https://support.google.com/business/answer/3474122?authuser=1&hl=en&p=reviews_get&rd=1&visit_id=1-636277444591083974-345166351) [3](https://support.google.com/business/answer/16816815?hl=en)
-2. **The public profile’s website field and owner settings cannot be certified from this repository or an owner-only dashboard.** Since you just linked the website, the owner should open the verified profile and confirm the saved URL is the intended HTTPS canonical homepage, that it opens correctly on a phone, and that the phone number and operating details match the site. I could not independently confirm private profile settings or the exact website URL saved there.
+2. **The public profile’s website field and settings cannot be certified from this repository.** The agency says it manages the Business Profile, so it can verify the saved HTTPS website URL, phone, hours, categories, and service-area settings in its profile access. Confirm the URL opens correctly on a phone and is aligned with the site's canonical host; the profile's current settings and saved link have not been independently inspected in this research.
 3. **Coverage statements should be made consistent.** The current homepage prioritizes I-10 between Pensacola and Tallahassee; some deeper service-page/search snippets still use broader radius, Highway 231, or Dothan wording. Owners should confirm what areas dispatch will actually accept, then use one accurate coverage description across the profile and the relevant pages. Avoid presenting an approximate radius/ZIP checker as a guarantee of service or response time.
 4. **The reviews page includes mixed customer feedback, including comments about missed calls and an unexpected minimum charge.** Do not hide or gate reviews. Confirm the published excerpts are accurate/current, respond professionally to the original Google reviews where appropriate, and make the call-back/pricing process easy to understand before a truck is dispatched. Review replies are public and can help build trust; Google advises valuing all reviews and prohibits incentives or selectively soliciting only positive feedback. [2](https://support.google.com/business/answer/3474122?authuser=1&hl=en&p=reviews_get&rd=1&visit_id=1-636277444591083974-345166351) [4](https://support.google.com/business/answer/7400114?hl=en&visit_id=639326040641074042-1109751133&rd=1)
 5. **I did not find GA4 or Google Tag Manager tracking code in the repository.** A host-level tag or an Analytics property could exist outside the files I reviewed, so this is “not found in source,” not proof that no analytics account exists. Without reliable measurement, it will be hard to show what the site/profile is producing or which work is worth paying for.
 
-## Google Business Profile: owner checklist
+## Google Business Profile: agency / owner checklist
 
 Because the website describes the operation as mobile-only, first confirm the correct profile model. Google says a business that travels to customers but does not serve them at its address should use a service-area profile and hide the address. If customers are also genuinely received at a staffed, signed location during the listed hours, a hybrid profile may be appropriate. Google allows up to 20 service areas, recommends specificity, and says the overall area generally should not extend beyond about two hours’ drive from the business base. Do not hide/show the address without checking how customers are actually served at the base. [5](https://support.google.com/business/answer/9157481?hl=en) [6](https://support.google.com/business/answer/3038177?hl=en)
 
-For the verified profile, review the following in the owner account:
+For the verified profile, review the following in the agency-managed account and confirm operational facts with the business where needed:
 
 - **Website:** correct HTTPS homepage; then confirm it opens on mobile and does not land on an error or redirect loop.
 - **Phone:** the dispatch number is correct, staffed/answered as represented, and consistent with the site.
@@ -46,15 +46,15 @@ For the verified profile, review the following in the owner account:
 
 ### Phase 1 — Confirm and measure (Week 1)
 
-**Owner / access-dependent; no promises about ranking.**
+**Agency-managed account checks; business confirmation still required for operational facts. No ranking promises.**
 
 1. Confirm the Google profile is verified and the linked website, number, category, hours, service-area model, and actual coverage are correct.
-2. Copy the profile’s official review link. Replace the generic review-search destination on the site only after the owner supplies/approves the exact link.
+2. Copy and verify the profile’s official review link in the agency-managed account. Replace the generic review-search destination on the site only after confirming that exact URL.
 3. Establish baseline counts from the profile’s Performance report and Google Search Console. If GA4 is not installed/configured, decide whether to add it and ensure the privacy notice matches the actual tracking setup.
 4. Add a clean UTM-tagged website link to the Business Profile (example: `?utm_source=google&utm_medium=organic&utm_campaign=google_business_profile`) so profile-originated website sessions can be distinguished in analytics. Keep the destination a working page for Bowden Heavy Duty; Google requires business links to lead to an accessible, relevant page. [10](https://support.google.com/business/answer/13769188)
 5. Create a simple lead log with source (Google profile / website / referral / other), call or form, answered/missed, service requested, qualified, booked, job value, and follow-up status. Record outcomes, not just clicks.
 
-**Deliverables to owners:** profile accuracy checklist, baseline snapshot, measurement decision, review URL, and prioritized website punch list.
+**Deliverables to the business and agency:** profile accuracy checklist, baseline snapshot, measurement decision, verified review URL, and prioritized website punch list.
 
 ### Phase 2 — Remove conversion friction (Weeks 2–3)
 
@@ -83,15 +83,61 @@ Compare to the baseline, with the same date range and seasonality caveats:
 
 A useful win is not simply “more traffic.” It is more **qualified calls that are answered, booked, and profitable**. Keep, change, or stop tactics based on those numbers. Do not promise an exact number of new calls or a map-rank position in advance.
 
-## Suggested paid scope to discuss with the owners
+## Optional paid engagement menu (draft ranges)
 
-This can be offered as a separate, time-bounded marketing/website responsibility rather than an open-ended promise:
+These are possible follow-on scopes, not charges for work already agreed. Keep the emergency build/launch scope at the agreed price; offer additional work prospectively and get written approval before starting. The ranges below are planning examples, not a researched market-rate survey. Adjust them to your actual delivery time, target rate, experience, tools, and responsibility. Cap the included work and quote anything beyond it separately.
 
-- **One-time setup:** profile audit and alignment, baseline/report template, UTM/analytics plan, direct review-link rollout, and the top conversion fixes.
-- **Monthly care:** one profile update/photo batch, review reply support/process, one priority page/content improvement, technical/indexing spot checks, lead-log review, and a short monthly report.
-- **Optional expansion:** carefully measured paid Search test, only after the baseline and call-handling process are ready.
+### 1. Profile + website measurement setup — $250–$450 one time
 
-Price the work from the actual hours, access, and approval responsibility required. Present Phase 1 as a small trial, and ask for a review after 30 days before committing to recurring work. This approach makes the added compensation request concrete and accountable without claiming guaranteed results.
+A bounded setup/follow-through package for the verified Business Profile and website:
+
+- Verify the profile website URL, phone, hours, categories, service-area settings, and listed services against business-approved facts.
+- Confirm the canonical `www`/apex behavior, mobile page access, call links, and one agreed lead path.
+- Capture a Search Console and Business Profile baseline if the agency has account access; add a tagged Profile website link only if analytics/privacy setup is approved.
+- Verify the official review link and, if approved, update the site's review buttons and provide a QR-ready destination.
+- Deliver a short findings list and prioritized next steps.
+
+**Scope cap:** roughly 3–4 hours; no redesign, new service pages, paid advertising, or unapproved analytics/cookie tracking. Do not charge again for launch checks or fixes already included in the original build/launch scope.
+
+### 2. Website care — $150–$250 per month
+
+For a client who wants a reliable person to keep the existing site current:
+
+- Monthly checks of key pages, phone links, service-request path, sitemap, and obvious broken links.
+- One small batch of approved copy/technical updates, capped at about 60–90 minutes.
+- A concise monthly change and health summary.
+
+**Scope cap:** about 1–2 hours per month. Hosting, domain, paid software, feature builds, urgent after-hours support, and larger redesigns are separate; this is not a 24/7 response promise.
+
+### 3. Local visibility support — $350–$650 per month
+
+For ongoing, measured coordination between the Business Profile and existing website:
+
+- Monthly Profile accuracy check and up to two approved photo/update batches based on real work and current facts.
+- Maintain a neutral review-request workflow and help draft professional responses to reviews when authorized.
+- Improve one existing high-intent page per month using Search Console and Profile performance data where available.
+- Review calls/clicks and qualified lead outcomes supplied by the business; send a short monthly report with next actions.
+
+**Scope cap:** up to about 4 hours per month. No new services, mass-produced town pages, paid ad spend, purchased listings, review incentives, or ranking/call guarantees.
+
+### 4. 30-day existing-page optimization sprint — $600–$1,000 one time
+
+A focused project for the highest-value existing pages rather than an open-ended retainer:
+
+- Baseline performance and select up to three existing pages from real query/lead data.
+- Improve page titles/descriptions, headings, internal links, conversion prompts, and factual service-area clarity where warranted.
+- Review mobile usability, page speed opportunities, canonicals, sitemap/indexing status, and structured-data consistency.
+- Deliver the changes, a concise QA summary, and a prioritized 60-day follow-up list.
+
+**Scope cap:** roughly 6–8 hours. No new service offerings, thin city pages, major redesign, paid media, or guaranteed ranking/revenue results.
+
+### Optional paid-search pilot — separately quoted
+
+Only consider after call handling and lead measurement are working. Set a written test budget and management fee, bill ad spend directly to the business, and assess qualified booked work—not clicks alone. It is separate from organic SEO and carries no ranking or lead guarantee.
+
+### Simple way to present the choices
+
+Offer the one-time setup or sprint first, then let the business choose either monthly Website Care or Local Visibility support if it wants ongoing help. Avoid stacking overlapping packages by default. Confirm deliverables, hour caps, billing dates, excluded costs, access responsibilities, and cancellation terms in writing; pause for approval before any overage.
 
 ## What is and is not verified
 
@@ -99,8 +145,8 @@ Price the work from the actual hours, access, and approval responsibility requir
 |---|---|
 | Website has service pages, contact path, visible phone links, reviews, sitemap, and structured data | Verified from public site/repository review |
 | Static internal-link/site-integrity audit | Passed locally; not a full browser or production test |
-| Google profile website URL, owner access, verification, categories, hours, service areas, insights, and phone-call handling | Not independently verified; requires owner account access |
-| Website review button points directly to Google’s write-a-review flow | **No** — current destination is a generic Google search; replace after owner supplies the official review link |
+| Google profile website URL, verification, categories, hours, service areas, insights, and phone-call handling | Not independently verified in this research; agency reports it manages the profile and can confirm settings |
+| Website review button points directly to Google’s write-a-review flow | **No** — current destination is a generic Google search; replace after the agency verifies the official review link |
 | GA4 / Tag Manager code in repository | Not found; an external/host-level tag or separate Analytics configuration is still possible |
 | Live form notification, mobile experience, Search Console indexing, production host redirects | Not tested in this research pass |
 | Additional customers, calls, ranking, or revenue outcomes | No guarantees; measure against the baseline |
