@@ -396,6 +396,24 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     stepBars.forEach((bar, i) => bar.classList.toggle('done', i < current));
     if (progressFill) progressFill.style.width = `${((current + 1) / steps.length) * 100}%`;
+
+    // Keep the action bar honest: Back is only useful after step 1, Next only
+    // before the last step, and Submit only once the whole form is reachable.
+    wizard.dataset.step = String(current);
+    const isFirst = current === 0;
+    const isLast = current === steps.length - 1;
+    if (btnBack) {
+      btnBack.disabled = isFirst;
+      btnBack.setAttribute('aria-disabled', isFirst ? 'true' : 'false');
+    }
+    if (btnNext) {
+      btnNext.hidden = isLast;
+      btnNext.setAttribute('aria-hidden', isLast ? 'true' : 'false');
+    }
+    if (btnSubmit) {
+      btnSubmit.hidden = !isLast;
+      btnSubmit.setAttribute('aria-hidden', isLast ? 'false' : 'true');
+    }
   }
 
   function selected(name) {
