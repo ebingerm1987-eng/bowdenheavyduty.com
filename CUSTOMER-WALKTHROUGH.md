@@ -73,6 +73,7 @@ browser at the widths listed.
 | F32 | Header + footer logo (every page) | The supplied mark is a **black disc** on a `#090e15` page, so its edge read as a hard sticker boundary — a cut-out mistake rather than a logo. | Hairline ring around the disc so it reads as a deliberate badge. No image is modified and no new asset is introduced. |
 | F33 | `about.html` — Our Story | The **four principle icons had no size**, so "Honest Pricing" showed a **giant yellow checkmark bleeding out of its own card** and the other three sat misaligned. The story column was also about 2.5× the height of the photo beside it, leaving a tall empty gutter down the left of the page. | Icons pinned to 20 px; the four principles are now a 2×2 grid on desktop, which brings the two columns close to level and fills the gutter. Single column below 1100 px. |
 | F34 | All pages — lazy images | Full-page screenshots showed **blank photo boxes** because `loading="lazy"` images only decode once scrolled into view. This was **not** a site defect (the images load correctly for a real visitor) and is recorded here so it is not mistaken for one in a future review. | No change to the site. The QA scripts now wait for `complete && naturalWidth > 0` before capturing. |
+| F35 | `about.html`, `index.html`, `contact.html`, `reviews.html`, `llms.txt` | The site **claimed the business was established in 2019** while the story said five years of Terra Firma hauling came *before* a 2025 launch — so the two halves of the About page disagreed, and a customer doing the arithmetic would catch it. `llms.txt` repeated the 2019 claim to AI crawlers. | **Verified against the Florida Division of Corporations**: `BOWDEN HEAVY DUTY INC`, document P25000011420, filed **02/19/2025** (effective 02/18/2025), principal address 748 Greyhound Ln Youngstown FL 32466, registered agent Melony Bowden, president Kevin Bowden. The 2019 milestone is now "Five Years Hauling" (the Terra Firma years, which is what the 2025 launch was five years after); 2025 is "Bowden Heavy Duty Is Founded". "Launching full-time mobile repair in 2025" became "founding Bowden Heavy Duty in 2025" on all three pages that carried it. |
 
 > Every fix is CSS/HTML-only; no business copy, price, ETA, coverage or schema claim changed.
 > The 38-page static audit (`scripts/site_audit.py`), `node --check assets/main.js`,
@@ -106,27 +107,31 @@ deployment check, or a policy decision. Per `AGENTS.md` they are **not** guessed
    reviewers' quotes with no star markup at all. A customer who clicks through sees the
    stars vanish. Either both pages carry the same rating treatment or neither does —
    needs the owner's confirmation of which reviews are actually 5-star ratings.
-5. **The About page contradicts itself on dates.** The Milestones block says the business was
-   "established" in **2019**, but the story above it and the homepage both say Kevin and
-   Melony ran Terra Firma for five years *before* launching full-time mobile repair in
-   **2025** — which puts the earliest possible start at 2020. A customer comparing the two
-   reads it as padding. Both statements are the owner's, so neither was changed; the real
-   establishment date is needed.
-6. **Legal pages still say "Last updated: January 2025".** They are linked from the footer
+5. ~~**The About page contradicts itself on dates.**~~ **RESOLVED 2026-12-13** — see F35.
+   Verified against the Florida Division of Corporations: **Bowden Heavy Duty Inc was filed
+   2025-02-19** (effective 02/18/2025) at 748 Greyhound Ln, Youngstown, agent Melony Bowden,
+   president Kevin Bowden. The company was founded in 2025; 2019 was the start of the
+   Terra Firma hauling years, not the business. About, Home, Contact, Reviews and `llms.txt`
+   are all corrected.
+6. **Yelp still says "Established in 2019".** The listing's History field is owner-controlled
+   (Yelp for Business → Business Information → From this business) and now disagrees with the
+   site and with Sunbiz. **The owner chose on 2026-12-13 to leave it for now** and fix the site
+   only — flagged here so the mismatch is a known decision, not a forgotten task.
+7. **Legal pages still say "Last updated: January 2025".** They are linked from the footer
    of a site whose content was updated in 2026, which a careful customer reads as neglect.
    The date is factual, so it was **not** changed without the owner confirming when the
    policy text last actually changed.
-7. **Logo source is still low-resolution.** The sticker edge is fixed (F32), but the mark ships
+8. **Logo source is still low-resolution.** The sticker edge is fixed (F32), but the mark ships
    as a 128 px raster, so it softens on retina screens and when printed. A vector or
    512 px+ transparent source is still an owner-supplied asset.
-8. **No live chat / after-hours form answer.** The wizard says dispatch will follow up; the
+9. **No live chat / after-hours form answer.** The wizard says dispatch will follow up; the
    only instant path is the phone. That is the correct conservative choice, but a customer at
    2 a.m. gets no acknowledgement channel. If the owner wants one, it is a business decision
    (SMS auto-reply, email autoresponder, etc.), not a design fix.
-9. **Production verification still outstanding.** This pass is static + local browser QA.
+10. **Production verification still outstanding.** This pass is static + local browser QA.
    Form delivery, Cloudflare bindings, canonical `www` vs apex, and real-device rendering are
    in `POST-DEPLOY-CHECKLIST.md` and remain owner/deploy checks.
-10. **Focus ring on dark nav (cosmetic).** The yellow ring is correct but visually clips
+11. **Focus ring on dark nav (cosmetic).** The yellow ring is correct but visually clips
    against the sticky header edge on the top nav row; acceptable, low priority.
 
 ---
