@@ -340,6 +340,9 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 
 .site-logo:hover { color: var(--text); }
 
+/* The supplied mark ships on a solid black disc. On a #090e15 page that disc
+   reads as a hard sticker edge, so an explicit ring turns the boundary into a
+   deliberate badge instead of a cut-out mistake. */
 .logo-mark {
   width: 58px;
   height: 58px;
@@ -347,6 +350,8 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.10);
   filter: drop-shadow(0 3px 10px rgba(0,0,0,0.45));
 }
 
@@ -1671,7 +1676,19 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 }
 
 @media (min-width: 900px) {
-  .story-grid { grid-template-columns: 1fr 1fr; }
+  .story-grid { grid-template-columns: 1fr 1fr; align-items: start; }
+}
+
+/* The story column ran about twice the height of the photo beside it, leaving a
+   tall empty gutter. Pairing the four principles as a 2x2 grid instead of a
+   single stack brings the two columns close to the same length. */
+@media (min-width: 1100px) {
+  #about-story .story-content ul {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--sp-3) !important;
+  }
+  #about-story .story-content ul li { padding: var(--sp-3) !important; }
 }
 
 .story-content h2 { margin-bottom: var(--sp-5); }
@@ -1815,11 +1832,28 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   gap: var(--sp-5);
 }
 
+/* A review wall is a masonry, not a table: a 3-line quote and a 15-line quote
+   should not be forced into the same 900px-tall box. Columns let every card
+   hug its own text while the wall stays dense and scannable. */
 @media (min-width: 768px) {
-  .reviews-page-grid { grid-template-columns: 1fr 1fr; }
+  .reviews-page-grid {
+    display: block;
+    column-count: 2;
+    column-gap: var(--sp-5);
+    column-fill: balance;
+  }
+  .review-full-card {
+    display: inline-block;
+    width: 100%;
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    page-break-inside: avoid;
+    margin: 0 0 var(--sp-5);
+    vertical-align: top;
+  }
 }
 @media (min-width: 1100px) {
-  .reviews-page-grid { grid-template-columns: 1fr 1fr 1fr; }
+  .reviews-page-grid { column-count: 3; }
 }
 
 .review-full-card {
@@ -1830,6 +1864,9 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   display: flex;
   flex-direction: column;
   gap: var(--sp-4);
+  /* Author row pins to the bottom of the card so a short quote still reads as
+     a finished card rather than a box with a floating name. */
+  justify-content: space-between;
   transition: border-color var(--t-base), transform var(--t-slow);
 }
 
@@ -1878,7 +1915,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 }
 
 .trust-badge {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: var(--sp-2);
   padding: 0.5rem 1.2rem;
@@ -1888,6 +1925,28 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   font-size: var(--fs-sm);
   font-weight: 700;
   color: var(--text);
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+/* Without an explicit size an inline SVG claims the full pill width and the
+   label gets squeezed into a two-line stack. */
+.trust-badge svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* The two closing calls to action read as one decision point, so they share a
+   row on desktop and stack only when the viewport cannot hold both. */
+.reviews-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--sp-4);
+  margin-top: var(--sp-8);
+  text-align: center;
 }
 
 /* ============================================
@@ -2090,6 +2149,8 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.10);
   filter: drop-shadow(0 3px 10px rgba(0,0,0,0.45));
 }
 
@@ -2240,7 +2301,8 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--r-xl);
-  padding: var(--sp-12);
+  padding: clamp(1.5rem, 6vw, 3rem);
+  width: min(480px, 100%);
   max-width: 480px;
   text-align: center;
   display: flex;
@@ -2282,12 +2344,14 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 .ty-summary-row {
   display: flex;
   justify-content: space-between;
-  gap: var(--sp-4);
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-4);
   font-size: var(--fs-sm);
+  min-width: 0;
 }
 
 .ty-summary-row .label { color: var(--muted); }
-.ty-summary-row .value { font-weight: 600; color: var(--text); }
+.ty-summary-row .value { font-weight: 600; color: var(--text); min-width: 0; overflow-wrap: anywhere; }
 
 /* ============================================
    RESPONSIVE TWEAKS
@@ -2303,8 +2367,37 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   .form-wrap { padding: var(--sp-5); }
 }
 
-@media (min-width: 768px) {
-  .hero-cta-row { flex-wrap: nowrap; }
+/* Hero CTAs: stay inside the text column and never strand a button on its own
+   left-aligned line between the phone stack (<=599 px) and desktop (>=900 px). */
+@media (min-width: 600px) and (max-width: 899px) {
+  .hero-cta-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-3);
+    align-items: stretch;
+  }
+  .hero-cta-row .btn { padding-inline: var(--sp-4); font-size: var(--fs-sm); }
+  .hero-cta-row .btn:first-child { grid-column: 1 / -1; }
+}
+
+/* Desktop: three CTAs must share one line. The hero text column is capped at
+   660px, so the buttons are sized to fit that width instead of wrapping 2+1
+   and stranding "Request Service" on its own left-aligned row. */
+@media (min-width: 900px) {
+  .hero-cta-row {
+    flex-wrap: nowrap;
+    gap: var(--sp-2);
+    max-width: 100%;
+  }
+  .hero-cta-row .btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: var(--sp-3);
+    font-size: 0.78rem;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+  .hero-cta-row .btn svg { width: 15px; height: 15px; }
 }
 
 /* Accessibility: respect system-level motion preferences. */
@@ -3118,16 +3211,30 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   margin-top: var(--sp-5);
 }
 .reviews-dot {
-  width: 9px;
-  height: 9px;
+  /* 32 px hit area with a small visual dot — the old 9 px target was
+     effectively untappable on a phone. */
+  position: relative;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   border: none;
   padding: 0;
-  background: var(--border-2);
+  background: transparent;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.reviews-dot::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--border-2);
   transition: background 200ms ease, transform 200ms ease;
 }
-.reviews-dot.active { background: var(--red); transform: scale(1.35); }
+.reviews-dot[aria-current="true"]::after { background: var(--red); transform: scale(1.35); }
+.reviews-dot.active::after { background: var(--red); transform: scale(1.35); }
 .reviews-arrow {
   display: inline-flex;
   align-items: center;
@@ -3210,9 +3317,45 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   flex-shrink: 0;
 }
 .wizard-choice-icon svg { width: 24px; height: 24px; color: var(--red); }
-.wizard-choice-title { font-weight: 700; color: var(--text); }
-.wizard-choice-desc { font-size: var(--fs-xs); color: var(--text-dim); margin-top: 2px; }
-.wizard-actions { display: flex; justify-content: space-between; gap: var(--sp-3); flex-wrap: wrap; }
+.wizard-choice-title { display: block; font-weight: 700; color: var(--text); }
+.wizard-choice-desc { display: block; font-size: var(--fs-xs); color: var(--text-dim); margin-top: 2px; }
+/* Choice copy is wrapped in a <span>; make it a column so the bold title and the
+   description never run together ("…call nowBreakdown, roadside…"). */
+.wizard-choice > span:not(.wizard-choice-icon) {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.wizard-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+}
+.wizard-actions .wizard-actions-forward { display: flex; gap: var(--sp-3); margin-left: auto; }
+
+/* The wizard is a 3-step flow. `data-step` lives on #booking-wizard.
+   Step 0: Next only. Step 1: Back + Next. Step 2: Back + Submit Request.
+   These rules out-rank `.btn { display: inline-flex }`, so the [hidden]
+   attribute the script also sets can never be defeated by button styling. */
+#booking-wizard[data-step] .wizard-actions [data-wizard-submit] { display: none; }
+#booking-wizard[data-step="0"] .wizard-actions [data-wizard-back] { display: none; }
+#booking-wizard[data-step="2"] .wizard-actions [data-wizard-submit] { display: inline-flex; }
+#booking-wizard[data-step="2"] .wizard-actions [data-wizard-next] { display: none; }
+/* Without JS there is no [data-step]; keep every control visible so the form
+   is still usable and the noscript phone fallback is not the only route. */
+#booking-wizard:not([data-step]) .wizard-actions [data-wizard-submit],
+#booking-wizard:not([data-step]) .wizard-actions [data-wizard-back] { display: inline-flex; }
+.wizard-actions [data-wizard-back][disabled] { visibility: hidden; }
+
+@media (max-width: 599px) {
+  .wizard-actions { flex-direction: column; align-items: stretch; }
+  .wizard-actions .wizard-actions-forward { width: 100%; margin-left: 0; }
+  .wizard-actions .btn { width: 100%; }
+  .wizard-actions [data-wizard-back][disabled] { display: none; }
+}
 .estimate-card {
   border: 1.5px solid var(--border-2);
   border-radius: var(--r-lg);
@@ -3225,7 +3368,9 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 .estimate-row .value { font-weight: 700; color: var(--text); }
 .estimate-total { display: flex; justify-content: space-between; align-items: center; margin-top: var(--sp-4); padding-top: var(--sp-4); border-top: 2px solid var(--border-2); }
 .estimate-total .value { font-size: var(--fs-lg); color: var(--yellow); }
-.wizard-status { font-size: var(--fs-sm); padding: var(--sp-3) var(--sp-4); border-radius: var(--r); border: 1px solid var(--border); }
+/* Empty live region must not paint an empty input-looking box. */
+.wizard-status { font-size: var(--fs-sm); padding: 0; border-radius: var(--r); border: 0; }
+.wizard-status:not(:empty) { padding: var(--sp-3) var(--sp-4); border: 1px solid var(--border); }
 .wizard-status.error { color: var(--red); border-color: rgba(220,38,38,0.4); background: rgba(220,38,38,0.08); }
 .wizard-status.success { color: var(--green); border-color: rgba(34,197,94,0.4); background: rgba(34,197,94,0.08); }
 .wizard-progress-bar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
@@ -3775,8 +3920,17 @@ body.receipt-modal-open { overflow: hidden; }
 .mobile-unit-grid > * { min-width: 0; }
 .mobile-unit-figure { width: 100%; max-width: 100%; overflow: hidden; }
 .mobile-unit-figure img { display: block; width: 100%; max-width: 100%; min-width: 0; }
+/* Desktop: photo and the benefit tiles share the full container instead of
+   leaving the right half of the page empty. */
+@media (min-width: 980px) {
+  .mobile-unit-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) !important;
+    gap: var(--sp-8) !important;
+  }
+  .mobile-unit-benefits { grid-template-columns: minmax(0, 1fr) !important; gap: var(--sp-4) !important; }
+}
 @media (max-width: 420px) {
-  .mobile-unit-grid > div { grid-template-columns: minmax(0, 1fr) !important; }
+  .mobile-unit-benefits { grid-template-columns: minmax(0, 1fr) !important; }
 }
 
 /* ============================================
@@ -4143,9 +4297,12 @@ body.receipt-modal-open { overflow: hidden; }
 .work-band-copy .section-sub { color: #c2cedb; margin-bottom: var(--sp-6); }
 
 .work-band-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-6);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-4) var(--sp-6);
+  max-width: 560px;
+  padding-top: var(--sp-5);
+  border-top: 1px solid rgba(177, 196, 218, .18);
 }
 
 .work-band-stats strong {
@@ -4220,9 +4377,29 @@ body.receipt-modal-open { overflow: hidden; }
 }
 
 @media (max-width: 640px) {
-  .work-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .work-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
   .work-item:nth-child(n) { margin-top: 0; }
-  .work-item { aspect-ratio: 4 / 3; }
+  .work-item { aspect-ratio: 1 / 1; border-radius: 12px; }
+  /* Captions were wrapping to 3–4 lines and colliding with busy photo detail.
+     Keep one legible line with a stronger scrim on phones. */
+  .work-item figcaption {
+    padding: 2.1rem 0.65rem 0.65rem;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    background: linear-gradient(transparent, rgba(6,9,14,0.94) 55%);
+  }
+}
+
+@media (max-width: 380px) {
+  .work-strip { grid-template-columns: 1fr; }
+  .work-item { aspect-ratio: 16 / 10; }
+  .work-item figcaption { font-size: 11px; }
 }
 
 /* Visual consistency pass: refine the industrial palette and shared component surfaces.
@@ -4503,6 +4680,7 @@ body { background-color: var(--bg); }
 .form-wrap {
   position: relative;
   overflow: hidden;
+  scroll-margin-top: calc(var(--header-h) + 16px);
 }
 
 .form-wrap::before {
@@ -5022,4 +5200,99 @@ body { background-color: var(--bg); }
 
 @media (prefers-reduced-motion: reduce) {
   .roadside-route-call { transition: none; }
+}
+
+/* ============================================
+   CUSTOMER-WALKTHROUGH POLISH (2026-12-13)
+   ============================================ */
+
+/* 404 destination columns reused footer markup outside the footer, which
+   collapsed to one skinny column on phones. Give the section its own grid. */
+.error-destinations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--sp-6) var(--sp-8);
+  margin-top: var(--sp-6);
+  padding: var(--sp-6);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+}
+.error-destinations .footer-col h4 { margin-bottom: var(--sp-3); }
+@media (max-width: 480px) {
+  .error-destinations {
+    grid-template-columns: 1fr;
+    padding: var(--sp-5);
+    gap: var(--sp-5);
+  }
+}
+
+/* Keep the certification label from hyphen-breaking ("MVAC-" / "certified"). */
+.subpage-assurance-item strong,
+.assurance-copy strong {
+  text-wrap: balance;
+  hyphens: none;
+  -webkit-hyphens: none;
+}
+.subpage-assurance-item small { text-wrap: pretty; }
+
+/* Anchor targets land below the sticky header instead of under it. */
+#services,
+#about,
+#reviews,
+#contact,
+#our-work,
+#coverage-checker,
+.fleet-application-section,
+#service-form {
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+
+/* Phone: keep the three proof points on one readable line each instead of
+   orphaning "6 / COUNTIES COVERED" onto a third row. */
+@media (max-width: 480px) {
+  .work-band-stats { gap: var(--sp-3); }
+  .work-band-stats strong { font-size: 1.35rem; }
+  .work-band-stats span { font-size: 9px; letter-spacing: 0.09em; line-height: 1.3; }
+}
+
+/* Wizard step indicator: three labels + two connector bars were wrapping to
+   three ragged rows inside the phone-width form card. Show compact numbered
+   dots with the step name only for the current step. */
+@media (max-width: 560px) {
+  .wizard-steps {
+    flex-wrap: nowrap;
+    gap: var(--sp-2);
+    align-items: center;
+  }
+  .wizard-step-dot {
+    flex: 0 0 auto;
+    font-size: 0;               /* hide labels, keep the number */
+    letter-spacing: 0;
+    gap: 0;
+  }
+  .wizard-step-dot.active { font-size: 0.62rem; letter-spacing: 0.04em; gap: var(--sp-2); }
+  .wizard-step-dot.active .wizard-step-num { width: 26px; height: 26px; }
+  .wizard-step-num { width: 26px; height: 26px; font-size: 0.72rem; }
+  .wizard-step-bar { flex: 1 1 12px; min-width: 8px; }
+  .wizard-step-dot.active { min-width: 0; }
+  .wizard-step-dot.active { white-space: nowrap; }
+}
+
+/* Hero call button: full label on phones (no number lost), compact label on
+   desktop where it must share one row with two other CTAs. */
+.cta-short { display: none; }
+@media (min-width: 900px) {
+  .hero-cta-call .cta-full { display: none; }
+  .hero-cta-call .cta-short { display: inline; }
+}
+
+/* Principle list on the About page: the icons carry no inline width/height, so
+   they inflate to the full grid cell (a giant checkmark behind the label).
+   Size them here rather than touching the markup. */
+#about-story .story-content ul li > svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  margin-top: 2px;
 }

@@ -44,6 +44,7 @@ class PageAudit(HTMLParser):
         self.titles: list[str] = []
         self.noscript_text: list[str] = []
         self.noscript_phones: list[str] = []
+        self.raw_html = ""
         self._inside_title = False
         self._title_data: list[str] = []
         self._inside_json_ld = False
@@ -280,13 +281,27 @@ def main() -> int:
 
     for page in html_files:
         parser = PageAudit()
-        parser.feed(page.read_text(encoding="utf-8", errors="replace"))
+        parser.raw_html = page.read_text(encoding="utf-8", errors="replace")
+        parser.feed(parser.raw_html)
         parser.close()
         audits[page.resolve()] = parser
 
         duplicate_ids = sorted(value for value, count in Counter(parser.ids).items() if count > 1)
         if duplicate_ids:
             errors.append(f"{page.relative_to(ROOT)}: duplicate IDs: {', '.join(duplicate_ids)}")
+        for tag_name in ("div", "nav", "ul", "section"):
+            opened = len(re.findall(rf"<{tag_name}\b", parser.raw_html))
+            closed = len(re.findall(rf"</{tag_name}\s*>", parser.raw_html))
+            if opened != closed:
+                errors.append(
+                    f"{page.relative_to(ROOT)}: unbalanced <{tag_name}> tags ({opened} opened, {closed} closed)"
+                )
+        for stray in re.finditer(r"</nav>", parser.raw_html):
+            before = parser.raw_html[: stray.start()]
+            last_open = before.rfind("<nav")
+            if last_open == -1 or before[last_open:].count("</nav>") > 0:
+                errors.append(f"{page.relative_to(ROOT)}: stray </nav> with no matching <nav>")
+                break
         if parser.legacy_visibility_classes:
             classes = ", ".join(sorted(parser.legacy_visibility_classes))
             errors.append(f"{page.relative_to(ROOT)}: obsolete reveal/animation classes remain: {classes}")
