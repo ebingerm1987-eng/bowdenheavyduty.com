@@ -2254,8 +2254,8 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   right: 0;
   z-index: 999;
   background: var(--red-dark);
-  /* Keep the persistent call action compact and clear of iPhone home indicators. */
-  padding: 0.25rem var(--sp-4) max(0.25rem, env(safe-area-inset-bottom));
+  /* Keep the persistent call action compact and clear of phone safe areas. */
+  padding: max(0.25rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(0.25rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
   box-shadow: 0 -4px 24px rgba(0,0,0,0.5);
   align-items: center;
   justify-content: center;
@@ -2779,7 +2779,12 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   .hero-meta-item .value { font-size: .9rem; }
   .service-card, .service-list-item, .repair-category, .form-wrap { padding: 1.4rem; }
   .contact-fast-actions, .fast-action-btn { min-width: 0; overflow-wrap: anywhere; }
-  .dispatch-bar { padding-bottom: max(.75rem, env(safe-area-inset-bottom)); }
+  .dispatch-bar {
+    padding-top: max(.25rem, env(safe-area-inset-top));
+    padding-right: max(1rem, env(safe-area-inset-right));
+    padding-bottom: max(.25rem, env(safe-area-inset-bottom));
+    padding-left: max(1rem, env(safe-area-inset-left));
+  }
   body:has(.dispatch-bar) .site-footer { padding-bottom: 6rem; }
 }
 .career-contact-card {
