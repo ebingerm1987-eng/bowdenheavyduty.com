@@ -13,7 +13,15 @@ import sys
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_CANONICAL_ORIGIN = ("https", "www.bowdenheavyduty.com")
+EXPECTED_CANONICAL_ORIGIN = ("https", "bowdenheavyduty.com")
+EXPECTED_BUSINESS_ADDRESS = {
+    "streetAddress": "748 Greyhound Ln",
+    "addressLocality": "Youngstown",
+    "addressRegion": "FL",
+    "postalCode": "32466",
+    "addressCountry": "US",
+}
+EXPECTED_VISIBLE_ADDRESS = "748 Greyhound Ln, Youngstown, FL 32466"
 SAME_SITE_HOSTS = {"bowdenheavyduty.com", "www.bowdenheavyduty.com"}
 VOID_ELEMENTS = {
     "area", "base", "br", "col", "embed", "hr", "img", "input",
@@ -338,6 +346,15 @@ def main() -> int:
             for entity in iter_json_objects(data):
                 entity_type = entity.get("@type", [])
                 types = entity_type if isinstance(entity_type, list) else [entity_type]
+                if "PostalAddress" in types:
+                    actual_address = {
+                        field: entity.get(field)
+                        for field in EXPECTED_BUSINESS_ADDRESS
+                    }
+                    if actual_address != EXPECTED_BUSINESS_ADDRESS:
+                        errors.append(
+                            f"{page.relative_to(ROOT)}: PostalAddress JSON-LD must match the verified Youngstown business address"
+                        )
                 if any(kind in {"AutoRepair", "EmergencyService", "LocalBusiness"} for kind in types):
                     if entity.get("telephone") != "+1-850-740-8081":
                         errors.append(
@@ -357,6 +374,32 @@ def main() -> int:
                         add_local_reference_errors(page, kind, fields[0], audits, errors)
             else:
                 add_local_reference_errors(page, kind, raw_url, audits, errors)
+
+    # Keep visible business-address references and the Google Maps embed aligned
+    # with the same owner-confirmed Youngstown address used by PostalAddress JSON-LD.
+    for page in html_files:
+        page_text = page.read_text(encoding="utf-8", errors="replace")
+        if "748 Greyhound" in page_text and EXPECTED_VISIBLE_ADDRESS not in page_text:
+            errors.append(
+                f"{page.relative_to(ROOT)}: business address must use {EXPECTED_VISIBLE_ADDRESS}"
+            )
+    home_audit = audits.get((ROOT / "index.html").resolve())
+    if home_audit:
+        if EXPECTED_VISIBLE_ADDRESS not in home_audit.raw_html:
+            errors.append(f"index.html: display the verified business address {EXPECTED_VISIBLE_ADDRESS}")
+        map_embeds = [
+            value for kind, value in home_audit.refs
+            if kind == "src" and "maps.google.com/maps?q=" in value
+        ]
+        if not any(
+            "Bowden+Heavy+Duty" in value
+            and "748+Greyhound+Ln" in value
+            and "Youngstown" in value
+            and "32466" in value
+            and "output=embed" in value
+            for value in map_embeds
+        ):
+            errors.append("index.html: embed the Bowden Heavy Duty Google Maps business location at its verified address")
 
     # Guard the core static routes against accidental removal or blank stubs.
     critical_main_markers = {
@@ -486,6 +529,10 @@ def main() -> int:
 
         title = page_audit.titles[0].strip() if page_audit.titles else ""
         description = page_audit.metadata.get("description", [""])[0].strip()
+        if not 30 <= len(title) <= 70:
+            errors.append(f"{relative}: indexable title should be 30–70 characters (got {len(title)})")
+        if not 120 <= len(description) <= 170:
+            errors.append(f"{relative}: indexable meta description should be 120–170 characters (got {len(description)})")
         for label, value, seen in (
             ("title", title, unique_titles),
             ("meta description", description, unique_descriptions),
@@ -500,8 +547,12 @@ def main() -> int:
         else:
             canonical = page_audit.canonicals[0]
             parsed_canonical = urlsplit(canonical)
-            if parsed_canonical.scheme.lower() != "https" or parsed_canonical.netloc.lower() != "www.bowdenheavyduty.com" or parsed_canonical.query or parsed_canonical.fragment:
-                errors.append(f"{relative}: canonical must use the canonical HTTPS site origin")
+            if (
+                (parsed_canonical.scheme.lower(), parsed_canonical.netloc.lower()) != EXPECTED_CANONICAL_ORIGIN
+                or parsed_canonical.query
+                or parsed_canonical.fragment
+            ):
+                errors.append(f"{relative}: canonical must use the configured HTTPS site origin")
             if canonical in unique_canonicals:
                 errors.append(f"{relative}: duplicate indexable canonical also used by {unique_canonicals[canonical].relative_to(ROOT)}")
             else:
@@ -544,7 +595,7 @@ def main() -> int:
             canonical_origin = (home_canonical.scheme.lower(), home_canonical.netloc.lower())
             if canonical_origin != EXPECTED_CANONICAL_ORIGIN:
                 errors.append(
-                    "index.html: canonical origin must remain https://www.bowdenheavyduty.com"
+                    "index.html: canonical origin must remain https://bowdenheavyduty.com"
                 )
 
     for sitemap_url in sitemap_urls:
