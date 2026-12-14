@@ -2,8 +2,8 @@
 
 **Purpose:** A persistent, prioritized work queue for coding agents acting as a small web agency for Bowden Heavy Duty. Use this file when the owner gives a broad prompt rather than naming a specific task. The goal is more qualified emergency calls and service requests, backed by a trustworthy, accessible, fast, and operationally reliable site—not change for change's sake.
 
-**Last reviewed:** 2026-12-14
-**Source of current business direction:** The owner's direct instruction is to prioritize truckers broken down on I-10 between Pensacola and Tallahassee, including Cottondale, Grand Ridge, and Ponce de Leon. Public copy currently says dispatch confirms availability and ETA. Do not weaken that focus or turn the ZIP/radius estimate into an I-10 eligibility decision.
+**Last reviewed:** 2026-12-14 — source/SEO/hosting audit
+**Source of current business direction:** The owner confirms that Bowden provides truck breakdown service from Pensacola to Tallahassee, including Cottondale, Grand Ridge, and Ponce de Leon. Dispatch still confirms call-specific availability and ETA. Do not turn the ZIP/radius estimate into a service-availability decision.
 
 ## How agents should use this roadmap
 
@@ -14,12 +14,12 @@
 
 ## Operating snapshot
 
-- **Platform (verified 2026-12-14):** GitHub Pages is configured for legacy branch publishing from `main` at `/`, with custom domain `bowdenheavyduty.com` and HTTPS enforced; GitHub reports the latest build as successful. The owner confirms GoDaddy is registrar/DNS only and points the domain to GitHub Pages; DNS records were not independently inspected. GitHub Pages serves static files only and does not run `functions/api/bookings.js`.
+- **Platform (verified 2026-12-14):** GitHub Pages is configured for legacy branch publishing from `main` at `/`, with custom domain `bowdenheavyduty.com` and HTTPS enforced; the Pages API and latest Actions runs report successful builds. The owner confirms GoDaddy is registrar/DNS only and points the domain to GitHub Pages; DNS records were not independently inspected. Current metadata, JSON-LD, robots.txt, and sitemap use the configured apex as the canonical origin. GitHub Pages serves static files only and does not run `functions/api/bookings.js`.
 - **Core conversion paths:** emergency call (`tel:+18507408081`), homepage/contact service-request wizards, and fleet inquiry.
-- **Current local focus:** mobile heavy-duty truck and trailer breakdown support along I-10 between Pensacola and Tallahassee; the homepage also names Cottondale, Grand Ridge, and Ponce de Leon.
+- **Current local focus:** 24/7 mobile heavy-duty truck and trailer breakdown service from Pensacola to Tallahassee, including Cottondale, Grand Ridge, and Ponce de Leon.
 - **Main source files:** `index.html`, `services.html`, `repairs.html`, `contact.html`, `fleet.html`, `assets/main.js`, `assets/style.css`, and individual pages in `services/` and `repairs/`.
 - **Current safeguards:** `scripts/site_audit.py`, `.github/workflows/site-integrity.yml`, `POST-DEPLOY-CHECKLIST.md`, `BOOKING-SETUP.md`, and `APPROVAL-HOLD.md`.
-- **Guidance sync:** The I-10 priority is now mirrored in `llms.txt`, `APPROVAL-HOLD.md`, and the coverage section of `POST-DEPLOY-CHECKLIST.md`. The rest of the older audit/checklist history should still be treated as historical until source-checked.
+- **Guidance sync:** The owner-confirmed Pensacola-to-Tallahassee service area is now mirrored in `llms.txt`, `APPROVAL-HOLD.md`, and the coverage section of `POST-DEPLOY-CHECKLIST.md`. The rest of the older audit/checklist history should still be treated as historical until source-checked.
 
 ## Prioritized work queue
 
@@ -34,7 +34,7 @@ Status vocabulary: **NEXT** = recommended next coding task; **READY** = actionab
 - **Acceptance criteria:**
   - Update the AI-crawler summary to the owner-directed I-10 priority and named communities.
   - Retain the distinction between corridor priority and dispatch-confirmed availability/ETA.
-  - State clearly that the Youngstown-centered ZIP/radius estimate is approximate and does not determine I-10 corridor coverage.
+  - State clearly that the Youngstown-centered ZIP/radius estimate is approximate and does not determine service availability.
   - Mark old “do not add corridor” guidance as superseded for this specific owner-approved route, while keeping all unrelated approval holds intact.
   - Keep deploy checklist language synchronized with current public copy; don't imply that a service area, radius, or dispatch promise was independently verified by code.
 - **Validation:** `python3 scripts/site_audit.py`; check source/docs for contradictory I-10 statements and verify the current owner-approved wording is represented consistently.
@@ -47,7 +47,15 @@ Status vocabulary: **NEXT** = recommended next coding task; **READY** = actionab
 - **Hosting finding (2026-12-14):** GitHub Pages publishes legacy `main:/` at `bowdenheavyduty.com` with HTTPS enforced. The owner confirms GoDaddy is registrar/DNS only and points the domain to GitHub Pages. Earlier reports showed blank subpages and an intermittently missing home image; later screenshots showed `/services.html#rv-repair` working. PR #41 added `.nojekyll` and eager loading for the first two homepage service-card photos. The Pages API later reported `status=built` for merged commit `89336f3a42b1fe179b9b7b32b34ec3a8f225c9ae`, after which the owner confirmed the issue fixed. The referenced pages/assets existed in the published source commit, so source presence alone was not sufficient evidence of visual delivery.
 - **Regression guards (this branch):** `scripts/site_audit.py` now fails if `.nojekyll` or a core page/content marker is missing, if the homepage loses its `.html` links to services/repairs/careers/fleet, if any of the five service-card image paths or responsive hero candidate is removed, if those critical WebPs lose their RIFF/WEBP signatures, or if the hero/first two service-card images revert from eager loading. The `site-integrity` workflow runs this audit for every PR to `main` and every push to `main`.
 - **Repeat after future visual/deployment changes:** Open `/`, `/services.html`, `/repairs.html`, `/careers.html`, and `/fleet.html` in a real browser; confirm headings are visible, click primary navigation, inspect the console/network for failures, and verify the hero plus service-card images render with `image/webp`. Do not infer browser success from local file existence or a successful Pages build.
-- **Separate backend follow-up:** GitHub Pages does not run `/api/bookings`. Forms and dispatch remain unverified until the separate API/backend host is identified and tested with marked data. Do not change DNS or reintroduce Cloudflare assumptions.
+- **Separate backend follow-up:** the homepage/contact service-request wizard posts to Formspree only when `FORMSPREE_ENDPOINT` is configured; it is blank until the account/form endpoint is supplied. The fleet form and dispatch dashboard still depend on `/api/bookings`, which GitHub Pages does not run. These flows remain unverified. Do not change DNS or reintroduce Cloudflare assumptions.
+
+### A5 — GitHub Pages route, canonical-host, metadata, and documentation audit
+
+- **Priority:** P0 — completed source audit; production DNS/browser confirmation remains open
+- **Status:** DONE for repository/Pages-configuration checks (2026-12-14). GitHub Pages API reports legacy publishing from `main:/`, apex custom domain `bowdenheavyduty.com`, HTTPS enforced, and successful build; the latest Pages and site-integrity Actions runs passed.
+- **Findings/fixes:** Confirmed production navigation and sitemap use real `.html`/directory-index files, not Cloudflare clean-URL assumptions. Normalized current canonical, Open Graph, JSON-LD, `robots.txt`, and sitemap origins to the apex listed in `CNAME`/Pages API. Marked root `_redirects` and `netlify.toml` as alternate-host-only; GitHub Pages ignores them, so they cannot implement or break its routes. Updated the live checklist for the current blank Formspree endpoint and the still-unavailable `/api/bookings` fleet/dispatch flow.
+- **Remaining external checks:** DNS answers at GoDaddy, apex/`www` redirect behavior, production page/resource HTTP responses, and browser rendering cannot be proven from repository checks or the Pages API alone. Verify in a browser and against authoritative DNS before changing records.
+- **Validation:** `python3 scripts/site_audit.py`, `node --check assets/main.js`, `node --input-type=module --check < functions/api/bookings.js`, and `git diff --check`.
 
 ### A3 — Service-area / ZIP estimator consistency audit
 
@@ -127,7 +135,7 @@ Review [`APPROVAL-HOLD.md`](APPROVAL-HOLD.md) before touching these:
 - Review/rating structured data, unverified credentials, claims about fees/towing, or testimonial edits.
 - Analytics/cookie-tracking provider without owner approval and privacy review.
 
-The latest owner instruction specifically approves **I-10 between Pensacola and Tallahassee as a priority service focus** and names Cottondale, Grand Ridge, and Ponce de Leon. It does **not** establish an exact dispatch boundary, response time, price, travel fee, or guarantee of availability; continue to direct callers to dispatch for confirmation.
+The latest owner instruction confirms 24/7 mobile breakdown service from Pensacola to Tallahassee, including Cottondale, Grand Ridge, and Ponce de Leon. It does **not** establish an exact dispatch boundary, response time, price, travel fee, or guarantee of availability; continue to direct callers to dispatch for confirmation.
 
 ## Definition of done for agency work
 

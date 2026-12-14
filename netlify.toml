@@ -2,8 +2,8 @@
   publish = "."
   command = "echo 'Static site — no build step'"
 
-# Cloudflare Pages uses the mirrored rules in root _redirects and _headers.
-# Keep this Netlify configuration for compatible Netlify deployments too.
+# Legacy Netlify-only configuration. GitHub Pages publishes static files from main:/ and ignores this file.
+# Keep only for an explicitly selected alternate Netlify deployment; it does not define production routes here.
 # The legacy public URL hierarchy maps to the rebuilt destination pages.
 [[redirects]]
   from = "/service"

@@ -1,8 +1,5 @@
-# Cloudflare Pages redirects. Keep these mirrored with netlify.toml.
-# Cloudflare Pages and Netlify serve matching `name.html` files at clean `/name`
-# URLs. Do not 301 a clean URL to the same page's `.html` path: host URL
-# normalization can send that request back to the clean URL and create a loop.
-# Keep only aliases that actually change the destination or add a hub fragment.
+# Legacy redirects for Netlify/Cloudflare Pages only; GitHub Pages ignores this file.
+# GitHub Pages production links must use real static paths (for example, /services.html).
 /service /services.html 301
 /company/about /about.html 301
 /company/careers /careers.html 301

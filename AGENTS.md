@@ -13,7 +13,7 @@
 - GitHub Pages serves static files only. It does not execute `functions/api/bookings.js` or apply Cloudflare/Netlify `_redirects` and `_headers` rules. Do not describe those as active production behavior unless the owner confirms a separate host using them. The form/API backend is not verified; GoDaddy is registrar/DNS only, not the backend.
 - Start with `index.html`, `services.html`, `repairs.html`, `contact.html`, and the relevant individual pages under `services/` and `repairs/`. Shared browser code is in `assets/main.js`; site styles are in `assets/style.css`.
 - Read [`POST-DEPLOY-CHECKLIST.md`](POST-DEPLOY-CHECKLIST.md), [`BOOKING-SETUP.md`](BOOKING-SETUP.md), and [`APPROVAL-HOLD.md`](APPROVAL-HOLD.md) when touching deployment, form/dispatch, coverage, pricing, testimonials, or business claims. Some older audit documents describe historical states; verify their claims against current source before acting.
-- The owner's current direction is to prioritize broken-down truckers on I-10 between Pensacola and Tallahassee, including Cottondale, Grand Ridge, and Ponce de Leon. Availability and ETA still need dispatch confirmation; the ZIP/radius estimator is not an I-10 coverage decision.
+- The owner confirms that the site may state 24/7 mobile roadside breakdown service is available from Pensacola to Tallahassee, including Cottondale, Grand Ridge, and Ponce de Leon. Dispatch still confirms current availability and ETA for each call; the ZIP/radius estimator is not a service-availability decision.
 
 ## Required working practices
 
