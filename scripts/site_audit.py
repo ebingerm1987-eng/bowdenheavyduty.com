@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dependency-free integrity checks for this static Cloudflare Pages site."""
+"""Dependency-free source integrity checks for the static GitHub Pages site."""
 
 from __future__ import annotations
 
@@ -10,11 +10,11 @@ from urllib.parse import unquote, urlsplit
 import json
 import re
 import sys
-import tomllib
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED_CANONICAL_ORIGIN = ("https", "www.bowdenheavyduty.com")
+SAME_SITE_HOSTS = {"bowdenheavyduty.com", "www.bowdenheavyduty.com"}
 VOID_ELEMENTS = {
     "area", "base", "br", "col", "embed", "hr", "img", "input",
     "link", "meta", "param", "source", "track", "wbr",
@@ -177,7 +177,7 @@ def local_target(page: Path, raw_url: str) -> tuple[Path, str] | None:
         allowed_port = port is None or (scheme == "https" and port == 443) or (scheme == "http" and port == 80)
         if (
             scheme not in {"http", "https"}
-            or (parsed.hostname or "").lower() != EXPECTED_CANONICAL_ORIGIN[1]
+            or (parsed.hostname or "").lower() not in SAME_SITE_HOSTS
             or parsed.username is not None
             or parsed.password is not None
             or not allowed_port
@@ -225,24 +225,6 @@ def contrast_ratio(foreground: str, background: str) -> float:
     return (lighter + 0.05) / (darker + 0.05)
 
 
-def parse_pages_headers(path: Path) -> dict[str, dict[str, str]]:
-    """Read Cloudflare's simple path/header pairs from a Pages _headers file."""
-    rules: dict[str, dict[str, str]] = {}
-    current_path: str | None = None
-    for line in path.read_text(encoding="utf-8").splitlines():
-        if not line.strip() or line.lstrip().startswith("#"):
-            continue
-        if not line[0].isspace():
-            current_path = line.strip()
-            rules[current_path] = {}
-            continue
-        if current_path is None:
-            continue
-        name, separator, value = line.strip().partition(":")
-        if separator:
-            rules[current_path][name.strip()] = value.strip()
-    return rules
-
 
 def add_local_reference_errors(
     page: Path,
@@ -275,6 +257,8 @@ def add_local_reference_errors(
 
 def main() -> int:
     errors: list[str] = []
+    if not (ROOT / ".nojekyll").is_file():
+        errors.append(".nojekyll: GitHub Pages must publish this static site without Jekyll processing")
     html_files = sorted(ROOT.rglob("*.html"))
     audits: dict[Path, PageAudit] = {}
     json_ld_count = 0
@@ -520,103 +504,9 @@ def main() -> int:
     if any(urlsplit(url).path.rstrip("/").endswith("/thanks.html") for url in sitemap_urls):
         errors.append("sitemap.xml: thanks.html must remain excluded (noindex)")
 
-    redirects_file = ROOT / "_redirects"
-    redirect_sources: set[str] = set()
-    redirect_rules: list[tuple[str, str, str]] = []
-    redirect_count = 0
-    if redirects_file.exists():
-        for line_number, line in enumerate(redirects_file.read_text(encoding="utf-8").splitlines(), start=1):
-            stripped = line.strip()
-            if not stripped or stripped.startswith("#"):
-                continue
-            fields = stripped.split()
-            if len(fields) != 3:
-                errors.append(f"_redirects:{line_number}: expected exactly source destination status")
-                continue
-            source, destination, status = fields[:3]
-            redirect_count += 1
-            redirect_rules.append((source, destination, status))
-            if source in redirect_sources:
-                errors.append(f"_redirects:{line_number}: duplicate source {source}")
-            redirect_sources.add(source)
-            if not re.fullmatch(r"(?:200|301|302|404|410)", status):
-                errors.append(f"_redirects:{line_number}: unexpected status {status}")
-            destination_path = urlsplit(destination).path
-            if (
-                status in {"301", "302"}
-                and destination_path.lower().endswith(".html")
-                and source.rstrip("/").lower() == destination_path[:-5].rstrip("/").lower()
-            ):
-                errors.append(
-                    f"_redirects:{line_number}: {source} redirects to its own .html page; "
-                    "use the host's clean-URL mapping instead to avoid a redirect loop"
-                )
-            add_local_reference_errors(ROOT / "index.html", "redirect", destination, audits, errors)
-    else:
-        errors.append("_redirects: Cloudflare Pages redirect file is missing")
-
-    # Keep Netlify and Cloudflare routing/security rules synchronized while both
-    # deployment paths are retained in the repository. The Pages _redirects file
-    # is intentionally a SUBSET of netlify.toml: Cloudflare Pages natively serves
-    # /about from about.html and 308-redirects /about.html back to /about, so any
-    # rule pointing an extensionless source at its own .html form loops forever
-    # (308 -> 301 -> 308 ...) and breaks every link to that page.
-    try:
-        netlify_config = tomllib.loads((ROOT / "netlify.toml").read_text(encoding="utf-8"))
-        netlify_redirects = [
-            (rule["from"], rule["to"], str(rule.get("status", 301)))
-            for rule in netlify_config.get("redirects", [])
-        ]
-        netlify_rule_set = set(netlify_redirects)
-        for source, destination, status in redirect_rules:
-            if (source, destination, status) not in netlify_rule_set:
-                errors.append(f"_redirects: rule not mirrored in netlify.toml: {source} -> {destination}")
-            destination_path = destination.split("#", 1)[0]
-            if destination_path.endswith(".html") and source == destination_path[: -len(".html")]:
-                errors.append(
-                    f"_redirects: {source} -> {destination} loops on Cloudflare Pages "
-                    "(the .html destination canonicalizes back to the source)"
-                )
-        # Every legacy route dropped from _redirects must still resolve natively
-        # on Pages (extensionless serving of source.html or source/index.html).
-        mirrored_sources = {source for source, _, _ in redirect_rules}
-        for source, _destination, _status in netlify_redirects:
-            if source in mirrored_sources:
-                continue
-            native_html = ROOT / (source.lstrip("/") + ".html")
-            native_index = ROOT / source.lstrip("/") / "index.html"
-            if not native_html.is_file() and not native_index.is_file():
-                errors.append(
-                    f"_redirects: legacy route {source} is not mirrored and Pages cannot serve it natively"
-                )
-
-        pages_headers = parse_pages_headers(ROOT / "_headers")
-        netlify_headers = {
-            rule["for"]: {name: str(value) for name, value in rule.get("values", {}).items()}
-            for rule in netlify_config.get("headers", [])
-        }
-        if pages_headers != netlify_headers:
-            errors.append("_headers: rules differ from netlify.toml headers")
-
-        required_headers = {
-            "x-content-type-options": "nosniff",
-            "x-frame-options": "SAMEORIGIN",
-            "referrer-policy": "strict-origin-when-cross-origin",
-            "permissions-policy": "geolocation=(), microphone=(), camera=()",
-            "cross-origin-opener-policy": "same-origin",
-            "x-permitted-cross-domain-policies": "none",
-        }
-        configured_headers = {
-            name.lower(): value
-            for name, value in pages_headers.get("/*", {}).items()
-        }
-        for name, expected_value in required_headers.items():
-            if configured_headers.get(name) != expected_value:
-                errors.append(f"_headers: required global security header missing or changed: {name}")
-        if pages_headers.get("/assets/photos/*", {}).get("Cache-Control") != "public, max-age=86400":
-            errors.append("_headers: photo cache policy missing or changed")
-    except (OSError, KeyError, tomllib.TOMLDecodeError) as exc:
-        errors.append(f"deployment config mirror: cannot compare Netlify and Pages rules: {exc}")
+    # GitHub Pages ignores Cloudflare/Netlify `_redirects` and `_headers` files.
+    # The reference pass above therefore requires internal links and asset URLs
+    # to map directly to real files or directory index files in this repository.
 
     responsive_dir = ROOT / "assets/photos/shop/responsive"
     responsive_assets = set(responsive_dir.glob("*.webp")) if responsive_dir.is_dir() else set()
@@ -729,8 +619,7 @@ def main() -> int:
 
     print(
         f"Audited {len(html_files)} HTML pages, {json_ld_count} JSON-LD blocks, "
-        f"{len(sitemap_urls)} sitemap URLs, {redirect_count} Pages redirects, "
-        f"and {len(responsive_assets)} responsive images."
+        f"{len(sitemap_urls)} sitemap URLs, and {len(responsive_assets)} responsive images."
     )
     if errors:
         print(f"FAIL: {len(errors)} issue(s):")
@@ -738,7 +627,7 @@ def main() -> int:
             print(f"  - {error}")
         return 1
 
-    print("PASS: internal links/ARIA/form-label references, gallery label consistency, assets/CSS URLs/fragments, self-hosted font preloads/cache, image alt/dimensions/loading/decoding, key palette contrast, unique SEO metadata, Open Graph/canonicals, JSON-LD business phone/policy checks, sitemap/noindex, deployment mirrors, security headers, no-JS phone fallbacks, coverage guardrails, and no legacy reveal classes.")
+    print("PASS: GitHub Pages static-publishing marker and direct local page/asset paths, internal links/ARIA/form-label references, gallery label consistency, CSS url() assets/fragments, image alt/dimensions/loading/decoding, key palette contrast, unique SEO metadata, Open Graph/canonicals, JSON-LD business phone/policy checks, sitemap/noindex, no-JS phone fallbacks, coverage guardrails, and no legacy reveal classes.")
     return 0
 
 

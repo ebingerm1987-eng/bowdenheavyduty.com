@@ -1,6 +1,6 @@
 # Bowden Heavy Duty — Local SEO, Subpage & Forms Audit
 
-> **Historical audit:** This document records the PR #12/Netlify-era state. Its form, hosting, sitemap-count, and branch notes below are not current deployment guidance. The site now uses a Cloudflare Pages Function for `/api/bookings`; see [`POST-DEPLOY-CHECKLIST.md`](POST-DEPLOY-CHECKLIST.md) and [`BOOKING-SETUP.md`](BOOKING-SETUP.md) for current checks. In particular, the old Netlify `thanks.html` redirect assumptions are superseded.
+> **Historical audit:** This document records the PR #12/Netlify-era state. Its form, hosting, sitemap-count, and branch notes below are not current deployment guidance. GitHub Pages is the configured static publisher; the owner confirms GoDaddy is registrar/DNS only. GitHub Pages does not execute the repository's Cloudflare Function, so the form/API backend is unverified. Use [`POST-DEPLOY-CHECKLIST.md`](POST-DEPLOY-CHECKLIST.md) for current host checks and treat [`BOOKING-SETUP.md`](BOOKING-SETUP.md) as legacy Cloudflare-only setup. The old Netlify `thanks.html` redirect assumptions are also superseded.
 
 **Date:** 2026-12-11
 **Branch:** `arena/1f94b56b-bowdenheavyduty-com` (includes PR #12, merged to `main` as `13b3037`)

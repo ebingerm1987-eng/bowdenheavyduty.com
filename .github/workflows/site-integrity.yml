@@ -34,5 +34,5 @@ jobs:
           node-version: "22"
       - name: Check browser JavaScript syntax
         run: node --check assets/main.js
-      - name: Check Pages Function module syntax
+      - name: Check legacy bookings backend module syntax
         run: node --input-type=module --check < functions/api/bookings.js
