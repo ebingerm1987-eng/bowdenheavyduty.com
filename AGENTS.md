@@ -19,6 +19,7 @@
 
 - Work only on the current Arena branch. Do not switch or rename branches. Keep changes scoped to the user's request or one coherent roadmap item.
 - Preserve correct local phone CTAs, responsive layouts, accessibility, canonical URLs, and structured data validity. Treat `404.html`, `_redirects`, `_headers`, and `functions/` according to the confirmed active host; GitHub Pages does not use the Cloudflare/Netlify-specific rules or Functions.
+- **GitHub Pages regression contract:** keep the root `.nojekyll` marker; keep navigation pointed at real static files such as `/services.html` and `/careers.html` rather than relying on Cloudflare clean-URL behavior; preserve the homepage hero and first two service-card images as eager-loaded; and do not remove the core route, content, or asset assertions from `scripts/site_audit.py` without replacing them with equivalent coverage. Run the audit after any route, image, or publishing change.
 - Never create unsupported prices, discounts, arrival-time guarantees, coverage boundaries, testimonials, ratings, credentials, or claims about towing fees. Do not restore features listed in `APPROVAL-HOLD.md` without the required owner approval/data.
 - Don't add thin location doorway pages. A new location landing page must have accurate, genuinely useful local content and a clear service/availability caveat.
 - Don't add an analytics or tracking vendor without privacy/consent review. Don't expose dispatch credentials, customer data, or private configuration in code, docs, URLs, or test output.
