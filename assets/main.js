@@ -1,4 +1,7 @@
 /* Bowden Heavy Duty — progressive enhancement and interaction behavior */
+// Set this once to the Formspree form endpoint (for example, https://formspree.io/f/yourFormId).
+// Keep empty until the account/form is ready; the request form will direct visitors to dispatch.
+const FORMSPREE_ENDPOINT = '';
 document.documentElement.classList.add('js-enabled');
 document.addEventListener('DOMContentLoaded', () => {
   const hamburger = document.querySelector('.hamburger');
@@ -477,39 +480,28 @@ document.addEventListener('DOMContentLoaded', () => {
     const submitBtn = btnSubmit;
     submitBtn.disabled = true;
     submitBtn.setAttribute('aria-busy', 'true');
-    setStatus('Submitting your service request…', '');
+    if (!FORMSPREE_ENDPOINT) {
+      setStatus('Online service requests are not configured yet. Call dispatch at (850) 740-8081 to request service or confirm availability.', 'error');
+      submitBtn.disabled = false;
+      submitBtn.removeAttribute('aria-busy');
+      return;
+    }
+
+    setStatus('Sending your service request…', '');
     try {
-      const data = new FormData(form);
-      const payload = Object.fromEntries(data.entries());
-      const res = await fetch('/api/bookings', {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload),
+        headers: { Accept: 'application/json' },
+        body: new FormData(form),
         signal: ('AbortSignal' in window && AbortSignal.timeout) ? AbortSignal.timeout(20000) : undefined
       });
-      const result = await res.json().catch(() => ({}));
-      if (res.ok && (result.ok || result.success)) {
-        setStatus(`Request received — booking #${result.id || result.booking_id || 'received'}. Dispatch will review your request and follow up. For emergencies call (850) 740-8081 now.`, 'success');
-        wizard.querySelector('.wizard-success').hidden = false;
-      } else {
-        // Fallback: try Web3Forms if the Function says so
-        if (result.fallback) {
-          const res2 = await fetch('https://api.web3forms.com/submit', {
-            method: 'POST',
-            body: new FormData(form)
-          });
-          if (res2.ok) {
-            setStatus('Request received — dispatch will review your request and follow up. For emergencies call (850) 740-8081 now.', 'success');
-            wizard.querySelector('.wizard-success').hidden = false;
-          } else {
-            setStatus('We could not submit online. Call dispatch at (850) 740-8081 to discuss service availability.', 'error');
-          }
-        } else {
-          setStatus((result.message || 'Submission failed. Call dispatch at (850) 740-8081 right now.'), 'error');
-        }
-      }
+      if (!response.ok) throw new Error('Formspree rejected the request');
+
+      setStatus('Your request was sent successfully. Dispatch will review it and follow up. For an emergency, call (850) 740-8081 now.', 'success');
+      const successMessage = wizard.querySelector('.wizard-success');
+      if (successMessage) successMessage.hidden = false;
     } catch (err) {
-      setStatus('Network error — call dispatch at (850) 740-8081 for help submitting your request.', 'error');
+      setStatus('We could not send your request online. Call dispatch at (850) 740-8081 to request service or confirm availability.', 'error');
     } finally {
       submitBtn.disabled = false;
       submitBtn.removeAttribute('aria-busy');

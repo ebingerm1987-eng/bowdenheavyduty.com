@@ -42,20 +42,19 @@ Kevin and Melony can view or change booking statuses.
 2. Set the value to a secret PIN of your choice (e.g. a random 6–8 digit
    number). Share it privately with the people who need dispatch access.
 
-## Optional: Web3Forms access key
+## Current service-request form: Formspree
 
-If the `DB` binding is **not** configured, the bookings API gracefully
-falls back to Web3Forms (the same service used for the legacy forms) so
-bookings are never lost. To enable the fallback:
+The homepage and contact-page service-request wizard posts directly to
+Formspree. When the account and form are ready, set the `FORMSPREE_ENDPOINT`
+constant near the top of `assets/main.js` to the form's endpoint URL (for
+example, `https://formspree.io/f/yourFormId`). Until configured, the form
+shows an error state and tells customers to call dispatch at
+(850) 740-8081. Test a submission and confirm the Formspree inbox receives
+it before publishing the endpoint.
 
-1. Create a form at [web3forms.com](https://web3forms.com) and copy your
-   access key.
-2. Add an environment variable binding named `WEB3FORMS_ACCESS_KEY` with
-   that value.
-
-Without this key, the API will still respond, but the fallback submission
-will fail and the site will show an error message instructing the customer
-to call dispatch at (850) 740-8081.
+The legacy Cloudflare `/api/bookings` backend described below remains a
+separate deployment option; the current static-site service-request form
+does not submit to it.
 
 ## How it works
 
