@@ -259,6 +259,9 @@ def main() -> int:
     errors: list[str] = []
     if not (ROOT / ".nojekyll").is_file():
         errors.append(".nojekyll: GitHub Pages must publish this static site without Jekyll processing")
+    cname_path = ROOT / "CNAME"
+    if not cname_path.is_file() or cname_path.read_text(encoding="utf-8").strip() != "bowdenheavyduty.com":
+        errors.append("CNAME: keep the GitHub Pages custom domain set to bowdenheavyduty.com")
     html_files = sorted(ROOT.rglob("*.html"))
     audits: dict[Path, PageAudit] = {}
     json_ld_count = 0
@@ -354,6 +357,100 @@ def main() -> int:
                         add_local_reference_errors(page, kind, fields[0], audits, errors)
             else:
                 add_local_reference_errors(page, kind, raw_url, audits, errors)
+
+    # Guard the core static routes against accidental removal or blank stubs.
+    critical_main_markers = {
+        "index.html": "24/7 Mobile",
+        "services.html": "Our Services",
+        "repairs.html": "Technical Services",
+        "careers.html": "Careers",
+        "fleet.html": "Keep your fleet working.",
+    }
+    for relative_path, marker in critical_main_markers.items():
+        page_path = ROOT / relative_path
+        if not page_path.is_file():
+            errors.append(f"{relative_path}: required GitHub Pages route is missing")
+            continue
+        page_text = page_path.read_text(encoding="utf-8", errors="replace")
+        main_match = re.search(r"<main\b[^>]*>(.*?)</main\s*>", page_text, flags=re.I | re.S)
+        if not main_match:
+            errors.append(f"{relative_path}: required main landmark is missing")
+        elif marker.casefold() not in main_match.group(1).casefold():
+            errors.append(f"{relative_path}: expected main-page content marker is missing: {marker}")
+
+    home_audit = audits.get((ROOT / "index.html").resolve())
+    if home_audit:
+        home_hrefs = {value for kind, value in home_audit.refs if kind == "href"}
+        for required_route in ("/services.html", "/repairs.html", "/careers.html", "/fleet.html"):
+            if required_route not in home_hrefs:
+                errors.append(f"index.html: primary navigation must link to {required_route}")
+
+        home_images: dict[str, list[dict[str, str | None]]] = {}
+        home_first_image_index: dict[str, int] = {}
+        for image_index, image in enumerate(home_audit.images):
+            image_src = image.get("src")
+            if image_src:
+                home_images.setdefault(image_src, []).append(image)
+                home_first_image_index.setdefault(image_src, image_index)
+        service_card_images = (
+            "/assets/photos/work/work-011-md.webp",
+            "/assets/photos/work/work-008-md.webp",
+            "/assets/photos/work/work-012-md.webp",
+            "/assets/photos/work/work-005-md.webp",
+            "/assets/photos/work/work-015-md.webp",
+        )
+        about_photo_index = home_first_image_index.get("/assets/photos/shop/shop-009.webp")
+        service_card_positions: list[int] = []
+        for image_src in service_card_images:
+            image_position = home_first_image_index.get(image_src)
+            if image_position is None:
+                errors.append(f"index.html: required homepage service-card image is missing: {image_src}")
+            elif about_photo_index is not None and image_position >= about_photo_index:
+                errors.append(f"index.html: service-card image must appear before the About photo, not only in the later gallery: {image_src}")
+            else:
+                service_card_positions.append(image_position)
+        if service_card_positions != sorted(service_card_positions):
+            errors.append("index.html: homepage service-card photos must remain in the expected order")
+        priority_images = (
+            "/assets/photos/shop/shop-002.webp",
+            "/assets/photos/work/work-011-md.webp",
+            "/assets/photos/work/work-008-md.webp",
+        )
+        for image_src in priority_images:
+            occurrences = home_images.get(image_src, [])
+            image = occurrences[0] if occurrences else None
+            if image and image.get("loading") != "eager":
+                errors.append(f"index.html: priority homepage image must remain loading=eager: {image_src}")
+        hero_occurrences = home_images.get("/assets/photos/shop/shop-002.webp", [])
+        hero_image = hero_occurrences[0] if hero_occurrences else None
+        if hero_image and hero_image.get("fetchpriority") != "high":
+            errors.append("index.html: hero photo must retain fetchpriority=high")
+        home_srcsets = {
+            fields[0]
+            for kind, value in home_audit.refs if kind in {"srcset", "imagesrcset"}
+            for candidate in value.split(",")
+            if (fields := candidate.strip().split())
+        }
+        responsive_hero = "/assets/photos/shop/responsive/shop-002-600.webp"
+        if responsive_hero not in home_srcsets:
+            errors.append(f"index.html: responsive hero candidate is missing from srcset: {responsive_hero}")
+        critical_webps = (*service_card_images, "/assets/photos/shop/shop-002.webp", responsive_hero)
+        for image_src in critical_webps:
+            asset_path = ROOT / image_src.lstrip("/")
+            try:
+                with asset_path.open("rb") as image_file:
+                    signature = image_file.read(12)
+            except OSError as exc:
+                errors.append(f"index.html: cannot read critical image {image_src}: {exc}")
+                continue
+            riff_size = int.from_bytes(signature[4:8], "little") if len(signature) >= 8 else 0
+            if (
+                len(signature) < 12
+                or signature[:4] != b"RIFF"
+                or signature[8:12] != b"WEBP"
+                or riff_size + 8 > asset_path.stat().st_size
+            ):
+                errors.append(f"index.html: critical image is not a complete WebP container: {image_src}")
 
     unique_titles: dict[str, Path] = {}
     unique_descriptions: dict[str, Path] = {}
@@ -627,7 +724,7 @@ def main() -> int:
             print(f"  - {error}")
         return 1
 
-    print("PASS: GitHub Pages static-publishing marker and direct local page/asset paths, internal links/ARIA/form-label references, gallery label consistency, CSS url() assets/fragments, image alt/dimensions/loading/decoding, key palette contrast, unique SEO metadata, Open Graph/canonicals, JSON-LD business phone/policy checks, sitemap/noindex, no-JS phone fallbacks, coverage guardrails, and no legacy reveal classes.")
+    print("PASS: GitHub Pages static marker, core page/content and navigation guards, required homepage photos, WebP signatures and loading priorities, direct local page/asset paths, internal links/ARIA/forms, gallery labels, CSS URLs/fragments, image attributes, palette/SEO/JSON-LD/sitemap checks, no-JS fallbacks, coverage guardrails, and no legacy reveal classes.")
     return 0
 
 
