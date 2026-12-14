@@ -9,7 +9,8 @@
 
 ## Site context
 
-- This is a mostly static, root-served HTML/CSS/JavaScript site deployed on Cloudflare Pages. It has no frontend build step. The booking backend is the Pages Function at `functions/api/bookings.js` (`/api/bookings`).
+- This is a mostly static, root-served HTML/CSS/JavaScript site. GitHub's Pages API reports legacy publishing from `main:/`, custom domain `bowdenheavyduty.com`, and HTTPS enforced (checked 2026-12-14). The owner confirms GoDaddy is the registrar/DNS provider only and the domain points to GitHub Pages; GoDaddy is not the web host. The DNS records have not been independently audited. There is no frontend build step.
+- GitHub Pages serves static files only. It does not execute `functions/api/bookings.js` or apply Cloudflare/Netlify `_redirects` and `_headers` rules. Do not describe those as active production behavior unless the owner confirms a separate host using them. The form/API backend is not verified; GoDaddy is registrar/DNS only, not the backend.
 - Start with `index.html`, `services.html`, `repairs.html`, `contact.html`, and the relevant individual pages under `services/` and `repairs/`. Shared browser code is in `assets/main.js`; site styles are in `assets/style.css`.
 - Read [`POST-DEPLOY-CHECKLIST.md`](POST-DEPLOY-CHECKLIST.md), [`BOOKING-SETUP.md`](BOOKING-SETUP.md), and [`APPROVAL-HOLD.md`](APPROVAL-HOLD.md) when touching deployment, form/dispatch, coverage, pricing, testimonials, or business claims. Some older audit documents describe historical states; verify their claims against current source before acting.
 - The owner's current direction is to prioritize broken-down truckers on I-10 between Pensacola and Tallahassee, including Cottondale, Grand Ridge, and Ponce de Leon. Availability and ETA still need dispatch confirmation; the ZIP/radius estimator is not an I-10 coverage decision.
@@ -17,11 +18,11 @@
 ## Required working practices
 
 - Work only on the current Arena branch. Do not switch or rename branches. Keep changes scoped to the user's request or one coherent roadmap item.
-- Preserve correct local phone CTAs, responsive layouts, accessibility, canonical URLs, structured data validity, and the Cloudflare Pages conventions (`_redirects`, `_headers`, `404.html`, and Functions).
+- Preserve correct local phone CTAs, responsive layouts, accessibility, canonical URLs, and structured data validity. Treat `404.html`, `_redirects`, `_headers`, and `functions/` according to the confirmed active host; GitHub Pages does not use the Cloudflare/Netlify-specific rules or Functions.
 - Never create unsupported prices, discounts, arrival-time guarantees, coverage boundaries, testimonials, ratings, credentials, or claims about towing fees. Do not restore features listed in `APPROVAL-HOLD.md` without the required owner approval/data.
 - Don't add thin location doorway pages. A new location landing page must have accurate, genuinely useful local content and a clear service/availability caveat.
 - Don't add an analytics or tracking vendor without privacy/consent review. Don't expose dispatch credentials, customer data, or private configuration in code, docs, URLs, or test output.
-- Run at least `python3 scripts/site_audit.py`, `node --check assets/main.js`, and `git diff --check` after relevant edits. If changing the Pages Function, also run `node --input-type=module --check < functions/api/bookings.js`. Validate edited JSON-LD as JSON. Perform a browser/preview check when practical and distinguish static checks from production verification.
+- Run at least `python3 scripts/site_audit.py`, `node --check assets/main.js`, and `git diff --check` after relevant edits. If editing `functions/api/bookings.js`, also run `node --input-type=module --check < functions/api/bookings.js`, but do not infer it is deployed on GitHub Pages. Validate edited JSON-LD as JSON. Perform a browser/preview check when practical and distinguish static checks from production verification.
 - When asked to open a PR, update an existing PR for this branch if one is already open; otherwise create one from the current branch. Do not merge unless the user explicitly asks.
 
 ## Generic-prompt completion loop

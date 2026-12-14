@@ -1,4 +1,6 @@
-# Booking & Dispatch System — Cloudflare Pages Setup
+# Booking & Dispatch System — Legacy Cloudflare Pages Setup
+
+> **Current-hosting warning (checked 2026-12-14):** GitHub Pages is configured to publish `main:/` and serves static files only; it does not run this Cloudflare Pages Function. The owner confirms GoDaddy is registrar/DNS only and points the domain to GitHub Pages. The form/API backend has not been confirmed. The steps below apply only to a separate Cloudflare Pages deployment and do not prove that `/api/bookings` works on the live site.
 
 The site includes a multi-step booking wizard (on `index.html` and
 `contact.html`), a fleet account application (`fleet.html`), a Cloudflare
@@ -70,7 +72,9 @@ the entered PIN in page memory while it lists and updates bookings. The
 work-order editor calculates a customer receipt in the browser and opens the
 browser print dialog; receipt line items are not stored in D1.
 
-## Verifying the setup
+## Legacy verification (only for a separate Cloudflare deployment)
+
+Do not follow these steps for the current GitHub Pages/GoDaddy site unless the owner explicitly chooses to host a separate Cloudflare Pages backend.
 
 1. Deploy the site to Cloudflare Pages.
 2. Open the homepage and submit a test booking through the wizard.

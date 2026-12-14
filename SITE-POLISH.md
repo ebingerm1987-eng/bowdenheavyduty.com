@@ -128,6 +128,4 @@ The extended `scripts/site_audit.py` checks all 38 HTML files for local referenc
    logo would remove the visible dark square edge next to the wordmark in the header.
 3. **Review schema:** still intentionally absent — add `Review`/`AggregateRating` only
    with verified Google data and permission.
-4. **Live form test:** use `POST-DEPLOY-CHECKLIST.md` and `BOOKING-SETUP.md`. The current
-   wizard submits via the Cloudflare Pages Function at `/api/bookings` and shows inline
-   success; it does not normally redirect to `thanks.html`.
+4. **Live form test:** use `POST-DEPLOY-CHECKLIST.md`. The wizard submits to `/api/bookings` and shows inline success; it does not normally redirect to `thanks.html`. GitHub Pages is static and does not run the repository's Cloudflare Function, and the live API backend is unverified. Treat `BOOKING-SETUP.md` as legacy Cloudflare-only documentation, not current production setup.
