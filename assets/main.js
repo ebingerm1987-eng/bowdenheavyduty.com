@@ -1,7 +1,7 @@
 /* Bowden Heavy Duty — progressive enhancement and interaction behavior */
-// Set this once to the Formspree form endpoint (for example, https://formspree.io/f/yourFormId).
-// Keep empty until the account/form is ready; the request form will direct visitors to dispatch.
-const FORMSPREE_ENDPOINT = '';
+// Web3Forms access keys are public form identifiers, included with each submission.
+const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+const WEB3FORMS_ACCESS_KEY = '1e8b3ad1-e99e-48f8-b7e5-fe9c1314e6be';
 document.documentElement.classList.add('js-enabled');
 document.addEventListener('DOMContentLoaded', () => {
   const hamburger = document.querySelector('.hamburger');
@@ -436,7 +436,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Treat all wizard inputs as wizard changes
-  wizard.addEventListener('change', () => setStatus('', ''));
+  wizard.addEventListener('change', () => {
+    setStatus('', '');
+    const successMessage = wizard.querySelector('.wizard-success');
+    if (successMessage) successMessage.hidden = true;
+  });
 
   if (btnBack) btnBack.addEventListener('click', () => showStep(current - 1));
   if (btnNext) btnNext.addEventListener('click', () => {
@@ -445,7 +449,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const required = panel.querySelectorAll('[required]');
     let valid = true;
     required.forEach((field) => {
-      if (!field.value.trim()) {
+      if (!field.value.trim() || !field.checkValidity()) {
         valid = false;
         field.classList.add('invalid');
         field.setAttribute('aria-invalid', 'true');
@@ -465,14 +469,14 @@ document.addEventListener('DOMContentLoaded', () => {
   if (btnSubmit) btnSubmit.addEventListener('click', async () => {
     if (btnSubmit.disabled) return;
     const panel = steps[current];
-    const required = panel.querySelectorAll('[required]');
+    const fields = panel.querySelectorAll('[required], input[type="email"]');
     let valid = true;
-    required.forEach((field) => {
-      if (!field.value.trim() || !field.checkValidity()) { valid = false; field.classList.add('invalid'); field.setAttribute('aria-invalid', 'true'); }
+    fields.forEach((field) => {
+      if (!field.checkValidity() || (field.required && !field.value.trim())) { valid = false; field.classList.add('invalid'); field.setAttribute('aria-invalid', 'true'); }
       else { field.classList.remove('invalid'); field.removeAttribute('aria-invalid'); }
     });
     if (!valid) {
-      setStatus('Please check the highlighted required fields before submitting.', 'error');
+      setStatus('Please check the highlighted fields before submitting.', 'error');
       const firstInvalid = panel.querySelector('[aria-invalid="true"]');
       if (firstInvalid) firstInvalid.focus();
       return;
@@ -480,33 +484,37 @@ document.addEventListener('DOMContentLoaded', () => {
     const submitBtn = btnSubmit;
     submitBtn.disabled = true;
     submitBtn.setAttribute('aria-busy', 'true');
-    if (!FORMSPREE_ENDPOINT) {
-      setStatus('Online service requests are not configured yet. Call dispatch at (850) 740-8081 to request service or confirm availability.', 'error');
-      submitBtn.disabled = false;
-      submitBtn.removeAttribute('aria-busy');
-      return;
-    }
+    const successMessage = wizard.querySelector('.wizard-success');
+    if (successMessage) successMessage.hidden = true;
 
     setStatus('Sending your service request…', '');
     try {
-      const response = await fetch(FORMSPREE_ENDPOINT, {
+      const data = new FormData(form);
+      data.set('access_key', WEB3FORMS_ACCESS_KEY);
+      data.set('subject', 'New Service Request - Bowden Heavy Duty');
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
         method: 'POST',
         headers: { Accept: 'application/json' },
-        body: new FormData(form),
+        body: data,
         signal: ('AbortSignal' in window && AbortSignal.timeout) ? AbortSignal.timeout(20000) : undefined
       });
-      if (!response.ok) throw new Error('Formspree rejected the request');
+      const result = await response.json().catch(() => null);
+      if (!response.ok || !result || result.success !== true) {
+        throw new Error('Web3Forms rejected the request');
+      }
 
       setStatus('Your request was sent successfully. Dispatch will review it and follow up. For an emergency, call (850) 740-8081 now.', 'success');
-      const successMessage = wizard.querySelector('.wizard-success');
       if (successMessage) successMessage.hidden = false;
     } catch (err) {
-      setStatus('We could not send your request online. Call dispatch at (850) 740-8081 to request service or confirm availability.', 'error');
+      setStatus('We could not confirm your request was sent. Call dispatch at (850) 740-8081 to request service or confirm availability.', 'error');
     } finally {
       submitBtn.disabled = false;
       submitBtn.removeAttribute('aria-busy');
     }
   });
+
+  // The wizard uses explicit buttons; prevent Enter from navigating away.
+  if (form) form.addEventListener('submit', (event) => event.preventDefault());
 
   showStep(0);
 })();
