@@ -129,7 +129,7 @@ deployment check, or a policy decision. Per `AGENTS.md` they are **not** guessed
    2 a.m. gets no acknowledgement channel. If the owner wants one, it is a business decision
    (SMS auto-reply, email autoresponder, etc.), not a design fix.
 10. **Production verification still outstanding.** This pass is static + local browser QA.
-   Verify GoDaddy DNS and apex/`www` behavior, Formspree delivery after its endpoint is configured,
+   Verify GoDaddy DNS and apex/`www` behavior, Web3Forms delivery after deployment,
    fleet/dispatch backend availability, and real-device rendering using `POST-DEPLOY-CHECKLIST.md`.
    Cloudflare bindings are not part of the configured GitHub Pages deployment.
 11. **Focus ring on dark nav (cosmetic).** The yellow ring is correct but visually clips

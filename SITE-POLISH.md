@@ -128,4 +128,4 @@ The extended `scripts/site_audit.py` checks all 38 HTML files for local referenc
    logo would remove the visible dark square edge next to the wordmark in the header.
 3. **Review schema:** still intentionally absent — add `Review`/`AggregateRating` only
    with verified Google data and permission.
-4. **Live form test:** use `POST-DEPLOY-CHECKLIST.md`. The homepage/contact service-request wizard uses Formspree when `FORMSPREE_ENDPOINT` is configured; it is currently blank and should show the dispatch fallback, not success. Fleet inquiry and dispatch still call `/api/bookings`, which GitHub Pages does not run. `BOOKING-SETUP.md` documents the Formspree endpoint plus the separate legacy Cloudflare backend.
+4. **Live form test:** use `POST-DEPLOY-CHECKLIST.md`. The homepage/contact service-request wizard is configured for Web3Forms; test both pages and confirm delivery in the intended inbox. Fleet inquiry and dispatch still call `/api/bookings`, which GitHub Pages does not run. `BOOKING-SETUP.md` documents Web3Forms plus the separate legacy Cloudflare backend.

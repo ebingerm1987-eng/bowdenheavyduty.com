@@ -42,19 +42,21 @@ Kevin and Melony can view or change booking statuses.
 2. Set the value to a secret PIN of your choice (e.g. a random 6–8 digit
    number). Share it privately with the people who need dispatch access.
 
-## Current service-request form: Formspree
+## Current service-request form: Web3Forms
 
-The homepage and contact-page service-request wizard posts directly to
-Formspree. When the account and form are ready, set the `FORMSPREE_ENDPOINT`
-constant near the top of `assets/main.js` to the form's endpoint URL (for
-example, `https://formspree.io/f/yourFormId`). Until configured, the form
-shows an error state and tells customers to call dispatch at
-(850) 740-8081. Test a submission and confirm the Formspree inbox receives
-it before publishing the endpoint.
+The homepage and contact-page service-request wizards submit directly from the
+browser to Web3Forms using the supplied public access key in `assets/main.js`.
+All wizard fields are included. An error directs customers to call dispatch at
+(850) 740-8081. JavaScript is required; the phone fallback remains available.
+After deployment, send a marked test from each page and confirm that it reaches
+the intended Web3Forms inbox. Source configuration alone does not verify delivery.
+A preview submission was rejected by Web3Forms because the preview domain's
+top-level domain is blocked. This does not establish whether the production
+`.com` domain is accepted; verify delivery on that domain after deployment.
 
-The legacy Cloudflare `/api/bookings` backend described below remains a
-separate deployment option; the current static-site service-request form
-does not submit to it.
+These submissions do not go to the legacy Cloudflare `/api/bookings` backend
+or appear in the dispatch dashboard. The fleet form and dispatch dashboard
+still require a separately deployed compatible backend.
 
 ## How it works
 
@@ -65,8 +67,8 @@ does not submit to it.
 | `GET /api/bookings` with the `X-Dispatch-PIN` header | Lists bookings, newest first (PIN required; the legacy `?pin=` query is also accepted). |
 | `PATCH /api/bookings` with the `X-Dispatch-PIN` header and `{ id, status }` | Updates a booking status — `new`, `dispatched`, or `completed` (PIN required). |
 
-The front-end wizard on the homepage and contact page, plus the Fleet
-Account Application, submit to `/api/bookings`. The dispatch dashboard keeps
+The Fleet Account Application and dispatch dashboard call `/api/bookings`;
+the service-request wizard submits directly to Web3Forms instead. The dispatch dashboard keeps
 the entered PIN in page memory while it lists and updates bookings. The
 work-order editor calculates a customer receipt in the browser and opens the
 browser print dialog; receipt line items are not stored in D1.
