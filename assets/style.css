@@ -5652,3 +5652,92 @@ main > .section:nth-of-type(even) {
 @media (prefers-reduced-motion: reduce) {
   .lightbox, .lightbox-img { transition: none; }
 }
+/* Homepage art direction: route-led hero stamp and tighter mobile action stack. */
+.hero-photo-card { isolation: isolate; }
+.hero-route-stamp {
+  position: absolute;
+  z-index: 2;
+  top: clamp(.8rem, 2vw, 1.2rem);
+  left: clamp(.8rem, 2vw, 1.2rem);
+  display: grid;
+  gap: .4rem;
+  max-width: calc(100% - 1.6rem);
+  padding: .8rem .95rem .75rem;
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 12px;
+  background: rgba(9,14,21,.88);
+  box-shadow: 0 12px 28px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.hero-route-label {
+  color: #f3ca83;
+  font-size: .62rem;
+  font-weight: 800;
+  letter-spacing: .13em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.hero-route-endpoints {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  color: #fff;
+  font-size: clamp(.72rem, 1.2vw, .84rem);
+  font-weight: 750;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.hero-route-line {
+  position: relative;
+  display: block;
+  width: clamp(24px, 4vw, 48px);
+  height: 2px;
+  flex: 0 0 auto;
+  background: linear-gradient(90deg, #ed554d, #f3ca83);
+}
+.hero-route-line::before,
+.hero-route-line::after {
+  position: absolute;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border: 1.5px solid #f3ca83;
+  border-radius: 50%;
+  background: #111925;
+  content: "";
+  transform: translateY(-50%);
+}
+.hero-route-line::before { left: 0; }
+.hero-route-line::after { right: 0; }
+
+@media (max-width: 599px) {
+  .hero-cta-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .6rem;
+  }
+  .hero-cta-row .hero-cta-call { grid-column: 1 / -1; }
+  .hero-cta-row .btn:not(.hero-cta-call) {
+    min-width: 0;
+    min-height: 52px;
+    padding-inline: .45rem;
+    font-size: .72rem;
+    letter-spacing: .015em;
+    white-space: normal;
+  }
+  .hero-cta-row .btn:not(.hero-cta-call) svg { width: 14px; height: 14px; }
+}
+
+@media (max-width: 480px) {
+  .hero-photo-card { aspect-ratio: 1.32; min-height: 225px; border-radius: 18px; }
+  .hero-route-stamp { gap: .32rem; padding: .65rem .72rem .62rem; }
+  .hero-route-label { font-size: .56rem; }
+  .hero-route-endpoints { gap: .4rem; font-size: .7rem; }
+  .hero-route-line { width: 24px; }
+}
+
+@media (max-width: 340px) {
+  .hero-route-stamp { left: .65rem; top: .65rem; }
+  .hero-route-endpoints { font-size: .64rem; }
+  .hero-route-line { width: 18px; }
+}
