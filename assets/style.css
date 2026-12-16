@@ -2255,7 +2255,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   z-index: 999;
   background: var(--red-dark);
   /* Keep the persistent call action compact and clear of phone safe areas. */
-  padding: max(0.25rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(0.25rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  padding: .25rem max(1rem, env(safe-area-inset-right)) max(.25rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
   box-shadow: 0 -4px 24px rgba(0,0,0,0.5);
   align-items: center;
   justify-content: center;
@@ -5368,4 +5368,287 @@ body { background-color: var(--bg); }
     height: 320px;
     border-radius: 14px;
   }
+}
+
+/* Homepage chapter transitions — industrial editorial pacing, without trapping scroll. */
+@media (prefers-reduced-motion: no-preference) {
+  .chapter-reveal {
+    opacity: .22;
+    transform: translate3d(0, 34px, 0);
+    transition: opacity 720ms cubic-bezier(.2,.7,.2,1), transform 720ms cubic-bezier(.2,.7,.2,1);
+    transition-delay: min(calc(var(--chapter-index, 0) * 18ms), 90ms);
+    will-change: opacity, transform;
+  }
+  .chapter-reveal.chapter-visible { opacity: 1; transform: none; }
+}
+
+/* Stronger chapter rhythm inspired by Cat's confident, utility-first storytelling. */
+main > .section,
+main > .work-band {
+  position: relative;
+  isolation: isolate;
+}
+main > .section::before,
+main > .work-band::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: linear-gradient(180deg, transparent, var(--red) 18%, var(--red) 82%, transparent);
+  opacity: .7;
+}
+main > .section:nth-of-type(even) {
+  background-image: linear-gradient(112deg, rgba(255,255,255,.025), transparent 48%);
+}
+.hero { overflow: clip; }
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(32vw, 420px);
+  pointer-events: none;
+  opacity: .16;
+  background: repeating-linear-gradient(135deg, transparent 0 21px, rgba(255,255,255,.16) 22px 23px, transparent 24px 46px);
+  mask-image: linear-gradient(90deg, transparent, #000);
+}
+.section-label { letter-spacing: .18em; }
+@media (max-width: 700px) {
+  main > .section::before, main > .work-band::before { width: 3px; }
+  .chapter-reveal { transform: translate3d(0, 18px, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chapter-reveal { opacity: 1; transform: none; }
+}
+
+/* Finishing pass: sharpen hierarchy, make touch targets predictable, and add
+   clearer hover/focus feedback without changing page content or layout logic. */
+.section-title,
+.page-hero h1 { text-wrap: balance; }
+.section-sub,
+.page-hero-lead { text-wrap: pretty; }
+
+.service-card {
+  background: linear-gradient(145deg, rgba(28,37,51,.96), rgba(17,24,36,.98));
+  border-color: rgba(148,163,184,.2);
+  box-shadow: 0 8px 24px rgba(0,0,0,.12);
+}
+.service-card:focus-within {
+  border-color: rgba(239,68,68,.65);
+  box-shadow: 0 0 0 3px rgba(220,38,38,.14), var(--shadow-card);
+}
+.service-card-link { min-height: 44px; }
+
+.btn { touch-action: manipulation; }
+.hero-cta-row .btn { min-height: 48px; }
+.dispatch-bar {
+  border-top: 1px solid rgba(255,255,255,.16);
+  background: linear-gradient(100deg, #991b1b, #b91c1c 55%, #991b1b);
+  padding-bottom: max(.25rem, env(safe-area-inset-bottom));
+}
+.dispatch-bar .bar-text {
+  font-size: clamp(.82rem, 3.6vw, .95rem);
+  letter-spacing: .025em;
+}
+
+@media (max-width: 600px) {
+  .hero { min-height: auto; padding-top: clamp(2rem, 8vw, 3.5rem); padding-bottom: 4.5rem; }
+  .hero-content { gap: 1.75rem; }
+  .hero-text { max-width: 100%; }
+  .hero-cta-row { display: grid; grid-template-columns: 1fr; align-items: stretch; gap: .7rem; }
+  .hero-cta-row .btn { width: 100%; }
+  .hero-meta { grid-template-columns: 1fr; }
+  .hero-meta-item { min-height: 60px; }
+  .page-hero { padding: clamp(2.25rem, 9vw, 4rem) 0 2rem; }
+  .section-title { max-width: 18ch; }
+}
+
+@media (hover: none) {
+  .service-card:hover { transform: none; box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+  .service-card:hover::before { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-card, .service-card::before, .service-card-icon,
+  .hero-badge .dot, .dispatch-bar, .btn { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+/* Quiet reading-progress cue for long-form and service pages. */
+.reading-progress {
+  position: fixed;
+  z-index: 1201;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--red), #f59e0b 78%, #fbbf24);
+  box-shadow: 0 0 12px rgba(239,68,68,.35);
+  pointer-events: none;
+  will-change: transform;
+}
+@media (max-width: 600px) {
+  .reading-progress { height: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reading-progress { box-shadow: none; }
+}
+
+/* First-load choreography: a quick, branded reveal that gets visitors to the
+   message immediately instead of showing a blocking splash screen. */
+@keyframes bowden-enter-up {
+  from { opacity: 0; transform: translate3d(0, 22px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes bowden-enter-content {
+  from { transform: translate3d(0, 16px, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+@keyframes bowden-enter-image {
+  from { opacity: .35; clip-path: inset(8% 0 0 0 round 18px); transform: translate3d(0, 14px, 0) scale(.985); }
+  to { opacity: 1; clip-path: inset(0 0 0 0 round 18px); transform: translate3d(0, 0, 0) scale(1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js-enabled main > .hero .hero-text { animation: bowden-enter-up 680ms cubic-bezier(.2,.75,.25,1) both; }
+  .js-enabled main > .hero .hero-visual { animation: bowden-enter-image 850ms 100ms cubic-bezier(.2,.75,.25,1) both; }
+  /* Subpage headings remain fully visible throughout their short movement. */
+  .js-enabled main > .page-hero .container { animation: bowden-enter-content 680ms cubic-bezier(.2,.75,.25,1) both; }
+
+  .js-enabled .chapter-visible .services-grid > .service-card {
+    animation: bowden-enter-up 520ms both;
+  }
+  .js-enabled .chapter-visible .services-grid > .service-card:nth-child(2) { animation-delay: 70ms; }
+  .js-enabled .chapter-visible .services-grid > .service-card:nth-child(3) { animation-delay: 140ms; }
+  .js-enabled .chapter-visible .services-grid > .service-card:nth-child(4) { animation-delay: 210ms; }
+  .js-enabled .chapter-visible .services-grid > .service-card:nth-child(5) { animation-delay: 280ms; }
+}
+
+@media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
+  @keyframes bowden-enter-image {
+    from { opacity: .4; clip-path: inset(5% 0 0 0 round 14px); transform: translate3d(0, 10px, 0) scale(.99); }
+    to { opacity: 1; clip-path: inset(0 0 0 0 round 14px); transform: none; }
+  }
+}
+
+@keyframes bowden-heading-arrive {
+  from { opacity: .72; transform: translate3d(0, 12px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js-enabled .chapter-visible .chapter-heading-reveal {
+    animation: bowden-heading-arrive 480ms calc(90ms + var(--heading-index, 0) * 70ms) cubic-bezier(.2,.75,.25,1) both;
+  }
+}
+
+/* Subpage design pass: each destination page gets a distinct, recognizable
+   opening frame while keeping the same practical dark-workshop brand. */
+.page-hero::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 8%;
+  right: clamp(-5rem, 2vw, 2rem);
+  width: clamp(15rem, 34vw, 31rem);
+  aspect-ratio: 1;
+  border: 1px solid rgba(237,189,104,.13);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(220,38,38,.12), transparent 57%),
+    repeating-conic-gradient(from 10deg at 50% 50%, rgba(255,255,255,.035) 0deg 1deg, transparent 1deg 15deg);
+  mask-image: radial-gradient(circle, #000 0 54%, transparent 72%);
+  pointer-events: none;
+}
+.page-hero h1 { max-width: 16ch; text-wrap: balance; }
+.page-hero-lead { line-height: 1.75; }
+.breadcrumb a { min-height: 32px; display: inline-flex; align-items: center; }
+.subpage-assurance { box-shadow: 0 14px 36px rgba(0,0,0,.12); }
+.subpage-assurance-item { transition: background-color 220ms ease; }
+.subpage-assurance-item:hover { background: rgba(255,255,255,.025); }
+
+/* Make proof and process cards feel tactile, with motion restricted to hover-capable devices. */
+.review-full-card,
+.team-card,
+.fleet-tier {
+  transition: transform 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
+}
+.review-full-card:hover,
+.team-card:hover,
+.fleet-tier:hover {
+  transform: translateY(-3px);
+  border-color: rgba(237,189,104,.38);
+  box-shadow: 0 22px 44px rgba(0,0,0,.24);
+}
+.faq-item summary { min-height: 56px; }
+.faq-item summary:focus-visible { outline-offset: -3px; }
+
+@media (max-width: 700px) {
+  .page-hero::before {
+    top: 14%;
+    right: -8rem;
+    width: 18rem;
+    opacity: .72;
+  }
+  .page-hero h1 { max-width: 13ch; }
+  .subpage-assurance-item { min-height: 58px; }
+}
+@media (hover: none) {
+  .review-full-card:hover,
+  .team-card:hover,
+  .fleet-tier:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .subpage-assurance-item,
+  .review-full-card,
+  .team-card,
+  .fleet-tier { transition: none; }
+}
+
+/* Full-bleed shop photography: turn the existing gallery viewer into a
+   cinematic, tactile canvas with its own mobile-safe frame. */
+.lightbox {
+  z-index: 1300;
+  padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(44,55,69,.72), transparent 56%),
+    rgba(5,8,13,.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.lightbox-img-wrap { flex-direction: column; gap: .85rem; }
+.lightbox-img {
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 14px;
+  box-shadow: 0 28px 100px rgba(0,0,0,.62), 0 0 0 6px rgba(255,255,255,.035);
+}
+.lightbox-caption {
+  width: fit-content;
+  max-width: min(600px, 90vw);
+  margin: 0;
+  padding: .65rem 1rem;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: var(--r-pill);
+  background: rgba(15,21,31,.82);
+  color: #f4f6f8;
+  font-size: var(--fs-sm);
+  box-shadow: 0 8px 24px rgba(0,0,0,.25);
+}
+.lightbox-close {
+  top: max(1rem, env(safe-area-inset-top));
+  right: max(1rem, env(safe-area-inset-right));
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(255,255,255,.2);
+  background: rgba(21,29,41,.82);
+  backdrop-filter: blur(10px);
+}
+.lightbox-close:hover { background: var(--red-dark); }
+.gallery-card { cursor: zoom-in; }
+@media (max-width: 600px) {
+  .lightbox-img-wrap { max-width: 100%; max-height: 82svh; }
+  .lightbox-img { max-height: 72svh; border-radius: 10px; }
+  .lightbox-caption { border-radius: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lightbox, .lightbox-img { transition: none; }
 }

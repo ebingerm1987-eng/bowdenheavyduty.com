@@ -4,6 +4,48 @@ const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 const WEB3FORMS_ACCESS_KEY = '1e8b3ad1-e99e-48f8-b7e5-fe9c1314e6be';
 document.documentElement.classList.add('js-enabled');
 document.addEventListener('DOMContentLoaded', () => {
+  // Main-page storytelling: reveal each major chapter as it enters the viewport.
+  // Keep all content visible when motion is reduced or IntersectionObserver is unavailable.
+  // Slim reading indicator gives long service pages a sense of progress without
+  // introducing a fixed side rail that would crowd narrow screens.
+  const progress = document.createElement('div');
+  progress.className = 'reading-progress';
+  progress.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(progress);
+  let progressFrame = 0;
+  const updateProgress = () => {
+    if (progressFrame) return;
+    progressFrame = window.requestAnimationFrame(() => {
+      progressFrame = 0;
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const amount = scrollable > 0 ? Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100)) : 0;
+      progress.style.transform = `scaleX(${amount / 100})`;
+    });
+  };
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('resize', updateProgress, { passive: true });
+  updateProgress();
+
+  const pageChapters = document.querySelectorAll('main > section');
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    pageChapters.forEach((section, index) => {
+      section.classList.add('chapter-reveal');
+      section.style.setProperty('--chapter-index', index);
+      section.querySelectorAll(':scope > .container > .section-label, :scope > .container > .section-title, :scope > .container > .section-sub').forEach((item, itemIndex) => {
+        item.classList.add('chapter-heading-reveal');
+        item.style.setProperty('--heading-index', itemIndex);
+      });
+    });
+    const chapterObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('chapter-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    pageChapters.forEach((section) => chapterObserver.observe(section));
+  }
+
   const hamburger = document.querySelector('.hamburger');
   const navLinks = document.querySelector('.nav-links');
 
