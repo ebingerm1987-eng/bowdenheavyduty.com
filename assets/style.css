@@ -5850,6 +5850,7 @@ main > .section:nth-of-type(even) {
 /* Keep inline prose links clearly legible on dark surfaces. */
 .subpage-related > p a,
 .subpage-scope-list a,
+#body p a:not(.btn):not(.roadside-route-call),
 #services-body p a:not(.btn):not(.sli-link),
 #repairs-body p a:not(.btn) {
   color: #f3ca83;
@@ -5859,10 +5860,31 @@ main > .section:nth-of-type(even) {
 }
 .subpage-related > p a:hover,
 .subpage-scope-list a:hover,
+#body p a:not(.btn):not(.roadside-route-call):hover,
 #services-body p a:not(.btn):not(.sli-link):hover,
 #repairs-body p a:not(.btn):hover {
   color: #ffffff;
 }
+
+/* Service card dual actions & compact companion links on services.html */
+.sli-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3) var(--sp-5);
+  margin-top: var(--sp-3);
+}
+.sli-actions .sli-link { margin-top: 0; }
+.sli-actions .sli-link:nth-child(2) { color: #f3ca83; }
+.sli-actions .sli-link:hover { color: #ffffff; }
+.services-more-links {
+  margin-top: var(--sp-6);
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--text-dim);
+  line-height: 1.7;
+}
+.services-more-links strong { color: var(--text); }
 
 /* Balance 2-item assurance strips evenly instead of leaving an empty third column. */
 .subpage-assurance-grid:not(:has(.subpage-assurance-item:nth-child(3))) {
@@ -5915,6 +5937,7 @@ main > .section:nth-of-type(even) {
   gap: var(--sp-8);
   align-items: start;
 }
+#body .lead,
 .service-area-grid .lead {
   font-size: var(--fs-md);
   color: var(--text-dim);
@@ -6013,7 +6036,8 @@ main > .section:nth-of-type(even) {
   padding-top: var(--sp-8);
   border-top: 1px solid var(--border);
 }
-.subpage-related h2 {
+.subpage-related h2,
+.subpage-related h3.related-heading {
   font-family: "Archivo Black", sans-serif;
   font-size: clamp(1.25rem, 2.5vw, 1.65rem);
   color: var(--text);

@@ -902,6 +902,39 @@ def main() -> int:
         if 'class="dispatch-bar"' not in audits[page.resolve()].raw_html:
             errors.append(f"{rel}: public page must include the sticky mobile dispatch call bar")
 
+    services_hub_hrefs = {
+        value for kind, value in (audits[(ROOT / "services.html").resolve()].refs if (ROOT / "services.html").resolve() in audits else [])
+        if kind == "href"
+    }
+    for subpage in sorted((ROOT / "services").glob("*.html")):
+        rel = str(subpage.relative_to(ROOT))
+        url_path = "/" + rel
+        sub_audit = audits.get(subpage.resolve())
+        if not sub_audit:
+            continue
+        if url_path not in services_hub_hrefs:
+            errors.append(f"services.html: missing link to dedicated service page {url_path}")
+        bc_match = re.search(r'<nav class="breadcrumb"[^>]*>(.*?)</nav>', sub_audit.raw_html, flags=re.S)
+        if not bc_match or "/services.html" not in bc_match.group(1):
+            errors.append(f"{rel}: visible breadcrumb must link back to /services.html")
+        sub_hrefs = {value for kind, value in sub_audit.refs if kind == "href"}
+        if "tel:+18507408081" not in sub_hrefs:
+            errors.append(f"{rel}: service page must include a direct dispatch call link")
+        sub_areas: set[str] = set()
+        for block in sub_audit.json_ld:
+            try:
+                parsed = json.loads(block)
+            except json.JSONDecodeError:
+                continue
+            for node in (parsed.get("@graph", []) if isinstance(parsed, dict) else []):
+                if isinstance(node, dict) and node.get("@type") == "Service":
+                    sub_areas.update(
+                        place.get("name") for place in node.get("areaServed", [])
+                        if isinstance(place, dict) and isinstance(place.get("name"), str)
+                    )
+        if not confirmed_route_areas.issubset(sub_areas):
+            errors.append(f"{rel}: Service schema must include the owner-confirmed route communities")
+
     fleet_block_start = main_js.find("/* ── Fleet account")
     dispatch_block_start = main_js.find("/* ── Dispatch Admin")
     if fleet_block_start == -1 or dispatch_block_start <= fleet_block_start:

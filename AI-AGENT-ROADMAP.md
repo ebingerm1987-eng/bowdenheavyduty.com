@@ -2,7 +2,7 @@
 
 **Purpose:** A persistent, prioritized work queue for coding agents acting as a small web agency for Bowden Heavy Duty. Use this file when the owner gives a broad prompt rather than naming a specific task. The goal is more qualified emergency calls and service requests, backed by a trustworthy, accessible, fast, and operationally reliable site—not change for change's sake.
 
-**Last reviewed:** 2026-12-17 — added `service-area.html`, wired fleet inquiry form to Web3Forms, added sticky mobile dispatch bar site-wide, and simplified `services.html`/`repairs.html`
+**Last reviewed:** 2026-12-17 — updated the 8 `services/*.html` subpages and linked them from `services.html`, added `service-area.html`, wired fleet inquiry form to Web3Forms, added sticky mobile dispatch bar site-wide, and kept `index.html`/`repairs.html`/`careers.html`/articles focused
 **Source of current business direction:** The owner confirms that Bowden provides truck breakdown service from Pensacola to Tallahassee, including Cottondale, Grand Ridge, and Ponce de Leon. Dispatch still confirms call-specific availability and ETA. Do not turn the ZIP/radius estimate into a service-availability decision.
 
 ## How agents should use this roadmap

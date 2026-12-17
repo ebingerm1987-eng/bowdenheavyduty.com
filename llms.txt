@@ -83,7 +83,15 @@ Commercial semi-trucks, fleets, trailers, buses, heavy equipment (skid steers, e
 ## WEBSITE STRUCTURE
 Pages:
 - / — Home (service overview, approximate coverage checker, booking wizard, reviews and service request)
-- /services.html — All services (6 service categories with detailed descriptions)
+- /services.html — All services (6 core service cards linking to dedicated subpages under /services/)
+  - /services/roadside-assistance.html
+  - /services/truck-lockout-assistance.html
+  - /services/mobile-truck-repair.html
+  - /services/preventive-maintenance.html
+  - /services/dot-inspection.html
+  - /services/rv-repair.html
+  - /services/auto-repair.html
+  - /services/bus-repair.html
 - /repairs.html — Detailed repair capabilities (6 repair categories)
 - /service-area.html — Service area overview (Pensacola to Tallahassee, route schematic, approximate ZIP distance estimator, and what to share when calling)
 - /about.html — About us (story, team, milestones, certifications)
