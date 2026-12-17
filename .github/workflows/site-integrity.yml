@@ -36,5 +36,7 @@ jobs:
         run: node --check assets/main.js
       - name: Test service-request wizard
         run: node --test scripts/test_booking_wizard.cjs
+      - name: Test progressive review search
+        run: node --test scripts/test_review_search.cjs
       - name: Check legacy bookings backend module syntax
         run: node --input-type=module --check < functions/api/bookings.js

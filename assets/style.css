@@ -5661,20 +5661,21 @@ main > .section:nth-of-type(even) {
 /* Homepage art direction: route-led hero stamp and tighter mobile action stack. */
 .hero-photo-card { isolation: isolate; }
 .hero-route-stamp {
-  position: absolute;
+  position: relative;
   z-index: 2;
-  top: clamp(.8rem, 2vw, 1.2rem);
-  left: clamp(.8rem, 2vw, 1.2rem);
   display: grid;
-  gap: .4rem;
-  max-width: calc(100% - 1.6rem);
-  padding: .8rem .95rem .75rem;
-  border: 1px solid rgba(255,255,255,.22);
-  border-radius: 12px;
-  background: rgba(9,14,21,.88);
-  box-shadow: 0 12px 28px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.08);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  gap: .35rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 clamp(1rem, 2vw, 1.35rem);
+  padding: .62rem .82rem .6rem;
+  border: 1px solid rgba(243,202,131,.28);
+  border-left: 3px solid #f3ca83;
+  border-radius: 0 11px 11px 0;
+  background: linear-gradient(110deg, rgba(243,202,131,.095), rgba(16,25,37,.72));
+  box-shadow: inset 0 1px rgba(255,255,255,.06);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 .hero-route-label {
   color: #f3ca83;
@@ -5743,7 +5744,100 @@ main > .section:nth-of-type(even) {
 }
 
 @media (max-width: 340px) {
-  .hero-route-stamp { left: .65rem; top: .65rem; }
   .hero-route-endpoints { font-size: .64rem; }
   .hero-route-line { width: 18px; }
+}
+
+/* Shared photographic headers bring subpages into the homepage's visual language. */
+.page-hero-bg {
+  --page-hero-photo: url("/assets/photos/shop/shop-002.webp");
+  background-image:
+    linear-gradient(90deg, rgba(8,13,20,.96) 0%, rgba(8,13,20,.87) 42%, rgba(8,13,20,.66) 100%),
+    radial-gradient(ellipse 70% 80% at 80% 30%, rgba(182,48,43,.16), transparent 64%),
+    var(--page-hero-photo);
+  background-position: center, center, center 54%;
+  background-size: cover, cover, cover;
+}
+
+.page-hero-bg[data-scene="roadside"] { --page-hero-photo: url("/assets/photos/work/work-002-md.webp"); }
+.page-hero-bg[data-scene="workshop"] { --page-hero-photo: url("/assets/photos/shop/shop-007.webp"); }
+.page-hero-bg[data-scene="tires"] { --page-hero-photo: url("/assets/photos/work/work-015-md.webp"); }
+.page-hero-bg[data-scene="equipment"] { --page-hero-photo: url("/assets/photos/work/work-008-md.webp"); }
+.page-hero-bg[data-scene="company"] { --page-hero-photo: url("/assets/photos/shop/shop-003.webp"); }
+
+.page-hero-grid { z-index: 1; opacity: .34; }
+
+@media (max-width: 700px) {
+  .page-hero-bg {
+    background-image:
+      linear-gradient(90deg, rgba(8,13,20,.95), rgba(8,13,20,.83)),
+      linear-gradient(0deg, rgba(8,13,20,.36), rgba(8,13,20,.12)),
+      var(--page-hero-photo);
+    background-position: center, center, center 54%;
+  }
+}
+
+/* Review finder: a compact, keyboard-friendly control above the review wall. */
+.review-search-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--sp-4) var(--sp-6);
+  margin: 0 0 var(--sp-6);
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border: 1px solid rgba(177,196,218,.17);
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(28,37,51,.88), rgba(16,24,35,.94));
+  box-shadow: 0 12px 28px rgba(0,0,0,.16);
+}
+.review-search-panel[hidden] { display: none !important; }
+.review-search-main { min-width: 0; }
+.review-search-label {
+  display: block;
+  margin-bottom: .5rem;
+  color: var(--text);
+  font-size: var(--fs-sm);
+  font-weight: 750;
+}
+.review-search-controls {
+  display: flex;
+  gap: .65rem;
+  align-items: stretch;
+}
+.review-search-controls input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 48px;
+  padding: .7rem .85rem;
+  color: var(--text);
+  border: 1px solid #52657b;
+  border-radius: 10px;
+  background: #0b121b;
+}
+.review-search-controls input::placeholder { color: #9aabc0; }
+.review-search-controls input:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+.review-search-controls .btn { min-height: 48px; min-width: 64px; }
+.review-search-help {
+  margin: .55rem 0 0;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+}
+.review-search-status {
+  min-width: 10rem;
+  margin: 0;
+  color: #f3ca83;
+  font-size: var(--fs-sm);
+  font-weight: 650;
+  line-height: 1.5;
+  text-align: right;
+}
+.review-full-card[hidden] { display: none !important; }
+@media (max-width: 620px) {
+  .review-search-panel { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+  .review-search-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .review-search-status { min-width: 0; text-align: left; }
 }

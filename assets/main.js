@@ -1127,3 +1127,43 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.pointer-lit').forEach((el) => el.classList.remove('pointer-lit'));
   });
 })();
+
+/* ── Reviews search (progressive enhancement; all quotes stay in markup) ── */
+(function () {
+  const panel = document.querySelector('[data-review-search]');
+  const grid = document.querySelector('[data-review-grid]');
+  if (!panel || !grid) return;
+
+  const input = panel.querySelector('#review-search');
+  const clearButton = panel.querySelector('[data-review-search-clear]');
+  const status = panel.querySelector('#review-search-status');
+  const cards = Array.from(grid.querySelectorAll('.review-full-card'));
+  if (!input || !clearButton || !status || !cards.length) return;
+
+  const updateResults = () => {
+    const query = input.value.trim().toLocaleLowerCase();
+    let visibleCount = 0;
+    cards.forEach((card) => {
+      const matches = !query || card.textContent.toLocaleLowerCase().includes(query);
+      card.hidden = !matches;
+      if (matches) visibleCount += 1;
+    });
+    clearButton.disabled = !query;
+    if (!query) {
+      status.textContent = `Showing all ${cards.length} reviews.`;
+    } else if (visibleCount) {
+      status.textContent = `Showing ${visibleCount} of ${cards.length} reviews.`;
+    } else {
+      status.textContent = `No reviews match “${input.value.trim()}”. Try a different search.`;
+    }
+  };
+
+  panel.hidden = false;
+  updateResults();
+  input.addEventListener('input', updateResults);
+  clearButton.addEventListener('click', () => {
+    input.value = '';
+    updateResults();
+    input.focus();
+  });
+})();
