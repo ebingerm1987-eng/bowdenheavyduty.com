@@ -5765,7 +5765,7 @@ main > .section:nth-of-type(even) {
 .page-hero-bg[data-scene="tires"] { --page-hero-photo: url("/assets/photos/work/work-015-md.webp"); }
 .page-hero-bg[data-scene="equipment"] { --page-hero-photo: url("/assets/photos/work/work-008-md.webp"); }
 .page-hero-bg[data-scene="company"] { --page-hero-photo: url("/assets/photos/shop/shop-003.webp"); }
-.page-hero-bg[data-scene="semi"] { --page-hero-photo: url("/assets/photos/shop/shop-006.webp"); }
+.page-hero-bg[data-scene="semi"] { --page-hero-photo: url("/assets/photos/equipment/truck.webp"); }
 .page-hero-bg[data-scene="diagnostics"] { --page-hero-photo: url("/assets/photos/team/employee-1.webp"); }
 
 .page-hero-grid { z-index: 1; opacity: .34; }

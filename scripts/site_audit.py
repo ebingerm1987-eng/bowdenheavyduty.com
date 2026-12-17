@@ -1021,7 +1021,21 @@ def main() -> int:
     if "/gallery.html" not in about_text:
         errors.append("about.html: must link to /gallery.html")
 
-    seen_subpage_photos: dict[str, str] = {}
+    office_photo_re = re.compile(r"\b(?:shop-0(?:06|10|11|12)(?:-600)?|work-012-md)\.webp\b")
+    for html_file in html_files:
+        rel_html = html_file.relative_to(ROOT).as_posix()
+        if rel_html == "gallery.html":
+            continue
+        raw_text = html_file.read_text(encoding="utf-8", errors="replace")
+        bad_office = office_photo_re.search(raw_text)
+        if bad_office:
+            errors.append(f"{rel_html}: office-building/sign photo must appear only on gallery.html ({bad_office.group(0)})")
+    bad_css_office = office_photo_re.search(style_css)
+    if bad_css_office:
+        errors.append(f"assets/style.css: office-building/sign photo must not be used as a CSS background ({bad_css_office.group(0)})")
+
+    folder_subpage_photos: dict[str, dict[str, str]] = {"services": {}, "repairs": {}}
+    all_subpage_photos: set[str] = set()
     for folder in ("services", "repairs"):
         for sub_path in sorted((ROOT / folder).glob("*.html")):
             rel_sub = sub_path.relative_to(ROOT).as_posix()
@@ -1041,12 +1055,15 @@ def main() -> int:
                 errors.append(f"{rel_sub}: missing .subpage-photo feature image")
             else:
                 photo_src = m_photo.group(1)
-                if photo_src.endswith(("shop-010.webp", "shop-011.webp", "shop-012.webp", "shop-017.webp")):
+                if photo_src.endswith(("shop-006.webp", "shop-010.webp", "shop-011.webp", "shop-012.webp", "shop-017.webp")):
                     errors.append(f"{rel_sub}: must not use office exterior/sign or empty-workbench placeholder photo ({photo_src})")
-                if photo_src in seen_subpage_photos:
-                    errors.append(f"{rel_sub}: duplicate feature photo {photo_src} (also used on {seen_subpage_photos[photo_src]})")
+                if photo_src in folder_subpage_photos[folder]:
+                    errors.append(f"{rel_sub}: duplicate feature photo {photo_src} (also used on {folder_subpage_photos[folder][photo_src]})")
                 else:
-                    seen_subpage_photos[photo_src] = rel_sub
+                    folder_subpage_photos[folder][photo_src] = rel_sub
+                    all_subpage_photos.add(photo_src)
+    if len(all_subpage_photos) < 16:
+        errors.append(f"services/repairs subpages should use at least 16 distinct non-office photos (found {len(all_subpage_photos)})")
 
     for repair_path in sorted((ROOT / "repairs").glob("*.html")):
         rel_rep = repair_path.relative_to(ROOT).as_posix()
