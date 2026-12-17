@@ -3426,6 +3426,12 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   outline-offset: 3px;
   box-shadow: 0 0 0 5px rgba(251, 191, 36, 0.18);
 }
+/* The full-height desktop navigation sits flush with the viewport edge inside
+   the sticky header. Keep its keyboard ring inset so it cannot be clipped above. */
+.site-header .nav-links a:focus-visible {
+  outline-offset: -4px;
+  box-shadow: none;
+}
 button:disabled,
 .btn:disabled {
   cursor: not-allowed;

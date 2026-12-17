@@ -1,6 +1,6 @@
 # Review & post-deploy checklist
 
-**Reviewed:** 2026-12-14
+**Reviewed:** 2026-12-17
 
 **Scope:** coverage/ZIP lookup, structured data, testimonial copy, current GitHub Pages/GoDaddy origin verification, and browser sign-off.
 
@@ -81,7 +81,7 @@ No automated browser-rendering check was run in this review environment. Owner-s
 ## Static verification performed
 
 - `node --check assets/main.js` and `node --input-type=module --check < functions/api/bookings.js` passed.
-- `python3 scripts/site_audit.py`, `node --check assets/main.js`, `node --input-type=module --check < functions/api/bookings.js`, and `git diff --check` passed in the current source audit. It covered 37 HTML pages, 27 JSON-LD blocks, 31 sitemap URLs, and 18 responsive images. Checks include `.nojekyll`, required static `.html` routes and assets, local href/src/srcset targets, ARIA and labels, unique titles/descriptions, title/description length ranges, canonical/Open Graph/sitemap parity on the configured apex, schema syntax/phone consistency, image metadata, contrast tokens, noindex exclusions, and documented GitHub Pages route and coverage guardrails. This remains a source check, not a browser render or DNS probe.
+- `python3 scripts/site_audit.py`, `node --check assets/main.js`, `node --input-type=module --check < functions/api/bookings.js`, and `git diff --check` passed in the current source audit. It covered 37 HTML pages, 27 JSON-LD blocks, 31 sitemap URLs, and 18 responsive images. Checks include `.nojekyll`, required static `.html` routes and assets, local href/src/srcset targets, ARIA and labels, unique titles/descriptions, title/description length ranges, complete Open Graph/Twitter metadata, canonical/sitemap parity and coverage for every indexable page on the configured apex, schema syntax/phone consistency, image metadata, contrast tokens, noindex exclusions, and documented GitHub Pages route and coverage guardrails. This remains a source check, not a browser render or DNS probe.
 - All 27 `application/ld+json` blocks parse. The current structured data contains no `price`, `priceRange`, `Review`, or `AggregateRating` fields.
 - `sitemap.xml` parses as XML; all 31 URLs use absolute HTTPS on `bowdenheavyduty.com`, map to local HTML pages, and match each page's canonical. No noindex page is listed; `robots.txt` advertises the canonical sitemap.
 - The site-integrity workflow runs the audit and syntax-checks browser JavaScript plus the legacy backend module on pull requests to `main`, pushes to `main`, and manual dispatch. CI validates repository source only; it does not contact the production site or inspect GoDaddy DNS records.
