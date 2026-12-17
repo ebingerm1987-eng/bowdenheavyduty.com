@@ -883,6 +883,81 @@ def main() -> int:
     if "Florida Panhandle" not in home_title or "Pensacola to Tallahassee" not in home_description:
         errors.append("index.html: search snippet must reflect the Florida Panhandle and approved Pensacola-to-Tallahassee coverage")
 
+    # Guard the dedicated service-area hub and new high-intent service/repair subpages.
+    required_subpages = (
+        "service-area.html",
+        "services/trailer-repair.html",
+        "services/heavy-equipment-repair.html",
+        "repairs/brake-repair.html",
+        "repairs/hvac-ac-repair.html",
+        "repairs/diesel-engine-repair.html",
+        "repairs/suspension-repair.html",
+        "repairs/transmission-clutch-repair.html",
+        "repairs/exhaust-system-repair.html",
+    )
+    for relative_path in required_subpages:
+        if not (ROOT / relative_path).is_file():
+            errors.append(f"{relative_path}: required page is missing")
+
+    area_audit = audits.get((ROOT / "service-area.html").resolve())
+    if area_audit:
+        if "straight-line distance to an estimated ZIP-code location" not in area_audit.raw_html:
+            errors.append("service-area.html: missing approximate ZIP coverage caveat")
+        if "tel:+18507408081" not in {value for kind, value in area_audit.refs if kind == "href"}:
+            errors.append("service-area.html: must provide a direct dispatch call link")
+
+    services_hub_hrefs = {value for kind, value in (audits.get((ROOT / "services.html").resolve()).refs if (ROOT / "services.html").resolve() in audits else []) if kind == "href"}
+    repairs_hub_hrefs = {value for kind, value in (audits.get((ROOT / "repairs.html").resolve()).refs if (ROOT / "repairs.html").resolve() in audits else []) if kind == "href"}
+    for section_dir, hub_href, hub_hrefs in (
+        ("services", "/services.html", services_hub_hrefs),
+        ("repairs", "/repairs.html", repairs_hub_hrefs),
+    ):
+        for subpage in sorted((ROOT / section_dir).glob("*.html")):
+            rel = str(subpage.relative_to(ROOT))
+            url_path = "/" + rel
+            sub_audit = audits.get(subpage.resolve())
+            if not sub_audit:
+                continue
+            if url_path not in hub_hrefs:
+                errors.append(f"{hub_href.lstrip('/')}: missing link to dedicated subpage {url_path}")
+            bc_match = re.search(r'<nav class="breadcrumb"[^>]*>(.*?)</nav>', sub_audit.raw_html, flags=re.S)
+            if not bc_match or hub_href not in bc_match.group(1):
+                errors.append(f"{rel}: visible breadcrumb must link back to {hub_href}")
+            sub_hrefs = {value for kind, value in sub_audit.refs if kind == "href"}
+            if "tel:+18507408081" not in sub_hrefs:
+                errors.append(f"{rel}: subpage must include a direct dispatch call link")
+            sub_areas: set[str] = set()
+            for block in sub_audit.json_ld:
+                try:
+                    parsed = json.loads(block)
+                except json.JSONDecodeError:
+                    continue
+                for node in (parsed.get("@graph", []) if isinstance(parsed, dict) else []):
+                    if isinstance(node, dict) and node.get("@type") == "Service":
+                        sub_areas.update(
+                            place.get("name") for place in node.get("areaServed", [])
+                            if isinstance(place, dict) and isinstance(place.get("name"), str)
+                        )
+            if not confirmed_route_areas.issubset(sub_areas):
+                errors.append(f"{rel}: Service schema must include the owner-confirmed route communities")
+
+    skip_dispatch_bar = {"dispatch.html", "company/about.html", "company/careers.html", "company/privacy-policy.html"}
+    for page in html_files:
+        rel = str(page.relative_to(ROOT))
+        if rel in skip_dispatch_bar:
+            continue
+        if 'class="dispatch-bar"' not in audits[page.resolve()].raw_html:
+            errors.append(f"{rel}: public page must include the sticky mobile dispatch call bar")
+
+    fleet_block_start = main_js.find("/* ── Fleet account")
+    dispatch_block_start = main_js.find("/* ── Dispatch Admin")
+    if fleet_block_start == -1 or dispatch_block_start <= fleet_block_start:
+        errors.append("assets/main.js: expected fleet account form section markers")
+    else:
+        fleet_block = main_js[fleet_block_start:dispatch_block_start]
+        if "WEB3FORMS_ENDPOINT" not in fleet_block or "/api/bookings" in fleet_block:
+            errors.append("assets/main.js: fleet inquiry form must submit via Web3Forms rather than /api/bookings")
+
 
     print(
         f"Audited {len(html_files)} HTML pages, {json_ld_count} JSON-LD blocks, "

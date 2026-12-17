@@ -83,15 +83,41 @@ Commercial semi-trucks, fleets, trailers, buses, heavy equipment (skid steers, e
 ## WEBSITE STRUCTURE
 Pages:
 - / — Home (service overview, approximate coverage checker, booking wizard, reviews and service request)
-- /services.html — All services (6 service categories with detailed descriptions)
-- /repairs.html — Detailed repair capabilities (6 repair categories)
-- /about.html — About us (story, team, milestones, certifications)
-- /reviews.html — Customer reviews (25 Google review excerpts supplied by the owner)
-- /careers.html — Careers / job openings (4 positions + benefits)
-- /fleet.html — Fleet account inquiry, preventive maintenance program tiers, service recordkeeping support, and commercial billing review
-- /contact.html — Contact page with service request form
-- /articles/ — Articles & tips (blog listing, 5 articles)
-- /thanks.html — Thank you confirmation page
+- /services.html — All services (6 core service cards + links to 10 dedicated service pages)
+  - /services/roadside-assistance.html
+  - /services/truck-lockout-assistance.html
+  - /services/mobile-truck-repair.html
+  - /services/trailer-repair.html
+  - /services/preventive-maintenance.html
+  - /services/dot-inspection.html
+  - /services/heavy-equipment-repair.html
+  - /services/rv-repair.html
+  - /services/auto-repair.html
+  - /services/bus-repair.html
+- /repairs.html — Detailed repair capabilities (6 repair categories + links to 15 dedicated repair pages)
+  - /repairs/diesel-engine-repair.html
+  - /repairs/brake-repair.html
+  - /repairs/hvac-ac-repair.html
+  - /repairs/suspension-repair.html
+  - /repairs/transmission-clutch-repair.html
+  - /repairs/exhaust-system-repair.html
+  - /repairs/diagnostics-electrical-repair.html
+  - /repairs/egr-dpf-repair.html
+  - /repairs/tire-repair.html
+  - /repairs/axle-repair.html
+  - /repairs/coolant-system-repair.html
+  - /repairs/hydraulics-repair.html
+  - /repairs/oil-fluid.html
+  - /repairs/express-lube.html
+  - /repairs/performance-ecm-tuning.html
+- /service-area.html — Service area overview (Pensacola to Tallahassee, route schematic, approximate ZIP distance estimator, and what to share when calling)
+- /about.html — About us (story, team, milestones, certifications, 18-photo shop gallery)
+- /reviews.html — Customer reviews (25 Google review excerpts supplied by the owner, with progressive-enhancement search)
+- /careers.html — Careers inquiry page (types of work, how mobile work operates, and how to email or call)
+- /fleet.html — Fleet account inquiry (submitted via Web3Forms), preventive maintenance program tiers, service recordkeeping support, and commercial billing review
+- /contact.html — Contact page with service request wizard (submitted via Web3Forms)
+- /articles/ — Articles & tips (blog listing, 4 articles)
+- /thanks.html — Thank you confirmation page (noindex)
 - /privacy.html — Privacy Policy
 - /terms.html — Terms of Service
 

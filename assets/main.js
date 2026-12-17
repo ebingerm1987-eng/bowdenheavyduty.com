@@ -624,45 +624,54 @@ document.addEventListener('DOMContentLoaded', () => {
       setFleetStatus('Please enter your company, contact name, phone number, and primary service location.', 'error');
       return;
     }
+    if (submitButton.disabled) return;
     const tier = selectedTier();
-    const payload = {
-      name: contactName,
-      phone,
-      email: String(data.get('email') || '').trim(),
-      service_type: 'Fleet Account Inquiry',
-      urgency: 'scheduled',
-      vehicle_type: `${operation} · ${units} unit${units === 1 ? '' : 's'}`,
-      vehicle_year_make_model: company,
-      location,
-      issue_description: [
-        `Fleet account application — suggested program: ${tierNames[tier]}.`,
-        `Company / organization: ${company}.`,
-        `Fleet type: ${operation}.`,
-        `Fleet size: ${units} unit${units === 1 ? '' : 's'}.`,
-        `Billing preference: ${billing}.`,
-        notes ? `Maintenance goals / service needs: ${notes}` : ''
-      ].filter(Boolean).join('\n')
-    };
+    const email = String(data.get('email') || '').trim();
+    const summary = [
+      `Fleet account application — suggested program: ${tierNames[tier]}.`,
+      `Company / organization: ${company}.`,
+      `Fleet type: ${operation}.`,
+      `Fleet size: ${units} unit${units === 1 ? '' : 's'}.`,
+      `Billing preference: ${billing}.`,
+      notes ? `Maintenance goals / service needs: ${notes}` : ''
+    ].filter(Boolean).join('\n');
+    const submission = new FormData();
+    submission.set('access_key', WEB3FORMS_ACCESS_KEY);
+    submission.set('subject', 'New Fleet Account Inquiry - Bowden Heavy Duty');
+    submission.set('name', contactName);
+    submission.set('phone', phone);
+    if (email) submission.set('email', email);
+    submission.set('company', company);
+    submission.set('service_type', 'Fleet Account Inquiry');
+    submission.set('suggested_program', tierNames[tier]);
+    submission.set('urgency', 'scheduled');
+    submission.set('fleet_type', operation);
+    submission.set('fleet_units', String(units));
+    submission.set('vehicle_type', `${operation} · ${units} unit${units === 1 ? '' : 's'}`);
+    submission.set('billing_preference', billing);
+    submission.set('location', location);
+    submission.set('issue_description', summary);
     submitButton.disabled = true;
     submitButton.setAttribute('aria-busy', 'true');
     setFleetStatus('Sending your fleet account inquiry…', '');
     try {
-      const response = await fetch('/api/bookings', {
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload)
+        headers: { Accept: 'application/json' },
+        body: submission,
+        signal: ('AbortSignal' in window && AbortSignal.timeout) ? AbortSignal.timeout(20000) : undefined
       });
-      const result = await response.json().catch(() => ({}));
-      if (response.ok && (result.ok || result.success)) {
-        setFleetStatus(`Inquiry received${result.id ? ` — reference ${result.id}` : ''}. Our team will follow up to discuss your fleet needs.`, 'success');
+      const result = await response.json().catch(() => null);
+      if (response.ok && result && result.success === true) {
+        setFleetStatus('Your fleet inquiry was sent successfully. Our team will follow up to discuss your fleet needs. For an active emergency, call (850) 740-8081 now.', 'success');
         form.reset();
         if (unitCountInput) unitCountInput.value = '1';
         updateFleetTier();
       } else {
-        setFleetStatus(result.message || result.error || 'We could not submit this inquiry online. Please call (850) 740-8081.', 'error');
+        setFleetStatus('We could not confirm your fleet inquiry was sent. Call dispatch at (850) 740-8081 to discuss a fleet account.', 'error');
       }
     } catch (error) {
-      setFleetStatus('Network error. Please call (850) 740-8081 to speak with dispatch.', 'error');
+      setFleetStatus('We could not confirm your fleet inquiry was sent. Call dispatch at (850) 740-8081 to speak with dispatch.', 'error');
     } finally {
       submitButton.disabled = false;
       submitButton.removeAttribute('aria-busy');

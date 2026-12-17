@@ -2780,7 +2780,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   .service-card, .service-list-item, .repair-category, .form-wrap { padding: 1.4rem; }
   .contact-fast-actions, .fast-action-btn { min-width: 0; overflow-wrap: anywhere; }
   .dispatch-bar {
-    padding-top: max(.25rem, env(safe-area-inset-top));
+    padding-top: .25rem;
     padding-right: max(1rem, env(safe-area-inset-right));
     padding-bottom: max(.25rem, env(safe-area-inset-bottom));
     padding-left: max(1rem, env(safe-area-inset-left));
@@ -5840,4 +5840,305 @@ main > .section:nth-of-type(even) {
   .review-search-panel { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
   .review-search-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
   .review-search-status { min-width: 0; text-align: left; }
+}
+
+/* Keep sticky mobile dispatch bar from covering footer links across its full breakpoint. */
+@media (max-width: 768px) {
+  body:has(.dispatch-bar) .site-footer { padding-bottom: max(6rem, calc(5rem + env(safe-area-inset-bottom))); }
+}
+
+/* Keep inline prose links clearly legible and visually distinct on dark surfaces. */
+.roadside-route-panel p a,
+.subpage-related > p a,
+.subpage-scope-list a,
+.section-sub a,
+#body p a:not(.btn):not(.roadside-route-call),
+#services-body p a:not(.btn):not(.sli-link),
+#repairs-body p a:not(.btn) {
+  color: #f3ca83;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.roadside-route-panel p a:hover,
+.subpage-related > p a:hover,
+.subpage-scope-list a:hover,
+.section-sub a:hover,
+#body p a:not(.btn):not(.roadside-route-call):hover,
+#services-body p a:not(.btn):not(.sli-link):hover,
+#repairs-body p a:not(.btn):hover {
+  color: #ffffff;
+}
+
+/* Consistent lead paragraph typography on service-area and standalone subpages. */
+#body .lead,
+.service-area-grid .lead {
+  font-size: var(--fs-md);
+  color: var(--text-dim);
+  line-height: 1.7;
+}
+
+/* Balance 2-item assurance strips evenly instead of leaving an empty third column. */
+.subpage-assurance-grid:not(:has(.subpage-assurance-item:nth-child(3))) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 760px) {
+  .subpage-assurance-grid:not(:has(.subpage-assurance-item:nth-child(3))) .subpage-assurance-item:last-child {
+    grid-column: auto;
+    border-top: 0;
+  }
+}
+@media (max-width: 480px) {
+  .subpage-assurance-grid:not(:has(.subpage-assurance-item:nth-child(3))) {
+    grid-template-columns: 1fr;
+  }
+  .subpage-assurance-grid:not(:has(.subpage-assurance-item:nth-child(3))) .subpage-assurance-item:last-child {
+    border-top: 1px solid var(--border);
+  }
+}
+
+/* Hub card actions & inline detail links */
+.sli-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3) var(--sp-5);
+  margin-top: var(--sp-3);
+}
+.sli-actions .sli-link { margin-top: 0; }
+.sli-actions .sli-link:nth-child(2) { color: #f3ca83; }
+.sli-actions .sli-link:hover { color: #ffffff; }
+.repair-item-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: var(--sp-2);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: #f3ca83;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.repair-item-link:hover { color: #ffffff; }
+.repair-item-link svg { width: 13px; height: 13px; color: currentColor; margin-top: 0; }
+
+/* Subpage CTA rows, scope checklists, and related-page grids */
+.subpage-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-top: var(--sp-6);
+}
+.subpage-cta-row.is-centered { justify-content: center; margin-top: var(--sp-8); }
+.subpage-cta-row .btn { min-height: 48px; }
+@media (max-width: 520px) {
+  .subpage-cta-row .btn { width: 100%; justify-content: center; }
+}
+
+.subpage-scope-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--sp-5);
+  max-width: 900px;
+  margin-top: var(--sp-6);
+}
+.subpage-scope-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: var(--sp-5);
+}
+.subpage-scope-card h3 {
+  font-family: Inter, sans-serif;
+  font-size: var(--fs-base);
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 var(--sp-3);
+}
+.subpage-scope-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.subpage-scope-list li {
+  position: relative;
+  padding-left: 1.15rem;
+  font-size: var(--fs-sm);
+  color: var(--text-dim);
+  line-height: 1.55;
+}
+.subpage-scope-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.56rem;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--yellow);
+}
+
+.subpage-related {
+  margin-top: var(--sp-10);
+  padding-top: var(--sp-8);
+  border-top: 1px solid var(--border);
+}
+.subpage-related h2,
+.subpage-related h3.related-heading {
+  font-family: "Archivo Black", sans-serif;
+  font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+  color: var(--text);
+  margin: 0 0 var(--sp-2);
+  line-height: 1.2;
+}
+.subpage-related > p {
+  font-size: var(--fs-sm);
+  color: var(--text-dim);
+  max-width: 64ch;
+  margin: 0 0 var(--sp-5);
+}
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--sp-4);
+}
+.related-grid:not(:has(.related-card:nth-child(5))),
+.related-grid:has(.related-card:nth-child(8)) {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+.related-card,
+[aria-labelledby="detailed-services-heading"] a[href^="/services/"],
+[aria-labelledby="detailed-repairs-heading"] a[href^="/repairs/"] {
+  transition: border-color var(--t-base), background var(--t-base);
+}
+.related-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: var(--sp-4) var(--sp-5);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  color: var(--text);
+  text-decoration: none;
+}
+.related-card:hover,
+[aria-labelledby="detailed-services-heading"] a[href^="/services/"]:hover,
+[aria-labelledby="detailed-repairs-heading"] a[href^="/repairs/"]:hover {
+  border-color: var(--yellow) !important;
+  background: rgba(237, 189, 104, 0.06) !important;
+}
+.related-card strong {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.35;
+}
+.related-card span {
+  font-size: var(--fs-xs);
+  color: var(--text-dim);
+  line-height: 1.45;
+}
+@media (prefers-reduced-motion: reduce) {
+  .related-card,
+  [aria-labelledby="detailed-services-heading"] a[href^="/services/"],
+  [aria-labelledby="detailed-repairs-heading"] a[href^="/repairs/"] { transition: none; }
+}
+
+/* Give the bottom article-related strip comfortable spacing when paired with .subpage-related. */
+.article-related {
+  margin-top: 0;
+  margin-bottom: var(--sp-8);
+}
+
+.coverage-area-link {
+  display: inline-block;
+  margin-top: var(--sp-3);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: #f3ca83;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.coverage-area-link:hover { color: #ffffff; }
+
+/* Service area hub & careers detail grids */
+.service-area-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: var(--sp-8);
+  align-items: start;
+}
+@media (max-width: 1120px) {
+  .service-area-grid .i10-route-stops {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .78rem;
+    margin: .95rem 0 .7rem;
+  }
+  .service-area-grid .i10-route-stops::before {
+    top: .35rem;
+    right: auto;
+    bottom: .35rem;
+    left: .34rem;
+    width: 2px;
+    height: auto;
+    background: linear-gradient(180deg, #e44842, #f2c875);
+  }
+  .service-area-grid .i10-route-stops li {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: .75rem;
+    font-size: .88rem;
+    text-align: left;
+  }
+}
+@media (max-width: 860px) {
+  .service-area-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.community-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  list-style: none;
+  padding: 0;
+  margin: var(--sp-4) 0 0;
+}
+.community-chips li {
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.careers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--sp-5);
+  margin-top: var(--sp-8);
+}
+.careers-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: var(--sp-5);
+}
+.careers-card h3 {
+  font-family: Inter, sans-serif;
+  font-size: var(--fs-base);
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 var(--sp-3);
+}
+.careers-card p {
+  font-size: var(--fs-sm);
+  color: var(--text-dim);
+  line-height: 1.6;
+  margin: 0;
 }
