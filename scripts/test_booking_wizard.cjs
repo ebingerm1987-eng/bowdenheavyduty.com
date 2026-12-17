@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const source = fs.readFileSync('assets/main.js', 'utf8');
-const wizardCode = source.slice(source.indexOf('/* ── Booking Wizard'), source.indexOf('/* ── Fleet account'));
+const wizardCode = fs.readFileSync('assets/booking.js', 'utf8');
 
 function setup(fetch, search = '') {
   function element() {

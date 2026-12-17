@@ -4,11 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 
-const source = fs.readFileSync('assets/main.js', 'utf8');
-const fleetCode = source.slice(
-  source.indexOf('/* ── Fleet account'),
-  source.indexOf('/* ── Dispatch Admin')
-);
+const fleetCode = fs.readFileSync('assets/fleet.js', 'utf8');
 
 function setup(fetch, initialValues = {}) {
   const values = Object.assign({
