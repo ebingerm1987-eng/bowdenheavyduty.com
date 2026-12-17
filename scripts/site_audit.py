@@ -465,9 +465,12 @@ def main() -> int:
     home_audit = audits.get((ROOT / "index.html").resolve())
     if home_audit:
         home_hrefs = {value for kind, value in home_audit.refs if kind == "href"}
-        for required_route in ("/services.html", "/repairs.html", "/careers.html", "/fleet.html"):
+        for required_route in ("/services.html", "/repairs.html", "/about.html", "/careers.html", "/fleet.html", "/contact.html", "/contact.html#service-form"):
             if required_route not in home_hrefs:
-                errors.append(f"index.html: primary navigation must link to {required_route}")
+                errors.append(f"index.html: must link to {required_route}")
+        for moved_id in ("about", "booking-wizard", "booking-form"):
+            if moved_id in home_audit.ids:
+                errors.append(f"index.html: #{moved_id} was moved off the homepage and must not reappear")
 
         home_images: dict[str, list[dict[str, str | None]]] = {}
         home_first_image_index: dict[str, int] = {}
@@ -483,14 +486,14 @@ def main() -> int:
             "/assets/photos/work/work-005-md.webp",
             "/assets/photos/work/work-015-md.webp",
         )
-        about_photo_index = home_first_image_index.get("/assets/photos/shop/shop-009.webp")
+        work_band_photo_index = home_first_image_index.get("/assets/photos/work/work-003-md.webp")
         service_card_positions: list[int] = []
         for image_src in service_card_images:
             image_position = home_first_image_index.get(image_src)
             if image_position is None:
                 errors.append(f"index.html: required homepage service-card image is missing: {image_src}")
-            elif about_photo_index is not None and image_position >= about_photo_index:
-                errors.append(f"index.html: service-card image must appear before the About photo, not only in the later gallery: {image_src}")
+            elif work_band_photo_index is not None and image_position >= work_band_photo_index:
+                errors.append(f"index.html: service-card image must appear before the work gallery band: {image_src}")
             else:
                 service_card_positions.append(image_position)
         if service_card_positions != sorted(service_card_positions):
@@ -738,13 +741,14 @@ def main() -> int:
         if forbidden_phrase in text:
             errors.append(f"{relative_path}: stale estimate promise has returned")
         noscript_text = " ".join(page_audit.noscript_text) if page_audit else ""
-        if "The online service request requires JavaScript" not in noscript_text:
-            errors.append(f"{relative_path}: missing no-JavaScript booking-form explanation")
         if not page_audit or "tel:+18507408081" not in page_audit.noscript_phones:
-            errors.append(f"{relative_path}: no-JavaScript booking fallback must link to dispatch by phone")
-        noscript_rules = re.sub(r"\s+", "", noscript_text).lower()
-        if "#booking-wizard{display:none!important}" not in noscript_rules:
-            errors.append(f"{relative_path}: hide the JavaScript-only booking wizard when scripts are disabled")
+            errors.append(f"{relative_path}: no-JavaScript fallback must link to dispatch by phone")
+        if relative_path == "contact.html":
+            if "The online service request requires JavaScript" not in noscript_text:
+                errors.append(f"{relative_path}: missing no-JavaScript booking-form explanation")
+            noscript_rules = re.sub(r"\s+", "", noscript_text).lower()
+            if "#booking-wizard{display:none!important}" not in noscript_rules:
+                errors.append(f"{relative_path}: hide the JavaScript-only booking wizard when scripts are disabled")
 
     main_js = (ROOT / "assets/main.js").read_text(encoding="utf-8", errors="replace")
     style_path = ROOT / "assets/style.css"
@@ -823,10 +827,9 @@ def main() -> int:
         if "/contact.html#service-form" not in hrefs:
             errors.append(f"{relative_path}: {label} page must link to the service request form")
 
-    for relative_path in ("index.html", "contact.html"):
-        wizard_source = (ROOT / relative_path).read_text(encoding="utf-8", errors="replace")
-        if '<option value="truck-trailer-lockout">Truck &amp; Trailer Lockout Assistance</option>' not in wizard_source:
-            errors.append(f"{relative_path}: service-request wizard must offer a dedicated truck/trailer lockout option")
+    wizard_source = (ROOT / "contact.html").read_text(encoding="utf-8", errors="replace")
+    if '<option value="truck-trailer-lockout">Truck &amp; Trailer Lockout Assistance</option>' not in wizard_source:
+        errors.append("contact.html: service-request wizard must offer a dedicated truck/trailer lockout option")
 
     fleet_audit = audits.get((ROOT / "fleet.html").resolve())
     if not fleet_audit or "fleet-account-form" not in fleet_audit.ids:
@@ -934,6 +937,57 @@ def main() -> int:
                     )
         if not confirmed_route_areas.issubset(sub_areas):
             errors.append(f"{rel}: Service schema must include the owner-confirmed route communities")
+
+    about_audit = audits.get((ROOT / "about.html").resolve())
+    about_text = (ROOT / "about.html").read_text(encoding="utf-8", errors="replace")
+    if not about_audit or "about-story" not in about_audit.ids or "Kevin and Melony Bowden" not in about_text:
+        errors.append("about.html: must host the #about-story section with the founders' story")
+
+    for html_file in html_files:
+        rel_html = html_file.relative_to(ROOT).as_posix()
+        raw_html = html_file.read_text(encoding="utf-8", errors="replace")
+        if "M18 2h-1M2 12h.01M20 7H2" in raw_html:
+            errors.append(f"{rel_html}: garbled Facebook SVG icon path must not be used")
+        if rel_html == "404.html" and "/dispatch.html" in raw_html:
+            errors.append("404.html: public error page should not link to internal /dispatch.html")
+        if rel_html == "thanks.html":
+            main_m = re.search(r"<main\b[^>]*>(.*?)</main>", raw_html, flags=re.I | re.S)
+            if main_m and "dispatch-bar" in main_m.group(1):
+                errors.append("thanks.html: dispatch-bar must sit outside <main> (after </footer>)")
+
+    for repair_path in sorted((ROOT / "repairs").glob("*.html")):
+        rel_rep = repair_path.relative_to(ROOT).as_posix()
+        rep_audit = audits.get(repair_path.resolve())
+        rep_text = repair_path.read_text(encoding="utf-8", errors="replace")
+        rep_hrefs = {v for k, v in rep_audit.refs if k == "href"} if rep_audit else set()
+        rep_bc = re.search(r'<nav class="breadcrumb"[^>]*>(.*?)</nav>', rep_text, flags=re.S)
+        if not rep_bc or "/repairs.html" not in rep_bc.group(1):
+            errors.append(f"{rel_rep}: visible breadcrumb must link back to /repairs.html")
+        if "/service-area.html" not in rep_hrefs:
+            errors.append(f"{rel_rep}: must link to /service-area.html")
+        rep_areas: set[str] = set()
+        for block in (rep_audit.json_ld if rep_audit else []):
+            try:
+                parsed = json.loads(block)
+            except json.JSONDecodeError:
+                continue
+            for node in (parsed.get("@graph", []) if isinstance(parsed, dict) else []):
+                if isinstance(node, dict) and node.get("@type") == "Service":
+                    rep_areas.update(
+                        place.get("name") for place in node.get("areaServed", [])
+                        if isinstance(place, dict) and isinstance(place.get("name"), str)
+                    )
+        if not confirmed_route_areas.issubset(rep_areas):
+            errors.append(f"{rel_rep}: Service schema must include the owner-confirmed route communities")
+
+    for article_path in sorted((ROOT / "articles").glob("*.html")):
+        if article_path.name == "index.html":
+            continue
+        rel_art = article_path.relative_to(ROOT).as_posix()
+        art_text = article_path.read_text(encoding="utf-8", errors="replace")
+        art_bc = re.search(r'<nav class="breadcrumb"[^>]*>(.*?)</nav>', art_text, flags=re.S)
+        if not art_bc or "/articles/" not in art_bc.group(1):
+            errors.append(f"{rel_art}: visible breadcrumb must link back to /articles/")
 
     fleet_block_start = main_js.find("/* ── Fleet account")
     dispatch_block_start = main_js.find("/* ── Dispatch Admin")

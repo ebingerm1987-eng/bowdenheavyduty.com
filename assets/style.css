@@ -5850,6 +5850,12 @@ main > .section:nth-of-type(even) {
 /* Keep inline prose links clearly legible on dark surfaces. */
 .subpage-related > p a,
 .subpage-scope-list a,
+.page-hero .section-sub a:not(.btn),
+.pricing-callout a:not(.btn),
+.wizard-success a:not(.btn),
+.ty-card p a:not(.btn),
+.ty-summary a,
+.legal-card a,
 #body p a:not(.btn):not(.roadside-route-call),
 #services-body p a:not(.btn):not(.sli-link),
 #repairs-body p a:not(.btn) {
@@ -5858,6 +5864,46 @@ main > .section:nth-of-type(even) {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.subpage-related > p a:hover,
+.subpage-scope-list a:hover,
+.page-hero .section-sub a:not(.btn):hover,
+.pricing-callout a:not(.btn):hover,
+.wizard-success a:not(.btn):hover,
+.ty-card p a:not(.btn):hover,
+.ty-summary a:hover,
+.legal-card a:hover,
+#body p a:not(.btn):not(.roadside-route-call):hover,
+#services-body p a:not(.btn):not(.sli-link):hover,
+#repairs-body p a:not(.btn):hover {
+  color: #ffffff;
+}
+
+/* Homepage contact panel without the embedded booking form: balanced two-column card. */
+.contact-info-card--wide {
+  position: static;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-8);
+  align-items: start;
+}
+.contact-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+  min-width: 0;
+}
+.contact-info-col .subpage-cta-row { margin-top: var(--sp-1); }
+.contact-info-card--wide .coverage-checker {
+  margin-top: 0;
+  min-width: 0;
+}
+@media (min-width: 900px) {
+  .contact-info-card--wide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.article-related { padding-bottom: var(--sp-8); }
 .subpage-related > p a:hover,
 .subpage-scope-list a:hover,
 #body p a:not(.btn):not(.roadside-route-call):hover,
