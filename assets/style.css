@@ -113,6 +113,7 @@ body {
 }
 
 img { max-width: 100%; height: auto; display: block; }
+svg[viewBox="0 0 24 24"] { flex-shrink: 0; max-width: 48px; max-height: 48px; }
 a   { color: inherit; text-decoration: none; }
 button, input, select, textarea { font-family: inherit; }
 ul, ol { list-style: none; }
@@ -6067,6 +6068,14 @@ main > .section:nth-of-type(even) {
 .subpage-info-icon svg {
   width: 20px;
   height: 20px;
+  flex-shrink: 0;
+  display: block;
+}
+.steps-grid--4 svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: block;
 }
 .subpage-info-card h3 {
   font-family: Inter, sans-serif;

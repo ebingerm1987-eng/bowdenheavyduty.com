@@ -943,6 +943,7 @@ def main() -> int:
     if not about_audit or "about-story" not in about_audit.ids or "Kevin and Melony Bowden" not in about_text:
         errors.append("about.html: must host the #about-story section with the founders' story")
 
+    stylesheet_hrefs: set[str] = set()
     for html_file in html_files:
         rel_html = html_file.relative_to(ROOT).as_posix()
         raw_html = html_file.read_text(encoding="utf-8", errors="replace")
@@ -950,12 +951,29 @@ def main() -> int:
             errors.append(f"{rel_html}: garbled Facebook SVG icon path must not be used")
         if re.search(r"</svg>\s*<svg", raw_html):
             errors.append(f"{rel_html}: adjacent split <svg> elements should be merged into one SVG icon")
+        if rel_html != "dispatch.html":
+            for m_css in re.finditer(r'<link\b[^>]*rel="stylesheet"[^>]*href="(/assets/style\.css[^"]*)"', raw_html):
+                stylesheet_hrefs.add(m_css.group(1))
+            for m_svg in re.finditer(r"<svg\b([^>]*)>", raw_html):
+                svg_attrs = m_svg.group(1)
+                mw = re.search(r'\bwidth="(\d+)"', svg_attrs)
+                mh = re.search(r'\bheight="(\d+)"', svg_attrs)
+                if not mw or not mh:
+                    errors.append(f"{rel_html}: inline <svg> must declare explicit numeric width and height attributes")
+                    break
+                if 'viewBox="0 0 24 24"' in svg_attrs and (int(mw.group(1)) > 48 or int(mh.group(1)) > 48):
+                    errors.append(f"{rel_html}: 24x24 UI <svg> icon exceeds 48px ({mw.group(1)}x{mh.group(1)})")
+                    break
         if rel_html == "404.html" and "/dispatch.html" in raw_html:
             errors.append("404.html: public error page should not link to internal /dispatch.html")
         if rel_html == "thanks.html":
             main_m = re.search(r"<main\b[^>]*>(.*?)</main>", raw_html, flags=re.I | re.S)
             if main_m and "dispatch-bar" in main_m.group(1):
                 errors.append("thanks.html: dispatch-bar must sit outside <main> (after </footer>)")
+    if len(stylesheet_hrefs) > 1:
+        errors.append(f"public HTML pages must share one stylesheet URL version (found {sorted(stylesheet_hrefs)})")
+    if 'svg[viewBox="0 0 24 24"]' not in style_css:
+        errors.append("assets/style.css: missing svg[viewBox=\"0 0 24 24\"] defensive max-size rule")
 
     # Subpage consistency, hub linking, gallery, and unique non-placeholder feature photos
     if home_audit:
