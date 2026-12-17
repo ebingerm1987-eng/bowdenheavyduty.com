@@ -273,6 +273,7 @@ def main() -> int:
     html_files = sorted(ROOT.rglob("*.html"))
     audits: dict[Path, PageAudit] = {}
     json_ld_count = 0
+    page_hero_scenes: set[str] = set()
 
     for page in html_files:
         parser = PageAudit()
@@ -280,6 +281,13 @@ def main() -> int:
         parser.feed(parser.raw_html)
         parser.close()
         audits[page.resolve()] = parser
+
+        for hero_bg in re.findall(r"<div\b[^>]*\bclass=\"page-hero-bg\"[^>]*>", parser.raw_html, flags=re.I):
+            scene_match = re.search(r"\bdata-scene=\"([a-z-]+)\"", hero_bg, flags=re.I)
+            if not scene_match:
+                errors.append(f"{page.relative_to(ROOT)}: page hero background must declare a mapped photo scene")
+            else:
+                page_hero_scenes.add(scene_match.group(1))
 
         duplicate_ids = sorted(value for value, count in Counter(parser.ids).items() if count > 1)
         if duplicate_ids:
@@ -419,6 +427,19 @@ def main() -> int:
             errors.append("reviews.html: review CTA must use the agency-confirmed direct Google review URL")
         if "https://www.google.com/search?q=bowden+heavy+duty+reviews" in (review_audit.raw_html if review_audit else ""):
             errors.append("reviews.html: replace the generic Google review search with the direct review link")
+        if not review_audit or not re.search(r'<div class="review-search-panel" data-review-search hidden>', review_audit.raw_html):
+            errors.append("reviews.html: review search must remain hidden when JavaScript is unavailable")
+        if review_audit and len(re.findall(r'<article class="review-full-card">', review_audit.raw_html)) < 25:
+            errors.append("reviews.html: preserve all 25 customer review excerpts while adding search")
+        if not review_audit or "data-review-grid" not in review_audit.raw_html or "data-review-search-clear" not in review_audit.raw_html:
+            errors.append("reviews.html: search enhancement must retain its grid and clear control")
+
+        route_stamp_pos = home_audit.raw_html.find('class="hero-route-stamp"')
+        hero_text_start = home_audit.raw_html.find('<div class="hero-text">')
+        hero_badge_pos = home_audit.raw_html.find('class="hero-badge"')
+        hero_visual_pos = home_audit.raw_html.find('<div class="hero-visual">')
+        if not (hero_text_start < route_stamp_pos < hero_badge_pos < hero_visual_pos):
+            errors.append("index.html: service-area route chip must stay aligned in the hero text column, ahead of the dispatch badge")
 
     # Guard the core static routes against accidental removal or blank stubs.
     critical_main_markers = {
@@ -728,6 +749,12 @@ def main() -> int:
     main_js = (ROOT / "assets/main.js").read_text(encoding="utf-8", errors="replace")
     style_path = ROOT / "assets/style.css"
     style_css = style_path.read_text(encoding="utf-8", errors="replace")
+    for scene in sorted(page_hero_scenes):
+        if f'.page-hero-bg[data-scene="{scene}"]' not in style_css and scene != "truck":
+            errors.append(f"assets/style.css: page hero photo scene has no background mapping ({scene})")
+    route_chip_rule = re.search(r"\.hero-route-stamp\s*\{([^}]*)\}", style_css, flags=re.S)
+    if not route_chip_rule or not re.search(r"position\s*:\s*relative\b", route_chip_rule.group(1)):
+        errors.append("assets/style.css: service-area route chip must remain in the hero text flow, not pinned to the viewport edge")
     for match in CSS_URL_RE.finditer(style_css):
         add_local_reference_errors(style_path, "CSS url", match.group(2), audits, errors)
     for page in html_files:
