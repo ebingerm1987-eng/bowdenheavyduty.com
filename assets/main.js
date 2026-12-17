@@ -420,9 +420,19 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnSubmit = wizard.querySelector('[data-wizard-submit]');
   const statusEl = wizard.querySelector('.wizard-status');
   const form = wizard.querySelector('#booking-form');
+  const serviceField = wizard.querySelector('[name="service_type"]');
+
+  // Lockout-page requests arrive with a safe, allow-listed service preselection.
+  // Leave urgency, vehicle, location, and contact details for the customer to choose.
+  if (serviceField && window.location && window.location.search) {
+    const requestedService = new URLSearchParams(window.location.search).get('service');
+    const isKnownService = Array.from(serviceField.options || []).some((option) => option.value === requestedService);
+    if (requestedService && isKnownService) serviceField.value = requestedService;
+  }
 
   const SERVICES = {
     'emergency-roadside': '24/7 Emergency Roadside Assistance',
+    'truck-trailer-lockout': 'Truck & Trailer Lockout Assistance',
     'diesel-repair': 'Mobile Diesel & Auto Repair',
     'fleet-maintenance': 'Preventive Maintenance / Fleet Lube',
     'dot-inspection': 'DOT Inspection',

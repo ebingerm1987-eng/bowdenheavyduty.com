@@ -400,6 +400,25 @@ def main() -> int:
             for value in map_embeds
         ):
             errors.append("index.html: embed the Bowden Heavy Duty Google Maps business location at its verified address")
+        profile_url = "https://share.google/kUio5qlikarwmNVI3"
+        review_url = "https://g.page/r/CVWGVFjChJe6EBM/review"
+        if profile_url not in home_audit.raw_html:
+            errors.append("index.html: include the agency-confirmed Google Business Profile share URL")
+        home_hrefs = {value for kind, value in home_audit.refs if kind == "href"}
+        if profile_url not in home_hrefs:
+            errors.append("index.html: Google Maps/profile CTA must use the agency-confirmed Business Profile share URL")
+        if f'"hasMap": "{profile_url}"' not in home_audit.raw_html:
+            errors.append("index.html: hasMap must use the agency-confirmed Google Business Profile share URL")
+        if "https://www.google.com/search?q=bowden+heavy+duty+reviews" in home_audit.raw_html:
+            errors.append("index.html: replace the generic Google review search with the direct review link")
+        review_audit = audits.get((ROOT / "reviews.html").resolve())
+        review_hrefs = {value for kind, value in review_audit.refs if kind == "href"} if review_audit else set()
+        if review_url not in {value for kind, value in home_audit.refs if kind == "href"}:
+            errors.append("index.html: review CTA must use the agency-confirmed direct Google review URL")
+        if review_url not in review_hrefs:
+            errors.append("reviews.html: review CTA must use the agency-confirmed direct Google review URL")
+        if "https://www.google.com/search?q=bowden+heavy+duty+reviews" in (review_audit.raw_html if review_audit else ""):
+            errors.append("reviews.html: replace the generic Google review search with the direct review link")
 
     # Guard the core static routes against accidental removal or blank stubs.
     critical_main_markers = {
@@ -408,6 +427,7 @@ def main() -> int:
         "repairs.html": "Technical Services",
         "careers.html": "Careers",
         "fleet.html": "Keep your fleet working.",
+        "services/truck-lockout-assistance.html": "24/7 Truck &amp; Trailer Lockout Assistance",
     }
     for relative_path, marker in critical_main_markers.items():
         page_path = ROOT / relative_path
@@ -776,6 +796,11 @@ def main() -> int:
         if "/contact.html#service-form" not in hrefs:
             errors.append(f"{relative_path}: {label} page must link to the service request form")
 
+    for relative_path in ("index.html", "contact.html"):
+        wizard_source = (ROOT / relative_path).read_text(encoding="utf-8", errors="replace")
+        if '<option value="truck-trailer-lockout">Truck &amp; Trailer Lockout Assistance</option>' not in wizard_source:
+            errors.append(f"{relative_path}: service-request wizard must offer a dedicated truck/trailer lockout option")
+
     fleet_audit = audits.get((ROOT / "fleet.html").resolve())
     if not fleet_audit or "fleet-account-form" not in fleet_audit.ids:
         errors.append("fleet.html: fleet inquiry form target is missing")
@@ -788,6 +813,23 @@ def main() -> int:
     if "lockout assistance" not in roadside_text.lower() or "do you offer truck lockout assistance?" not in roadside_text.lower():
         errors.append("services/roadside-assistance.html: truck lockout service must remain directly discoverable with a matching FAQ")
     roadside_audit = audits.get((ROOT / "services/roadside-assistance.html").resolve())
+    lockout_path = ROOT / "services/truck-lockout-assistance.html"
+    if not lockout_path.is_file():
+        errors.append("services/truck-lockout-assistance.html: dedicated truck lockout page is missing")
+    else:
+        lockout_text = lockout_path.read_text(encoding="utf-8", errors="replace")
+        lockout_audit = audits.get(lockout_path.resolve())
+        lockout_hrefs = {value for kind, value in lockout_audit.refs if kind == "href"} if lockout_audit else set()
+        if "lockout assistance" not in lockout_text.lower() or "truck lockout questions" not in lockout_text.lower():
+            errors.append("services/truck-lockout-assistance.html: dedicated lockout page must include clear service copy and matching FAQ")
+        for target in ("tel:+18507408081", "/contact.html?service=truck-trailer-lockout#service-form", "/services/roadside-assistance.html"):
+            if target not in lockout_hrefs:
+                errors.append(f"services/truck-lockout-assistance.html: must link to {target}")
+        if "/services/truck-lockout-assistance.html" not in {value for kind, value in (roadside_audit.refs if roadside_audit else [])}:
+            errors.append("services/roadside-assistance.html: must link to the dedicated truck lockout page")
+        services_index = audits.get((ROOT / "services.html").resolve())
+        if "/services/truck-lockout-assistance.html" not in {value for kind, value in (services_index.refs if services_index else [])}:
+            errors.append("services.html: must link to the dedicated truck lockout page")
     roadside_schema = []
     if roadside_audit:
         for block in roadside_audit.json_ld:
