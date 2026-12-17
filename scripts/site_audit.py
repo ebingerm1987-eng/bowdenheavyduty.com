@@ -400,6 +400,25 @@ def main() -> int:
             for value in map_embeds
         ):
             errors.append("index.html: embed the Bowden Heavy Duty Google Maps business location at its verified address")
+        profile_url = "https://share.google/kUio5qlikarwmNVI3"
+        review_url = "https://g.page/r/CVWGVFjChJe6EBM/review"
+        if profile_url not in home_audit.raw_html:
+            errors.append("index.html: include the agency-confirmed Google Business Profile share URL")
+        home_hrefs = {value for kind, value in home_audit.refs if kind == "href"}
+        if profile_url not in home_hrefs:
+            errors.append("index.html: Google Maps/profile CTA must use the agency-confirmed Business Profile share URL")
+        if f'"hasMap": "{profile_url}"' not in home_audit.raw_html:
+            errors.append("index.html: hasMap must use the agency-confirmed Google Business Profile share URL")
+        if "https://www.google.com/search?q=bowden+heavy+duty+reviews" in home_audit.raw_html:
+            errors.append("index.html: replace the generic Google review search with the direct review link")
+        review_audit = audits.get((ROOT / "reviews.html").resolve())
+        review_hrefs = {value for kind, value in review_audit.refs if kind == "href"} if review_audit else set()
+        if review_url not in {value for kind, value in home_audit.refs if kind == "href"}:
+            errors.append("index.html: review CTA must use the agency-confirmed direct Google review URL")
+        if review_url not in review_hrefs:
+            errors.append("reviews.html: review CTA must use the agency-confirmed direct Google review URL")
+        if "https://www.google.com/search?q=bowden+heavy+duty+reviews" in (review_audit.raw_html if review_audit else ""):
+            errors.append("reviews.html: replace the generic Google review search with the direct review link")
 
     # Guard the core static routes against accidental removal or blank stubs.
     critical_main_markers = {
@@ -408,6 +427,7 @@ def main() -> int:
         "repairs.html": "Technical Services",
         "careers.html": "Careers",
         "fleet.html": "Keep your fleet working.",
+        "services/truck-lockout-assistance.html": "24/7 Truck &amp; Trailer Lockout Assistance",
     }
     for relative_path, marker in critical_main_markers.items():
         page_path = ROOT / relative_path
@@ -498,7 +518,10 @@ def main() -> int:
     unique_titles: dict[str, Path] = {}
     unique_descriptions: dict[str, Path] = {}
     unique_canonicals: dict[str, Path] = {}
-    required_og = ("og:title", "og:description", "og:url", "og:image")
+    required_social = (
+        "og:title", "og:description", "og:url", "og:image",
+        "twitter:card", "twitter:title", "twitter:description", "twitter:image",
+    )
     for page in html_files:
         page_audit = audits[page.resolve()]
         relative = page.relative_to(ROOT)
@@ -560,13 +583,13 @@ def main() -> int:
             if page_audit.metadata.get("og:url", [None])[0] != canonical:
                 errors.append(f"{relative}: og:url must match the canonical URL")
 
-        for key in required_og:
+        for key in required_social:
             if len(page_audit.metadata.get(key, [])) != 1 or not page_audit.metadata[key][0].strip():
                 errors.append(f"{relative}: indexable page needs exactly one non-empty {key} tag")
-        og_image = page_audit.metadata.get("og:image", [""])[0]
-        image_url = urlsplit(og_image)
-        if image_url.scheme.lower() != "https" or not image_url.netloc:
-            errors.append(f"{relative}: og:image must be an absolute HTTPS URL")
+        for key in ("og:image", "twitter:image"):
+            image_url = urlsplit(page_audit.metadata.get(key, [""])[0])
+            if image_url.scheme.lower() != "https" or not image_url.netloc:
+                errors.append(f"{relative}: {key} must be an absolute HTTPS URL")
 
     sitemap = ROOT / "sitemap.xml"
     try:
@@ -581,6 +604,9 @@ def main() -> int:
     duplicate_sitemap_urls = sorted(url for url, count in Counter(sitemap_urls).items() if count > 1)
     if duplicate_sitemap_urls:
         errors.append("sitemap.xml: duplicate URLs: " + ", ".join(duplicate_sitemap_urls))
+    missing_sitemap_urls = sorted(set(unique_canonicals) - set(sitemap_urls))
+    if missing_sitemap_urls:
+        errors.append("sitemap.xml: missing indexable canonical URLs: " + ", ".join(missing_sitemap_urls))
 
     home_audit = audits.get((ROOT / "index.html").resolve())
     canonical_origin: tuple[str, str] | None = None
@@ -726,6 +752,9 @@ def main() -> int:
         errors.append("photo lightbox must expose the active photo caption as its image alternative")
     if re.search(r"\.page-hero-content[^{}]*\{[^}]*animation\s*:", style_css, flags=re.S):
         errors.append("subpage hero content must not depend on an opacity entrance animation")
+    nav_focus_rule = re.search(r"\.site-header\s+\.nav-links\s+a:focus-visible\s*\{([^}]*)\}", style_css, flags=re.S)
+    if not nav_focus_rule or not re.search(r"outline-offset\s*:\s*-\d+px", nav_focus_rule.group(1)) or not re.search(r"box-shadow\s*:\s*none", nav_focus_rule.group(1)):
+        errors.append("assets/style.css: sticky-header navigation focus rings must stay inset and avoid viewport-edge clipping")
     coverage_rule = re.search(r"\.coverage-result\s*\{([^}]*)\}", style_css, flags=re.S)
     if coverage_rule and re.search(r"opacity\s*:\s*0\b", coverage_rule.group(1)):
         errors.append("ZIP coverage guidance must remain visible before a lookup is submitted")
@@ -741,6 +770,19 @@ def main() -> int:
         if obsolete.lower() in main_js.lower():
             errors.append(f"assets/main.js: obsolete GPS/triage code found ({obsolete})")
 
+    article_cta_targets = {
+        "articles/dot-inspection-requirements-every-fleet-manager-should-know.html": "/contact.html#service-form",
+        "articles/signs-your-automobile-has-an-engine-performance-issue.html": "/contact.html#service-form",
+        "articles/whats-causing-weak-airflow-in-your-semi-trucks-hvac-system.html": "/contact.html#service-form",
+        "articles/when-should-you-call-roadside-services-for-suspension-problems.html": "tel:+18507408081",
+    }
+    article_cta_pattern = re.compile(r'<a\s+href="([^"]+)"\s+class="btn btn-primary btn-lg">')
+    for relative_path, expected_target in article_cta_targets.items():
+        article_source = (ROOT / relative_path).read_text(encoding="utf-8", errors="replace")
+        article_ctas = article_cta_pattern.findall(article_source)
+        if expected_target not in article_ctas:
+            errors.append(f"{relative_path}: primary service CTA must lead directly to {expected_target}")
+
     conversion_pages = {
         "services/dot-inspection.html": "DOT inspection",
         "services/preventive-maintenance.html": "preventive maintenance",
@@ -754,6 +796,11 @@ def main() -> int:
         if "/contact.html#service-form" not in hrefs:
             errors.append(f"{relative_path}: {label} page must link to the service request form")
 
+    for relative_path in ("index.html", "contact.html"):
+        wizard_source = (ROOT / relative_path).read_text(encoding="utf-8", errors="replace")
+        if '<option value="truck-trailer-lockout">Truck &amp; Trailer Lockout Assistance</option>' not in wizard_source:
+            errors.append(f"{relative_path}: service-request wizard must offer a dedicated truck/trailer lockout option")
+
     fleet_audit = audits.get((ROOT / "fleet.html").resolve())
     if not fleet_audit or "fleet-account-form" not in fleet_audit.ids:
         errors.append("fleet.html: fleet inquiry form target is missing")
@@ -763,6 +810,51 @@ def main() -> int:
     roadside_text = (ROOT / "services/roadside-assistance.html").read_text(encoding="utf-8", errors="replace")
     if "realistic arrival window" in roadside_text.lower():
         errors.append("services/roadside-assistance.html: unapproved arrival-window promise has returned")
+    if "lockout assistance" not in roadside_text.lower() or "do you offer truck lockout assistance?" not in roadside_text.lower():
+        errors.append("services/roadside-assistance.html: truck lockout service must remain directly discoverable with a matching FAQ")
+    roadside_audit = audits.get((ROOT / "services/roadside-assistance.html").resolve())
+    lockout_path = ROOT / "services/truck-lockout-assistance.html"
+    if not lockout_path.is_file():
+        errors.append("services/truck-lockout-assistance.html: dedicated truck lockout page is missing")
+    else:
+        lockout_text = lockout_path.read_text(encoding="utf-8", errors="replace")
+        lockout_audit = audits.get(lockout_path.resolve())
+        lockout_hrefs = {value for kind, value in lockout_audit.refs if kind == "href"} if lockout_audit else set()
+        if "lockout assistance" not in lockout_text.lower() or "truck lockout questions" not in lockout_text.lower():
+            errors.append("services/truck-lockout-assistance.html: dedicated lockout page must include clear service copy and matching FAQ")
+        for target in ("tel:+18507408081", "/contact.html?service=truck-trailer-lockout#service-form", "/services/roadside-assistance.html"):
+            if target not in lockout_hrefs:
+                errors.append(f"services/truck-lockout-assistance.html: must link to {target}")
+        if "/services/truck-lockout-assistance.html" not in {value for kind, value in (roadside_audit.refs if roadside_audit else [])}:
+            errors.append("services/roadside-assistance.html: must link to the dedicated truck lockout page")
+        services_index = audits.get((ROOT / "services.html").resolve())
+        if "/services/truck-lockout-assistance.html" not in {value for kind, value in (services_index.refs if services_index else [])}:
+            errors.append("services.html: must link to the dedicated truck lockout page")
+    roadside_schema = []
+    if roadside_audit:
+        for block in roadside_audit.json_ld:
+            try:
+                roadside_schema.append(json.loads(block))
+            except json.JSONDecodeError:
+                continue  # The JSON-LD validation pass reports malformed blocks.
+    area_names = set()
+    for block in roadside_schema:
+        nodes = block.get("@graph", []) if isinstance(block, dict) else []
+        for node in nodes:
+            if isinstance(node, dict) and node.get("@type") == "Service":
+                area_names.update(
+                    place.get("name") for place in node.get("areaServed", [])
+                    if isinstance(place, dict) and isinstance(place.get("name"), str)
+                )
+    confirmed_route_areas = {"Pensacola", "Tallahassee", "Cottondale", "Grand Ridge", "Ponce de Leon"}
+    if not confirmed_route_areas.issubset(area_names):
+        errors.append("services/roadside-assistance.html: Service schema must include the owner-confirmed route communities")
+    if "Florida Panhandle Service Area" not in (ROOT / "index.html").read_text(encoding="utf-8", errors="replace"):
+        errors.append("index.html: hero service-area badge must name the Florida Panhandle without implying an I-10-only route")
+    home_title = home_audit.titles[0] if home_audit and home_audit.titles else ""
+    home_description = home_audit.metadata.get("description", [""])[0] if home_audit else ""
+    if "Florida Panhandle" not in home_title or "Pensacola to Tallahassee" not in home_description:
+        errors.append("index.html: search snippet must reflect the Florida Panhandle and approved Pensacola-to-Tallahassee coverage")
 
 
     print(
@@ -775,7 +867,7 @@ def main() -> int:
             print(f"  - {error}")
         return 1
 
-    print("PASS: GitHub Pages static marker, core page/content and navigation guards, required homepage photos, WebP signatures and loading priorities, direct local page/asset paths, internal links/ARIA/forms, gallery labels, CSS URLs/fragments, image attributes, palette/SEO/JSON-LD/sitemap checks, no-JS fallbacks, coverage guardrails, and no legacy reveal classes.")
+    print("PASS: GitHub Pages static marker, core page/content and navigation guards, required homepage photos, WebP signatures and loading priorities, direct local page/asset paths, internal links/ARIA/forms, gallery labels, CSS URLs/fragments, image attributes, palette, title/description and social metadata, JSON-LD, complete canonical sitemap coverage, no-JS fallbacks, coverage guardrails, and no legacy reveal classes.")
     return 0
 
 
