@@ -15,7 +15,7 @@
 - Founded: 2025 (Florida profit corporation BOWDEN HEAVY DUTY INC, document P25000011420, filed 2025-02-19)
 
 ## STORY & VALUE PROPOSITION
-Bowden Heavy Duty is owned and operated by Kevin — a licensed mechanic and former truck driver with 25+ years of industry experience — and his wife. The business is built on respect, integrity, honest pricing, and clear communication. We bring the repair shop directly to the roadside, jobsite, or fleet yard to save downtime and get rigs rolling quickly.
+Bowden Heavy Duty is owned and operated by Kevin Bowden — a licensed mechanic and former truck driver with 25+ years of industry experience — and Melony Bowden. The business is built on respect, integrity, honest pricing, and clear communication. We bring the repair shop directly to the roadside, jobsite, or fleet yard to save downtime and get rigs rolling quickly.
 
 ## SERVICE AREA
 24/7 roadside service for truckers from Pensacola to Tallahassee, Florida. The homepage and contact page name Cottondale, Grand Ridge, and Ponce de Leon; other listed communities include Pensacola, Marianna, Tallahassee, Panama City, Panama City Beach, Lynn Haven, Callaway, and Port St. Joe.
@@ -60,7 +60,7 @@ Commercial semi-trucks, fleets, trailers, buses, heavy equipment (skid steers, e
 
 ## TEAM
 - Kevin Bowden: Owner & Lead Technician — Licensed mechanic, former truck driver, 25+ years experience, MVAC-certified
-- Kevin's Wife: Co-Owner & Operations — Manages dispatch, customer communication, scheduling
+- Melony Bowden: Co-Owner & Operations — Manages dispatch, customer communication, scheduling
 - Additional MVAC-certified technicians on the team
 
 ## BUSINESS MILESTONES
@@ -82,15 +82,34 @@ Commercial semi-trucks, fleets, trailers, buses, heavy equipment (skid steers, e
 
 ## WEBSITE STRUCTURE
 Pages:
-- / — Home (service overview, approximate coverage checker, booking wizard, reviews and service request)
-- /services.html — All services (6 service categories with detailed descriptions)
-- /repairs.html — Detailed repair capabilities (6 repair categories)
-- /about.html — About us (story, team, milestones, certifications)
+- / — Home (service overview, field work band, featured reviews, direct contact info, approximate coverage checker, and Youngstown map; story lives on /about.html and the service request form lives on /contact.html)
+- /services.html — All services (6 core service cards linking to dedicated subpages under /services/)
+  - /services/roadside-assistance.html
+  - /services/truck-lockout-assistance.html
+  - /services/mobile-truck-repair.html
+  - /services/preventive-maintenance.html
+  - /services/dot-inspection.html
+  - /services/rv-repair.html
+  - /services/auto-repair.html
+  - /services/bus-repair.html
+- /repairs.html — Detailed repair capabilities (6 repair categories linking to 9 dedicated subpages under /repairs/)
+  - /repairs/axle-repair.html
+  - /repairs/coolant-system-repair.html
+  - /repairs/diagnostics-electrical-repair.html
+  - /repairs/egr-dpf-repair.html
+  - /repairs/express-lube.html
+  - /repairs/hydraulics-repair.html
+  - /repairs/oil-fluid.html
+  - /repairs/performance-ecm-tuning.html
+  - /repairs/tire-repair.html
+- /service-area.html — Service area overview (Pensacola to Tallahassee, route schematic, approximate ZIP distance estimator, and what to share when calling)
+- /about.html — About us (story, team, milestones, certifications, and preview link to the shop gallery)
+- /gallery.html — Shop & field photo gallery (18 photos of the mobile service truck, workshop, tools, and repair work with lightbox viewer)
 - /reviews.html — Customer reviews (25 Google review excerpts supplied by the owner)
-- /careers.html — Careers / job openings (4 positions + benefits)
-- /fleet.html — Fleet account inquiry, preventive maintenance program tiers, service recordkeeping support, and commercial billing review
-- /contact.html — Contact page with service request form
-- /articles/ — Articles & tips (blog listing, 5 articles)
+- /careers.html — Careers inquiry page (email or call with experience)
+- /fleet.html — Fleet account inquiry (submitted via Web3Forms), preventive maintenance program tiers, service recordkeeping support, and commercial billing review
+- /contact.html — Contact page with service request form (submitted via Web3Forms)
+- /articles/ — Articles & tips (blog listing, 4 articles)
 - /thanks.html — Thank you confirmation page
 - /privacy.html — Privacy Policy
 - /terms.html — Terms of Service

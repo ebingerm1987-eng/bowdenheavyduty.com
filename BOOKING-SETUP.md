@@ -2,8 +2,8 @@
 
 > **Current-hosting warning (checked 2026-12-14):** GitHub Pages is configured to publish `main:/` and serves static files only; it does not run this Cloudflare Pages Function. The owner confirms GoDaddy is registrar/DNS only and points the domain to GitHub Pages. The form/API backend has not been confirmed. The steps below apply only to a separate Cloudflare Pages deployment and do not prove that `/api/bookings` works on the live site.
 
-The site includes a multi-step booking wizard (on `index.html` and
-`contact.html`), a fleet account application (`fleet.html`), a Cloudflare
+The site includes a multi-step booking wizard (on `contact.html`), a fleet
+account application (`fleet.html`), a Cloudflare
 Pages Function backend at `/functions/api/bookings.js`, and a PIN-protected
 dispatch dashboard with printable work orders at `/dispatch.html`.
 
@@ -44,19 +44,20 @@ Kevin and Melony can view or change booking statuses.
 
 ## Current service-request form: Web3Forms
 
-The homepage and contact-page service-request wizards submit directly from the
+The contact-page service-request wizard and the fleet account inquiry form on
+`fleet.html` submit directly from the
 browser to Web3Forms using the supplied public access key in `assets/main.js`.
 All wizard fields are included. An error directs customers to call dispatch at
 (850) 740-8081. JavaScript is required; the phone fallback remains available.
-After deployment, send a marked test from each page and confirm that it reaches
+After deployment, send a marked test from each form and confirm that it reaches
 the intended Web3Forms inbox. Source configuration alone does not verify delivery.
 A preview submission was rejected by Web3Forms because the preview domain's
 top-level domain is blocked. This does not establish whether the production
 `.com` domain is accepted; verify delivery on that domain after deployment.
 
 These submissions do not go to the legacy Cloudflare `/api/bookings` backend
-or appear in the dispatch dashboard. The fleet form and dispatch dashboard
-still require a separately deployed compatible backend.
+or appear in the dispatch dashboard. The dispatch dashboard still requires a
+separately deployed compatible backend.
 
 ## How it works
 

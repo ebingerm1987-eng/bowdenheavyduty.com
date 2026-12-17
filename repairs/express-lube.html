@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Mobile Express Lube, Panama City FL | Bowden Heavy Duty</title>
   <meta name="description" content="Mobile Express Lube in Panama City, FL — fast on-site oil and filter service for trucks and fleets across the Florida Panhandle.">
   <link rel="manifest" href="/site.webmanifest">
@@ -28,7 +28,7 @@
   <link rel="apple-touch-icon" href="/assets/favicon-192.png">
   <link rel="preload" href="/assets/fonts/inter-v5.3.1-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/archivo-black-v5.3.1-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/style.css?v=20261217d">
 
   <script type="application/ld+json">
 {
@@ -44,6 +44,36 @@
         "@id": "https://bowdenheavyduty.com/#business"
       },
       "areaServed": [
+        {
+          "@type": "City",
+          "name": "Pensacola",
+          "addressRegion": "FL",
+          "addressCountry": "US"
+        },
+        {
+          "@type": "City",
+          "name": "Ponce de Leon",
+          "addressRegion": "FL",
+          "addressCountry": "US"
+        },
+        {
+          "@type": "City",
+          "name": "Cottondale",
+          "addressRegion": "FL",
+          "addressCountry": "US"
+        },
+        {
+          "@type": "City",
+          "name": "Grand Ridge",
+          "addressRegion": "FL",
+          "addressCountry": "US"
+        },
+        {
+          "@type": "City",
+          "name": "Tallahassee",
+          "addressRegion": "FL",
+          "addressCountry": "US"
+        },
         {
           "@type": "City",
           "name": "Panama City",
@@ -130,7 +160,7 @@
     <nav class="nav-links" id="nav" aria-label="Primary navigation">
       <a href="/">Home</a>
       <a href="/services.html">Services</a>
-      <a href="/repairs.html">Repairs</a>
+      <a href="/repairs.html" class="nav-parent-active">Repairs</a>
       <a href="/about.html">About</a>
       <a href="/reviews.html">Reviews</a>
       <a href="/careers.html">Careers</a>
@@ -138,12 +168,12 @@
 
     <div class="nav-cta">
       <a href="tel:+18507408081" class="nav-phone" aria-label="Call dispatch (850) 740-8081">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <svg width="14" height="14" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
         (850) 740-8081
       </a>
-      <a href="/contact.html#service-form" class="btn btn-primary btn-sm">Service Request <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <a href="/contact.html#service-form" class="btn btn-primary btn-sm">Service Request <svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
     </div></nav>
-    <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-controls="nav" aria-expanded="false"><span></span><span></span><span></span></button>
+    <button type="button" class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-controls="nav" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header><main id="main-content">
 <section class="page-hero" aria-labelledby="page-hero-title">
@@ -152,74 +182,84 @@
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="/">Home</a>
       <span class="sep" aria-hidden="true">/</span>
+      <a href="/repairs.html">Repairs</a>
+      <span class="sep" aria-hidden="true">/</span>
       <span class="current" aria-current="page">Express Lube</span>
     </nav>
     <h1 class="page-hero-title" id="page-hero-title">Mobile Express Lube Services</h1>
-    <p class="page-hero-lead">Mobile Express Lube based in Youngstown, FL, serving Panama City and nearby areas. Fast, honest, and reliable diesel service you can trust. Call 850-740-8081.</p>
+    <p class="page-hero-lead">Need a fast on-site oil change, grease job, and fluid top-off without a shop queue? Our mobile Express Lube visits your yard or lot for single trucks or multi-unit blocks.</p>
+  </div>
+</section>
+<section class="subpage-assurance" aria-label="Bowden Heavy Duty service commitments">
+  <div class="container subpage-assurance-grid">
+    <a class="subpage-assurance-item dispatch-assurance" href="tel:+18507408081">
+      <span class="assurance-icon" aria-hidden="true">24/7</span>
+      <span><strong>Dispatch is always open</strong><small>Call (850) 740-8081</small></span>
+    </a>
+    <div class="subpage-assurance-item">
+      <span class="assurance-icon" aria-hidden="true">✓</span>
+      <span><strong>MVAC-certified techs</strong><small>Qualified mobile diagnostics and HVAC repair</small></span>
+    </div>
   </div>
 </section>
 <section class="section" id="body" aria-labelledby="body-heading">
   <div class="container">
-<figure style="margin:0 0 var(--sp-6);max-width:760px;">
-  <img src="/assets/photos/shop/shop-010.webp" srcset="/assets/photos/shop/responsive/shop-010-600.webp 600w, /assets/photos/shop/shop-010.webp 1200w" sizes="(max-width: 700px) calc(100vw - 2rem), 600px" alt="Exterior of the Bowden Heavy Duty shop building" width="1200" height="800" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:var(--r-lg);border:1px solid var(--border);display:block;">
+    <div class="subpage-lead-grid">
+      <figure class="subpage-photo">
+  <img src="/assets/photos/shop/shop-030.webp" srcset="/assets/photos/shop/responsive/shop-030-600.webp 600w, /assets/photos/shop/shop-030.webp 1200w" sizes="(max-width: 899px) calc(100vw - 2rem), 560px" alt="Rear of the mobile service truck loaded with generator, hose reel, and work light" width="1200" height="800" loading="eager" decoding="async">
+  <figcaption>Rear of the mobile service truck loaded with generator, hose reel, and work light</figcaption>
 </figure>
-    <div class="section-label">Express Lube</div>
-    <h2 class="section-title" id="body-heading">Mobile Express Lube — Fast Diesel Service</h2>
+      <div class="subpage-lead-copy">
+        <div class="section-label">Express Lube</div>
+        <h2 class="section-title" id="body-heading">Mobile Express Lube — Fast Diesel Service</h2>
+        <p>Bowden Heavy Duty provides mobile express lube services based in Youngstown, FL, serving Panama City and nearby areas across the Florida Panhandle. Our express lube service covers quick oil changes for diesel trucks, lubrication service for fleet vehicles, grease work for chassis and drivetrain components, and fluid top-offs and inspections. We come to your location — fast, honest, and reliable service you can trust for your diesel vehicles.</p>
+        <div class="subpage-cta-row"><a href="tel:+18507408081" class="btn btn-primary btn-lg">Call 24/7 Dispatch: (850) 740-8081</a>
+  <a href="/contact.html?service=fleet-maintenance#service-form" class="btn btn-outline btn-lg">Request Express Lube</a></div>
+      </div>
+    </div>
 
-<div style="display:grid;grid-template-columns:1fr;gap:var(--sp-6);max-width:760px;margin-top:var(--sp-6);">
-  <div style="display:flex;gap:var(--sp-4);align-items:flex-start;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--sp-5);">
-    <div style="width:44px;height:44px;min-width:44px;background:rgba(220,38,38,0.1);border:1px solid rgba(220,38,38,0.2);border-radius:var(--r);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+    <div class="subpage-info-grid">
+      <div class="subpage-info-card">
+        <div class="subpage-info-icon" aria-hidden="true"><svg width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14 M22 4l-9.5 9.5-4.5-4.5"/></svg></div>
+        <div><h3>Coverage</h3><p>Based in Youngstown, FL, our mobile Express Lube serves Panama City and the Florida Panhandle from Pensacola to Tallahassee, including Cottondale, Grand Ridge, and Ponce de Leon. Call dispatch to confirm scheduling and availability. <a href="/service-area.html">View full service area</a>.</p></div>
+      </div>
+      <div class="subpage-info-card">
+        <div class="subpage-info-icon" aria-hidden="true"><svg width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <div><h3>Call or Request Service</h3><p>Call <a href="tel:+18507408081">(850) 740-8081</a> to schedule express lube service. Tell us what vehicles need service and we will come to you with the oil, filters, and grease needed.</p></div>
+      </div>
     </div>
-    <div><h3 style="font-family:Inter,sans-serif;font-size:var(--fs-base);font-weight:700;margin-bottom:4px;color:var(--text);">What We Do</h3><p style="font-size:var(--fs-sm);color:var(--text-dim);">Bowden Heavy Duty provides mobile express lube services based in Youngstown, FL, serving Panama City and nearby areas across the Florida Panhandle. Our express lube service covers quick oil changes for diesel trucks, lubrication service for fleet vehicles, grease work for chassis and drivetrain components, and fluid top-offs and inspections. We come to your location — fast, honest, and reliable service you can trust for your diesel vehicles.</p></div>
-  </div>
-  <div style="display:flex;gap:var(--sp-4);align-items:flex-start;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--sp-5);">
-    <div style="width:44px;height:44px;min-width:44px;background:rgba(220,38,38,0.1);border:1px solid rgba(220,38,38,0.2);border-radius:var(--r);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14 M22 4l-9.5 9.5-4.5-4.5"/></svg>
-    </div>
-    <div><h3 style="font-family:Inter,sans-serif;font-size:var(--fs-base);font-weight:700;margin-bottom:4px;color:var(--text);">Coverage</h3><p style="font-size:var(--fs-sm);color:var(--text-dim);">Serving Panama City, FL and nearby areas in the Florida Panhandle. Available at your depot, yard, or location for express lube service.</p></div>
-  </div>
-  <div style="display:flex;gap:var(--sp-4);align-items:flex-start;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--sp-5);">
-    <div style="width:44px;height:44px;min-width:44px;background:rgba(220,38,38,0.1);border:1px solid rgba(220,38,38,0.2);border-radius:var(--r);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-    </div>
-    <div><h3 style="font-family:Inter,sans-serif;font-size:var(--fs-base);font-weight:700;margin-bottom:4px;color:var(--text);">Call or Request Service</h3><p style="font-size:var(--fs-sm);color:var(--text-dim);">Call (850) 740-8081 to schedule express lube service. Tell us what vehicles need service and we will come to you with the oil, filters, and grease needed.</p></div>
-  </div>
-</div>
 
-<div style="margin-top:var(--sp-8);">
-  <h3 style="font-family:Inter,sans-serif;font-size:var(--fs-lg);font-weight:800;margin-bottom:var(--sp-4);color:var(--text);">How to Get Started</h3>
-  <div style="display:grid;grid-template-columns:1fr;gap:var(--sp-4);max-width:760px;">
-    <div style="display:flex;gap:var(--sp-4);align-items:flex-start;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--sp-5);">
-      <div style="width:36px;height:36px;min-width:36px;background:rgba(220,38,38,0.1);border:1px solid rgba(220,38,38,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--red);flex-shrink:0;">1</div>
-      <div><h4 style="font-family:Inter,sans-serif;font-size:var(--fs-base);font-weight:700;margin-bottom:4px;color:var(--text);">Call or request service</h4><p style="font-size:var(--fs-sm);color:var(--text-dim);">Call <a href="tel:+18507408081" style="color:var(--red);font-weight:600;">(850) 740-8081</a> (24/7 dispatch) or submit the service request form. Tell us what's wrong, where you are, and what kind of vehicle it is.</p></div>
+    <div class="subpage-steps">
+      <h3 class="subpage-steps-heading">How to Get Started</h3>
+      <div class="steps-grid--3">
+        <div class="subpage-step-card"><span class="subpage-step-num" aria-hidden="true">1</span><h4>Call or request service</h4><p>Call <a href="tel:+18507408081">(850) 740-8081</a> (24/7 dispatch) or submit the service request form. Tell us what's wrong, where you are, and what kind of vehicle it is.</p></div>
+        <div class="subpage-step-card"><span class="subpage-step-num" aria-hidden="true">2</span><h4>We confirm &amp; dispatch</h4><p>We confirm the issue, give you a dispatch time, and explain the scope of work and cost before we arrive. No surprises.</p></div>
+        <div class="subpage-step-card"><span class="subpage-step-num" aria-hidden="true">3</span><h4>We arrive &amp; get you rolling</h4><p>Our MVAC-certified techs come to your rig — roadside, jobsite, or fleet yard — diagnose on site, and complete the repair so you can get back on the road.</p></div>
+      </div>
+      <p class="subpage-ready-note"><strong>What to have ready:</strong> your location (city, highway mile marker, or yard address), vehicle year/make/model, and a brief description of the problem. For emergencies, call dispatch immediately — don't wait for a form reply.</p>
     </div>
-    <div style="display:flex;gap:var(--sp-4);align-items:flex-start;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--sp-5);">
-      <div style="width:36px;height:36px;min-width:36px;background:rgba(220,38,38,0.1);border:1px solid rgba(220,38,38,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--red);flex-shrink:0;">2</div>
-      <div><h4 style="font-family:Inter,sans-serif;font-size:var(--fs-base);font-weight:700;margin-bottom:4px;color:var(--text);">We confirm &amp; dispatch</h4><p style="font-size:var(--fs-sm);color:var(--text-dim);">We confirm the issue, give you a dispatch time, and explain the scope of work and cost before we arrive. No surprises.</p></div>
-    </div>
-    <div style="display:flex;gap:var(--sp-4);align-items:flex-start;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--sp-5);">
-      <div style="width:36px;height:36px;min-width:36px;background:rgba(220,38,38,0.1);border:1px solid rgba(220,38,38,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--red);flex-shrink:0;">3</div>
-      <div><h4 style="font-family:Inter,sans-serif;font-size:var(--fs-base);font-weight:700;margin-bottom:4px;color:var(--text);">We arrive &amp; get you rolling</h4><p style="font-size:var(--fs-sm);color:var(--text-dim);">Our MVAC-certified techs come to your rig — roadside, jobsite, or fleet yard — diagnose on site, and complete the repair so you can get back on the road.</p></div>
-    </div>
-  </div>
-  <p style="font-size:var(--fs-sm);color:var(--text-dim);margin-top:var(--sp-4);max-width:760px;"><strong style="color:var(--text);">What to have ready:</strong> your location (city, highway mile marker, or yard address), vehicle year/make/model, and a brief description of the problem. For emergencies, call dispatch immediately — don't wait for a form reply.</p>
-</div>
 
-<div style="text-align:center;margin-top:var(--sp-8);" >
-  <a href="/contact.html#service-form" class="btn btn-primary btn-lg">Request Service <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-</div>
-
+        <div class="subpage-related">
+      <div class="section-label">More Repairs &amp; Services</div>
+      <h3 class="related-heading">Related Repairs</h3>
+      <p>Need help with something else? View a related page below, see <a href="/repairs.html">all repairs</a>, or call <a href="tel:+18507408081">(850) 740-8081</a>.</p>
+      <div class="related-grid">
+        <a class="related-card" href="/repairs/oil-fluid.html"><strong>Oil &amp; Fluid Changes</strong><span>Full diesel, gas, coolant, and fluid service on site.</span></a>
+        <a class="related-card" href="/services/preventive-maintenance.html"><strong>Preventive Maintenance</strong><span>Scheduled PM programs at your yard or depot.</span></a>
+        <a class="related-card" href="/fleet.html"><strong>Fleet Accounts</strong><span>Recurring multi-unit scheduling and service records.</span></a>
+        <a class="related-card" href="/repairs.html"><strong>All Repair Capabilities</strong><span>Browse the full mechanical and electrical repair catalog.</span></a>
+      </div>
+    </div>
   </div>
 </section>
 <section class="section faq-section" aria-labelledby="faq-heading"><div class="container"><div class="faq-block">
-<h3 id="faq-heading">Common Questions</h3>
+<div class="section-label">Questions</div>
+<h2 class="section-title" id="faq-heading">Common Questions</h2>
 <div class="faq-list">
 <details class="faq-item"><summary><span class="faq-q">Where does Express Lube service take place?</span><span class="faq-chevron" aria-hidden="true">+</span></summary><div class="faq-a"><p>On site — at your yard, jobsite or wherever the unit is parked. There is no shop visit and no waiting bay.</p></div></details>
 <details class="faq-item"><summary><span class="faq-q">Can you service several units in one visit?</span><span class="faq-chevron" aria-hidden="true">+</span></summary><div class="faq-a"><p>Yes. Multiple units can be handled in a single scheduled visit. Call (850) 740-8081 to arrange a block of service work.</p></div></details>
 <details class="faq-item"><summary><span class="faq-q">Is Express Lube the same as preventive maintenance?</span><span class="faq-chevron" aria-hidden="true">+</span></summary><div class="faq-a"><p>Express Lube is the quick oil and filter service; full preventive maintenance visits add grease, fluid and inspection work on top of it.</p></div></details>
 </div></div></div></section>
-
 </main>
 
 <footer class="site-footer" role="contentinfo">
@@ -232,41 +272,12 @@
         </div>
         <p>24/7 mobile heavy-duty truck breakdown repair for commercial rigs from Pensacola to Tallahassee, including Cottondale, Grand Ridge, and Ponce de Leon. Call dispatch to confirm current availability and ETA.</p>
         <div class="social-links">
-          <a href="https://facebook.com/BowdenHeavyDuty" class="social-link" aria-label="Bowden Heavy Duty on Facebook" target="_blank" rel="noopener">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-1M2 12h.01M20 7H2M2 12h16M20 12h.01M18 22H8M17.47 8.53a2 2 0 0 1 2.83 0M8.53 15.47a2 2 0 0 1 0 2.83M2 7h.01M20 7h.01M12 7v5M12 12h.01"/></svg>
+          <a href="https://facebook.com/BowdenHeavyDuty" class="social-link" aria-label="Bowden Heavy Duty on Facebook" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.2h2.4l.4-2.8h-2.8V9.2c0-.8.3-1.4 1.4-1.4h1.5V5.3c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8V11H8v2.8h2.5V21z"/></svg>
           </a>
         </div>
       </div>
-      <div class="footer-col">
-        <h4>Services</h4>
-        <ul>
-          <li><a href="/services.html#roadside">Roadside Assistance</a></li>
-          <li><a href="/services.html#mobile-truck">Mobile Truck Repair</a></li>
-          <li><a href="/services.html#preventive-maintenance">Preventive Maintenance</a></li>
-          <li><a href="/services.html#dot-inspections">DOT Inspections</a></li>
-          <li><a href="/services.html#rv-repair">RV &amp; Motorhome Repair</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Repairs</h4>
-        <ul>
-          <li><a href="/repairs.html#engine-emissions">Engine &amp; Emissions</a></li>
-          <li><a href="/repairs.html#electrical-diagnostics">Electrical &amp; Diagnostics</a></li>
-          <li><a href="/repairs.html#drivetrain-chassis">Drivetrain &amp; Chassis</a></li>
-          <li><a href="/repairs.html#tires-wheels">Tires &amp; Wheels</a></li>
-          <li><a href="/repairs.html#oil-fluid-changes">Oil &amp; Fluid Changes</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Company</h4>
-        <ul>
-          <li><a href="/about.html">About Us</a></li>
-          <li><a href="/reviews.html">Reviews</a></li>
-          <li><a href="/careers.html">Careers</a></li>
-          <li><a href="/fleet.html">Fleet Accounts</a></li><li><a href="/contact.html">Contact</a></li>
-          <li><a href="/articles/">Articles &amp; Tips</a></li>
-        </ul>
-      </div>
+      <div class="footer-col"><h2>Services</h2><ul><li><a href="/services/roadside-assistance.html">Roadside Assistance</a></li><li><a href="/services/mobile-truck-repair.html">Mobile Truck Repair</a></li><li><a href="/services/preventive-maintenance.html">Preventive Maintenance</a></li><li><a href="/services/dot-inspection.html">DOT Inspections</a></li><li><a href="/services/rv-repair.html">RV &amp; Motorhome Repair</a></li><li><a href="/services.html">All Services</a></li></ul></div><div class="footer-col"><h2>Repairs</h2><ul><li><a href="/repairs.html#engine-emissions">Engine &amp; Emissions</a></li><li><a href="/repairs.html#electrical-diagnostics">Electrical &amp; Diagnostics</a></li><li><a href="/repairs.html#drivetrain-chassis">Drivetrain &amp; Chassis</a></li><li><a href="/repairs.html#tires-wheels">Tires &amp; Wheels</a></li><li><a href="/repairs.html#oil-fluid-changes">Oil &amp; Fluid Changes</a></li></ul></div><div class="footer-col"><h2>Company</h2><ul><li><a href="/about.html">About Us</a></li><li><a href="/gallery.html">Shop Photos</a></li><li><a href="/service-area.html">Service Area</a></li><li><a href="/reviews.html">Reviews</a></li><li><a href="/careers.html">Careers</a></li><li><a href="/fleet.html">Fleet Accounts</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/articles/">Articles &amp; Tips</a></li></ul></div>
     </div>
     <div class="footer-bottom">
       <p>&copy; 2026 Bowden Heavy Duty. All rights reserved. | 748 Greyhound Ln, Youngstown, FL 32466</p>
@@ -277,6 +288,9 @@
     </div>
   </div>
 </footer>
-<script src="/assets/main.js"></script>
+<div class="dispatch-bar" role="region" aria-label="24/7 Emergency Dispatch">
+  <a href="tel:+18507408081" class="bar-text"><svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>24/7 Dispatch: (850) 740-8081</a>
+</div>
+<script src="/assets/main.js?v=20261217d"></script>
 </body>
 </html>

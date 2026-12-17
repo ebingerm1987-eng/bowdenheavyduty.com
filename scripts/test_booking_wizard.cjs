@@ -56,18 +56,21 @@ function setup(fetch, search = '') {
 }
 function advance(app) { app.next.listeners.click(); app.next.listeners.click(); }
 
-test('both pages retain the wizard and the shared Web3Forms configuration', () => {
-  for (const file of ['contact.html', 'index.html']) {
-    const html = fs.readFileSync(file, 'utf8');
-    assert.match(html, /id="booking-form"/);
-    for (const name of ['urgency', 'service_type', 'location', 'name', 'phone', 'email', 'issue_description']) assert.match(html, new RegExp(`name="${name}"`));
+test('contact page hosts the wizard and shared Web3Forms config; homepage links to it', () => {
+  const contactHtml = fs.readFileSync('contact.html', 'utf8');
+  assert.match(contactHtml, /id="booking-form"/);
+  assert.match(contactHtml, /id="booking-wizard"/);
+  for (const name of ['urgency', 'service_type', 'location', 'name', 'phone', 'email', 'issue_description']) {
+    assert.match(contactHtml, new RegExp(`name="${name}"`));
   }
+  assert.match(contactHtml, /<option value="truck-trailer-lockout">Truck &amp; Trailer Lockout Assistance<\/option>/);
   assert.match(source, /const WEB3FORMS_ENDPOINT = 'https:\/\/api\.web3forms\.com\/submit'/);
   assert.match(source, /const WEB3FORMS_ACCESS_KEY = '[0-9a-f-]+'/);
-  for (const file of ['contact.html', 'index.html']) {
-    const html = fs.readFileSync(file, 'utf8');
-    assert.match(html, /<option value="truck-trailer-lockout">Truck &amp; Trailer Lockout Assistance<\/option>/);
-  }
+
+  const indexHtml = fs.readFileSync('index.html', 'utf8');
+  assert.doesNotMatch(indexHtml, /id="booking-form"/);
+  assert.doesNotMatch(indexHtml, /id="booking-wizard"/);
+  assert.match(indexHtml, /href="\/contact\.html#service-form"/);
 });
 
 test('lockout page preselects only the requested service in the inquiry wizard', () => {
