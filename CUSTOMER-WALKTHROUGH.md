@@ -92,9 +92,11 @@ markup rewrite must be followed by a tag-balance check and a browser re-check of
 These are real annoyances found during the walkthrough, but each one needs an owner fact, a
 deployment check, or a policy decision. Per `AGENTS.md` they are **not** guessed or invented.
 
-1. **`24/7` sits next to `~100 mi / 6 counties`.** Statistically the radius copy is already
-   flagged as unverified in the roadmap (A3). A customer reads "6 counties covered" as a
-   promise. Recommend dispatch-approved wording or removal — needs owner sign-off.
+1. **Homepage radius/county stats — safe copy correction applied 2026-12-17.** Removed
+   the unverified "~100 mi / 6 counties covered" claims from the homepage work-band stats.
+   Replaced them with the owner-confirmed Pensacola-to-Tallahassee I-10 route and a prompt
+   to call dispatch to confirm availability and ETA. The separate Youngstown-centered ZIP
+   estimator remains approximate and is not treated as a service-eligibility decision.
 2. **MVAC-certified claim** appears in plain copy *and* the assurance strip on every page.
    `APPROVAL-HOLD.md` still lists certifications as owner-to-verify. No change made; just
    flagging that it is now the single most repeated claim on the site.
@@ -103,11 +105,11 @@ deployment check, or a policy decision. Per `AGENTS.md` they are **not** guessed
    unedited review dump with an unverified "5 stars" mention from one reviewer. Suggest the
    owner select 6–8 representative excerpts, or approve light typo fixes with a note that
    text is excerpted. Needs owner approval — testimonials are protected by the hold.
-4. **Star ratings disagree with each other.** The homepage carousel puts ★★★★★ and
-   "Google review · 5 stars" on 2 of its 4 slides, while `reviews.html` shows the same
-   reviewers' quotes with no star markup at all. A customer who clicks through sees the
-   stars vanish. Either both pages carry the same rating treatment or neither does —
-   needs the owner's confirmation of which reviews are actually 5-star ratings.
+4. **Star-rating mismatch — interim source fix applied 2026-12-17.** Removed the
+   unverified ★★★★★ and "Google review · 5 stars" labels from the two homepage slides;
+   the same reviewers' quotes remain unchanged and now match `reviews.html`'s unrated
+   presentation. Keep ratings off both pages unless the source rating for each quoted
+   review is verified; the audit now guards against reintroducing unsupported labels.
 5. ~~**The About page contradicts itself on dates.**~~ **RESOLVED 2026-12-13** — see F35.
    Verified against the Florida Division of Corporations: **Bowden Heavy Duty Inc was filed
    2025-02-19** (effective 02/18/2025) at 748 Greyhound Ln, Youngstown, agent Melony Bowden,

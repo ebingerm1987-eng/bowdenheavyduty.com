@@ -419,6 +419,8 @@ def main() -> int:
             errors.append("index.html: hasMap must use the agency-confirmed Google Business Profile share URL")
         if "https://www.google.com/search?q=bowden+heavy+duty+reviews" in home_audit.raw_html:
             errors.append("index.html: replace the generic Google review search with the direct review link")
+        if "review-stars" in home_audit.raw_html or "Google review · 5 stars" in home_audit.raw_html:
+            errors.append("index.html: do not publish reviewer star ratings until the source rating for each quote is verified")
         review_audit = audits.get((ROOT / "reviews.html").resolve())
         review_hrefs = {value for kind, value in review_audit.refs if kind == "href"} if review_audit else set()
         if review_url not in {value for kind, value in home_audit.refs if kind == "href"}:
@@ -433,6 +435,18 @@ def main() -> int:
             errors.append("reviews.html: preserve all 25 customer review excerpts while adding search")
         if not review_audit or "data-review-grid" not in review_audit.raw_html or "data-review-search-clear" not in review_audit.raw_html:
             errors.append("reviews.html: search enhancement must retain its grid and clear control")
+
+        for stale_coverage_claim in ("~100 mi", "Approx. service radius", "Counties covered"):
+            if stale_coverage_claim in home_audit.raw_html:
+                errors.append(f"index.html: remove the unverified homepage coverage statistic: {stale_coverage_claim}")
+        if not re.search(
+            r'<div class="work-band-stats">.*?<strong>24/7</strong>.*?Breakdown dispatch.*?'
+            r'<strong>I-10</strong>.*?Pensacola to Tallahassee.*?'
+            r'<strong>Call</strong>.*?Confirm availability &amp; ETA',
+            home_audit.raw_html,
+            flags=re.S,
+        ):
+            errors.append("index.html: work-band stats must use the owner-confirmed I-10 route and dispatch-confirmed availability/ETA copy")
 
         route_stamp_pos = home_audit.raw_html.find('class="hero-route-stamp"')
         hero_text_start = home_audit.raw_html.find('<div class="hero-text">')
@@ -482,9 +496,10 @@ def main() -> int:
         service_card_images = (
             "/assets/photos/work/work-011-md.webp",
             "/assets/photos/work/work-008-md.webp",
-            "/assets/photos/work/work-030-md.webp",
+            "/assets/photos/shop/shop-009.webp",
             "/assets/photos/work/work-005-md.webp",
-            "/assets/photos/shop/responsive/shop-001-600.webp",
+            "/assets/photos/field/motorhome-engine-service.webp",
+            "/assets/photos/field/engine-bay-battery-check.webp",
         )
         work_band_photo_index = home_first_image_index.get("/assets/photos/work/work-003-md.webp")
         service_card_positions: list[int] = []
@@ -1046,12 +1061,21 @@ def main() -> int:
     if not gallery_audit:
         errors.append("gallery.html: dedicated shop & field photo gallery page is missing")
     else:
-        if len(gallery_audit.gallery_cards) != 18:
-            errors.append(f"gallery.html: expected 18 gallery cards, found {len(gallery_audit.gallery_cards)}")
+        if len(gallery_audit.gallery_cards) < 32:
+            errors.append(f"gallery.html: expected at least 32 gallery cards, found {len(gallery_audit.gallery_cards)}")
+        fullsize_paths = []
+        for card in gallery_audit.gallery_cards:
+            attrs = card.get("attrs")
+            if isinstance(attrs, dict):
+                fullsize_paths.append(attrs.get("data-fullsize"))
+        if len(fullsize_paths) != len(set(fullsize_paths)):
+            errors.append("gallery.html: full-size photo paths must be unique; remove duplicate gallery images")
         if "lightbox" not in gallery_audit.ids:
             errors.append("gallery.html: must include #lightbox dialog")
     if "/gallery.html" not in about_text:
         errors.append("about.html: must link to /gallery.html")
+    if "View All 18 Shop &amp; Truck Photos" in about_text or "View All 18 Shop &amp; Truck Photos" in home_audit.raw_html:
+        errors.append("about.html/index.html: replace the stale 18-photo gallery CTA with a count-free gallery link")
 
     office_photo_re = re.compile(r"\b(?:shop-0(?:06|10|11|12)(?:-600)?|work-012-md)\.webp\b")
     for html_file in html_files:
