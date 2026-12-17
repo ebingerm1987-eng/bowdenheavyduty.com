@@ -1,0 +1,244 @@
+/* Bowden Heavy Duty — internal dispatch console & printable work-order styles (dispatch.html only) */
+
+/* ============================================
+   DISPATCH ADMIN
+   ============================================ */
+.dispatch-guard { display: flex; align-items: center; justify-content: center; min-height: 60vh; }
+.dispatch-guard-card { max-width: 420px; text-align: center; }
+.dispatch-toolbar { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; margin-bottom: var(--sp-5); }
+.dispatch-filters { display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+.dispatch-filter {
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border-2);
+  background: var(--surface-2);
+  color: var(--text-dim);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+.dispatch-filter.active { background: var(--red-dark); color: var(--white); border-color: var(--red-dark); }
+.booking-table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.booking-table th, .booking-table td { padding: var(--sp-3); text-align: left; border-bottom: 1px solid var(--border); }
+.booking-table th { color: var(--text-dim); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.06em; }
+.booking-table tr { transition: background 200ms ease; }
+.booking-table tbody tr:hover { background: var(--surface-2); }
+.status-badge { display: inline-block; padding: 3px 10px; border-radius: var(--r-pill); font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+.status-badge.new { background: rgba(59,130,246,0.14); color: #60a5fa; }
+.status-badge.dispatched { background: rgba(251,191,36,0.14); color: var(--yellow); }
+.status-badge.completed { background: rgba(34,197,94,0.14); color: var(--green); }
+.status-select { padding: 4px 8px; border-radius: var(--r); border: 1px solid var(--border-2); background: var(--surface); color: var(--text); font-size: var(--fs-xs); cursor: pointer; }
+.dispatch-empty { text-align: center; color: var(--text-dim); padding: var(--sp-8); }
+@media (max-width: 720px) {
+  .booking-table thead { display: none; }
+  .booking-table tr { display: block; border-bottom: 1px solid var(--border); padding: var(--sp-3); }
+  .booking-table td { display: block; border: none; padding: 4px 0; }
+}
+
+/* Dispatch work-order modal and printable customer copy */
+body.receipt-modal-open { overflow: hidden; }
+.work-order-modal[hidden] { display: none; }
+.work-order-modal {
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow-y: auto;
+  padding: clamp(0.75rem, 3vh, 2rem) clamp(0.5rem, 3vw, 2rem);
+  background: rgba(3, 7, 13, 0.82);
+  backdrop-filter: blur(8px);
+}
+.work-order-backdrop { position: fixed; z-index: 0; inset: 0; cursor: pointer; }
+.work-order-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1040px);
+  min-width: 0;
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+  border: 1px solid var(--border-2);
+  border-radius: var(--r-xl);
+  background: var(--bg);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+}
+.receipt-editor { padding: clamp(1rem, 3vw, 2rem); }
+.work-order-modal-header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-4); margin-bottom: var(--sp-5); }
+.work-order-modal-header h2 { max-width: 680px; margin: 0 0 var(--sp-2); font-family: "Archivo Black", sans-serif; font-size: clamp(1.25rem, 3vw, 2rem); line-height: 1.25; }
+.work-order-modal-header p { margin: 0; color: var(--text-dim); font-size: var(--fs-sm); line-height: 1.6; }
+.work-order-close { flex: 0 0 42px; width: 42px; height: 42px; border: 1px solid var(--border-2); border-radius: 50%; background: var(--surface-2); color: var(--text); font-size: 1.7rem; line-height: 1; cursor: pointer; }
+.receipt-booking-summary { margin-bottom: var(--sp-5); padding: var(--sp-4); border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); }
+.receipt-booking-summary dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3) var(--sp-5); margin: 0; }
+.receipt-booking-summary dl > div { min-width: 0; }
+.receipt-booking-summary dt { color: var(--muted); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.receipt-booking-summary dd { margin: 3px 0 0; color: var(--text); font-size: var(--fs-sm); font-weight: 700; overflow-wrap: anywhere; }
+.receipt-form { display: grid; gap: var(--sp-4); }
+.receipt-section-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-3); padding-bottom: var(--sp-2); border-bottom: 1px solid var(--border); }
+.receipt-section-heading h3 { margin: 0; font-size: var(--fs-base); }
+.receipt-section-heading > span,
+.receipt-section-heading div > span { color: var(--text-dim); font-size: var(--fs-xs); }
+.receipt-fields-grid { margin: 0; }
+.receipt-fields-grid .form-group { min-width: 0; }
+.receipt-fields-grid input { width: 100%; min-width: 0; }
+.receipt-parts-heading { margin-top: var(--sp-2); }
+.receipt-parts-list { display: grid; gap: var(--sp-3); }
+.receipt-part-row { display: grid; grid-template-columns: minmax(180px, 1fr) 92px 130px auto; align-items: end; gap: var(--sp-3); }
+.receipt-part-row .form-group { min-width: 0; margin: 0; }
+.receipt-part-row input { width: 100%; min-width: 0; }
+.receipt-remove-part { min-height: 44px; padding: 0 var(--sp-3); border: 1px solid var(--border-2); border-radius: var(--r); background: transparent; color: var(--text-dim); cursor: pointer; }
+.receipt-remove-part:hover { border-color: var(--red); color: #fca5a5; }
+.receipt-notes-group { margin: 0; }
+.receipt-notes-group textarea { width: 100%; }
+.receipt-calculation { display: grid; gap: var(--sp-2); max-width: 480px; width: 100%; margin-left: auto; padding: var(--sp-4); border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); }
+.receipt-calculation > div { display: flex; justify-content: space-between; gap: var(--sp-3); color: var(--text-dim); font-size: var(--fs-sm); }
+.receipt-calculation strong { color: var(--text); font-variant-numeric: tabular-nums; }
+.receipt-calculation .receipt-grand-total { margin-top: var(--sp-2); padding-top: var(--sp-3); border-top: 1px solid var(--border-2); color: var(--text); font-weight: 800; }
+.receipt-calculation .receipt-grand-total strong { color: var(--yellow); font-size: var(--fs-lg); }
+.receipt-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--sp-3); }
+.receipt-editor-note { margin: 0; color: var(--muted); font-size: var(--fs-xs); line-height: 1.6; }
+.receipt-print-area { display: none; }
+
+@media (max-width: 900px) {
+  .fleet-tier-grid { grid-template-columns: 1fr 1fr; }
+  .fleet-tier:last-child { grid-column: span 2; }
+  .fleet-tier:last-child .btn { align-self: flex-start; }
+  .fleet-value-grid,
+  .fleet-billing-grid,
+  .fleet-application-grid { grid-template-columns: minmax(0, 1fr); }
+  .fleet-application-copy { position: static; }
+  .fleet-application-aside { max-width: 520px; }
+}
+@media (max-width: 680px) {
+  .triage-heading-row { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .triage-call-link { width: fit-content; }
+  .triage-form { grid-template-columns: minmax(0, 1fr); }
+  .triage-results { grid-template-columns: minmax(0, 1fr); }
+  .triage-result-wide { grid-column: auto; }
+  .triage-result-card { min-height: 0; }
+  .triage-action-row { align-items: stretch; }
+  .triage-action-row .btn { width: 100%; white-space: normal; }
+  .fleet-tier-grid { grid-template-columns: minmax(0, 1fr); }
+  .fleet-tier:last-child { grid-column: auto; }
+  .fleet-process-grid { grid-template-columns: minmax(0, 1fr); }
+  .fleet-benefit-list li { grid-template-columns: minmax(0, 1fr); gap: var(--sp-1); }
+  .fleet-record-row { align-items: flex-start; }
+  .fleet-hero-actions .btn { width: 100%; justify-content: center; white-space: normal; }
+  .fleet-bottom-cta-inner { align-items: flex-start; }
+  .fleet-bottom-cta-inner .btn { width: 100%; justify-content: center; }
+  .receipt-booking-summary dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .receipt-part-row { grid-template-columns: minmax(0, 1fr) minmax(72px, 0.35fr); }
+  .receipt-part-description { grid-column: 1 / -1; }
+  .receipt-part-price { grid-column: 1; }
+  .receipt-remove-part { grid-column: 2; }
+  .receipt-actions > .btn { flex: 1 1 100%; justify-content: center; }
+}
+@media (max-width: 420px) {
+  .triage-card { padding: var(--sp-4); border-radius: var(--r-lg); }
+  .triage-heading-row .section-title { font-size: clamp(1.4rem, 8vw, 1.85rem); }
+  .triage-helper { width: 100%; }
+  .fleet-application-form-wrap { padding: var(--sp-4); }
+  .fleet-billing-card { padding: var(--sp-4); }
+  .fleet-record-row { flex-direction: column; gap: 2px; }
+  .fleet-record-row strong { text-align: left; }
+  .receipt-booking-summary dl { grid-template-columns: minmax(0, 1fr); }
+  .work-order-modal { padding: 0; }
+  .work-order-dialog { max-height: 100vh; border-radius: 0; }
+  .receipt-editor { padding: var(--sp-4); }
+  .work-order-modal-header { gap: var(--sp-2); }
+  .work-order-close { flex-basis: 38px; width: 38px; height: 38px; }
+}
+
+@page { size: letter; margin: 0.55in; }
+@media print {
+  html, body { width: auto !important; min-width: 0 !important; height: auto !important; margin: 0 !important; background: #fff !important; }
+  body.receipt-modal-open { overflow: visible !important; }
+  body > *:not(#work-order-modal) { display: none !important; }
+  body * { visibility: hidden !important; }
+  #work-order-modal:not([hidden]) {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    background: #fff !important;
+    backdrop-filter: none !important;
+    visibility: visible !important;
+  }
+  #work-order-modal:not([hidden]) .work-order-dialog {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    visibility: visible !important;
+  }
+  #work-order-modal .receipt-editor,
+  #work-order-modal .work-order-backdrop { display: none !important; }
+  #receipt-print-area,
+  #receipt-print-area * { visibility: visible !important; }
+  #receipt-print-area {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #111 !important;
+    background: #fff !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 9.5pt !important;
+    line-height: 1.4 !important;
+  }
+  #receipt-print-area * { color: #111 !important; box-shadow: none !important; text-shadow: none !important; }
+  .receipt-print-header { display: flex; justify-content: space-between; gap: 0.3in; padding-bottom: 0.18in; border-bottom: 2px solid #b91c1c; }
+  .receipt-print-brand { display: block; font-size: 16pt; font-weight: 900; letter-spacing: 0.04em; }
+  .receipt-print-brand strong { color: #b91c1c !important; }
+  .receipt-print-header p { margin: 0.04in 0 0; font-size: 8.5pt; }
+  .receipt-print-contact { text-align: right; font-size: 8.5pt; line-height: 1.55; }
+  .receipt-print-title-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 0.2in; margin: 0.22in 0 0.16in; }
+  .receipt-print-kicker { margin: 0 0 0.04in; color: #991b1b !important; font-size: 7.5pt; font-weight: 800; letter-spacing: 0.12em; }
+  .receipt-print-title-row h1 { margin: 0; font-size: 19pt; line-height: 1.15; }
+  .receipt-print-number { display: grid; gap: 0.03in; min-width: 1.6in; text-align: right; }
+  .receipt-print-number span,
+  .receipt-print-grid span { color: #555 !important; font-size: 7.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+  .receipt-print-number strong { font-size: 10pt; }
+  .receipt-print-section { margin-top: 0.16in; page-break-inside: avoid; }
+  .receipt-print-section h2 { margin: 0 0 0.08in; padding-bottom: 0.04in; border-bottom: 1px solid #bbb; font-size: 10pt; text-transform: uppercase; letter-spacing: 0.06em; }
+  .receipt-print-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.08in 0.18in; }
+  .receipt-print-grid > div { display: grid; gap: 0.01in; min-width: 0; }
+  .receipt-print-grid strong { overflow-wrap: anywhere; font-size: 9pt; }
+  .receipt-print-notes { margin: 0; white-space: normal; overflow-wrap: anywhere; }
+  .receipt-print-table { width: 100%; margin-top: 0.1in; border-collapse: collapse; font-size: 8.5pt; }
+  .receipt-print-table th,
+  .receipt-print-table td { padding: 0.06in 0.07in; border-bottom: 1px solid #ddd; text-align: left; vertical-align: top; }
+  .receipt-print-table th { background: #f1f1f1 !important; font-size: 7.5pt; text-transform: uppercase; }
+  .receipt-print-table th:last-child,
+  .receipt-print-table td:last-child { text-align: right; white-space: nowrap; }
+  .receipt-print-total { display: flex; justify-content: space-between; gap: 0.2in; margin: 0.16in 0; padding: 0.1in 0; border-top: 2px solid #111; border-bottom: 2px solid #111; font-size: 12pt; font-weight: 800; page-break-inside: avoid; }
+  .receipt-print-legal { margin: 0.18in 0; color: #444 !important; font-size: 7.5pt; line-height: 1.45; }
+  .receipt-print-footer { display: flex; justify-content: space-between; gap: 0.2in; padding-top: 0.08in; border-top: 1px solid #bbb; font-size: 7.5pt; }
+}
+
+.booking-id-trigger {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--yellow);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: left;
+}
+.booking-id-trigger:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.receipt-status { display: none; margin: 0; padding: var(--sp-3) var(--sp-4); border: 1px solid var(--border); border-radius: var(--r); color: var(--text-dim); font-size: var(--fs-sm); line-height: 1.5; }
+.receipt-status.error { border-color: rgba(220, 38, 38, 0.48); background: rgba(220, 38, 38, 0.08); color: #fca5a5; }
+.receipt-status.success { border-color: rgba(34, 197, 94, 0.4); background: rgba(34, 197, 94, 0.08); color: var(--green); }

@@ -1,9 +1,5 @@
-/* ============================================
-   Bowden Heavy Duty — Global Styles
-   Mobile-only heavy-duty truck repair
-   ============================================ */
+/* Bowden Heavy Duty — Global Styles */
 
-/* --- Self-hosted fonts; swap keeps text readable while local WOFF2 files load. --- */
 @font-face {
   font-family: "Inter";
   font-style: normal;
@@ -14,11 +10,30 @@
 }
 
 @font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial");
+  size-adjust: 107.4%;
+  ascent-override: 90.2%;
+  descent-override: 22.4%;
+  line-gap-override: 0%;
+}
+
+@font-face {
   font-family: "Archivo Black";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
   src: url("/assets/fonts/archivo-black-v5.3.1-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Archivo Black Fallback";
+  src: local("Arial Black"), local("Arial Bold");
+  size-adjust: 100.8%;
+  ascent-override: 107.9%;
+  descent-override: 21.8%;
+  line-gap-override: 0%;
 }
 
 :root {
@@ -87,9 +102,7 @@
   --t-slow: 420ms ease;
 }
 
-/* ============================================
-   RESET & BASE
-   ============================================ */
+/* RESET & BASE */
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -102,7 +115,7 @@ html {
 section[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
 
 body {
-  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-family: "Inter", "Inter Fallback", "Segoe UI", system-ui, -apple-system, sans-serif;
   background: var(--bg);
   color: var(--text);
   line-height: 1.65;
@@ -118,27 +131,21 @@ a   { color: inherit; text-decoration: none; }
 button, input, select, textarea { font-family: inherit; }
 ul, ol { list-style: none; }
 
-/* ============================================
-   SCROLLBAR
-   ============================================ */
+/* SCROLLBAR */
 
 ::-webkit-scrollbar         { width: 8px; }
 ::-webkit-scrollbar-track   { background: var(--bg); }
 ::-webkit-scrollbar-thumb   { background: var(--border-2); border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--red); }
 
-/* ============================================
-   SELECTION
-   ============================================ */
+/* SELECTION */
 
 ::selection {
   background: var(--red);
   color: #0b0f17;
 }
 
-/* ============================================
-   FOCUS
-   ============================================ */
+/* FOCUS */
 
 :focus-visible {
   outline: 2px solid var(--red);
@@ -146,12 +153,10 @@ ul, ol { list-style: none; }
   border-radius: 3px;
 }
 
-/* ============================================
-   TYPOGRAPHY
-   ============================================ */
+/* TYPOGRAPHY */
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: "Archivo Black", "Tungsten", "Impact", "Arial Black", sans-serif;
+  font-family: "Archivo Black", "Archivo Black Fallback", "Tungsten", "Impact", "Arial Black", sans-serif;
   font-weight: 400;
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -167,9 +172,7 @@ p   { color: var(--text-dim); line-height: 1.75; }
 p strong { color: var(--text); font-weight: 600; }
 small   { font-size: var(--fs-xs); color: var(--muted); }
 
-/* ============================================
-   LAYOUT UTILITIES
-   ============================================ */
+/* LAYOUT UTILITIES */
 
 .container {
   width: 100%;
@@ -224,9 +227,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   margin-bottom: var(--sp-8);
 }
 
-/* ============================================
-   BUTTONS
-   ============================================ */
+/* BUTTONS */
 
 .btn {
   display: inline-flex;
@@ -298,17 +299,15 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 
 .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
 
-/* ============================================
-   HEADER / NAV
-   ============================================ */
+/* HEADER / NAV */
 
 .site-header {
   position: sticky;
   top: 0;
   z-index: 1000;
   background: rgba(11, 15, 23, 0.92);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
   height: var(--header-h);
   transition: height 220ms ease, box-shadow 220ms ease, background 220ms ease;
@@ -317,8 +316,8 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 .site-header.scrolled {
   height: 60px;
   background: rgba(11, 15, 23, 0.97);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 4px 24px rgba(0,0,0,0.45);
 }
 
@@ -341,9 +340,6 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 
 .site-logo:hover { color: var(--text); }
 
-/* The supplied mark ships on a solid black disc. On a #090e15 page that disc
-   reads as a hard sticker edge, so an explicit ring turns the boundary into a
-   deliberate badge instead of a cut-out mistake. */
 .logo-mark {
   width: 58px;
   height: 58px;
@@ -366,13 +362,13 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   display: flex;
   flex-direction: column;
   line-height: 1.05;
-  font-family: "Archivo Black", "Tungsten", sans-serif;
+  font-family: "Archivo Black", "Archivo Black Fallback", "Tungsten", sans-serif;
   font-size: clamp(0.95rem, 1.6vw, 1.15rem);
   letter-spacing: -0.01em;
 }
 
 .site-logo-tagline {
-  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  font-family: "Inter", "Inter Fallback", "Segoe UI", system-ui, sans-serif;
   font-size: 0.58rem;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -448,13 +444,10 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 
 .nav-phone svg { width: 14px; height: 14px; }
 
-/* Desktop phone in header CTA — visible by default, hidden when crowded */
 .header-inner > .nav-cta .nav-phone { display: inline-flex; }
 
-/* Prevent CTA button text from wrapping (was showing as two lines) */
 .header-inner .btn { white-space: nowrap; }
 
-/* On medium screens, drop the desktop phone so nav + CTA fit cleanly */
 @media (max-width: 1300px) {
   .header-inner > .nav-cta .nav-phone { display: none; }
 }
@@ -514,9 +507,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   .hamburger { display: flex; }
 }
 
-/* ============================================
-   HERO
-   ============================================ */
+/* HERO */
 
 .hero {
   position: relative;
@@ -658,204 +649,9 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   margin-bottom: var(--sp-8);
 }
 
-.hero-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-5);
-  padding-top: var(--sp-6);
-  border-top: 1px solid var(--border);
-}
-
-.hero-meta-item {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-1);
-}
-
-.hero-meta-item svg {
-  width: 18px;
-  height: 18px;
-  color: var(--red);
-  margin-bottom: 2px;
-}
-
-.hero-meta-item .label {
-  font-size: var(--fs-xs);
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.hero-meta-item .value {
-  font-size: var(--fs-base);
-  font-weight: 700;
-  color: var(--text);
-}
-
 /* Hero visual panel */
-.hero-panel {
-  position: relative;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-xl);
-  padding: var(--sp-6);
-  overflow: hidden;
-  box-shadow: var(--shadow-card);
-}
 
-@media (min-width: 900px) {
-  .hero-panel {
-    padding: var(--sp-8);
-    min-height: 480px;
-  }
-}
-
-.hero-panel::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at 80% 20%, rgba(220,38,38,0.12), transparent 50%),
-    radial-gradient(circle at 20% 80%, rgba(251,191,36,0.06), transparent 40%);
-  pointer-events: none;
-}
-
-.panel-featured-service {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-4);
-}
-
-.panel-header {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-3);
-}
-
-.panel-header-icon {
-  width: 44px;
-  height: 44px;
-  background: var(--red);
-  border-radius: var(--r);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: var(--shadow-red);
-}
-
-.panel-header-icon svg { width: 24px; height: 24px; }
-
-.panel-header-text h3 {
-  font-size: var(--fs-lg);
-  margin-bottom: 2px;
-}
-
-.panel-header-text p {
-  font-size: var(--fs-sm);
-  color: var(--red);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-.panel-services-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-2);
-}
-
-.panel-service-item {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-3);
-  padding: var(--sp-3) var(--sp-4);
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: var(--r);
-  transition: border-color var(--t-base), background var(--t-base), transform var(--t-fast);
-  cursor: default;
-}
-
-.panel-service-item:hover {
-  border-color: var(--red);
-  background: rgba(220,38,38,0.07);
-  transform: translateX(4px);
-}
-
-.panel-service-item svg { width: 18px; height: 18px; color: var(--red); flex-shrink: 0; }
-
-.panel-service-item .name { font-size: var(--fs-sm); font-weight: 600; color: var(--text); }
-.panel-service-item .desc { font-size: var(--fs-xs); color: var(--muted); }
-
-.panel-stats-row {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: var(--sp-3);
-  margin-top: var(--sp-4);
-  padding-top: var(--sp-5);
-  border-top: 1px solid var(--border);
-}
-
-@media (max-width: 480px) {
-  .panel-stats-row { grid-template-columns: 1fr 1fr; }
-}
-
-.stat-item {
-  text-align: center;
-}
-
-.stat-value {
-  font-family: "Archivo Black", sans-serif;
-  font-size: var(--fs-2xl);
-  color: var(--yellow);
-  line-height: 1;
-  margin-bottom: 4px;
-}
-
-.stat-label {
-  font-size: var(--fs-xs);
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-weight: 600;
-}
-
-.panel-location {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: flex-start;
-  gap: var(--sp-3);
-  padding: var(--sp-4);
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: var(--r);
-  margin-top: var(--sp-4);
-}
-
-.panel-location-icon {
-  width: 36px;
-  height: 36px;
-  background: rgba(251,191,36,0.12);
-  border-radius: var(--r);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.panel-location-icon svg { width: 18px; height: 18px; color: var(--yellow); }
-
-.panel-location .city { font-size: var(--fs-sm); font-weight: 600; color: var(--text); }
-.panel-location .addr { font-size: var(--fs-xs); color: var(--muted); margin-top: 2px; }
-
-/* ============================================
-   SERVICES SECTION (homepage overview)
-   ============================================ */
+/* SERVICES SECTION (homepage overview) */
 
 .services-section { background: var(--surface); }
 
@@ -951,137 +747,9 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 .service-card-link svg { transition: transform 220ms ease; }
 .service-card-link:hover svg { transform: translateX(3px); }
 
-/* ============================================
-   ABOUT SECTION
-   ============================================ */
+/* ABOUT SECTION */
 
-.about-section { background: var(--bg); }
-
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--sp-8);
-  align-items: center;
-}
-
-@media (min-width: 900px) {
-  .about-grid { grid-template-columns: 1fr 1fr; }
-}
-
-.about-image-wrap {
-  position: relative;
-  isolation: isolate;
-  border-radius: var(--r-xl);
-  overflow: hidden;
-  aspect-ratio: 4/3;
-  background: var(--surface);
-  border: 1px solid var(--border);
-}
-
-.about-image-badge {
-  position: absolute;
-  bottom: var(--sp-4);
-  left: var(--sp-4);
-  background: var(--red-dark);
-  color: var(--white);
-  padding: var(--sp-2) var(--sp-3);
-  border-radius: var(--r);
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  box-shadow: var(--shadow-red);
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-}
-
-.about-image-badge svg { width: 12px; height: 12px; }
-
-.about-content h2 { margin-bottom: var(--sp-5); }
-
-.about-content .lead {
-  font-size: var(--fs-md);
-  color: var(--text-dim);
-  margin-bottom: var(--sp-6);
-}
-
-.about-values { display: flex; flex-direction: column; gap: var(--sp-4); margin-bottom: var(--sp-6); }
-
-.about-value {
-  display: flex;
-  gap: var(--sp-4);
-  align-items: flex-start;
-}
-
-.about-value-icon {
-  width: 40px;
-  height: 40px;
-  background: rgba(220,38,38,0.1);
-  border: 1px solid rgba(220,38,38,0.2);
-  border-radius: var(--r);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-
-.about-value-icon svg { width: 20px; height: 20px; color: var(--red); }
-
-.about-value h4 {
-  font-size: var(--fs-base);
-  font-family: "Inter", sans-serif;
-  font-weight: 700;
-  margin-bottom: 4px;
-  color: var(--text);
-}
-
-.about-value p { font-size: var(--fs-sm); color: var(--text-dim); }
-
-.about-team {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-5);
-  padding-top: var(--sp-6);
-  border-top: 1px solid var(--border);
-}
-
-.about-team-member {
-  display: flex;
-  gap: var(--sp-4);
-  align-items: center;
-}
-
-.about-team-avatar {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: var(--surface-2);
-  border: 2px solid var(--red);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  overflow: hidden;
-}
-
-.about-team-avatar img { width: 100%; height: 100%; object-fit: cover; }
-.about-team-avatar svg { width: 24px; height: 24px; color: var(--red); }
-
-.about-team-info h4 { font-size: var(--fs-base); font-family: "Inter", sans-serif; font-weight: 700; margin-bottom: 2px; }
-.about-team-info p { font-size: var(--fs-sm); color: var(--muted); }
-
-.about-cta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-3);
-  margin-top: var(--sp-6);
-}
-
-/* ============================================
-   REVIEWS SECTION
-   ============================================ */
+/* REVIEWS SECTION */
 
 .reviews-section {
   background: var(--surface);
@@ -1095,25 +763,10 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   top: -20px;
   left: 5%;
   font-size: 200px;
-  font-family: "Archivo Black", sans-serif;
+  font-family: "Archivo Black", "Archivo Black Fallback", sans-serif;
   color: rgba(220,38,38,0.06);
   line-height: 1;
   pointer-events: none;
-}
-
-.reviews-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--sp-4);
-  position: relative;
-  z-index: 1;
-}
-
-@media (min-width: 640px) {
-  .reviews-grid { grid-template-columns: 1fr 1fr; }
-}
-@media (min-width: 1000px) {
-  .reviews-grid { grid-template-columns: 1fr 1fr 1fr; }
 }
 
 .review-card {
@@ -1134,7 +787,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   font-size: 0.95rem;
   line-height: 1.66;
   margin: 0;
-  /* keep long reviews from stretching the row to an uneven height */
+
   display: -webkit-box;
   -webkit-line-clamp: 8;
   -webkit-box-orient: vertical;
@@ -1203,9 +856,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 .review-author-info .name { font-size: var(--fs-sm); font-weight: 700; color: var(--text); }
 .review-author-info .meta { font-size: var(--fs-xs); color: var(--muted); }
 
-/* ============================================
-   CONTACT / SERVICE REQUEST FORM SECTION
-   ============================================ */
+/* CONTACT / SERVICE REQUEST FORM SECTION */
 
 .contact-section {
   background:
@@ -1318,25 +969,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   color: var(--text);
 }
 
-.service-area-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2);
-  margin-top: var(--sp-2);
-}
-
-.service-area-tag {
-  padding: 0.3rem 0.75rem;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: var(--r-pill);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  color: var(--text-dim);
-  white-space: nowrap;
-}
-
-/* --- Service Request Form --- */
+/* Service Request Form */
 
 .form-wrap {
   background: var(--surface);
@@ -1434,9 +1067,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   margin-top: var(--sp-4);
 }
 
-/* ============================================
-   SERVICES PAGE — SECTION HEADER
-   ============================================ */
+/* SERVICES PAGE — SECTION HEADER */
 
 .page-hero {
   position: relative;
@@ -1492,9 +1123,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   margin-bottom: var(--sp-8);
 }
 
-/* ============================================
-   SERVICE LIST PAGE (services.html)
-   ============================================ */
+/* SERVICE LIST PAGE (services.html) */
 
 .service-list {
   display: flex;
@@ -1559,8 +1188,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 
 .sli-icon svg { width: 24px; height: 24px; color: var(--red); }
 
-.sli-title { font-size: var(--fs-lg); font-family: "Archivo Black", sans-serif; margin-bottom: 2px; }
-.sli-url  { font-size: var(--fs-xs); color: var(--red); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+.sli-title { font-size: var(--fs-lg); font-family: "Archivo Black", "Archivo Black Fallback", sans-serif; margin-bottom: 2px; }
 
 .sli-body p { font-size: var(--fs-sm); color: var(--text-dim); }
 
@@ -1595,9 +1223,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   margin-top: var(--sp-3);
 }
 
-/* ============================================
-   REPAIRS PAGE
-   ============================================ */
+/* REPAIRS PAGE */
 
 .repair-category {
   background: var(--surface);
@@ -1665,9 +1291,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 .repair-item .name { font-size: var(--fs-base); font-weight: 600; color: var(--text); }
 .repair-item .desc { font-size: var(--fs-xs); color: var(--muted); margin-top: 2px; }
 
-/* ============================================
-   ABOUT PAGE
-   ============================================ */
+/* ABOUT PAGE */
 
 .story-grid {
   display: grid;
@@ -1680,9 +1304,6 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   .story-grid { grid-template-columns: 1fr 1fr; align-items: start; }
 }
 
-/* The story column ran about twice the height of the photo beside it, leaving a
-   tall empty gutter. Pairing the four principles as a 2x2 grid instead of a
-   single stack brings the two columns close to the same length. */
 @media (min-width: 1100px) {
   #about-story .story-content ul {
     display: grid !important;
@@ -1747,7 +1368,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 .milestone:last-child { border-bottom: none; }
 
 .milestone-year {
-  font-family: "Archivo Black", sans-serif;
+  font-family: "Archivo Black", "Archivo Black Fallback", sans-serif;
   font-size: var(--fs-xl);
   color: var(--red);
   line-height: 1;
@@ -1756,7 +1377,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 }
 
 .milestone-body h3,
-.milestone-body h4 { font-size: var(--fs-base); font-family: "Inter", sans-serif; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.milestone-body h4 { font-size: var(--fs-base); font-family: "Inter", "Inter Fallback", sans-serif; font-weight: 700; color: var(--text); margin-bottom: 4px; }
 .milestone-body p { font-size: var(--fs-sm); color: var(--text-dim); }
 
 .certifications-row {
@@ -1820,13 +1441,11 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 
 .team-avatar svg { width: 36px; height: 36px; color: var(--red); }
 
-.team-card h3 { font-family: "Inter", sans-serif; font-size: var(--fs-lg); font-weight: 700; margin-bottom: 4px; }
+.team-card h3 { font-family: "Inter", "Inter Fallback", sans-serif; font-size: var(--fs-lg); font-weight: 700; margin-bottom: 4px; }
 .team-card .title { font-size: var(--fs-sm); color: var(--red); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: var(--sp-2); }
 .team-card p { font-size: var(--fs-sm); color: var(--text-dim); }
 
-/* ============================================
-   REVIEWS PAGE
-   ============================================ */
+/* REVIEWS PAGE */
 
 .reviews-page-grid {
   display: grid;
@@ -1834,9 +1453,6 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   gap: var(--sp-5);
 }
 
-/* A review wall is a masonry, not a table: a 3-line quote and a 15-line quote
-   should not be forced into the same 900px-tall box. Columns let every card
-   hug its own text while the wall stays dense and scannable. */
 @media (min-width: 768px) {
   .reviews-page-grid {
     display: block;
@@ -1866,8 +1482,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   display: flex;
   flex-direction: column;
   gap: var(--sp-4);
-  /* Author row pins to the bottom of the card so a short quote still reads as
-     a finished card rather than a box with a floating name. */
+
   justify-content: space-between;
   transition: border-color var(--t-base), transform var(--t-slow);
 }
@@ -1876,9 +1491,6 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   border-color: var(--border-2);
   transform: translateY(-4px);
 }
-
-.review-full-stars { display: flex; gap: 3px; }
-.review-full-stars svg { width: 18px; height: 18px; color: var(--yellow); fill: var(--yellow); }
 
 .review-full-text {
   font-size: var(--fs-base);
@@ -1931,16 +1543,12 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   line-height: 1.2;
 }
 
-/* Without an explicit size an inline SVG claims the full pill width and the
-   label gets squeezed into a two-line stack. */
 .trust-badge svg {
   width: 16px;
   height: 16px;
   flex-shrink: 0;
 }
 
-/* The two closing calls to action read as one decision point, so they share a
-   row on desktop and stack only when the viewport cannot hold both. */
 .reviews-cta-row {
   display: flex;
   flex-wrap: wrap;
@@ -1951,88 +1559,9 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   text-align: center;
 }
 
-/* ============================================
-   CAREERS PAGE
-   ============================================ */
+/* CAREERS PAGE */
 
-.careers-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--sp-6);
-}
-
-@media (min-width: 768px) {
-  .careers-grid { grid-template-columns: 1fr 1fr; }
-}
-
-.career-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  padding: var(--sp-6);
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-4);
-  transition: border-color var(--t-base), transform var(--t-slow);
-}
-
-.career-card:hover {
-  border-color: var(--border-2);
-  transform: translateY(-4px);
-}
-
-.career-card-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--sp-3);
-}
-
-.career-card-header h3 { font-size: var(--fs-lg); margin-bottom: 4px; }
-
-.career-card-header .type {
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  padding: 0.25rem 0.65rem;
-  border-radius: var(--r-pill);
-  background: rgba(220,38,38,0.1);
-  border: 1px solid rgba(220,38,38,0.2);
-  color: var(--red);
-  white-space: nowrap;
-}
-
-.career-card-body p { font-size: var(--fs-sm); color: var(--text-dim); }
-
-.career-requirements {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-2);
-  margin-top: var(--sp-2);
-}
-
-.career-req-item {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-  font-size: var(--fs-sm);
-  color: var(--text-dim);
-}
-
-.career-req-item svg { width: 14px; height: 14px; color: var(--yellow); flex-shrink: 0; }
-
-.career-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2);
-  padding-top: var(--sp-3);
-  border-top: 1px solid var(--border);
-}
-
-/* ============================================
-   ARTICLES / BLOG PAGE
-   ============================================ */
+/* ARTICLES / BLOG PAGE */
 
 .articles-grid {
   display: grid;
@@ -2087,7 +1616,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 
 .article-card h3 {
   font-size: var(--fs-lg);
-  font-family: "Archivo Black", sans-serif;
+  font-family: "Archivo Black", "Archivo Black Fallback", sans-serif;
   margin-bottom: var(--sp-2);
   transition: color var(--t-fast);
 }
@@ -2111,11 +1640,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   border-top: 1px solid var(--border);
 }
 
-.article-meta .read-time svg { width: 12px; height: 12px; }
-
-/* ============================================
-   FOOTER
-   ============================================ */
+/* FOOTER */
 
 .site-footer {
   background: var(--surface);
@@ -2163,7 +1688,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 }
 
 .footer-logo-text {
-  font-family: "Archivo Black", sans-serif;
+  font-family: "Archivo Black", "Archivo Black Fallback", sans-serif;
   font-size: var(--fs-lg);
   color: var(--text);
   letter-spacing: -0.02em;
@@ -2173,7 +1698,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 .footer-col h2,
 .footer-col h3,
 .footer-col h4 {
-  font-family: "Inter", sans-serif;
+  font-family: "Inter", "Inter Fallback", sans-serif;
   font-size: var(--fs-sm);
   font-weight: 700;
   text-transform: uppercase;
@@ -2246,9 +1771,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 
 .footer-legal a:hover { color: var(--text); }
 
-/* ============================================
-   MOBILE-STICKY DISPATCH BAR (mobile only)
-   ============================================ */
+/* MOBILE-STICKY DISPATCH BAR (mobile only) */
 
 .dispatch-bar {
   display: none;
@@ -2258,7 +1781,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   right: 0;
   z-index: 999;
   background: var(--red-dark);
-  /* Keep the persistent call action compact and clear of phone safe areas. */
+
   padding: .25rem max(1rem, env(safe-area-inset-right)) max(.25rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
   box-shadow: 0 -4px 24px rgba(0,0,0,0.5);
   align-items: center;
@@ -2290,9 +1813,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   text-align: center;
 }
 
-/* ============================================
-   THANK YOU PAGE
-   ============================================ */
+/* THANK YOU PAGE */
 
 .ty-container {
   min-height: calc(100vh - var(--header-h));
@@ -2358,9 +1879,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 .ty-summary-row .label { color: var(--muted); }
 .ty-summary-row .value { font-weight: 600; color: var(--text); min-width: 0; overflow-wrap: anywhere; }
 
-/* ============================================
-   RESPONSIVE TWEAKS
-   ============================================ */
+/* RESPONSIVE TWEAKS */
 
 @media (max-width: 480px) {
   .section { padding: var(--sp-8) 0; }
@@ -2368,12 +1887,10 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   h2 { font-size: 1.4rem; }
   .container { padding: 0 var(--sp-4); }
   .hero { padding-top: var(--sp-6); min-height: auto; }
-  .hero-panel { padding: var(--sp-5); min-height: auto; }
+
   .form-wrap { padding: var(--sp-5); }
 }
 
-/* Hero CTAs: stay inside the text column and never strand a button on its own
-   left-aligned line between the phone stack (<=599 px) and desktop (>=900 px). */
 @media (min-width: 600px) and (max-width: 899px) {
   .hero-cta-row {
     display: grid;
@@ -2385,9 +1902,6 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   .hero-cta-row .btn:first-child { grid-column: 1 / -1; }
 }
 
-/* Desktop: three CTAs must share one line. The hero text column is capped at
-   660px, so the buttons are sized to fit that width instead of wrapping 2+1
-   and stranding "Request Service" on its own left-aligned row. */
 @media (min-width: 900px) {
   .hero-cta-row {
     flex-wrap: nowrap;
@@ -2405,7 +1919,6 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   .hero-cta-row .btn svg { width: 15px; height: 15px; }
 }
 
-/* Accessibility: respect system-level motion preferences. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
@@ -2419,7 +1932,6 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   }
 }
 
-/* ── Photo Gallery ────────────────────────────────────────────────────── */
 .gallery-section { background: var(--surface); padding: var(--sp-10) 0 var(--sp-12); }
 .gallery-section .section-label { color: var(--yellow); }
 .gallery-section .section-title   { color: var(--text); }
@@ -2466,7 +1978,6 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   pointer-events: none;
 }
 
-/* ── Lightbox ──────────────────────────────────────────────────────────── */
 .lightbox {
   position: fixed;
   inset: 0;
@@ -2531,7 +2042,6 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 .lightbox-close:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
 .lightbox-close svg { width: 20px; height: 20px; }
 
-/* ── Team Photos ──────────────────────────────────────────────────────── */
 .team-avatar { position: relative; width: 96px; height: 96px; margin: 0 auto var(--sp-3); }
 .team-avatar-photo {
   width: 100%;
@@ -2542,7 +2052,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 }
 .team-avatar-initials {
   color: var(--red);
-  font-family: "Archivo Black", sans-serif;
+  font-family: "Archivo Black", "Archivo Black Fallback", sans-serif;
   font-size: var(--fs-xl);
   line-height: 1;
 }
@@ -2555,7 +2065,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   .gallery-card { aspect-ratio: 4 / 3; }
 
 }
-/* Visual refresh: genuine service photography, calmer card surfaces, and touch-friendly gallery. */
+
 .hero-visual {
   position: relative;
   width: 100%;
@@ -2633,7 +2143,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 .hero-photo-caption strong {
   max-width: 14ch;
   color: #fff;
-  font-family: "Archivo Black", "Impact", sans-serif;
+  font-family: "Archivo Black", "Archivo Black Fallback", "Impact", sans-serif;
   font-size: clamp(1.65rem, 3.2vw, 2.35rem);
   font-weight: 400;
   line-height: 1.08;
@@ -2684,28 +2194,6 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   .hero-photo-card img { transition: none; }
 }
 
-.about-photo {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-
-.about-image-wrap::after {
-  content: "";
-  position: absolute;
-  inset: 35% 0 0;
-  z-index: 0;
-  background: linear-gradient(180deg, transparent, rgba(7,10,15,0.55));
-  pointer-events: none;
-}
-
-.about-image-badge { z-index: 1; }
-
-/* Customer-facing polish: restrained, readable, and built around the real photography. */
 :root {
   --text-dim: #b3c0d0;
   --muted: #9aabc0;
@@ -2732,9 +2220,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 .hero h1 .highlight { color: #ff665d; }
 .hero h1 .highlight::after { display: none; }
 .hero-lead { color: #c2cedb; max-width: 520px; }
-.hero-meta { gap: 1rem 2rem; }
-.hero-meta-item .label { color: #a4b5c8; }
-.hero-meta-item svg + svg { display: none; }
+
 .hero-photo-card { border-radius: 18px; box-shadow: 0 24px 70px rgba(0,0,0,.4), 0 0 0 7px rgba(255,255,255,.025); }
 .hero-photo-card::after { background: linear-gradient(180deg, transparent 52%, rgba(5,8,13,.18) 72%, rgba(5,8,13,.78) 100%); }
 .hero-service-tags { justify-content: flex-start; }
@@ -2779,8 +2265,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   .hero h1 { font-size: clamp(2.5rem, 10.5vw, 3.5rem); }
   .hero-lead { font-size: 1rem; }
   .hero-cta-row .btn { width: 100%; }
-  .hero-meta { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
-  .hero-meta-item .value { font-size: .9rem; }
+
   .service-card, .service-list-item, .repair-category, .form-wrap { padding: 1.4rem; }
   .contact-fast-actions, .fast-action-btn { min-width: 0; overflow-wrap: anywhere; }
   .dispatch-bar {
@@ -2810,13 +2295,11 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   .career-contact-actions, .career-contact-actions .btn { width: 100%; }
 }
 
-/* Pricing guidance is visible before a service inquiry is submitted. */
 .pricing-callout { margin-bottom: var(--sp-6); padding: var(--sp-4); background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--red); border-radius: 8px; }
 .pricing-callout h3 { font-size: var(--fs-base); margin-bottom: var(--sp-3); }
 .pricing-callout p { font-size: var(--fs-sm); color: var(--text-dim); margin: 0; }
 .pricing-callout p + p { margin-top: var(--sp-3); }
 
-/* The current shared navigation keeps its actions inside the nav element. */
 .nav-links > .nav-cta { display: flex; }
 .nav-links > .nav-cta .nav-phone { display: none; }
 .nav-links > .nav-cta .btn { height: auto; padding: .5rem 1rem; color: #fff; }
@@ -2829,23 +2312,6 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   .hamburger { display: flex; }
 }
 
-/* Homepage enhancements: discounts, GPS location and service-radius checker */
-.discount-banner {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-3);
-  max-width: 540px;
-  margin: var(--sp-4) 0 var(--sp-5);
-  padding: 0.8rem 1rem;
-  color: #fff7d6;
-  background: linear-gradient(110deg, rgba(180, 83, 9, .32), rgba(220, 38, 38, .16));
-  border: 1px solid rgba(251, 191, 36, .55);
-  border-radius: var(--r);
-  font-size: var(--fs-sm);
-  line-height: 1.45;
-}
-.discount-banner strong { color: #fbbf24; }
-.discount-banner-icon { color: #fbbf24; font-size: 1.25rem; flex: 0 0 auto; }
 .coverage-checker {
   margin-top: var(--sp-6);
   padding: var(--sp-5);
@@ -2876,19 +2342,14 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 .coverage-badge[data-state="inside"] { background: rgba(34,197,94,0.12); border-color: rgba(34,197,94,0.4); color: var(--green); }
 .coverage-badge[data-state="outside"] { background: rgba(251,191,36,0.12); border-color: rgba(251,191,36,0.4); color: var(--yellow); }
 .coverage-badge[data-state="unknown"] { background: rgba(148,163,184,0.12); border-color: rgba(148,163,184,0.4); color: var(--text-dim); }
-.coverage-cities { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
-.location-input-row { display: flex; align-items: stretch; gap: var(--sp-2); }
-.location-input-row input { min-width: 0; flex: 1 1 auto; }
-.gps-button { flex: 0 0 auto; padding: .65rem .8rem; font-size: var(--fs-xs); white-space: nowrap; }
+
 .optional-label { margin-left: .35rem; color: var(--muted); font-size: var(--fs-xs); font-weight: 400; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 @media (max-width: 520px) {
-  .location-input-row { align-items: stretch; flex-direction: column; }
-  .gps-button { width: 100%; white-space: normal; }
+
   .coverage-form .btn { flex: 1 1 100%; }
 }
 
-/* Flagship homepage trust and service-area components */
 .trust-strip {
   position: relative;
   z-index: 1;
@@ -3037,18 +2498,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   border-left: 4px solid var(--yellow);
   border-radius: var(--r);
 }
-.pricing-callout-mark {
-  display: grid;
-  place-items: center;
-  flex: 0 0 36px;
-  width: 36px;
-  height: 36px;
-  color: var(--yellow);
-  background: rgba(251, 191, 36, .12);
-  border-radius: 50%;
-  font-family: "Archivo Black", sans-serif;
-  font-size: 1.15rem;
-}
+
 .pricing-callout strong { display: block; margin-bottom: 3px; color: var(--text); font-size: var(--fs-base); }
 .pricing-callout p { margin: 0; color: var(--text-dim); font-size: var(--fs-sm); line-height: 1.55; }
 .review-stars { color: var(--yellow); letter-spacing: .12em; font-size: 1.1rem; line-height: 1; }
@@ -3066,11 +2516,8 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   .trust-strip-icon { flex-basis: 25px; width: 25px; height: 25px; }
 }
 
-/* Keep one dispatch number alongside the single request CTA; on compact screens
-   these remain available in the existing collapsible navigation. */
 .nav-links > .nav-cta .nav-phone { display: flex; }
 
-/* Shared subpage proof points keep service, company, review and contact pages aligned. */
 .subpage-assurance {
   position: relative;
   z-index: 1;
@@ -3166,7 +2613,6 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   .team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-/* Keep interactive controls legible in every state, including hover. */
 .btn-outline { border-color: #7286a1; }
 .btn-primary:hover,
 .nav-phone:hover { background: var(--red-dark); }
@@ -3179,9 +2625,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 .coverage-noscript { margin: var(--sp-3) 0; color: var(--text-dim); font-size: var(--fs-sm); }
 .coverage-noscript a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
 
-/* ============================================
-   REVIEWS SLIDER / CAROUSEL
-   ============================================ */
+/* REVIEWS SLIDER / CAROUSEL */
 .reviews-slider { position: relative; }
 .reviews-track {
   display: flex;
@@ -3221,8 +2665,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   margin-top: var(--sp-5);
 }
 .reviews-dot {
-  /* 32 px hit area with a small visual dot — the old 9 px target was
-     effectively untappable on a phone. */
+
   position: relative;
   width: 32px;
   height: 32px;
@@ -3262,9 +2705,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 .reviews-arrow:active { transform: scale(0.95); }
 .reviews-arrow svg { width: 18px; height: 18px; }
 
-/* ============================================
-   BOOKING WIZARD
-   ============================================ */
+/* BOOKING WIZARD */
 .wizard { display: flex; flex-direction: column; gap: var(--sp-6); }
 .wizard-steps {
   display: flex;
@@ -3329,8 +2770,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 .wizard-choice-icon svg { width: 24px; height: 24px; color: var(--red); }
 .wizard-choice-title { display: block; font-weight: 700; color: var(--text); }
 .wizard-choice-desc { display: block; font-size: var(--fs-xs); color: var(--text-dim); margin-top: 2px; }
-/* Choice copy is wrapped in a <span>; make it a column so the bold title and the
-   description never run together ("…call nowBreakdown, roadside…"). */
+
 .wizard-choice > span:not(.wizard-choice-icon) {
   display: flex;
   flex-direction: column;
@@ -3346,16 +2786,11 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 }
 .wizard-actions .wizard-actions-forward { display: flex; gap: var(--sp-3); margin-left: auto; }
 
-/* The wizard is a 3-step flow. `data-step` lives on #booking-wizard.
-   Step 0: Next only. Step 1: Back + Next. Step 2: Back + Submit Request.
-   These rules out-rank `.btn { display: inline-flex }`, so the [hidden]
-   attribute the script also sets can never be defeated by button styling. */
 #booking-wizard[data-step] .wizard-actions [data-wizard-submit] { display: none; }
 #booking-wizard[data-step="0"] .wizard-actions [data-wizard-back] { display: none; }
 #booking-wizard[data-step="2"] .wizard-actions [data-wizard-submit] { display: inline-flex; }
 #booking-wizard[data-step="2"] .wizard-actions [data-wizard-next] { display: none; }
-/* Without JS there is no [data-step]; keep every control visible so the form
-   is still usable and the noscript phone fallback is not the only route. */
+
 #booking-wizard:not([data-step]) .wizard-actions [data-wizard-submit],
 #booking-wizard:not([data-step]) .wizard-actions [data-wizard-back] { display: inline-flex; }
 .wizard-actions [data-wizard-back][disabled] { visibility: hidden; }
@@ -3366,19 +2801,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   .wizard-actions .btn { width: 100%; }
   .wizard-actions [data-wizard-back][disabled] { display: none; }
 }
-.estimate-card {
-  border: 1.5px solid var(--border-2);
-  border-radius: var(--r-lg);
-  background: var(--surface-2);
-  padding: var(--sp-6);
-}
-.estimate-row { display: flex; justify-content: space-between; align-items: center; padding: var(--sp-2) 0; border-bottom: 1px dashed var(--border); font-size: var(--fs-sm); }
-.estimate-row:last-of-type { border-bottom: none; }
-.estimate-row .label { color: var(--text-dim); }
-.estimate-row .value { font-weight: 700; color: var(--text); }
-.estimate-total { display: flex; justify-content: space-between; align-items: center; margin-top: var(--sp-4); padding-top: var(--sp-4); border-top: 2px solid var(--border-2); }
-.estimate-total .value { font-size: var(--fs-lg); color: var(--yellow); }
-/* Empty live region must not paint an empty input-looking box. */
+
 .wizard-status { font-size: var(--fs-sm); padding: 0; border-radius: var(--r); border: 0; }
 .wizard-status:not(:empty) { padding: var(--sp-3) var(--sp-4); border: 1px solid var(--border); }
 .wizard-status.error { color: var(--red); border-color: rgba(220,38,38,0.4); background: rgba(220,38,38,0.08); }
@@ -3386,52 +2809,13 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 .wizard-progress-bar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
 .wizard-progress-fill { height: 100%; background: linear-gradient(90deg, var(--red), var(--yellow)); width: 0; transition: width 250ms ease; }
 
-/* ============================================
-   DISPATCH ADMIN
-   ============================================ */
-.dispatch-guard { display: flex; align-items: center; justify-content: center; min-height: 60vh; }
-.dispatch-guard-card { max-width: 420px; text-align: center; }
-.dispatch-toolbar { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; margin-bottom: var(--sp-5); }
-.dispatch-filters { display: flex; gap: var(--sp-2); flex-wrap: wrap; }
-.dispatch-filter {
-  padding: 0.4rem 0.9rem;
-  border-radius: var(--r-pill);
-  border: 1px solid var(--border-2);
-  background: var(--surface-2);
-  color: var(--text-dim);
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  cursor: pointer;
-  transition: background 200ms ease, color 200ms ease, border-color 200ms ease;
-}
-.dispatch-filter.active { background: var(--red-dark); color: var(--white); border-color: var(--red-dark); }
-.booking-table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
-.booking-table th, .booking-table td { padding: var(--sp-3); text-align: left; border-bottom: 1px solid var(--border); }
-.booking-table th { color: var(--text-dim); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.06em; }
-.booking-table tr { transition: background 200ms ease; }
-.booking-table tbody tr:hover { background: var(--surface-2); }
-.status-badge { display: inline-block; padding: 3px 10px; border-radius: var(--r-pill); font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
-.status-badge.new { background: rgba(59,130,246,0.14); color: #60a5fa; }
-.status-badge.dispatched { background: rgba(251,191,36,0.14); color: var(--yellow); }
-.status-badge.completed { background: rgba(34,197,94,0.14); color: var(--green); }
-.status-select { padding: 4px 8px; border-radius: var(--r); border: 1px solid var(--border-2); background: var(--surface); color: var(--text); font-size: var(--fs-xs); cursor: pointer; }
-.dispatch-empty { text-align: center; color: var(--text-dim); padding: var(--sp-8); }
-@media (max-width: 720px) {
-  .booking-table thead { display: none; }
-  .booking-table tr { display: block; border-bottom: 1px solid var(--border); padding: var(--sp-3); }
-  .booking-table td { display: block; border: none; padding: 4px 0; }
-}
-
-/* ============================================
-   FLEET ACCOUNTS & BREAKDOWN TRIAGE
-   ============================================ */
+/* FLEET ACCOUNTS & BREAKDOWN TRIAGE */
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
   outline: 3px solid var(--yellow);
   outline-offset: 3px;
   box-shadow: 0 0 0 5px rgba(251, 191, 36, 0.18);
 }
-/* The full-height desktop navigation sits flush with the viewport edge inside
-   the sticky header. Keep its keyboard ring inset so it cannot be clipped above. */
+
 .site-header .nav-links a:focus-visible {
   outline-offset: -4px;
   box-shadow: none;
@@ -3443,114 +2827,9 @@ button:disabled,
   transform: none;
 }
 
-.service-card,
-.service-list-item,
-.repair-card,
-.review-card,
-.contact-info-card,
-.form-wrap {
+.service-card, .service-list-item, .review-card, .contact-info-card, .form-wrap {
   box-shadow: 0 16px 38px rgba(0, 0, 0, 0.16);
 }
-
-.triage-section {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(180deg, rgba(20, 26, 37, 0.62), transparent 85%);
-}
-.triage-card {
-  min-width: 0;
-  padding: clamp(1.25rem, 3.5vw, 2.5rem);
-  border: 1px solid transparent;
-  border-radius: var(--r-xl);
-  background:
-    linear-gradient(145deg, rgba(20, 26, 37, 0.98), rgba(12, 17, 26, 0.98)) padding-box,
-    linear-gradient(135deg, rgba(251, 191, 36, 0.48), rgba(42, 53, 72, 0.74) 38%, rgba(220, 38, 38, 0.36)) border-box;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
-}
-.triage-heading-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: start;
-  gap: var(--sp-6);
-  margin-bottom: var(--sp-6);
-}
-.triage-heading-row > * { min-width: 0; }
-.triage-heading-row .section-title { max-width: 780px; margin-bottom: var(--sp-3); }
-.triage-heading-row .section-sub { max-width: 760px; margin-bottom: 0; }
-.triage-call-link {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-  padding: var(--sp-3) var(--sp-4);
-  border: 1px solid var(--border-2);
-  border-radius: var(--r-md);
-  background: rgba(255, 255, 255, 0.025);
-  color: var(--text-dim);
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  white-space: nowrap;
-}
-.triage-call-link > span { color: var(--yellow); font-size: 0.68rem; letter-spacing: 0.12em; }
-.triage-call-link strong { color: var(--text); font-size: var(--fs-sm); }
-.triage-form {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--sp-4);
-  margin-bottom: var(--sp-5);
-}
-.triage-form .form-group { min-width: 0; margin: 0; }
-.triage-form select { width: 100%; min-width: 0; }
-.triage-results {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--sp-3);
-}
-.triage-result-card {
-  min-width: 0;
-  min-height: 148px;
-  padding: var(--sp-4);
-  border: 1px solid var(--border);
-  border-radius: var(--r-md);
-  background: linear-gradient(160deg, rgba(28, 37, 51, 0.96), rgba(20, 26, 37, 0.82));
-}
-.triage-result-arrival { border-color: rgba(251, 191, 36, 0.34); }
-.triage-result-wide { grid-column: span 3; min-height: auto; }
-.triage-result-label,
-.triage-result-card strong,
-.triage-result-card small { display: block; }
-.triage-result-label {
-  margin-bottom: var(--sp-2);
-  color: var(--text-dim);
-  font-size: var(--fs-xs);
-  font-weight: 800;
-  letter-spacing: 0.07em;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
-.triage-result-card strong {
-  color: var(--text);
-  font-family: "Archivo Black", sans-serif;
-  font-size: clamp(1rem, 2vw, 1.22rem);
-  line-height: 1.35;
-  overflow-wrap: anywhere;
-}
-.triage-result-arrival strong { color: var(--yellow); }
-.triage-result-card small {
-  margin-top: var(--sp-2);
-  color: var(--text-dim);
-  font-size: var(--fs-xs);
-  line-height: 1.6;
-  overflow-wrap: anywhere;
-}
-.triage-action-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--sp-4);
-  margin-top: var(--sp-5);
-}
-.triage-helper { max-width: 430px; color: var(--text-dim); font-size: var(--fs-xs); line-height: 1.6; }
 
 /* Fleet account landing page */
 .fleet-hero .page-hero-content { padding-top: clamp(3.5rem, 8vw, 6.5rem); padding-bottom: clamp(3.5rem, 8vw, 6.5rem); }
@@ -3592,7 +2871,7 @@ button:disabled,
 .fleet-tier-kicker { color: var(--yellow); font-size: var(--fs-xs); font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
 .fleet-tier-recommendation { display: none; padding: 4px 8px; border: 1px solid rgba(251, 191, 36, 0.4); border-radius: var(--r-pill); background: rgba(251, 191, 36, 0.1); color: var(--yellow); font-size: 0.65rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
 .fleet-tier.is-recommended .fleet-tier-recommendation { display: inline-flex; }
-.fleet-tier h3 { margin: var(--sp-3) 0 var(--sp-2); color: var(--text); font-family: "Archivo Black", sans-serif; font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.25; }
+.fleet-tier h3 { margin: var(--sp-3) 0 var(--sp-2); color: var(--text); font-family: "Archivo Black", "Archivo Black Fallback", sans-serif; font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.25; }
 .fleet-tier-count { margin: 0; color: var(--text-dim); font-size: var(--fs-sm); font-weight: 700; }
 .fleet-tier ul { display: grid; gap: var(--sp-3); margin: var(--sp-5) 0 var(--sp-6); padding: 0; list-style: none; }
 .fleet-tier li { position: relative; padding-left: 1.35rem; color: var(--text-dim); font-size: var(--fs-sm); line-height: 1.55; }
@@ -3619,9 +2898,9 @@ button:disabled,
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
 }
 .fleet-record-card-top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding-bottom: var(--sp-4); border-bottom: 1px solid var(--border); }
-.fleet-record-mark { color: var(--yellow); font-family: "Archivo Black", sans-serif; font-size: var(--fs-sm); letter-spacing: 0.08em; }
+.fleet-record-mark { color: var(--yellow); font-family: "Archivo Black", "Archivo Black Fallback", sans-serif; font-size: var(--fs-sm); letter-spacing: 0.08em; }
 .fleet-record-status { padding: 5px 9px; border: 1px solid rgba(34, 197, 94, 0.3); border-radius: var(--r-pill); color: var(--green); font-size: 0.65rem; font-weight: 800; letter-spacing: 0.1em; }
-.fleet-record-card h3 { margin: var(--sp-5) 0; font-family: "Archivo Black", sans-serif; font-size: var(--fs-xl); line-height: 1.25; }
+.fleet-record-card h3 { margin: var(--sp-5) 0; font-family: "Archivo Black", "Archivo Black Fallback", sans-serif; font-size: var(--fs-xl); line-height: 1.25; }
 .fleet-record-row { display: flex; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-3) 0; border-bottom: 1px dashed var(--border); font-size: var(--fs-xs); }
 .fleet-record-row span { color: var(--text-dim); }
 .fleet-record-row strong { color: var(--text); text-align: right; }
@@ -3630,13 +2909,13 @@ button:disabled,
 .fleet-billing-grid { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
 .fleet-billing-cards { display: grid; gap: var(--sp-3); }
 .fleet-billing-card { display: flex; gap: var(--sp-4); min-width: 0; padding: var(--sp-5); border: 1px solid var(--border); border-radius: var(--r-lg); background: linear-gradient(145deg, rgba(28, 37, 51, 0.84), rgba(20, 26, 37, 0.92)); }
-.fleet-billing-icon { display: flex; flex: 0 0 44px; width: 44px; height: 44px; align-items: center; justify-content: center; border: 1px solid rgba(251, 191, 36, 0.3); border-radius: var(--r); background: rgba(251, 191, 36, 0.08); color: var(--yellow); font-family: "Archivo Black", sans-serif; font-size: var(--fs-sm); }
+.fleet-billing-icon { display: flex; flex: 0 0 44px; width: 44px; height: 44px; align-items: center; justify-content: center; border: 1px solid rgba(251, 191, 36, 0.3); border-radius: var(--r); background: rgba(251, 191, 36, 0.08); color: var(--yellow); font-family: "Archivo Black", "Archivo Black Fallback", sans-serif; font-size: var(--fs-sm); }
 .fleet-billing-card h3 { margin: 0 0 var(--sp-2); color: var(--text); font-size: var(--fs-base); }
 .fleet-billing-card p { margin: 0; color: var(--text-dim); font-size: var(--fs-sm); line-height: 1.65; }
 .fleet-process-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); margin-top: var(--sp-7); }
 .fleet-process-step { min-width: 0; padding: var(--sp-5); border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface-2); }
-.fleet-process-step > span { color: var(--red); font-family: "Archivo Black", sans-serif; font-size: var(--fs-lg); }
-.fleet-process-step h3 { margin: var(--sp-3) 0 var(--sp-2); font-family: "Archivo Black", sans-serif; font-size: var(--fs-base); }
+.fleet-process-step > span { color: var(--red); font-family: "Archivo Black", "Archivo Black Fallback", sans-serif; font-size: var(--fs-lg); }
+.fleet-process-step h3 { margin: var(--sp-3) 0 var(--sp-2); font-family: "Archivo Black", "Archivo Black Fallback", sans-serif; font-size: var(--fs-base); }
 .fleet-process-step p { margin: 0; color: var(--text-dim); font-size: var(--fs-sm); line-height: 1.65; }
 .fleet-application-section { background: linear-gradient(180deg, transparent, rgba(28, 37, 51, 0.48)); scroll-margin-top: 110px; }
 .fleet-application-grid { display: grid; grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr); align-items: start; gap: clamp(2rem, 6vw, 5.5rem); }
@@ -3660,216 +2939,10 @@ button:disabled,
 .fleet-form-response.error { color: #fca5a5; }
 .fleet-bottom-cta { padding: clamp(2.25rem, 5vw, 4rem) 0; background: linear-gradient(105deg, rgba(220, 38, 38, 0.14), rgba(20, 26, 37, 0.9) 55%, rgba(251, 191, 36, 0.08)); border-top: 1px solid var(--border); }
 .fleet-bottom-cta-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-6); }
-.fleet-bottom-cta h2 { margin: var(--sp-2) 0; font-family: "Archivo Black", sans-serif; font-size: clamp(1.5rem, 3vw, 2.3rem); line-height: 1.2; }
+.fleet-bottom-cta h2 { margin: var(--sp-2) 0; font-family: "Archivo Black", "Archivo Black Fallback", sans-serif; font-size: clamp(1.5rem, 3vw, 2.3rem); line-height: 1.2; }
 .fleet-bottom-cta p { max-width: 680px; margin: 0; color: var(--text-dim); line-height: 1.6; }
 .footer-brand-lockup { display: flex; align-items: center; gap: var(--sp-3); }
 
-/* Dispatch work-order modal and printable customer copy */
-body.receipt-modal-open { overflow: hidden; }
-.work-order-modal[hidden] { display: none; }
-.work-order-modal {
-  position: fixed;
-  z-index: 10000;
-  inset: 0;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  overflow-y: auto;
-  padding: clamp(0.75rem, 3vh, 2rem) clamp(0.5rem, 3vw, 2rem);
-  background: rgba(3, 7, 13, 0.82);
-  backdrop-filter: blur(8px);
-}
-.work-order-backdrop { position: fixed; z-index: 0; inset: 0; cursor: pointer; }
-.work-order-dialog {
-  position: relative;
-  z-index: 1;
-  width: min(100%, 1040px);
-  min-width: 0;
-  max-height: calc(100vh - 2rem);
-  overflow: auto;
-  border: 1px solid var(--border-2);
-  border-radius: var(--r-xl);
-  background: var(--bg);
-  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
-}
-.receipt-editor { padding: clamp(1rem, 3vw, 2rem); }
-.work-order-modal-header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-4); margin-bottom: var(--sp-5); }
-.work-order-modal-header h2 { max-width: 680px; margin: 0 0 var(--sp-2); font-family: "Archivo Black", sans-serif; font-size: clamp(1.25rem, 3vw, 2rem); line-height: 1.25; }
-.work-order-modal-header p { margin: 0; color: var(--text-dim); font-size: var(--fs-sm); line-height: 1.6; }
-.work-order-close { flex: 0 0 42px; width: 42px; height: 42px; border: 1px solid var(--border-2); border-radius: 50%; background: var(--surface-2); color: var(--text); font-size: 1.7rem; line-height: 1; cursor: pointer; }
-.receipt-booking-summary { margin-bottom: var(--sp-5); padding: var(--sp-4); border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); }
-.receipt-booking-summary dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3) var(--sp-5); margin: 0; }
-.receipt-booking-summary dl > div { min-width: 0; }
-.receipt-booking-summary dt { color: var(--muted); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
-.receipt-booking-summary dd { margin: 3px 0 0; color: var(--text); font-size: var(--fs-sm); font-weight: 700; overflow-wrap: anywhere; }
-.receipt-form { display: grid; gap: var(--sp-4); }
-.receipt-section-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-3); padding-bottom: var(--sp-2); border-bottom: 1px solid var(--border); }
-.receipt-section-heading h3 { margin: 0; font-size: var(--fs-base); }
-.receipt-section-heading > span,
-.receipt-section-heading div > span { color: var(--text-dim); font-size: var(--fs-xs); }
-.receipt-fields-grid { margin: 0; }
-.receipt-fields-grid .form-group { min-width: 0; }
-.receipt-fields-grid input { width: 100%; min-width: 0; }
-.receipt-parts-heading { margin-top: var(--sp-2); }
-.receipt-parts-list { display: grid; gap: var(--sp-3); }
-.receipt-part-row { display: grid; grid-template-columns: minmax(180px, 1fr) 92px 130px auto; align-items: end; gap: var(--sp-3); }
-.receipt-part-row .form-group { min-width: 0; margin: 0; }
-.receipt-part-row input { width: 100%; min-width: 0; }
-.receipt-remove-part { min-height: 44px; padding: 0 var(--sp-3); border: 1px solid var(--border-2); border-radius: var(--r); background: transparent; color: var(--text-dim); cursor: pointer; }
-.receipt-remove-part:hover { border-color: var(--red); color: #fca5a5; }
-.receipt-notes-group { margin: 0; }
-.receipt-notes-group textarea { width: 100%; }
-.receipt-calculation { display: grid; gap: var(--sp-2); max-width: 480px; width: 100%; margin-left: auto; padding: var(--sp-4); border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); }
-.receipt-calculation > div { display: flex; justify-content: space-between; gap: var(--sp-3); color: var(--text-dim); font-size: var(--fs-sm); }
-.receipt-calculation strong { color: var(--text); font-variant-numeric: tabular-nums; }
-.receipt-calculation .receipt-grand-total { margin-top: var(--sp-2); padding-top: var(--sp-3); border-top: 1px solid var(--border-2); color: var(--text); font-weight: 800; }
-.receipt-calculation .receipt-grand-total strong { color: var(--yellow); font-size: var(--fs-lg); }
-.receipt-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--sp-3); }
-.receipt-editor-note { margin: 0; color: var(--muted); font-size: var(--fs-xs); line-height: 1.6; }
-.receipt-print-area { display: none; }
-
-@media (max-width: 900px) {
-  .fleet-tier-grid { grid-template-columns: 1fr 1fr; }
-  .fleet-tier:last-child { grid-column: span 2; }
-  .fleet-tier:last-child .btn { align-self: flex-start; }
-  .fleet-value-grid,
-  .fleet-billing-grid,
-  .fleet-application-grid { grid-template-columns: minmax(0, 1fr); }
-  .fleet-application-copy { position: static; }
-  .fleet-application-aside { max-width: 520px; }
-}
-@media (max-width: 680px) {
-  .triage-heading-row { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
-  .triage-call-link { width: fit-content; }
-  .triage-form { grid-template-columns: minmax(0, 1fr); }
-  .triage-results { grid-template-columns: minmax(0, 1fr); }
-  .triage-result-wide { grid-column: auto; }
-  .triage-result-card { min-height: 0; }
-  .triage-action-row { align-items: stretch; }
-  .triage-action-row .btn { width: 100%; white-space: normal; }
-  .fleet-tier-grid { grid-template-columns: minmax(0, 1fr); }
-  .fleet-tier:last-child { grid-column: auto; }
-  .fleet-process-grid { grid-template-columns: minmax(0, 1fr); }
-  .fleet-benefit-list li { grid-template-columns: minmax(0, 1fr); gap: var(--sp-1); }
-  .fleet-record-row { align-items: flex-start; }
-  .fleet-hero-actions .btn { width: 100%; justify-content: center; white-space: normal; }
-  .fleet-bottom-cta-inner { align-items: flex-start; }
-  .fleet-bottom-cta-inner .btn { width: 100%; justify-content: center; }
-  .receipt-booking-summary dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .receipt-part-row { grid-template-columns: minmax(0, 1fr) minmax(72px, 0.35fr); }
-  .receipt-part-description { grid-column: 1 / -1; }
-  .receipt-part-price { grid-column: 1; }
-  .receipt-remove-part { grid-column: 2; }
-  .receipt-actions > .btn { flex: 1 1 100%; justify-content: center; }
-}
-@media (max-width: 420px) {
-  .triage-card { padding: var(--sp-4); border-radius: var(--r-lg); }
-  .triage-heading-row .section-title { font-size: clamp(1.4rem, 8vw, 1.85rem); }
-  .triage-helper { width: 100%; }
-  .fleet-application-form-wrap { padding: var(--sp-4); }
-  .fleet-billing-card { padding: var(--sp-4); }
-  .fleet-record-row { flex-direction: column; gap: 2px; }
-  .fleet-record-row strong { text-align: left; }
-  .receipt-booking-summary dl { grid-template-columns: minmax(0, 1fr); }
-  .work-order-modal { padding: 0; }
-  .work-order-dialog { max-height: 100vh; border-radius: 0; }
-  .receipt-editor { padding: var(--sp-4); }
-  .work-order-modal-header { gap: var(--sp-2); }
-  .work-order-close { flex-basis: 38px; width: 38px; height: 38px; }
-}
-
-@page { size: letter; margin: 0.55in; }
-@media print {
-  html, body { width: auto !important; min-width: 0 !important; height: auto !important; margin: 0 !important; background: #fff !important; }
-  body.receipt-modal-open { overflow: visible !important; }
-  body > *:not(#work-order-modal) { display: none !important; }
-  body * { visibility: hidden !important; }
-  #work-order-modal:not([hidden]) {
-    position: static !important;
-    inset: auto !important;
-    display: block !important;
-    width: 100% !important;
-    height: auto !important;
-    overflow: visible !important;
-    padding: 0 !important;
-    background: #fff !important;
-    backdrop-filter: none !important;
-    visibility: visible !important;
-  }
-  #work-order-modal:not([hidden]) .work-order-dialog {
-    position: static !important;
-    display: block !important;
-    width: 100% !important;
-    max-width: none !important;
-    max-height: none !important;
-    overflow: visible !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    background: #fff !important;
-    box-shadow: none !important;
-    visibility: visible !important;
-  }
-  #work-order-modal .receipt-editor,
-  #work-order-modal .work-order-backdrop { display: none !important; }
-  #receipt-print-area,
-  #receipt-print-area * { visibility: visible !important; }
-  #receipt-print-area {
-    display: block !important;
-    position: static !important;
-    width: 100% !important;
-    min-height: 0 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    color: #111 !important;
-    background: #fff !important;
-    font-family: Arial, Helvetica, sans-serif !important;
-    font-size: 9.5pt !important;
-    line-height: 1.4 !important;
-  }
-  #receipt-print-area * { color: #111 !important; box-shadow: none !important; text-shadow: none !important; }
-  .receipt-print-header { display: flex; justify-content: space-between; gap: 0.3in; padding-bottom: 0.18in; border-bottom: 2px solid #b91c1c; }
-  .receipt-print-brand { display: block; font-size: 16pt; font-weight: 900; letter-spacing: 0.04em; }
-  .receipt-print-brand strong { color: #b91c1c !important; }
-  .receipt-print-header p { margin: 0.04in 0 0; font-size: 8.5pt; }
-  .receipt-print-contact { text-align: right; font-size: 8.5pt; line-height: 1.55; }
-  .receipt-print-title-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 0.2in; margin: 0.22in 0 0.16in; }
-  .receipt-print-kicker { margin: 0 0 0.04in; color: #991b1b !important; font-size: 7.5pt; font-weight: 800; letter-spacing: 0.12em; }
-  .receipt-print-title-row h1 { margin: 0; font-size: 19pt; line-height: 1.15; }
-  .receipt-print-number { display: grid; gap: 0.03in; min-width: 1.6in; text-align: right; }
-  .receipt-print-number span,
-  .receipt-print-grid span { color: #555 !important; font-size: 7.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
-  .receipt-print-number strong { font-size: 10pt; }
-  .receipt-print-section { margin-top: 0.16in; page-break-inside: avoid; }
-  .receipt-print-section h2 { margin: 0 0 0.08in; padding-bottom: 0.04in; border-bottom: 1px solid #bbb; font-size: 10pt; text-transform: uppercase; letter-spacing: 0.06em; }
-  .receipt-print-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.08in 0.18in; }
-  .receipt-print-grid > div { display: grid; gap: 0.01in; min-width: 0; }
-  .receipt-print-grid strong { overflow-wrap: anywhere; font-size: 9pt; }
-  .receipt-print-notes { margin: 0; white-space: normal; overflow-wrap: anywhere; }
-  .receipt-print-table { width: 100%; margin-top: 0.1in; border-collapse: collapse; font-size: 8.5pt; }
-  .receipt-print-table th,
-  .receipt-print-table td { padding: 0.06in 0.07in; border-bottom: 1px solid #ddd; text-align: left; vertical-align: top; }
-  .receipt-print-table th { background: #f1f1f1 !important; font-size: 7.5pt; text-transform: uppercase; }
-  .receipt-print-table th:last-child,
-  .receipt-print-table td:last-child { text-align: right; white-space: nowrap; }
-  .receipt-print-total { display: flex; justify-content: space-between; gap: 0.2in; margin: 0.16in 0; padding: 0.1in 0; border-top: 2px solid #111; border-bottom: 2px solid #111; font-size: 12pt; font-weight: 800; page-break-inside: avoid; }
-  .receipt-print-legal { margin: 0.18in 0; color: #444 !important; font-size: 7.5pt; line-height: 1.45; }
-  .receipt-print-footer { display: flex; justify-content: space-between; gap: 0.2in; padding-top: 0.08in; border-top: 1px solid #bbb; font-size: 7.5pt; }
-}
-
-.booking-id-trigger {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--yellow);
-  font: inherit;
-  font-weight: 800;
-  cursor: pointer;
-  text-align: left;
-}
-.booking-id-trigger:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
-.receipt-status { display: none; margin: 0; padding: var(--sp-3) var(--sp-4); border: 1px solid var(--border); border-radius: var(--r); color: var(--text-dim); font-size: var(--fs-sm); line-height: 1.5; }
-.receipt-status.error { border-color: rgba(220, 38, 38, 0.48); background: rgba(220, 38, 38, 0.08); color: #fca5a5; }
-.receipt-status.success { border-color: rgba(34, 197, 94, 0.4); background: rgba(34, 197, 94, 0.08); color: var(--green); }
 .nav-links a[aria-current="page"],
 .nav-links a.nav-parent-active { color: var(--text); }
 .nav-links a[aria-current="page"]::after,
@@ -3884,7 +2957,6 @@ body.receipt-modal-open { overflow: hidden; }
   background: var(--red);
 }
 
-/* Final responsive guardrails: keep the expanded primary navigation and key grids within the viewport. */
 .site-header .container.header-inner {
   max-width: none;
   padding-inline: max(1rem, calc((100vw - var(--max-w)) / 2));
@@ -3938,8 +3010,7 @@ body.receipt-modal-open { overflow: hidden; }
 .mobile-unit-grid > * { min-width: 0; }
 .mobile-unit-figure { width: 100%; max-width: 100%; overflow: hidden; }
 .mobile-unit-figure img { display: block; width: 100%; max-width: 100%; min-width: 0; }
-/* Desktop: photo and the benefit tiles share the full container instead of
-   leaving the right half of the page empty. */
+
 @media (min-width: 980px) {
   .mobile-unit-grid {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) !important;
@@ -3951,13 +3022,8 @@ body.receipt-modal-open { overflow: hidden; }
   .mobile-unit-benefits { grid-template-columns: minmax(0, 1fr) !important; }
 }
 
-/* ============================================
-   MOTION POLISH — subtle and opt-in
-   Decorative motion and hover lifts only run when
-   the visitor has not requested reduced motion.
-   ============================================ */
+/* MOTION POLISH — subtle and opt-in */
 
-/* Cards lift a touch further on hover, and the icon tile gets a soft glow. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .service-list-item,
   .repair-category,
@@ -3981,9 +3047,7 @@ body.receipt-modal-open { overflow: hidden; }
   }
 }
 
-/* ============================================
-   ACCESSIBILITY UTILITIES
-   ============================================ */
+/* ACCESSIBILITY UTILITIES */
 
 .visually-hidden {
   position: absolute !important;
@@ -4015,17 +3079,13 @@ body.receipt-modal-open { overflow: hidden; }
 .skip-link:focus-visible,
 .skip-link:focus { top: 0; }
 
-/* Mouse-only visitors should not see the focus ring jump in on click. */
 :focus:not(:focus-visible) { outline: none; }
 
-/* Breadcrumb sit just inside the page hero, so tighten its bottom gap. */
 .page-hero .breadcrumb { margin-bottom: var(--sp-4); }
 @media (max-width: 599px) {
   .article-related .container { gap: var(--sp-2) var(--sp-4); }
 }
 
-/* Pointer spotlight — a very low-opacity radial tint that follows the cursor.
-   It sits above the card background but below all content. */
 .pointer-lit { position: relative; }
 .pointer-lit::after {
   content: "";
@@ -4043,11 +3103,6 @@ body.receipt-modal-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .pointer-lit::after { display: none; }
 }
-
-/* ============================================
-   FAQ (visible on service / repair pages and
-   mirrored one-for-one by FAQPage JSON-LD)
-   ============================================ */
 
 .faq-section { padding-top: 0; padding-bottom: var(--sp-10); }
 .faq-block { max-width: 780px; }
@@ -4118,7 +3173,6 @@ body.receipt-modal-open { overflow: hidden; }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* Related-page strip at the end of an article. */
 .page-hero .breadcrumb + h1, .page-hero .breadcrumb + .page-hero-title { margin-top: 0; }
 
 .article-related {
@@ -4151,10 +3205,6 @@ body.receipt-modal-open { overflow: hidden; }
 }
 
 .article-related a:hover { color: #fff; }
-
-/* ============================================
-   SERVICE CARDS — photo header, numbered, clearer CTA
-   ============================================ */
 
 .services-grid { align-items: stretch; }
 
@@ -4234,7 +3284,7 @@ body.receipt-modal-open { overflow: hidden; }
 .service-card-head .service-card-icon svg { width: 23px; height: 23px; }
 
 .service-card-num {
-  font-family: "Archivo Black", Impact, sans-serif;
+  font-family: "Archivo Black", "Archivo Black Fallback", Impact, sans-serif;
   font-size: 1.5rem;
   line-height: 1;
   color: transparent;
@@ -4259,9 +3309,7 @@ body.receipt-modal-open { overflow: hidden; }
   padding-top: 0;
 }
 
-/* ============================================
-   WORK BAND — parallax photo showcase
-   ============================================ */
+/* WORK BAND — parallax photo showcase */
 
 .work-band {
   position: relative;
@@ -4277,6 +3325,9 @@ body.receipt-modal-open { overflow: hidden; }
   inset: -18% 0;
   z-index: -2;
   overflow: hidden;
+}
+.is-parallax-active .work-band-bg,
+.is-parallax-active .work-item img {
   will-change: transform;
 }
 
@@ -4325,7 +3376,7 @@ body.receipt-modal-open { overflow: hidden; }
 
 .work-band-stats strong {
   display: block;
-  font-family: "Archivo Black", Impact, sans-serif;
+  font-family: "Archivo Black", "Archivo Black Fallback", Impact, sans-serif;
   font-size: clamp(1.6rem, 3vw, 2.1rem);
   line-height: 1;
   color: #fff;
@@ -4342,7 +3393,6 @@ body.receipt-modal-open { overflow: hidden; }
   color: #9fb1c6;
 }
 
-/* Photo strip with per-item parallax drift */
 .work-strip {
   position: relative;
   display: grid;
@@ -4374,7 +3424,6 @@ body.receipt-modal-open { overflow: hidden; }
   object-fit: cover;
   display: block;
   transition: transform 700ms cubic-bezier(.2,.7,.2,1);
-  will-change: transform;
 }
 
 .work-item figcaption {
@@ -4398,8 +3447,7 @@ body.receipt-modal-open { overflow: hidden; }
   .work-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
   .work-item:nth-child(n) { margin-top: 0; }
   .work-item { aspect-ratio: 1 / 1; border-radius: 12px; }
-  /* Captions were wrapping to 3–4 lines and colliding with busy photo detail.
-     Keep one legible line with a stronger scrim on phones. */
+
   .work-item figcaption {
     padding: 2.1rem 0.65rem 0.65rem;
     font-size: 10px;
@@ -4420,8 +3468,6 @@ body.receipt-modal-open { overflow: hidden; }
   .work-item figcaption { font-size: 11px; }
 }
 
-/* Visual consistency pass: refine the industrial palette and shared component surfaces.
-   Content is never gated by entrance animation; purposeful controls keep their own motion. */
 :root {
   --bg: #090e15;
   --surface: #111a25;
@@ -4455,13 +3501,11 @@ body { background-color: var(--bg); }
 
 .hero { border-bottom-color: rgba(177, 196, 218, .1); }
 .hero-badge { border-radius: 999px; }
-.hero-meta-item .value { color: #f4f6f8; }
+
 .hero-photo-card { border: 1px solid rgba(255, 255, 255, .16); }
 
-/* Keep existing trust-strip and assurance layouts; refine only their existing surfaces. */
 .trust-strip-icon { color: #f5cc82; background: rgba(237, 189, 104, .12); border-color: rgba(237, 189, 104, .3); }
 
-/* Shared content cards read as one family across service, repair, and editorial pages. */
 .service-card,
 .service-list-item,
 .repair-category,
@@ -4480,8 +3524,6 @@ body { background-color: var(--bg); }
 }
 .service-card-link, .sli-link { color: #f08a70; }
 
-
-/* Form controls and contact panels get clearer separation from the page canvas. */
 .form-wrap,
 .contact-info-card,
 .coverage-checker {
@@ -4512,7 +3554,6 @@ body { background-color: var(--bg); }
 .footer-col h4 { color: #f4f6f8; }
 .footer-bottom { border-top-color: rgba(177, 196, 218, .15); }
 
-/* VISUAL FINISH — balanced rhythm, clearer proof points, and tactile surfaces */
 .section-title {
   max-width: 30ch;
   text-wrap: balance;
@@ -4544,46 +3585,6 @@ body { background-color: var(--bg); }
 .hero-text {
   max-width: 640px;
 }
-
-.hero-meta {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: .65rem;
-  padding-top: 0;
-  border-top: 0;
-}
-
-.hero-meta-item {
-  display: grid;
-  grid-template-columns: 32px minmax(0, 1fr);
-  grid-template-rows: auto auto;
-  align-items: center;
-  gap: .12rem .65rem;
-  min-width: 0;
-  min-height: 68px;
-  padding: .7rem .75rem;
-  border: 1px solid rgba(177,196,218,.14);
-  border-radius: 14px;
-  background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.015));
-}
-
-.hero-meta-item svg:first-of-type {
-  grid-column: 1;
-  grid-row: 1 / 3;
-  display: block;
-  width: 32px;
-  height: 32px;
-  margin: 0;
-  padding: 7px;
-  color: #f3ca83;
-  background: rgba(237,189,104,.08);
-  border: 1px solid rgba(237,189,104,.2);
-  border-radius: 9px;
-}
-
-.hero-meta-item svg:nth-of-type(2) { display: none; }
-.hero-meta-item .label { grid-column: 2; grid-row: 1; align-self: end; font-size: .58rem; line-height: 1.25; letter-spacing: .11em; }
-.hero-meta-item .value { grid-column: 2; grid-row: 2; align-self: start; min-width: 0; font-size: .76rem; line-height: 1.3; overflow-wrap: anywhere; }
 
 .hero-photo-card {
   border-color: rgba(255,255,255,.19);
@@ -4777,13 +3778,6 @@ body { background-color: var(--bg); }
   }
 }
 
-@media (max-width: 599px) {
-  .hero-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hero-meta-item:last-child { grid-column: 1 / -1; }
-  .hero-meta-item { padding-inline: .65rem; }
-  .hero-meta-item .value { font-size: .8rem; }
-}
-
 @media (max-width: 520px) {
   .trust-strip-item:last-child { justify-content: flex-start; }
   .breadcrumb { border-radius: 12px; }
@@ -4800,7 +3794,6 @@ body { background-color: var(--bg); }
   }
 }
 
-/* Flagship homepage art direction: a cinematic, full-bleed service-truck hero. */
 @media (min-width: 960px) {
   .hero {
     min-height: max(700px, calc(100vh - var(--header-h)));
@@ -4981,11 +3974,7 @@ body { background-color: var(--bg); }
   }
 }
 
-/* ============================================
-   SERVICE CARD LAYOUT + CTA FIX
-   Keep photo cards on predictable grid tracks and
-   keep each Learn more action above hover layers.
-   ============================================ */
+/* SERVICE CARD LAYOUT + CTA FIX */
 .services-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -5178,7 +4167,6 @@ body { background-color: var(--bg); }
   }
 }
 
-/* I-10 roadside service detail: make the route-focused dispatch guidance easy to scan. */
 .roadside-route-panel {
   max-width: 760px;
   margin: var(--sp-6) 0;
@@ -5248,12 +4236,8 @@ body { background-color: var(--bg); }
   .roadside-route-call { transition: none; }
 }
 
-/* ============================================
-   CUSTOMER-WALKTHROUGH POLISH (2026-12-13)
-   ============================================ */
+/* CUSTOMER-WALKTHROUGH POLISH (2026-12-13) */
 
-/* 404 destination columns reused footer markup outside the footer, which
-   collapsed to one skinny column on phones. Give the section its own grid. */
 .error-destinations {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -5275,16 +4259,13 @@ body { background-color: var(--bg); }
   }
 }
 
-/* Keep the certification label from hyphen-breaking ("MVAC-" / "certified"). */
-.subpage-assurance-item strong,
-.assurance-copy strong {
+.subpage-assurance-item strong {
   text-wrap: balance;
   hyphens: none;
   -webkit-hyphens: none;
 }
 .subpage-assurance-item small { text-wrap: pretty; }
 
-/* Anchor targets land below the sticky header instead of under it. */
 #services,
 #about,
 #reviews,
@@ -5296,17 +4277,12 @@ body { background-color: var(--bg); }
   scroll-margin-top: calc(var(--header-h) + 24px);
 }
 
-/* Phone: keep the three proof points on one readable line each instead of
-   orphaning "6 / COUNTIES COVERED" onto a third row. */
 @media (max-width: 480px) {
   .work-band-stats { gap: var(--sp-3); }
   .work-band-stats strong { font-size: 1.35rem; }
   .work-band-stats span { font-size: 9px; letter-spacing: 0.09em; line-height: 1.3; }
 }
 
-/* Wizard step indicator: three labels + two connector bars were wrapping to
-   three ragged rows inside the phone-width form card. Show compact numbered
-   dots with the step name only for the current step. */
 @media (max-width: 560px) {
   .wizard-steps {
     flex-wrap: nowrap;
@@ -5327,17 +4303,12 @@ body { background-color: var(--bg); }
   .wizard-step-dot.active { white-space: nowrap; }
 }
 
-/* Hero call button: full label on phones (no number lost), compact label on
-   desktop where it must share one row with two other CTAs. */
 .cta-short { display: none; }
 @media (min-width: 900px) {
   .hero-cta-call .cta-full { display: none; }
   .hero-cta-call .cta-short { display: inline; }
 }
 
-/* Principle list on the About page: the icons carry no inline width/height, so
-   they inflate to the full grid cell (a giant checkmark behind the label).
-   Size them here rather than touching the markup. */
 #about-story .story-content ul li > svg {
   width: 20px;
   height: 20px;
@@ -5345,8 +4316,6 @@ body { background-color: var(--bg); }
   margin-top: 2px;
 }
 
-/* Homepage map: use the verified Google Maps business search and keep the
-   embed responsive, lazily loaded, and usable as a simple address card on phones. */
 .location-map-section {
   padding-block: clamp(2.5rem, 6vw, 5rem);
 }
@@ -5402,19 +4371,16 @@ body { background-color: var(--bg); }
   }
 }
 
-/* Homepage chapter transitions — never dim content to low opacity on tall mobile sections. */
 @media (prefers-reduced-motion: no-preference) {
   .chapter-reveal {
     opacity: 1;
     transform: translate3d(0, 16px, 0);
     transition: transform 520ms cubic-bezier(.2,.7,.2,1);
     transition-delay: min(calc(var(--chapter-index, 0) * 18ms), 90ms);
-    will-change: transform;
   }
   .chapter-reveal.chapter-visible { opacity: 1; transform: none; }
 }
 
-/* Stronger chapter rhythm inspired by Cat's confident, utility-first storytelling. */
 main > .section,
 main > .work-band {
   position: relative;
@@ -5453,8 +4419,6 @@ main > .section:nth-of-type(even) {
   .chapter-reveal { opacity: 1; transform: none; }
 }
 
-/* Finishing pass: sharpen hierarchy, make touch targets predictable, and add
-   clearer hover/focus feedback without changing page content or layout logic. */
 .section-title,
 .page-hero h1 { text-wrap: balance; }
 .section-sub,
@@ -5489,8 +4453,7 @@ main > .section:nth-of-type(even) {
   .hero-text { max-width: 100%; }
   .hero-cta-row { display: grid; grid-template-columns: 1fr; align-items: stretch; gap: .7rem; }
   .hero-cta-row .btn { width: 100%; }
-  .hero-meta { grid-template-columns: 1fr; }
-  .hero-meta-item { min-height: 60px; }
+
   .page-hero { padding: clamp(2.25rem, 9vw, 4rem) 0 2rem; }
   .section-title { max-width: 18ch; }
 }
@@ -5505,7 +4468,6 @@ main > .section:nth-of-type(even) {
   .hero-badge .dot, .dispatch-bar, .btn { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
 
-/* Quiet reading-progress cue for long-form and service pages. */
 .reading-progress {
   position: fixed;
   z-index: 1201;
@@ -5527,55 +4489,24 @@ main > .section:nth-of-type(even) {
   .reading-progress { box-shadow: none; }
 }
 
-/* First-load choreography: a quick, branded reveal that gets visitors to the
-   message immediately instead of showing a blocking splash screen. */
-@keyframes bowden-enter-up {
-  from { opacity: 0; transform: translate3d(0, 22px, 0); }
-  to { opacity: 1; transform: translate3d(0, 0, 0); }
-}
 @keyframes bowden-enter-content {
-  from { transform: translate3d(0, 16px, 0); }
+  from { transform: translate3d(0, 12px, 0); }
   to { transform: translate3d(0, 0, 0); }
 }
-@keyframes bowden-enter-image {
-  from { opacity: .35; clip-path: inset(8% 0 0 0 round 18px); transform: translate3d(0, 14px, 0) scale(.985); }
-  to { opacity: 1; clip-path: inset(0 0 0 0 round 18px); transform: translate3d(0, 0, 0) scale(1); }
-}
 @media (prefers-reduced-motion: no-preference) {
-  .js-enabled main > .hero .hero-text { animation: bowden-enter-up 680ms cubic-bezier(.2,.75,.25,1) both; }
-  .js-enabled main > .hero .hero-visual { animation: bowden-enter-image 850ms 100ms cubic-bezier(.2,.75,.25,1) both; }
-  /* Subpage headings remain fully visible throughout their short movement. */
-  .js-enabled main > .page-hero .container { animation: bowden-enter-content 680ms cubic-bezier(.2,.75,.25,1) both; }
-
   .js-enabled .chapter-visible .services-grid > .service-card {
-    animation: bowden-enter-up 520ms both;
+    animation: bowden-enter-content 420ms cubic-bezier(.2,.75,.25,1) both;
   }
-  .js-enabled .chapter-visible .services-grid > .service-card:nth-child(2) { animation-delay: 70ms; }
-  .js-enabled .chapter-visible .services-grid > .service-card:nth-child(3) { animation-delay: 140ms; }
-  .js-enabled .chapter-visible .services-grid > .service-card:nth-child(4) { animation-delay: 210ms; }
-  .js-enabled .chapter-visible .services-grid > .service-card:nth-child(5) { animation-delay: 280ms; }
-  .js-enabled .chapter-visible .services-grid > .service-card:nth-child(6) { animation-delay: 350ms; }
-}
-
-@media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
-  @keyframes bowden-enter-image {
-    from { opacity: .4; clip-path: inset(5% 0 0 0 round 14px); transform: translate3d(0, 10px, 0) scale(.99); }
-    to { opacity: 1; clip-path: inset(0 0 0 0 round 14px); transform: none; }
-  }
-}
-
-@keyframes bowden-heading-arrive {
-  from { opacity: .72; transform: translate3d(0, 12px, 0); }
-  to { opacity: 1; transform: translate3d(0, 0, 0); }
-}
-@media (prefers-reduced-motion: no-preference) {
+  .js-enabled .chapter-visible .services-grid > .service-card:nth-child(2) { animation-delay: 50ms; }
+  .js-enabled .chapter-visible .services-grid > .service-card:nth-child(3) { animation-delay: 100ms; }
+  .js-enabled .chapter-visible .services-grid > .service-card:nth-child(4) { animation-delay: 150ms; }
+  .js-enabled .chapter-visible .services-grid > .service-card:nth-child(5) { animation-delay: 200ms; }
+  .js-enabled .chapter-visible .services-grid > .service-card:nth-child(6) { animation-delay: 250ms; }
   .js-enabled .chapter-visible .chapter-heading-reveal {
-    animation: bowden-heading-arrive 480ms calc(90ms + var(--heading-index, 0) * 70ms) cubic-bezier(.2,.75,.25,1) both;
+    animation: bowden-enter-content 380ms calc(60ms + var(--heading-index, 0) * 50ms) cubic-bezier(.2,.75,.25,1) both;
   }
 }
 
-/* Subpage design pass: each destination page gets a distinct, recognizable
-   opening frame while keeping the same practical dark-workshop brand. */
 .page-hero::before {
   content: "";
   position: absolute;
@@ -5599,7 +4530,6 @@ main > .section:nth-of-type(even) {
 .subpage-assurance-item { transition: background-color 220ms ease; }
 .subpage-assurance-item:hover { background: rgba(255,255,255,.025); }
 
-/* Make proof and process cards feel tactile, with motion restricted to hover-capable devices. */
 .review-full-card,
 .team-card,
 .fleet-tier {
@@ -5637,8 +4567,6 @@ main > .section:nth-of-type(even) {
   .fleet-tier { transition: none; }
 }
 
-/* Full-bleed shop photography: turn the existing gallery viewer into a
-   cinematic, tactile canvas with its own mobile-safe frame. */
 .lightbox {
   z-index: 1300;
   padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
@@ -5685,7 +4613,7 @@ main > .section:nth-of-type(even) {
 @media (prefers-reduced-motion: reduce) {
   .lightbox, .lightbox-img { transition: none; }
 }
-/* Homepage art direction: route-led hero stamp and tighter mobile action stack. */
+
 .hero-photo-card { isolation: isolate; }
 .hero-route-stamp {
   position: relative;
@@ -5775,9 +4703,8 @@ main > .section:nth-of-type(even) {
   .hero-route-line { width: 18px; }
 }
 
-/* Shared photographic headers bring subpages into the homepage's visual language. */
 .page-hero-bg {
-  --page-hero-photo: url("/assets/photos/shop/shop-002.webp");
+  --page-hero-photo: url("/assets/photos/work/work-002-md.webp");
   background-image:
     linear-gradient(90deg, rgba(8,13,20,.96) 0%, rgba(8,13,20,.87) 42%, rgba(8,13,20,.66) 100%),
     radial-gradient(ellipse 70% 80% at 80% 30%, rgba(182,48,43,.16), transparent 64%),
@@ -5787,12 +4714,17 @@ main > .section:nth-of-type(even) {
 }
 
 .page-hero-bg[data-scene="roadside"] { --page-hero-photo: url("/assets/photos/work/work-002-md.webp"); }
-.page-hero-bg[data-scene="workshop"] { --page-hero-photo: url("/assets/photos/shop/shop-007.webp"); }
+.page-hero-bg[data-scene="workshop"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-007-600.webp"); }
 .page-hero-bg[data-scene="tires"] { --page-hero-photo: url("/assets/photos/work/work-015-md.webp"); }
 .page-hero-bg[data-scene="equipment"] { --page-hero-photo: url("/assets/photos/work/work-008-md.webp"); }
-.page-hero-bg[data-scene="company"] { --page-hero-photo: url("/assets/photos/shop/shop-003.webp"); }
+.page-hero-bg[data-scene="company"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-003-600.webp"); }
 .page-hero-bg[data-scene="semi"] { --page-hero-photo: url("/assets/photos/equipment/truck.webp"); }
 .page-hero-bg[data-scene="diagnostics"] { --page-hero-photo: url("/assets/photos/team/employee-1.webp"); }
+
+@media (max-width: 768px) {
+  .page-hero-bg { --page-hero-photo: url("/assets/photos/shop/responsive/shop-002-600.webp"); }
+  .page-hero-bg[data-scene="semi"] { --page-hero-photo: url("/assets/photos/equipment/truck-600.webp"); }
+}
 
 .page-hero-grid { z-index: 1; opacity: .34; }
 
@@ -5806,7 +4738,6 @@ main > .section:nth-of-type(even) {
   }
 }
 
-/* Review finder: a compact, keyboard-friendly control above the review wall. */
 .review-search-panel {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -5871,12 +4802,10 @@ main > .section:nth-of-type(even) {
   .review-search-status { min-width: 0; text-align: left; }
 }
 
-/* Keep sticky mobile dispatch bar from covering footer links across its full breakpoint. */
 @media (max-width: 768px) {
   body:has(.dispatch-bar) .site-footer { padding-bottom: max(6rem, calc(5rem + env(safe-area-inset-bottom))); }
 }
 
-/* Keep inline prose links clearly legible on dark surfaces. */
 .subpage-related > p a,
 .subpage-scope-list a,
 .page-hero .section-sub a:not(.btn),
@@ -5911,7 +4840,6 @@ main > .section:nth-of-type(even) {
   color: #ffffff;
 }
 
-/* Homepage contact panel without the embedded booking form: balanced two-column card. */
 .contact-info-card--wide {
   position: static;
   display: grid;
@@ -5938,7 +4866,6 @@ main > .section:nth-of-type(even) {
 
 .article-related { padding-bottom: var(--sp-8); }
 
-/* Service card media banners (services.html) & article card thumbnails */
 .sli-media {
   display: block;
   aspect-ratio: 3 / 2;
@@ -5966,7 +4893,6 @@ main > .section:nth-of-type(even) {
   .article-card:hover .article-img img { transform: none; }
 }
 
-/* Repair hub anchor jump bar & inline detail links */
 .hub-jump-nav {
   display: flex;
   flex-wrap: wrap;
@@ -6015,7 +4941,6 @@ main > .section:nth-of-type(even) {
   text-underline-offset: 3px;
 }
 
-/* Consistent 2-column intro, info cards, and horizontal steps across all service & repair subpages */
 .subpage-lead-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -6192,7 +5117,6 @@ main > .section:nth-of-type(even) {
   margin-bottom: var(--sp-4);
 }
 
-/* Compact gallery preview teaser on about.html & CTA in index.html work band */
 .gallery-teaser-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -6226,7 +5150,6 @@ main > .section:nth-of-type(even) {
   margin-top: var(--sp-6);
 }
 
-/* Service card dual actions & compact companion links on services.html */
 .sli-actions {
   display: flex;
   flex-wrap: wrap;
@@ -6246,7 +5169,6 @@ main > .section:nth-of-type(even) {
 }
 .services-more-links strong { color: var(--text); }
 
-/* Balance 2-item assurance strips evenly instead of leaving an empty third column. */
 .subpage-assurance-grid:not(:has(.subpage-assurance-item:nth-child(3))) {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -6398,7 +5320,7 @@ main > .section:nth-of-type(even) {
 }
 .subpage-related h2,
 .subpage-related h3.related-heading {
-  font-family: "Archivo Black", sans-serif;
+  font-family: "Archivo Black", "Archivo Black Fallback", sans-serif;
   font-size: clamp(1.25rem, 2.5vw, 1.65rem);
   color: var(--text);
   margin: 0 0 var(--sp-2);
@@ -6446,7 +5368,6 @@ main > .section:nth-of-type(even) {
   .related-card { transition: none; }
 }
 
-/* Homepage repairs quick-link strip & compact How It Works section */
 .home-repairs-strip {
   margin-top: var(--sp-8);
   padding-top: var(--sp-6);
@@ -6477,7 +5398,6 @@ main > .section:nth-of-type(even) {
   font-size: var(--fs-md);
 }
 
-/* Services hub mobile unit responsive grid (replaces fixed inline 1fr 1fr) */
 .mobile-unit-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -6529,4 +5449,35 @@ main > .section:nth-of-type(even) {
 .article-lead-photo {
   max-width: 760px;
   margin-bottom: var(--sp-6);
+}
+
+.work-band,
+.reviews-section,
+.faq-section,
+.how-it-works-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
+}
+.site-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
+}
+.review-full-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 220px;
+}
+.gallery-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 260px;
+}
+@media (max-width: 768px) {
+  .site-header,
+  .site-header.scrolled,
+  .hero-route-stamp {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .site-header { background: rgba(11, 15, 23, 0.96); }
+  .site-header.scrolled { background: rgba(11, 15, 23, 0.98); }
+  .hero-route-stamp { background: linear-gradient(110deg, rgba(243,202,131,.12), rgba(16,25,37,.92)); }
 }

@@ -1139,14 +1139,50 @@ def main() -> int:
     if 'class="subpage-assurance"' not in (ROOT / "careers.html").read_text(encoding="utf-8", errors="replace"):
         errors.append("careers.html: missing consistent .subpage-assurance strip")
 
-    fleet_block_start = main_js.find("/* ── Fleet account")
-    dispatch_block_start = main_js.find("/* ── Dispatch Admin")
-    if fleet_block_start == -1 or dispatch_block_start <= fleet_block_start:
-        errors.append("assets/main.js: expected fleet account form section markers")
-    else:
-        fleet_block = main_js[fleet_block_start:dispatch_block_start]
+    # Performance & bundle-split guards
+    fleet_js_path = ROOT / "assets/fleet.js"
+    booking_js_path = ROOT / "assets/booking.js"
+    dispatch_js_path = ROOT / "assets/dispatch.js"
+    dispatch_css_path = ROOT / "assets/dispatch.css"
+    for split_asset in (fleet_js_path, booking_js_path, dispatch_js_path, dispatch_css_path):
+        if not split_asset.is_file():
+            errors.append(f"missing split asset: {split_asset.relative_to(ROOT).as_posix()}")
+    if fleet_js_path.is_file():
+        fleet_block = fleet_js_path.read_text(encoding="utf-8", errors="replace")
         if "WEB3FORMS_ENDPOINT" not in fleet_block or "/api/bookings" in fleet_block:
-            errors.append("assets/main.js: fleet inquiry form must submit via Web3Forms rather than /api/bookings")
+            errors.append("assets/fleet.js: fleet inquiry form must submit via Web3Forms rather than /api/bookings")
+    if booking_js_path.is_file():
+        booking_block = booking_js_path.read_text(encoding="utf-8", errors="replace")
+        if "WEB3FORMS_ENDPOINT" not in booking_block:
+            errors.append("assets/booking.js: booking wizard must submit via Web3Forms")
+    for excluded_marker in ("/* ── Dispatch Admin", "/* ── Booking Wizard", "/* ── Fleet account"):
+        if excluded_marker in main_js:
+            errors.append(f"assets/main.js: page-specific bundle '{excluded_marker}' should stay split out")
+    for excluded_css in (".work-order-modal", ".booking-table"):
+        if excluded_css in style_css:
+            errors.append(f"assets/style.css: dispatch-only selector '{excluded_css}' should stay in assets/dispatch.css")
+    if ".dispatch-bar" not in style_css:
+        errors.append("assets/style.css: public mobile .dispatch-bar styles must remain in assets/style.css")
+    if "bowden-enter-up" in style_css or "bowden-enter-image" in style_css:
+        errors.append("assets/style.css: above-the-fold hero must not re-introduce opacity/clip-path entrance animations")
+    for html_file in html_files:
+        rel_html = html_file.relative_to(ROOT).as_posix()
+        raw_html = html_file.read_text(encoding="utf-8", errors="replace")
+        if rel_html != "dispatch.html" and re.search(r'<script\b[^>]*src="/assets/main\.js[^"]*"(?![^>]*\bdefer\b)[^>]*>', raw_html):
+            errors.append(f"{rel_html}: /assets/main.js script tag should include defer")
+    if 'src="/assets/booking.js' not in (ROOT / "contact.html").read_text(encoding="utf-8", errors="replace"):
+        errors.append("contact.html: must load split /assets/booking.js")
+    if 'src="/assets/fleet.js' not in (ROOT / "fleet.html").read_text(encoding="utf-8", errors="replace"):
+        errors.append("fleet.html: must load split /assets/fleet.js")
+    disp_html = (ROOT / "dispatch.html").read_text(encoding="utf-8", errors="replace")
+    if 'href="/assets/dispatch.css' not in disp_html or 'src="/assets/dispatch.js' not in disp_html:
+        errors.append("dispatch.html: must load split /assets/dispatch.css and /assets/dispatch.js")
+    home_raw = (ROOT / "index.html").read_text(encoding="utf-8", errors="replace")
+    if re.search(r'<link\b[^>]*logo-128\.webp[^>]*fetchpriority="high"', home_raw):
+        errors.append("index.html: logo-128.webp preload must not use fetchpriority=\"high\" (reserve for LCP hero)")
+    gal_raw = (ROOT / "gallery.html").read_text(encoding="utf-8", errors="replace")
+    if re.search(r'<img\b[^>]*class="gallery-card-img"[^>]*src="/assets/photos/shop/shop-\d+\.webp"', gal_raw):
+        errors.append("gallery.html: gallery thumbnails should load 600w responsive images in src (keep 1200w in data-fullsize)")
 
 
     print(
