@@ -28,13 +28,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const pageChapters = document.querySelectorAll('main > section');
   if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observedChapters = [];
     pageChapters.forEach((section, index) => {
+      if (index === 0) return;
       section.classList.add('chapter-reveal');
       section.style.setProperty('--chapter-index', index);
       section.querySelectorAll(':scope > .container > .section-label, :scope > .container > .section-title, :scope > .container > .section-sub').forEach((item, itemIndex) => {
         item.classList.add('chapter-heading-reveal');
         item.style.setProperty('--heading-index', itemIndex);
       });
+      observedChapters.push(section);
     });
     const chapterObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach((entry) => {
@@ -42,8 +45,8 @@ document.addEventListener('DOMContentLoaded', () => {
         entry.target.classList.add('chapter-visible');
         observer.unobserve(entry.target);
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-    pageChapters.forEach((section) => chapterObserver.observe(section));
+    }, { threshold: 0.01, rootMargin: '0px 0px -2% 0px' });
+    observedChapters.forEach((section) => chapterObserver.observe(section));
   }
 
   const hamburger = document.querySelector('.hamburger');

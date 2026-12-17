@@ -802,17 +802,18 @@ def main() -> int:
             errors.append(f"assets/main.js: obsolete GPS/triage code found ({obsolete})")
 
     article_cta_targets = {
-        "articles/dot-inspection-requirements-every-fleet-manager-should-know.html": "/contact.html#service-form",
-        "articles/signs-your-automobile-has-an-engine-performance-issue.html": "/contact.html#service-form",
-        "articles/whats-causing-weak-airflow-in-your-semi-trucks-hvac-system.html": "/contact.html#service-form",
-        "articles/when-should-you-call-roadside-services-for-suspension-problems.html": "tel:+18507408081",
+        "articles/dot-inspection-requirements-every-fleet-manager-should-know.html": ("tel:+18507408081", "/contact.html?service=dot-inspection#service-form"),
+        "articles/signs-your-automobile-has-an-engine-performance-issue.html": ("tel:+18507408081", "/contact.html?service=diesel-repair#service-form"),
+        "articles/whats-causing-weak-airflow-in-your-semi-trucks-hvac-system.html": ("tel:+18507408081", "/contact.html?service=diesel-repair#service-form"),
+        "articles/when-should-you-call-roadside-services-for-suspension-problems.html": ("tel:+18507408081", "/contact.html?service=emergency-roadside#service-form"),
     }
-    article_cta_pattern = re.compile(r'<a\s+href="([^"]+)"\s+class="btn btn-primary btn-lg">')
-    for relative_path, expected_target in article_cta_targets.items():
+    article_cta_pattern = re.compile(r'<a\s+href="([^"]+)"\s+class="btn btn-(?:primary|outline) btn-lg">')
+    for relative_path, expected_targets in article_cta_targets.items():
         article_source = (ROOT / relative_path).read_text(encoding="utf-8", errors="replace")
-        article_ctas = article_cta_pattern.findall(article_source)
-        if expected_target not in article_ctas:
-            errors.append(f"{relative_path}: primary service CTA must lead directly to {expected_target}")
+        article_ctas = set(article_cta_pattern.findall(article_source))
+        for expected_target in expected_targets:
+            if expected_target not in article_ctas:
+                errors.append(f"{relative_path}: service CTA row must lead directly to {expected_target}")
 
     conversion_pages = {
         "services/dot-inspection.html": "DOT inspection",
@@ -944,16 +945,42 @@ def main() -> int:
         errors.append("about.html: must host the #about-story section with the founders' story")
 
     stylesheet_hrefs: set[str] = set()
+    script_srcs: set[str] = set()
+    broken_svg_markers = (
+        ('M18 2h-1M2 12h.01M20 7H2', 'garbled Facebook SVG icon path'),
+        ('M3 17h1m14 0h1', 'garbled dashed RV SVG icon path'),
+        ('M3 12h1m16 0h1M12 12v8', 'truncated vertical-bar SVG icon path'),
+        ('M12 2v6m0 0c-4', 'broken teardrop SVG icon path'),
+        ('l-1.41 1.41a1 1 0 0 0 1.41 1.41l1.6-1.6z', 'truncated wrench SVG icon path'),
+    )
+    allowed_service_values = set(re.findall(r'<select[^>]*name="service_type"[^>]*>(.*?)</select>', wizard_source, flags=re.S) and re.findall(r'<option\s+value="([^"]+)"', re.search(r'<select[^>]*name="service_type"[^>]*>(.*?)</select>', wizard_source, flags=re.S).group(1)))
     for html_file in html_files:
         rel_html = html_file.relative_to(ROOT).as_posix()
         raw_html = html_file.read_text(encoding="utf-8", errors="replace")
-        if "M18 2h-1M2 12h.01M20 7H2" in raw_html:
-            errors.append(f"{rel_html}: garbled Facebook SVG icon path must not be used")
+        for marker, desc in broken_svg_markers:
+            if marker in raw_html:
+                errors.append(f"{rel_html}: {desc} must not be used")
+        if re.search(r'<path d="M22 11\.08V12a10 10 0 1 1-5\.93-9\.14"\s*/>\s*</svg>', raw_html):
+            errors.append(f"{rel_html}: check-circle <svg> is missing its checkmark stroke")
+        if re.search(r'<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"\s*/>\s*</svg>', raw_html):
+            errors.append(f"{rel_html}: map-pin <svg> is missing its center circle")
         if re.search(r"</svg>\s*<svg", raw_html):
             errors.append(f"{rel_html}: adjacent split <svg> elements should be merged into one SVG icon")
         if rel_html != "dispatch.html":
             for m_css in re.finditer(r'<link\b[^>]*rel="stylesheet"[^>]*href="(/assets/style\.css[^"]*)"', raw_html):
                 stylesheet_hrefs.add(m_css.group(1))
+            for m_js in re.finditer(r'<script\b[^>]*src="(/assets/main\.js[^"]*)"', raw_html):
+                script_srcs.add(m_js.group(1))
+            if '<nav class="footer-legal">' in raw_html:
+                errors.append(f"{rel_html}: <nav class=\"footer-legal\"> must include aria-label=\"Legal\"")
+            headings = [int(m.group(1)) for m in re.finditer(r"<h([1-6])\b[^>]*>", raw_html)]
+            for prev_h, next_h in zip(headings, headings[1:]):
+                if next_h > prev_h + 1:
+                    errors.append(f"{rel_html}: heading level skips from <h{prev_h}> to <h{next_h}>")
+                    break
+            for m_svc in re.finditer(r'href="/contact\.html\?service=([^"#]+)', raw_html):
+                if m_svc.group(1) not in allowed_service_values:
+                    errors.append(f"{rel_html}: unknown ?service={m_svc.group(1)} preselection parameter")
             for m_svg in re.finditer(r"<svg\b([^>]*)>", raw_html):
                 svg_attrs = m_svg.group(1)
                 mw = re.search(r'\bwidth="(\d+)"', svg_attrs)
@@ -972,8 +999,12 @@ def main() -> int:
                 errors.append("thanks.html: dispatch-bar must sit outside <main> (after </footer>)")
     if len(stylesheet_hrefs) > 1:
         errors.append(f"public HTML pages must share one stylesheet URL version (found {sorted(stylesheet_hrefs)})")
+    if len(script_srcs) > 1:
+        errors.append(f"public HTML pages must share one main.js URL version (found {sorted(script_srcs)})")
     if 'svg[viewBox="0 0 24 24"]' not in style_css:
         errors.append("assets/style.css: missing svg[viewBox=\"0 0 24 24\"] defensive max-size rule")
+    if re.search(r"\.chapter-reveal\s*\{[^}]*opacity\s*:\s*0?\.\d+", style_css, flags=re.S):
+        errors.append("assets/style.css: .chapter-reveal must not dim sections below opacity: 1 (tall mobile sections can stay faded)")
 
     # Subpage consistency, hub linking, gallery, and unique non-placeholder feature photos
     if home_audit:
@@ -983,6 +1014,7 @@ def main() -> int:
             "/services/preventive-maintenance.html",
             "/services/dot-inspection.html",
             "/services/rv-repair.html",
+            "/services/auto-repair.html",
             "/gallery.html",
         ):
             if core_svc not in home_hrefs:
@@ -1045,6 +1077,8 @@ def main() -> int:
                 ('class="subpage-lead-grid"', ".subpage-lead-grid layout"),
                 ('class="subpage-related"', ".subpage-related navigation block"),
                 ('class="steps-grid--3"', "3-column .steps-grid--3 block"),
+                ('class="nav-parent-active"', "active parent navigation marker"),
+                ('/contact.html?service=', "preselected ?service= contact CTA"),
             ):
                 if marker not in sub_text:
                     errors.append(f"{rel_sub}: missing consistent {desc}")
@@ -1098,6 +1132,12 @@ def main() -> int:
         art_bc = re.search(r'<nav class="breadcrumb"[^>]*>(.*?)</nav>', art_text, flags=re.S)
         if not art_bc or "/articles/" not in art_bc.group(1):
             errors.append(f"{rel_art}: visible breadcrumb must link back to /articles/")
+        if 'class="subpage-assurance"' not in art_text:
+            errors.append(f"{rel_art}: missing consistent .subpage-assurance strip")
+        if 'article-lead-photo' not in art_text:
+            errors.append(f"{rel_art}: missing consistent .article-lead-photo lead image")
+    if 'class="subpage-assurance"' not in (ROOT / "careers.html").read_text(encoding="utf-8", errors="replace"):
+        errors.append("careers.html: missing consistent .subpage-assurance strip")
 
     fleet_block_start = main_js.find("/* ── Fleet account")
     dispatch_block_start = main_js.find("/* ── Dispatch Admin")
