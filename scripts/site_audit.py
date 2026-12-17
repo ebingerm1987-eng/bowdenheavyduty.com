@@ -482,9 +482,9 @@ def main() -> int:
         service_card_images = (
             "/assets/photos/work/work-011-md.webp",
             "/assets/photos/work/work-008-md.webp",
-            "/assets/photos/work/work-012-md.webp",
+            "/assets/photos/work/work-030-md.webp",
             "/assets/photos/work/work-005-md.webp",
-            "/assets/photos/work/work-015-md.webp",
+            "/assets/photos/shop/responsive/shop-001-600.webp",
         )
         work_band_photo_index = home_first_image_index.get("/assets/photos/work/work-003-md.webp")
         service_card_positions: list[int] = []
@@ -948,12 +948,80 @@ def main() -> int:
         raw_html = html_file.read_text(encoding="utf-8", errors="replace")
         if "M18 2h-1M2 12h.01M20 7H2" in raw_html:
             errors.append(f"{rel_html}: garbled Facebook SVG icon path must not be used")
+        if re.search(r"</svg>\s*<svg", raw_html):
+            errors.append(f"{rel_html}: adjacent split <svg> elements should be merged into one SVG icon")
         if rel_html == "404.html" and "/dispatch.html" in raw_html:
             errors.append("404.html: public error page should not link to internal /dispatch.html")
         if rel_html == "thanks.html":
             main_m = re.search(r"<main\b[^>]*>(.*?)</main>", raw_html, flags=re.I | re.S)
             if main_m and "dispatch-bar" in main_m.group(1):
                 errors.append("thanks.html: dispatch-bar must sit outside <main> (after </footer>)")
+
+    # Subpage consistency, hub linking, gallery, and unique non-placeholder feature photos
+    if home_audit:
+        for core_svc in (
+            "/services/roadside-assistance.html",
+            "/services/mobile-truck-repair.html",
+            "/services/preventive-maintenance.html",
+            "/services/dot-inspection.html",
+            "/services/rv-repair.html",
+            "/gallery.html",
+        ):
+            if core_svc not in home_hrefs:
+                errors.append(f"index.html: must link directly to {core_svc}")
+
+    repairs_hub_audit = audits.get((ROOT / "repairs.html").resolve())
+    repairs_hub_text = (ROOT / "repairs.html").read_text(encoding="utf-8", errors="replace")
+    repairs_hub_hrefs = {v for k, v in repairs_hub_audit.refs if k == "href"} if repairs_hub_audit else set()
+    if 'class="subpage-assurance"' not in repairs_hub_text:
+        errors.append("repairs.html: must include the .subpage-assurance strip")
+    for repair_path in sorted((ROOT / "repairs").glob("*.html")):
+        route = f"/repairs/{repair_path.name}"
+        if route not in repairs_hub_hrefs:
+            errors.append(f"repairs.html: must link to existing subpage {route}")
+
+    services_hub_text = (ROOT / "services.html").read_text(encoding="utf-8", errors="replace")
+    if services_hub_text.count('class="sli-media"') != 6:
+        errors.append("services.html: all 6 core service cards must include a .sli-media photo")
+
+    gallery_path = ROOT / "gallery.html"
+    gallery_audit = audits.get(gallery_path.resolve())
+    if not gallery_audit:
+        errors.append("gallery.html: dedicated shop & field photo gallery page is missing")
+    else:
+        if len(gallery_audit.gallery_cards) != 18:
+            errors.append(f"gallery.html: expected 18 gallery cards, found {len(gallery_audit.gallery_cards)}")
+        if "lightbox" not in gallery_audit.ids:
+            errors.append("gallery.html: must include #lightbox dialog")
+    if "/gallery.html" not in about_text:
+        errors.append("about.html: must link to /gallery.html")
+
+    seen_subpage_photos: dict[str, str] = {}
+    for folder in ("services", "repairs"):
+        for sub_path in sorted((ROOT / folder).glob("*.html")):
+            rel_sub = sub_path.relative_to(ROOT).as_posix()
+            sub_text = sub_path.read_text(encoding="utf-8", errors="replace")
+            for marker, desc in (
+                ('class="subpage-assurance"', ".subpage-assurance strip"),
+                ('class="subpage-lead-grid"', ".subpage-lead-grid layout"),
+                ('class="subpage-related"', ".subpage-related navigation block"),
+                ('class="steps-grid--3"', "3-column .steps-grid--3 block"),
+            ):
+                if marker not in sub_text:
+                    errors.append(f"{rel_sub}: missing consistent {desc}")
+            if not re.search(r'<h2\b[^>]*id="faq-heading"', sub_text):
+                errors.append(f"{rel_sub}: FAQ heading must use <h2> (not <h3>) with id=\"faq-heading\"")
+            m_photo = re.search(r'<figure class="subpage-photo">.*?<img[^>]*\bsrc="([^"]+)"', sub_text, flags=re.S)
+            if not m_photo:
+                errors.append(f"{rel_sub}: missing .subpage-photo feature image")
+            else:
+                photo_src = m_photo.group(1)
+                if photo_src.endswith(("shop-011.webp", "shop-012.webp")):
+                    errors.append(f"{rel_sub}: must not use office exterior/sign placeholder photo ({photo_src})")
+                if photo_src in seen_subpage_photos:
+                    errors.append(f"{rel_sub}: duplicate feature photo {photo_src} (also used on {seen_subpage_photos[photo_src]})")
+                else:
+                    seen_subpage_photos[photo_src] = rel_sub
 
     for repair_path in sorted((ROOT / "repairs").glob("*.html")):
         rel_rep = repair_path.relative_to(ROOT).as_posix()

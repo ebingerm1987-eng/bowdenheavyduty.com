@@ -5764,6 +5764,8 @@ main > .section:nth-of-type(even) {
 .page-hero-bg[data-scene="tires"] { --page-hero-photo: url("/assets/photos/work/work-015-md.webp"); }
 .page-hero-bg[data-scene="equipment"] { --page-hero-photo: url("/assets/photos/work/work-008-md.webp"); }
 .page-hero-bg[data-scene="company"] { --page-hero-photo: url("/assets/photos/shop/shop-003.webp"); }
+.page-hero-bg[data-scene="semi"] { --page-hero-photo: url("/assets/photos/shop/shop-006.webp"); }
+.page-hero-bg[data-scene="diagnostics"] { --page-hero-photo: url("/assets/photos/team/employee-1.webp"); }
 
 .page-hero-grid { z-index: 1; opacity: .34; }
 
@@ -5858,7 +5860,9 @@ main > .section:nth-of-type(even) {
 .legal-card a,
 #body p a:not(.btn):not(.roadside-route-call),
 #services-body p a:not(.btn):not(.sli-link),
-#repairs-body p a:not(.btn) {
+#repairs-body p a:not(.btn),
+.steps-grid--4 p a:not(.btn),
+.subpage-steps p a:not(.btn) {
   color: #f3ca83;
   font-weight: 600;
   text-decoration: underline;
@@ -5874,7 +5878,9 @@ main > .section:nth-of-type(even) {
 .legal-card a:hover,
 #body p a:not(.btn):not(.roadside-route-call):hover,
 #services-body p a:not(.btn):not(.sli-link):hover,
-#repairs-body p a:not(.btn):hover {
+#repairs-body p a:not(.btn):hover,
+.steps-grid--4 p a:not(.btn):hover,
+.subpage-steps p a:not(.btn):hover {
   color: #ffffff;
 }
 
@@ -5904,12 +5910,285 @@ main > .section:nth-of-type(even) {
 }
 
 .article-related { padding-bottom: var(--sp-8); }
-.subpage-related > p a:hover,
-.subpage-scope-list a:hover,
-#body p a:not(.btn):not(.roadside-route-call):hover,
-#services-body p a:not(.btn):not(.sli-link):hover,
-#repairs-body p a:not(.btn):hover {
+
+/* Service card media banners (services.html) & article card thumbnails */
+.sli-media {
+  display: block;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--r);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.sli-media img,
+.article-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--t-slow);
+}
+.service-list-item:hover .sli-media img,
+.article-card:hover .article-img img {
+  transform: scale(1.03);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sli-media img,
+  .article-img img { transition: none; }
+  .service-list-item:hover .sli-media img,
+  .article-card:hover .article-img img { transform: none; }
+}
+
+/* Repair hub anchor jump bar & inline detail links */
+.hub-jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: 0 0 var(--sp-8);
+}
+.hub-jump-nav a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color var(--t-base), color var(--t-base), background var(--t-base);
+}
+.hub-jump-nav a:hover,
+.hub-jump-nav a:focus-visible {
+  border-color: var(--yellow);
+  color: #f3ca83;
+  background: rgba(237, 189, 104, 0.08);
+}
+.repair-item-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: var(--sp-2);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: #f3ca83;
+  text-decoration: none;
+}
+.repair-item-link svg {
+  width: 14px;
+  height: 14px;
+  margin-top: 0;
+  color: currentColor;
+}
+.repair-item-link:hover,
+.repair-item-link:focus-visible {
   color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Consistent 2-column intro, info cards, and horizontal steps across all service & repair subpages */
+.subpage-lead-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-6);
+  align-items: start;
+}
+@media (min-width: 900px) {
+  .subpage-lead-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: var(--sp-8);
+    align-items: center;
+  }
+}
+.subpage-photo {
+  margin: 0;
+}
+.subpage-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--border);
+  display: block;
+  background: var(--surface-2);
+}
+.subpage-photo figcaption {
+  margin-top: var(--sp-2);
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  line-height: 1.45;
+}
+.subpage-lead-copy .section-title {
+  margin-bottom: var(--sp-4);
+}
+.subpage-lead-copy p {
+  font-size: var(--fs-base);
+  color: var(--text-dim);
+  line-height: 1.7;
+}
+.subpage-lead-copy p + p {
+  margin-top: var(--sp-3);
+}
+.subpage-info-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-5);
+  margin-top: var(--sp-8);
+}
+@media (min-width: 760px) {
+  .subpage-info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.subpage-info-card {
+  display: flex;
+  gap: var(--sp-4);
+  align-items: flex-start;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: var(--sp-5);
+}
+.subpage-info-icon {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  background: rgba(220, 38, 38, 0.1);
+  border: 1px solid rgba(220, 38, 38, 0.2);
+  border-radius: var(--r);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.subpage-info-icon svg {
+  width: 20px;
+  height: 20px;
+}
+.subpage-info-card h3 {
+  font-family: Inter, sans-serif;
+  font-size: var(--fs-base);
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--text);
+}
+.subpage-info-card p {
+  font-size: var(--fs-sm);
+  color: var(--text-dim);
+  line-height: 1.65;
+}
+.subpage-steps {
+  margin-top: var(--sp-10);
+}
+.subpage-steps-heading {
+  font-family: Inter, sans-serif;
+  font-size: var(--fs-lg);
+  font-weight: 800;
+  margin-bottom: var(--sp-4);
+  color: var(--text);
+}
+.steps-grid--3,
+.steps-grid--4 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-4);
+}
+@media (min-width: 720px) {
+  .steps-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .steps-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1080px) {
+  .steps-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.subpage-step-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: var(--sp-5);
+}
+.subpage-step-num {
+  width: 36px;
+  height: 36px;
+  background: rgba(220, 38, 38, 0.12);
+  border: 1px solid rgba(220, 38, 38, 0.28);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: #ff8b82;
+}
+.subpage-step-card h4,
+.subpage-step-card h3 {
+  font-family: Inter, sans-serif;
+  font-size: var(--fs-base);
+  font-weight: 700;
+  margin: 0;
+  color: var(--text);
+}
+.subpage-step-card p {
+  font-size: var(--fs-sm);
+  color: var(--text-dim);
+  line-height: 1.6;
+  margin: 0;
+}
+.subpage-ready-note {
+  font-size: var(--fs-sm);
+  color: var(--text-dim);
+  margin-top: var(--sp-4);
+  max-width: 760px;
+}
+.subpage-ready-note strong { color: var(--text); }
+.subpage-scope-card--wide {
+  margin-top: var(--sp-8);
+}
+.roadside-route-panel--wide {
+  max-width: none;
+  margin-top: var(--sp-8);
+}
+.faq-block .section-title {
+  font-size: var(--fs-xl);
+  margin-bottom: var(--sp-4);
+}
+
+/* Compact gallery preview teaser on about.html & CTA in index.html work band */
+.gallery-teaser-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-6);
+}
+@media (min-width: 820px) {
+  .gallery-teaser-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.gallery-teaser-card {
+  margin: 0;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.gallery-teaser-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  display: block;
+}
+.gallery-teaser-card figcaption {
+  padding: var(--sp-3);
+  font-size: var(--fs-xs);
+  color: var(--text-dim);
+  line-height: 1.4;
+}
+.work-band-cta {
+  margin-top: var(--sp-6);
 }
 
 /* Service card dual actions & compact companion links on services.html */

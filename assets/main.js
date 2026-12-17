@@ -186,7 +186,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const cap   = document.getElementById('lightbox-caption');
     const close = document.getElementById('lightbox-close');
     if (!lb || !img || !cap) return;
-    if (img.src !== src) { img.src = src; }
+    if (img.getAttribute('src') !== src) { img.setAttribute('src', src); }
     img.alt = caption || '';
     cap.textContent = caption || '';
     lb.classList.add('active');
@@ -231,7 +231,8 @@ document.addEventListener('DOMContentLoaded', () => {
       e.preventDefault();
       const cards = Array.from(document.querySelectorAll('.gallery-card'));
       const imgEl = lb.querySelector('.lightbox-img');
-      const open  = cards.findIndex(c => c.dataset.fullsize === imgEl.src);
+      const currentSrc = imgEl ? imgEl.getAttribute('src') : '';
+      const open  = cards.findIndex(c => c.dataset.fullsize === currentSrc);
       if (open === -1) return;
       const next  = e.key === 'ArrowRight' ? (open + 1) % cards.length : (open - 1 + cards.length) % cards.length;
       const target = cards[next];

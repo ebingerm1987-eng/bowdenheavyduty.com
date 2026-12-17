@@ -92,9 +92,19 @@ Pages:
   - /services/rv-repair.html
   - /services/auto-repair.html
   - /services/bus-repair.html
-- /repairs.html — Detailed repair capabilities (6 repair categories)
+- /repairs.html — Detailed repair capabilities (6 repair categories linking to 9 dedicated subpages under /repairs/)
+  - /repairs/axle-repair.html
+  - /repairs/coolant-system-repair.html
+  - /repairs/diagnostics-electrical-repair.html
+  - /repairs/egr-dpf-repair.html
+  - /repairs/express-lube.html
+  - /repairs/hydraulics-repair.html
+  - /repairs/oil-fluid.html
+  - /repairs/performance-ecm-tuning.html
+  - /repairs/tire-repair.html
 - /service-area.html — Service area overview (Pensacola to Tallahassee, route schematic, approximate ZIP distance estimator, and what to share when calling)
-- /about.html — About us (story, team, milestones, certifications)
+- /about.html — About us (story, team, milestones, certifications, and preview link to the shop gallery)
+- /gallery.html — Shop & field photo gallery (18 photos of the mobile service truck, workshop, tools, and repair work with lightbox viewer)
 - /reviews.html — Customer reviews (25 Google review excerpts supplied by the owner)
 - /careers.html — Careers inquiry page (email or call with experience)
 - /fleet.html — Fleet account inquiry (submitted via Web3Forms), preventive maintenance program tiers, service recordkeeping support, and commercial billing review
