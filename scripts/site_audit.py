@@ -983,6 +983,13 @@ def main() -> int:
     services_hub_text = (ROOT / "services.html").read_text(encoding="utf-8", errors="replace")
     if services_hub_text.count('class="sli-media"') != 6:
         errors.append("services.html: all 6 core service cards must include a .sli-media photo")
+    services_hub_imgs = [
+        re.sub(r"-600(?=\.webp$)", "", src.rsplit("/", 1)[-1])
+        for src in re.findall(r'<img\b[^>]*\bsrc="([^"]+)"', services_hub_text)
+        if "logo-" not in src
+    ]
+    if len(services_hub_imgs) != len(set(services_hub_imgs)):
+        errors.append(f"services.html: photos must not repeat on the services hub ({services_hub_imgs})")
 
     gallery_path = ROOT / "gallery.html"
     gallery_audit = audits.get(gallery_path.resolve())
@@ -1016,8 +1023,8 @@ def main() -> int:
                 errors.append(f"{rel_sub}: missing .subpage-photo feature image")
             else:
                 photo_src = m_photo.group(1)
-                if photo_src.endswith(("shop-011.webp", "shop-012.webp")):
-                    errors.append(f"{rel_sub}: must not use office exterior/sign placeholder photo ({photo_src})")
+                if photo_src.endswith(("shop-010.webp", "shop-011.webp", "shop-012.webp", "shop-017.webp")):
+                    errors.append(f"{rel_sub}: must not use office exterior/sign or empty-workbench placeholder photo ({photo_src})")
                 if photo_src in seen_subpage_photos:
                     errors.append(f"{rel_sub}: duplicate feature photo {photo_src} (also used on {seen_subpage_photos[photo_src]})")
                 else:
