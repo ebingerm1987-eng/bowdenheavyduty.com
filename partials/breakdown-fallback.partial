@@ -1,0 +1,12 @@
+<aside class="breakdown-fallback" aria-labelledby="breakdown-fallback-title">
+  <div class="breakdown-fallback-copy">
+    <span class="breakdown-fallback-kicker">Low signal? Use any option.</span>
+    <h3 id="breakdown-fallback-title">Broken down and can't load the form?</h3>
+    <p>Call first for an active breakdown. Pull over safely before texting or emailing.</p>
+  </div>
+  <div class="breakdown-fallback-actions">
+    <a class="btn btn-primary" href="{{phone_href}}">Call {{phone_display}}</a>
+    <a class="btn btn-outline" href="{{sms_href}}" aria-label="Text Bowden Heavy Duty dispatch with a prefilled breakdown request">Text dispatch</a>
+    <a class="btn btn-outline" href="{{mailto_href}}" aria-label="Email Bowden Heavy Duty dispatch with a prefilled breakdown request">Email dispatch</a>
+  </div>
+</aside>

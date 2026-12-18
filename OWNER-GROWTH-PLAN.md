@@ -2,7 +2,7 @@
 
 **Prepared:** December 11, 2026
 **Purpose:** Agency / owner discussion and proposed next phase
-**Scope:** Research and recommendations only. No website or Google Business Profile changes have been made.
+**Scope:** Research and recommendations only. No website or Google Business Profile changes have been made as part of this December 11 planning document. This is historical planning material: the 2026-12-18 canonical coverage model in `site-config.json` supersedes the coverage questions below, while the other owner-verification items remain relevant.
 
 ## Executive summary
 

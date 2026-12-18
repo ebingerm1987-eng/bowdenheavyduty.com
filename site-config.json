@@ -1,0 +1,79 @@
+{
+  "business": {
+    "name": "Bowden Heavy Duty",
+    "phone_display": "(850) 740-8081",
+    "phone_href": "tel:+18507408081",
+    "email": "bowdenheavyduty@outlook.com",
+    "address": "748 Greyhound Ln, Youngstown, FL 32466"
+  },
+  "coverage": {
+    "base_city": "Youngstown",
+    "base_state": "FL",
+    "radius_miles": 100,
+    "corridor": "Pensacola to Tallahassee",
+    "route_communities": [
+      "Cottondale",
+      "Grand Ridge",
+      "Ponce de Leon"
+    ],
+    "counties": [
+      "Bay",
+      "Gulf",
+      "Washington",
+      "Holmes",
+      "Jackson",
+      "Walton"
+    ],
+    "cities": [
+      "Youngstown",
+      "Panama City",
+      "Pensacola",
+      "Cottondale",
+      "Grand Ridge",
+      "Ponce de Leon",
+      "Tallahassee"
+    ],
+    "priority_zones": [
+      {
+        "name": "I-10 corridor",
+        "label": "I-10 · Pensacola to Tallahassee",
+        "description": "Priority dispatch corridor from Pensacola to Tallahassee, including Cottondale, Grand Ridge, and Ponce de Leon.",
+        "schema_name": "I-10 corridor: Pensacola to Tallahassee, Florida"
+      },
+      {
+        "name": "US 231 corridor",
+        "label": "US 231 / Highway 231",
+        "description": "Priority dispatch corridor along Highway 231.",
+        "schema_name": "US 231 / Highway 231 corridor, Florida"
+      }
+    ]
+  },
+  "estimator": {
+    "base_coordinates": [30.37, -85.54],
+    "zip_coordinates": {
+      "32466": [30.37, -85.54],
+      "32409": [30.30, -85.64],
+      "32401": [30.16, -85.66],
+      "32405": [30.20, -85.63],
+      "32404": [30.19, -85.55],
+      "32444": [30.25, -85.65],
+      "32407": [30.21, -85.88],
+      "32413": [30.24, -85.94],
+      "32410": [29.95, -85.41],
+      "32456": [29.81, -85.30],
+      "32465": [30.00, -85.20],
+      "32446": [30.77, -85.23],
+      "32425": [30.79, -85.68],
+      "32428": [30.78, -85.54],
+      "32431": [30.80, -85.38],
+      "32442": [30.71, -85.02],
+      "32455": [30.72, -85.94],
+      "32435": [30.72, -86.12]
+    }
+  },
+  "fallback": {
+    "sms_body": "Bowden Heavy Duty breakdown request\nLocation / nearest exit or mile marker:\nDirection (east/west):\nVehicle year/make/model:\nDOT / unit #:\nLoaded or empty:\nAble to roll?\nAir pressure OK?\nIssue:",
+    "email_subject": "24/7 Breakdown Service Request",
+    "email_body": "Name:\nPhone:\nLocation / nearest exit or mile marker:\nDirection (east/west):\nVehicle year/make/model:\nDOT / unit #:\nLoaded or empty:\nAble to roll?\nAir pressure OK?\nIssue:"
+  }
+}

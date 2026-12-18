@@ -151,7 +151,7 @@
       setStatus('Your request was sent successfully. Dispatch will review it and follow up. For an emergency, call (850) 740-8081 now.', 'success');
       if (successMessage) successMessage.hidden = false;
     } catch (err) {
-      setStatus('We could not confirm your request was sent. Call dispatch at (850) 740-8081 to request service or confirm availability.', 'error');
+      setStatus('We could not confirm your request was sent. Call dispatch at (850) 740-8081, or use the prefilled Text or Email options above to request service and confirm availability.', 'error');
     } finally {
       submitBtn.disabled = false;
       submitBtn.removeAttribute('aria-busy');

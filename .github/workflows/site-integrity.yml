@@ -32,10 +32,16 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Check generated shared components
+        run: node scripts/build_components.cjs --check
       - name: Check browser JavaScript syntax
         run: node --check assets/main.js
+      - name: Check booking and component-build scripts
+        run: node --check assets/booking.js && node --check scripts/build_components.cjs
       - name: Test service-request wizard
         run: node --test scripts/test_booking_wizard.cjs
+      - name: Test coverage estimator
+        run: node --test scripts/test_coverage_estimator.cjs
       - name: Test fleet account inquiry form
         run: node --test scripts/test_fleet_form.cjs
       - name: Test progressive review search

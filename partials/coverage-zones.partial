@@ -1,0 +1,2 @@
+<div class="priority-zone-grid">{{priority_zone_cards}}</div>
+<ul class="community-chips priority-community-chips" aria-label="Key communities served">{{community_chips}}</ul>
