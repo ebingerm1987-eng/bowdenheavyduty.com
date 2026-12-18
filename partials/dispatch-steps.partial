@@ -1,0 +1,9 @@
+<div class="subpage-steps" aria-labelledby="dispatch-steps-heading">
+  <h3 class="subpage-steps-heading" id="dispatch-steps-heading">How to Get Started</h3>
+  <div class="steps-grid--3">
+    <div class="subpage-step-card"><span class="subpage-step-num" aria-hidden="true">1</span><h4>Call or request service</h4><p>Call <a href="{{phone_href}}">{{phone_display}}</a> (24/7 dispatch) or use the service request form. Share your location, vehicle, and symptoms.</p></div>
+    <div class="subpage-step-card"><span class="subpage-step-num" aria-hidden="true">2</span><h4>Dispatch confirms</h4><p>Dispatch confirms the issue, current availability, ETA, scope of work, and pricing before work begins.</p></div>
+    <div class="subpage-step-card"><span class="subpage-step-num" aria-hidden="true">3</span><h4>On-site service</h4><p>A technician comes to your roadside location, jobsite, or fleet yard to diagnose the fault and discuss the available repair plan.</p></div>
+  </div>
+  <p class="subpage-ready-note"><strong>What to have ready:</strong> your location (city, highway mile marker, or yard address), vehicle year/make/model, and a brief description of the problem. <strong>Emergency?</strong> Call <a href="{{phone_href}}">{{phone_display}}</a> immediately—don't wait for a form reply. Pull over safely first.</p>
+</div>

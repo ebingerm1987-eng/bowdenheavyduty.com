@@ -1,0 +1,8 @@
+<form class="coverage-form" id="coverage-form" name="coverage-check" action="#coverage-checker" method="get" data-phone-display="{{phone_display}}" novalidate>
+  <label class="visually-hidden" for="coverage-zip">Your five-digit ZIP code</label>
+  <input id="coverage-zip" name="zip" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" placeholder="Enter ZIP code" aria-describedby="coverage-result coverage-estimate-disclaimer" required>
+  <button type="submit" class="btn btn-primary">Check distance</button>
+</form>
+<noscript><p class="coverage-noscript">ZIP lookup requires JavaScript. Call dispatch at <a href="{{phone_href}}">{{phone_display}}</a> to confirm coverage.</p></noscript>
+<p class="coverage-result" id="coverage-result" role="status" aria-live="polite">Enter a ZIP for an approximate straight-line distance; call dispatch to confirm service.</p>
+<p class="coverage-estimate-disclaimer" id="coverage-estimate-disclaimer">{{coverage.disclaimer}}</p>

@@ -116,56 +116,81 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
-  // Approximate ZIP-level points in the published core service counties.
-  // Distances are straight-line only; unknown ZIPs are referred to dispatch.
+  // The estimator reads its radius, ZIP points, and dispatch copy from the
+  // same config used to build the visible coverage components. Distances are
+  // straight-line only; unknown or outside-radius ZIPs always go to dispatch.
   const coverageForm = document.getElementById('coverage-form');
   if (coverageForm) {
     const coverageInput = document.getElementById('coverage-zip');
     const coverageResult = document.getElementById('coverage-result');
-    const zipCoordinates = {
-      '32466': [30.37, -85.54], '32409': [30.30, -85.64], '32401': [30.16, -85.66],
-      '32405': [30.20, -85.63], '32404': [30.19, -85.55], '32444': [30.25, -85.65],
-      '32407': [30.21, -85.88], '32413': [30.24, -85.94], '32410': [29.95, -85.41],
-      '32456': [29.81, -85.30], '32465': [30.00, -85.20], '32446': [30.77, -85.23],
-      '32425': [30.79, -85.68], '32428': [30.78, -85.54], '32431': [30.80, -85.38],
-      '32442': [30.71, -85.02], '32455': [30.72, -85.94], '32435': [30.72, -86.12]
-    };
-    const distanceMiles = (a, b) => {
-      const rad = (degrees) => degrees * Math.PI / 180;
-      const dLat = rad(b[0] - a[0]);
-      const dLon = rad(b[1] - a[1]);
-      const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(dLon / 2) ** 2;
-      return 3958.8 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
-    };
-    coverageForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const zip = coverageInput.value.trim();
-      coverageResult.removeAttribute('data-state');
-      if (!/^\d{5}$/.test(zip)) {
-        coverageInput.setCustomValidity('Enter a five-digit ZIP code.');
-        coverageInput.reportValidity();
-        coverageInput.setCustomValidity('');
+    const configNode = document.getElementById('bhd-site-config');
+    let siteConfig = null;
+    try {
+      siteConfig = configNode ? JSON.parse(configNode.textContent) : null;
+    } catch {
+      siteConfig = null;
+    }
+
+    const hasEstimatorConfig = siteConfig && siteConfig.business && siteConfig.coverage && siteConfig.estimator;
+    if (coverageInput && coverageResult && !hasEstimatorConfig) {
+      coverageForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const phoneDisplay = coverageForm.dataset.phoneDisplay || 'dispatch';
         coverageResult.dataset.state = 'unknown';
-        coverageResult.innerHTML = `<span class="coverage-badge" data-state="unknown">Invalid ZIP</span>Please enter a valid five-digit ZIP code.`;
-        return;
-      }
-      const coordinates = zipCoordinates[zip];
-      if (!coordinates) {
-        coverageResult.dataset.state = 'unknown';
-        coverageResult.innerHTML = `<span class="coverage-badge" data-state="unknown">No ZIP estimate</span>We do not have a distance estimate for that ZIP. If you’re broken down on I-10 between Pensacola and Tallahassee, that corridor is a priority—call (850) 740-8081 with your nearest exit or mile marker to confirm availability and ETA.`;
-        return;
-      }
-      const straightLineMiles = distanceMiles([30.37, -85.54], coordinates);
-      const miles = Math.round(straightLineMiles);
-      const inRange = straightLineMiles <= 100;
-      const state = inRange ? 'inside' : 'outside';
-      const badge = inRange ? 'Within approx. radius' : 'Outside approx. radius';
-      const message = inRange
-        ? `The approximate ZIP-code location is about ${miles} straight-line miles from Youngstown and appears within the approximate 100-mile radius. This does not confirm service availability or arrival time. Call (850) 740-8081 to confirm your exact location.`
-        : `The estimated ZIP location is about ${miles} straight-line miles from Youngstown and falls outside the approximate base radius. This estimate does not assess the I-10 priority corridor. If you’re broken down on I-10 between Pensacola and Tallahassee, call (850) 740-8081 with your nearest exit or mile marker to confirm availability and ETA.`;
-      coverageResult.dataset.state = state;
-      coverageResult.innerHTML = `<span class="coverage-badge" data-state="${state}">${badge}</span>${message}`;
-    });
+        coverageResult.textContent = `Coverage lookup is unavailable. Call ${phoneDisplay} to confirm your location, availability and ETA.`;
+      });
+    }
+
+    if (coverageInput && coverageResult && hasEstimatorConfig) {
+      const coverage = siteConfig.coverage;
+      const estimator = siteConfig.estimator;
+      const zipCoordinates = estimator.zip_coordinates || {};
+      const baseCoordinates = estimator.base_coordinates;
+      const radiusMiles = coverage.radius_miles;
+      const phoneDisplay = siteConfig.business.phone_display;
+      const priorityZones = coverage.priority_zones.map((zone) => zone.label).join(' and ');
+      const distanceMiles = (a, b) => {
+        const rad = (degrees) => degrees * Math.PI / 180;
+        const dLat = rad(b[0] - a[0]);
+        const dLon = rad(b[1] - a[1]);
+        const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(dLon / 2) ** 2;
+        return 3958.8 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
+      };
+      const setResult = (state, badge, message) => {
+        coverageResult.dataset.state = state;
+        const badgeElement = document.createElement('span');
+        badgeElement.className = 'coverage-badge';
+        badgeElement.dataset.state = state;
+        badgeElement.textContent = badge;
+        coverageResult.replaceChildren(badgeElement, document.createTextNode(message));
+      };
+      coverageForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const zip = coverageInput.value.trim();
+        coverageResult.removeAttribute('data-state');
+        if (!/^\d{5}$/.test(zip)) {
+          coverageInput.setCustomValidity('Enter a five-digit ZIP code.');
+          coverageInput.reportValidity();
+          coverageInput.setCustomValidity('');
+          setResult('unknown', 'Invalid ZIP', `Please enter a valid five-digit ZIP code. Call ${phoneDisplay} to confirm coverage.`);
+          return;
+        }
+        const coordinates = zipCoordinates[zip];
+        if (!coordinates) {
+          setResult('unknown', 'No ZIP estimate', `We do not have a distance estimate for that ZIP. Priority dispatch zones include ${priorityZones}. Call ${phoneDisplay} with your nearest exit or mile marker to confirm availability and ETA.`);
+          return;
+        }
+        const straightLineMiles = distanceMiles(baseCoordinates, coordinates);
+        const miles = Math.round(straightLineMiles);
+        const inRange = straightLineMiles <= radiusMiles;
+        const state = inRange ? 'inside' : 'outside';
+        const badge = inRange ? 'Within approx. radius' : 'Outside approx. radius';
+        const message = inRange
+          ? `The approximate ZIP-code location is about ${miles} straight-line miles from ${coverage.base_city} and appears within the approximate ${radiusMiles}-mile radius. Call ${phoneDisplay} to confirm your exact location, availability, and ETA.`
+          : `The estimated ZIP location is about ${miles} straight-line miles from ${coverage.base_city} and falls outside the approximate ${radiusMiles}-mile base radius. This does not assess priority corridors such as ${priorityZones}. Call ${phoneDisplay} to confirm availability and ETA.`;
+        setResult(state, badge, message);
+      });
+    }
   }
 
   // Account for the sticky header while keeping normal browser behavior for other links.

@@ -18,12 +18,11 @@
 Bowden Heavy Duty is owned and operated by Kevin Bowden — a licensed mechanic and former truck driver with 25+ years of industry experience — and Melony Bowden. The business is built on respect, integrity, honest pricing, and clear communication. We bring the repair shop directly to the roadside, jobsite, or fleet yard to save downtime and get rigs rolling quickly.
 
 ## SERVICE AREA
-24/7 roadside service for truckers from Pensacola to Tallahassee, Florida. The homepage and contact page name Cottondale, Grand Ridge, and Ponce de Leon; other listed communities include Pensacola, Marianna, Tallahassee, Panama City, Panama City Beach, Lynn Haven, Callaway, and Port St. Joe.
-Counties named elsewhere in site copy: Bay, Gulf, Washington, Holmes, Jackson, and Walton.
-Other corridor named in site copy: Highway 231.
-The owner confirms the public-facing site may state that mobile service is available from Pensacola to Tallahassee. Dispatch confirms current availability and ETA. This is not a guaranteed response time or availability promise: callers should provide direction of travel and nearest town or location, and dispatch confirms service availability and ETA.
-The Youngstown-centered map and ZIP tool are separate approximate straight-line estimates; they do not measure the Pensacola-to-Tallahassee service area, road mileage, exact customer addresses, or dispatch eligibility. An “outside radius” or “no ZIP estimate” result is not a service-eligibility decision; call dispatch to confirm.
-The exact base radius and call-by-call dispatch availability remain unverified by this file.
+Canonical source: `site-config.json`, generated into the shared site components. Bowden Heavy Duty provides 24/7 mobile breakdown dispatch from Youngstown, FL, with an approximate 100-mile straight-line radius.
+The six-county core is Bay, Gulf, Washington, Holmes, Jackson, and Walton counties. Service is available from Pensacola to Tallahassee, including Cottondale, Grand Ridge, and Ponce de Leon; Panama City and Youngstown are also named base/local hubs.
+Priority dispatch zones are the I-10 corridor from Pensacola to Tallahassee and the US 231 / Highway 231 corridor. These zones guide dispatch but do not guarantee availability or an arrival time.
+Dispatch confirms current availability and ETA for every call. Callers should provide direction of travel and the nearest town, exit, mile marker, yard address, or other safe location.
+The ZIP tool uses approximate straight-line distance to an estimated ZIP-code location, not road mileage, exact customer addresses, or dispatch eligibility. An “outside radius” or “no ZIP estimate” result is not a service-eligibility decision; call dispatch to confirm.
 
 ## VEHICLE TYPES SERVICED
 Commercial semi-trucks, fleets, trailers, buses, heavy equipment (skid steers, etc.), RVs/motorhomes, tow rigs, light-duty autos
@@ -82,7 +81,7 @@ Commercial semi-trucks, fleets, trailers, buses, heavy equipment (skid steers, e
 
 ## WEBSITE STRUCTURE
 Pages:
-- / — Home (service overview, field work band, featured reviews, direct contact info, approximate coverage checker, and Youngstown map; story lives on /about.html and the service request form lives on /contact.html)
+- / — Home (service overview, field work band, featured reviews, direct contact info, shared priority-zone and approximate ZIP estimator components; story lives on /about.html and the service request form lives on /contact.html)
 - /services.html — All services (6 core service cards linking to dedicated subpages under /services/)
   - /services/roadside-assistance.html
   - /services/truck-lockout-assistance.html

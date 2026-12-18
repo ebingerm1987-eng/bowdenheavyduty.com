@@ -22,6 +22,22 @@ EXPECTED_BUSINESS_ADDRESS = {
     "addressCountry": "US",
 }
 EXPECTED_VISIBLE_ADDRESS = "748 Greyhound Ln, Youngstown, FL 32466"
+SITE_CONFIG = json.loads((ROOT / "site-config.json").read_text(encoding="utf-8"))
+COVERAGE_CONFIG = SITE_CONFIG["coverage"]
+EXPECTED_AREA_SERVED = [
+    *[
+        {"@type": "City", "name": name, "addressRegion": "FL", "addressCountry": "US"}
+        for name in COVERAGE_CONFIG["cities"]
+    ],
+    *[
+        {"@type": "AdministrativeArea", "name": f"{name} County, Florida"}
+        for name in COVERAGE_CONFIG["counties"]
+    ],
+    *[
+        {"@type": "Place", "name": zone["schema_name"]}
+        for zone in COVERAGE_CONFIG["priority_zones"]
+    ],
+]
 SAME_SITE_HOSTS = {"bowdenheavyduty.com", "www.bowdenheavyduty.com"}
 VOID_ELEMENTS = {
     "area", "base", "br", "col", "embed", "hr", "img", "input",
@@ -281,6 +297,10 @@ def main() -> int:
         parser.feed(parser.raw_html)
         parser.close()
         audits[page.resolve()] = parser
+        # dispatch.html is an internal console with its own small footer, not a
+        # public marketing footer; every other site footer uses the shared partial.
+        if '<footer class="site-footer"' in parser.raw_html and page.relative_to(ROOT).as_posix() != "dispatch.html" and "bhd:footer-coverage:start" not in parser.raw_html:
+            errors.append(f"{page.relative_to(ROOT)}: footer must use the shared coverage component")
 
         for hero_bg in re.findall(r"<div\b[^>]*\bclass=\"page-hero-bg\"[^>]*>", parser.raw_html, flags=re.I):
             scene_match = re.search(r"\bdata-scene=\"([a-z-]+)\"", hero_bg, flags=re.I)
@@ -367,6 +387,11 @@ def main() -> int:
                     if entity.get("telephone") != "+1-850-740-8081":
                         errors.append(
                             f"{page.relative_to(ROOT)}: local business JSON-LD must use the dispatch number"
+                        )
+                if any(kind in {"Service", "AutoRepair", "EmergencyService"} for kind in types):
+                    if entity.get("areaServed") != EXPECTED_AREA_SERVED:
+                        errors.append(
+                            f"{page.relative_to(ROOT)}: {entity.get('name', 'service')} areaServed must match site-config.json"
                         )
                 if any(kind in {"Review", "AggregateRating"} for kind in types):
                     errors.append(
@@ -764,6 +789,29 @@ def main() -> int:
             noscript_rules = re.sub(r"\s+", "", noscript_text).lower()
             if "#booking-wizard{display:none!important}" not in noscript_rules:
                 errors.append(f"{relative_path}: hide the JavaScript-only booking wizard when scripts are disabled")
+
+    shared_subpages = (
+        "services/mobile-truck-repair.html",
+        "repairs/diagnostics-electrical-repair.html",
+        "services/auto-repair.html",
+    )
+    for relative_path in shared_subpages:
+        text = (ROOT / relative_path).read_text(encoding="utf-8", errors="replace")
+        for marker in ("bhd:coverage-card:start", "bhd:dispatch-steps:start"):
+            if marker not in text:
+                errors.append(f"{relative_path}: missing shared component marker {marker}")
+        for stale_copy in ("give you a dispatch time", "No surprises"):
+            if stale_copy in text:
+                errors.append(f"{relative_path}: remove unsupported dispatch/pricing promise: {stale_copy}")
+
+    for relative_path in ("index.html", "contact.html", "service-area.html"):
+        text = (ROOT / relative_path).read_text(encoding="utf-8", errors="replace")
+        if 'id="coverage-estimate-disclaimer"' not in text:
+            errors.append(f"{relative_path}: ZIP output must include a persistent estimate disclaimer")
+        if 'aria-describedby="coverage-result coverage-estimate-disclaimer"' not in text:
+            errors.append(f"{relative_path}: ZIP input must describe both the result and estimate disclaimer")
+        if "bhd:site-config:start" not in text:
+            errors.append(f"{relative_path}: ZIP estimator must read the shared site config")
 
     main_js = (ROOT / "assets/main.js").read_text(encoding="utf-8", errors="replace")
     style_path = ROOT / "assets/style.css"

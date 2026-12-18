@@ -47,8 +47,13 @@ Kevin and Melony can view or change booking statuses.
 The contact-page service-request wizard and the fleet account inquiry form on
 `fleet.html` submit directly from the
 browser to Web3Forms using the supplied public access key in `assets/main.js`.
-All wizard fields are included. An error directs customers to call dispatch at
-(850) 740-8081. JavaScript is required; the phone fallback remains available.
+All wizard fields are included, including the optional Step 2 heavy-duty
+fields: `dot_unit_number`, `load_status`, `roll_status`, and
+`air_pressure_status`. The contact page also keeps direct `tel:`, prefilled
+`sms:`, and prefilled `mailto:` actions visible when JavaScript, the network,
+or Web3Forms is unavailable. An error directs customers to call dispatch at
+(850) 740-8081 or use those prefilled options. JavaScript is required for the
+3-step wizard; the direct fallbacks do not require it.
 After deployment, send a marked test from each form and confirm that it reaches
 the intended Web3Forms inbox. Source configuration alone does not verify delivery.
 A preview submission was rejected by Web3Forms because the preview domain's
@@ -86,3 +91,54 @@ Do not follow these steps for the current GitHub Pages/GoDaddy site unless the o
 
 If bookings do not appear in the dashboard, check that the `DB` binding is
 attached to the Pages project and that the `DISPATCH_PIN` value matches.
+
+## Outlook mailbox and DNS checks
+
+The direct email fallback uses `bowdenheavyduty@outlook.com`. This is an
+Outlook.com mailbox, not a `bowdenheavyduty.com` mailbox. Authentication for an
+`@outlook.com` address is governed by the mailbox provider's Outlook.com
+domain configuration; adding SPF or DMARC records to `bowdenheavyduty.com`
+would not authenticate that mailbox.
+
+Before treating email as an operational fallback:
+
+1. Send a marked test from the production contact form and from the prefilled
+   `mailto:` link. Confirm delivery to the intended Outlook inbox, spam folder
+   handling, and reply path.
+2. Confirm with the mailbox provider whether forwarding, aliases, SMTP AUTH, or
+   custom-domain forwarding are used. If forwarding is used, test SPF/DMARC
+   alignment and SRS behavior; forwarding can break SPF even when the original
+   message was sent correctly.
+3. If the owner later intends to use a `bowdenheavyduty.com` email address,
+   audit that domain's MX, SPF, DKIM, and DMARC records against the actual mail
+   provider. Do not change GoDaddy DNS based on guesses; the current web DNS
+   pointing to GitHub Pages is not an email configuration.
+4. Keep the phone and prefilled SMS fallbacks available until marked delivery
+   tests pass. Source links alone do not prove mailbox delivery.
+
+### DNS probe results (2026-12-18)
+
+These are read-only DNS queries from the review environment; no DNS records were
+changed and no email was sent.
+
+- `bowdenheavyduty.com` resolves to the GitHub Pages addresses
+  `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, and
+  `185.199.111.153`. `www.bowdenheavyduty.com` is a CNAME to
+  `ebingerm1987-eng.github.io` and resolves to the same Pages addresses.
+- The website apex returned no MX record. Its TXT response did not include an
+  SPF record. `_dmarc.bowdenheavyduty.com` does publish a DMARC policy with
+  `p=quarantine` and an aggregate recipient at `onsecureserver.net`; confirm
+  that recipient is intentional before changing it. DKIM was not tested.
+  This does **not** break the separate `bowdenheavyduty@outlook.com` mailbox,
+  but it means the website domain is not currently configured here for custom-
+  domain email delivery.
+- `outlook.com` returns the Microsoft MX exchange
+  `outlook-com.olc.protection.outlook.com` (priority 5), an SPF record of
+  `v=spf1 include:spf2.outlook.com -all`, and a provider-managed DMARC record at
+  `_dmarc.outlook.com` with `p=none`, `sp=quarantine`, and Microsoft reporting
+  addresses. These records belong to Outlook.com; do not copy them onto the
+  website domain to authenticate this Outlook mailbox.
+- Forwarding, aliases, SMTP AUTH, and actual inbox delivery cannot be determined
+  from DNS. Check the Outlook mailbox settings and send marked tests from the
+  production form and the prefilled email link. If forwarding is enabled, test
+  SPF/DMARC alignment and SRS behavior rather than assuming delivery works.

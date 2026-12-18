@@ -29,11 +29,15 @@ function setup(fetch, search = '') {
     { value: 'other' },
   ];
   const date = field('2027-01-02');
-  const location = field('Marianna');
+  const location = field('Youngstown');
   const name = field('Test');
   const phone = field('555-0100');
   const email = field('', true, false);
-  const panels = [[radio, service], [date], [location, name, phone, email]].map((fields) => ({
+  const dotUnit = field('DOT 1234567 / Unit 42', true, false);
+  const loadStatus = field('Loaded', true, false);
+  const rollStatus = field('No', true, false);
+  const airPressure = field('Low', true, false);
+  const panels = [[radio, service], [date, dotUnit, loadStatus, rollStatus, airPressure], [location, name, phone, email]].map((fields) => ({
     classList: { toggle() {} },
     querySelectorAll(selector) { return selector === '[required]' ? fields.filter(f => f.required) : fields; },
     querySelector() { return fields.find(f => f.attrs['aria-invalid'] === 'true'); }
@@ -45,7 +49,7 @@ function setup(fetch, search = '') {
     querySelector(selector) { return ({ '[data-wizard-back]': back, '[data-wizard-next]': next, '[data-wizard-submit]': submit, '.wizard-status': status, '#booking-form': form, '.wizard-success': success, '[name="service_type"]': service })[selector] || null; },
   });
   class MockFormData {
-    constructor(received) { assert.equal(received, form); this.values = new Map([['name', name.value], ['phone', phone.value], ['location', location.value], ['service_type', service.value], ['issue_description', 'Test issue']]); }
+    constructor(received) { assert.equal(received, form); this.values = new Map([['name', name.value], ['phone', phone.value], ['location', location.value], ['service_type', service.value], ['issue_description', 'Test issue'], ['dot_unit_number', dotUnit.value], ['load_status', loadStatus.value], ['roll_status', rollStatus.value], ['air_pressure_status', airPressure.value]]); }
     set(key, value) { this.values.set(key, value); }
     get(key) { return this.values.get(key); }
     entries() { return this.values.entries(); }
@@ -60,7 +64,7 @@ test('contact page hosts the wizard and shared Web3Forms config; homepage links 
   const contactHtml = fs.readFileSync('contact.html', 'utf8');
   assert.match(contactHtml, /id="booking-form"/);
   assert.match(contactHtml, /id="booking-wizard"/);
-  for (const name of ['urgency', 'service_type', 'location', 'name', 'phone', 'email', 'issue_description']) {
+  for (const name of ['urgency', 'service_type', 'location', 'name', 'phone', 'email', 'issue_description', 'dot_unit_number', 'load_status', 'roll_status', 'air_pressure_status']) {
     assert.match(contactHtml, new RegExp(`name="${name}"`));
   }
   assert.match(contactHtml, /<option value="truck-trailer-lockout">Truck &amp; Trailer Lockout Assistance<\/option>/);
@@ -90,7 +94,11 @@ test('validates steps, submits all fields, and handles success', async () => {
     assert.equal(options.method, 'POST');
     assert.equal(options.body.get('access_key'), 'test-key');
     assert.equal(options.body.get('issue_description'), 'Test issue');
-    assert.equal(options.body.get('location'), 'Marianna');
+    assert.equal(options.body.get('location'), 'Youngstown');
+    assert.equal(options.body.get('dot_unit_number'), 'DOT 1234567 / Unit 42');
+    assert.equal(options.body.get('load_status'), 'Loaded');
+    assert.equal(options.body.get('roll_status'), 'No');
+    assert.equal(options.body.get('air_pressure_status'), 'Low');
     return { ok: true, json: async () => ({ success: true }) };
   });
   app.radio.valid = false;
@@ -156,4 +164,30 @@ test('does not expose provider responses or submitted data on errors', async () 
     assert.match(app.status.textContent, /could not confirm/);
     assert.doesNotMatch(app.status.textContent, /Private diagnostic detail|555-0100/);
   }
+});
+
+test('contact provides call, prefilled SMS, and prefilled email fallbacks', () => {
+  const contactHtml = fs.readFileSync('contact.html', 'utf8');
+  assert.match(contactHtml, /class="breakdown-fallback"/);
+  assert.match(contactHtml, /href="tel:\+18507408081"/);
+  assert.match(contactHtml, /href="sms:\+18507408081\?body=/);
+  assert.match(contactHtml, /href="mailto:bowdenheavyduty@outlook\.com\?subject=/);
+  assert.match(contactHtml, /&amp;body=/);
+  assert.match(contactHtml, /The online service request requires JavaScript/);
+
+  const withoutNoscript = contactHtml.replace(/<noscript\b[\s\S]*?<\/noscript>/gi, '');
+  assert.match(withoutNoscript, /href="tel:\+18507408081"/);
+  assert.match(withoutNoscript, /href="sms:\+18507408081\?body=/);
+  assert.match(withoutNoscript, /href="mailto:bowdenheavyduty@outlook\.com\?subject=/);
+});
+
+test('heavy-duty Step 2 fields are optional and use dispatch-friendly names', () => {
+  const contactHtml = fs.readFileSync('contact.html', 'utf8');
+  for (const name of ['dot_unit_number', 'load_status', 'roll_status', 'air_pressure_status']) {
+    const control = contactHtml.match(new RegExp(`<(?:input|select|textarea)\\b[^>]*\\bname="${name}"[^>]*>`, 'i'));
+    assert.ok(control, `missing ${name}`);
+    assert.doesNotMatch(control[0], /\\brequired\\b/i, `${name} must be optional`);
+  }
+  assert.match(contactHtml, /<fieldset class="dispatch-details">/);
+  assert.match(contactHtml, /Heavy-duty dispatch details/);
 });

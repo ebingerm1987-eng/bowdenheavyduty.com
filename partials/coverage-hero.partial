@@ -1,0 +1,1 @@
+<p class="{{hero_class}}">{{coverage.summary}} <strong>Priority dispatch zones:</strong> {{coverage.priority_zones}}. <strong>Six-county core:</strong> {{coverage.counties}} Call <a href="{{phone_href}}">{{phone_display}}</a>; dispatch confirms availability and ETA.</p>

@@ -1,0 +1,4 @@
+<p class="coverage-summary">{{coverage.summary}}</p>
+<p class="coverage-priority"><strong>Priority dispatch zones:</strong> {{coverage.priority_zones}}</p>
+<p class="coverage-counties"><strong>Six-county core:</strong> {{coverage.counties}}</p>
+<p class="coverage-disclaimer">{{coverage.disclaimer}}</p>
