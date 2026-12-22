@@ -150,6 +150,14 @@ Status vocabulary: **NEXT** = recommended next coding task; **READY** = actionab
 - **Implemented:** New `#dispatch-map` homepage section between "How It Works" and the work band: a static-first inline SVG schematic (equirectangular projection of approximate lat/lon positions, viewBox 1000×560) showing the approximate 100-mile straight-line radius ring around the Youngstown base (the ring passes through Pensacola, which is ~100 straight-line miles from the base), the I-10 corridor Pensacola→Tallahassee with route shields, the US 231 corridor Panama City→Youngstown→Cottondale ending at the FL/AL line, a Gulf coastline/state-line backdrop, and seven community markers. CSS-only radar sweep, sonar pings, corridor dash flow and ring drift; all motion disabled under `prefers-reduced-motion`. Legend rows spotlight their map layer via `:has()` under fine pointers only. The section carries an explicit not-to-scale/not-a-dispatch-boundary/ETA/eligibility note. No new prices, ETAs, ratings, coverage boundaries, or unsupported claims were added; route geometry was checked against US 231 and I-10 Florida sources.
 - **Validation:** audit, JS syntax, component `--check`, `git diff --check` on 2026-12-22.
 
+### A10 — Homepage hero copy hugs the viewport left edge
+
+- **Priority:** P2 — completed 2026-12-22
+- **Status:** DONE — `python3 scripts/site_audit.py`, `node --check assets/main.js`, `node scripts/build_components.cjs --check`, and `git diff --check` all pass. Real-browser visual QA at 600–1920 px remains outstanding because no local browser runner is installed in this workspace.
+- **Files:** `assets/style.css` (the full-bleed hero block, ≥ 600 px media query).
+- **Issue:** Owner reported the hero/header sit pushed in from the left on wide screens, leaving a large empty dark band at the left edge even though the truck photo runs edge-to-edge. The full-bleed hero kept the centered `.container` frame (max-width 1280 px, auto margin, inline padding), so the headline column started ~1/6–1/4 of the viewport in from the left.
+- **Fix:** The ≥ 600 px hero block now drops the centered container frame for `.hero-content` (width 100%, max-width none, margin/padding 0); `.hero-text` gets `padding-left: var(--hero-frame-pad)` so the headline column starts at the viewport's left edge (24 px at 600–767 px, 48 px at ≥ 768 px). The shared `--hero-frame-inset` (caption/corner-bracket/service-tags right offset) is now just the edge padding instead of the container-centering offset, so those overlays align to the same viewport right edge. The header nav, all other pages, and the phone (≤ 599 px) hero flow are unchanged.
+
 ## Items explicitly on hold
 
 Review [`APPROVAL-HOLD.md`](APPROVAL-HOLD.md) before touching these:
