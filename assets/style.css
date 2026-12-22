@@ -3818,14 +3818,14 @@ body { background-color: var(--bg); }
    screens. Phones keep the photo and caption in normal document flow. */
 @media (min-width: 600px) {
   .hero {
-    /* Shared frame for the hero copy and the photo overlays: the caption,
-       corner bracket, and service tags must land on the same centered
-       container edge (and top line) as the headline column, not on the
-       raw viewport edge. --hero-frame-inset = centering offset of the
-       max-width container + its inline padding. */
+    /* Shared frame for the hero copy and the photo overlays: the headline
+       column hugs the viewport's left edge and the caption, corner bracket,
+       and service tags hug the viewport's right edge — the same edge the
+       full-bleed photo runs to. --hero-frame-inset = the viewport edge
+       padding (how far the caption/bracket/tags sit in from the right edge). */
     --hero-pad-block: clamp(4rem, 7vw, 6.5rem);
     --hero-frame-pad: var(--sp-5);
-    --hero-frame-inset: calc(max(0px, calc((100vw - var(--max-w)) / 2)) + var(--hero-frame-pad));
+    --hero-frame-inset: var(--hero-frame-pad);
     min-height: max(700px, calc(100vh - var(--header-h)));
     padding: 0;
     isolation: isolate;
@@ -3840,6 +3840,13 @@ body { background-color: var(--bg); }
     position: static;
     display: block;
     z-index: auto;
+    /* Drop the centered .container frame (max-width / auto margin / inline
+       padding) so the headline column can align directly to the viewport
+       edge instead of being pushed in from the left. */
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
   }
 
   .hero-text {
@@ -3847,7 +3854,9 @@ body { background-color: var(--bg); }
     z-index: 2;
     width: min(100%, 660px);
     max-width: 660px;
-    padding-block: var(--hero-pad-block);
+    /* Hug the left viewport edge with the same edge padding the caption's
+       right inset uses, so both sides line up to the photo's edges. */
+    padding: var(--hero-pad-block) 0 var(--hero-pad-block) var(--hero-frame-pad);
   }
 
   .hero-visual {
@@ -3883,7 +3892,7 @@ body { background-color: var(--bg); }
       linear-gradient(0deg, rgba(7,10,15,.72), transparent 34%);
   }
 
-  /* Corner bracket: right edge on the container frame, sitting one
+  /* Corner bracket: right edge on the viewport frame, sitting one
      bracket-height above the caption's top line. */
   .hero-photo-card::before {
     top: calc(var(--hero-pad-block) - 3.375rem);
@@ -3918,13 +3927,14 @@ body { background-color: var(--bg); }
   }
 }
 
-/* Match .container's inline padding at each breakpoint so the hero
-   overlays keep landing on the container's content edge. */
+/* Grow the viewport edge padding at each breakpoint so the hero copy,
+   caption, corner bracket, and service tags stay close to the photo's
+   edges on wider screens. */
 @media (min-width: 768px) {
   .hero { --hero-frame-pad: var(--sp-8); }
 }
 @media (min-width: 1200px) {
-  .hero { --hero-frame-pad: var(--sp-10); }
+  .hero { --hero-frame-pad: var(--sp-8); }
 }
 
 @media (min-width: 1200px) {
