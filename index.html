@@ -34,7 +34,7 @@
   <link rel="preload" as="image" href="/assets/photos/logo/logo-128.webp">
   <link rel="preload" href="/assets/fonts/inter-v5.3.1-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/archivo-black-v5.3.1-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/style.css?v=20261218h">
+  <link rel="stylesheet" href="/assets/style.css?v=20261222a">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1047,6 +1047,158 @@
         <p>Our MVAC-certified technicians diagnose and repair the issue on site, explain what was done in plain terms, and hand you a clear invoice so you can get rolling.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="section dispatch-map-section" id="dispatch-map" aria-labelledby="dispatch-map-heading">
+  <div class="container">
+    <div class="section-label">Service Area</div>
+    <h2 class="section-title" id="dispatch-map-heading">The Panhandle,<br>Mapped</h2>
+    <p class="section-sub">Priority corridors on I-10 and US 231 carry mobile service from Pensacola to Tallahassee — including Cottondale, Grand Ridge, and Ponce de Leon — out of our Youngstown dispatch base. Dispatch confirms current availability and ETA for every call.</p>
+    <div class="dispatch-map-frame">
+      <div class="dispatch-map-topbar">
+        <span class="dispatch-map-chip"><span class="dispatch-map-chip-dot" aria-hidden="true"></span>24/7 Dispatch Base · Youngstown, FL</span>
+        <span class="dispatch-map-chip dispatch-map-chip--muted">Illustrative schematic · not to scale</span>
+      </div>
+      <div class="dispatch-map-canvas">
+        <div class="dispatch-map-svg-wrap">
+          <svg class="dispatch-map-svg" width="1000" height="560" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="dispatch-map-svg-desc">
+            <desc id="dispatch-map-svg-desc">Illustrative, not-to-scale schematic of the service area. A dashed ring marks the approximate 100-mile straight-line radius around the Youngstown dispatch base. A highlighted route follows I-10 from Pensacola to Tallahassee, and a second route follows US 231 from Panama City north through Youngstown and Cottondale. Markers label Pensacola, Panama City, Tallahassee, Cottondale, Grand Ridge, and Ponce de Leon.</desc>
+            <defs>
+              <linearGradient id="dm-i10-grad" gradientUnits="userSpaceOnUse" x1="2" y1="238" x2="998" y2="238">
+                <stop offset="0" stop-color="#dc2626"/>
+                <stop offset=".55" stop-color="#ff665d"/>
+                <stop offset="1" stop-color="#fbbf24"/>
+              </linearGradient>
+              <radialGradient id="dm-sweep-grad" gradientUnits="userSpaceOnUse" cx="579" cy="262" r="115">
+                <stop offset="0" stop-color="#fbbf24" stop-opacity=".38"/>
+                <stop offset="1" stop-color="#fbbf24" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="dm-231-case-fade" gradientUnits="userSpaceOnUse" x1="0" y1="42" x2="0" y2="115">
+                <stop offset="0" stop-color="#f59e0b" stop-opacity="0"/>
+                <stop offset="1" stop-color="#f59e0b" stop-opacity=".26"/>
+              </linearGradient>
+              <linearGradient id="dm-231-core-fade" gradientUnits="userSpaceOnUse" x1="0" y1="42" x2="0" y2="115">
+                <stop offset="0" stop-color="#f59e0b" stop-opacity="0"/>
+                <stop offset="1" stop-color="#f59e0b" stop-opacity="1"/>
+              </linearGradient>
+              <linearGradient id="dm-231-flow-fade" gradientUnits="userSpaceOnUse" x1="0" y1="42" x2="0" y2="115">
+                <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+                <stop offset="1" stop-color="#ffffff" stop-opacity=".55"/>
+              </linearGradient>
+            </defs>
+            <g class="dm-layer" data-map-layer="grid" aria-hidden="true">
+              <line class="dm-grid-line" x1="137" y1="0" x2="137" y2="560"/>
+              <line class="dm-grid-line" x1="289" y1="0" x2="289" y2="560"/>
+              <line class="dm-grid-line" x1="440" y1="0" x2="440" y2="560"/>
+              <line class="dm-grid-line" x1="591" y1="0" x2="591" y2="560"/>
+              <line class="dm-grid-line" x1="742" y1="0" x2="742" y2="560"/>
+              <line class="dm-grid-line" x1="893" y1="0" x2="893" y2="560"/>
+              <line class="dm-grid-line" x1="0" y1="217" x2="1000" y2="217"/>
+              <line class="dm-grid-line" x1="0" y1="392" x2="1000" y2="392"/>
+            </g>
+            <g class="dm-layer" data-map-layer="gulf" aria-hidden="true">
+              <path class="dm-gulf-fill" d="M0.3,280 C8,277.7 33,270.7 46.8,266 C60.6,261.3 68,253.2 83.1,252 C98.2,250.8 115.8,258.4 137.4,259 C159.1,259.6 187.8,254.9 213,255.5 C238.2,256.1 265.9,258.4 288.5,262.5 C311.2,266.6 328.8,274.8 348.9,280 C369.1,285.2 392.2,288.2 409.4,294 C426.5,299.8 439.1,306.3 451.7,315 C464.2,323.8 474.3,336.6 484.9,346.5 C495.5,356.4 505.5,368.1 515.1,374.5 C524.7,380.9 532.2,384.4 542.3,385 C552.4,385.6 567.5,375.7 575.5,378 C583.6,380.3 583.1,383.8 590.6,399 C598.2,414.2 609.8,463.2 620.9,469 C631.9,474.8 646,441 657.1,434 C668.2,427 675.7,421.2 687.3,427 C698.9,432.8 715,458.5 726.6,469 C738.2,479.5 741.7,483 756.8,490 C771.9,497 792.1,504 817.2,511 C842.4,518 877.5,526.7 907.9,532 C938.3,537.2 984.4,540.7 999.7,542.5 L1000,560 L0,560 Z"/>
+              <path class="dm-coast" d="M0.3,280 C8,277.7 33,270.7 46.8,266 C60.6,261.3 68,253.2 83.1,252 C98.2,250.8 115.8,258.4 137.4,259 C159.1,259.6 187.8,254.9 213,255.5 C238.2,256.1 265.9,258.4 288.5,262.5 C311.2,266.6 328.8,274.8 348.9,280 C369.1,285.2 392.2,288.2 409.4,294 C426.5,299.8 439.1,306.3 451.7,315 C464.2,323.8 474.3,336.6 484.9,346.5 C495.5,356.4 505.5,368.1 515.1,374.5 C524.7,380.9 532.2,384.4 542.3,385 C552.4,385.6 567.5,375.7 575.5,378 C583.6,380.3 583.1,383.8 590.6,399 C598.2,414.2 609.8,463.2 620.9,469 C631.9,474.8 646,441 657.1,434 C668.2,427 675.7,421.2 687.3,427 C698.9,432.8 715,458.5 726.6,469 C738.2,479.5 741.7,483 756.8,490 C771.9,497 792.1,504 817.2,511 C842.4,518 877.5,526.7 907.9,532 C938.3,537.2 984.4,540.7 999.7,542.5"/>
+              <g class="dm-border">
+                <line class="dm-state-line" x1="92" y1="42" x2="1000" y2="42"/>
+                <path class="dm-state-line" d="M92,42 C70,120 45,195 0.3,280" fill="none"/>
+                <text class="dm-map-caption" x="540" y="26" text-anchor="middle">ALABAMA</text>
+              </g>
+              <text class="dm-map-caption dm-map-caption--gulf" x="470" y="534" text-anchor="middle">GULF OF MEXICO</text>
+            </g>
+            <g class="dm-layer" data-map-layer="radius" aria-hidden="true">
+              <circle class="dm-ring dm-ring--inner" cx="579" cy="262" r="254"/>
+              <circle class="dm-ring" cx="579" cy="262" r="507"/>
+            </g>
+            <g class="dm-layer" data-map-layer="i10" aria-hidden="true">
+              <path class="dm-casing" stroke="rgba(220,38,38,.30)" d="M1.5,238 C12.1,233.3 39.8,222.3 64.9,210 C90.1,197.8 118.8,178.5 152.6,164.5 C186.3,150.5 236.6,133 267.4,126 C298.1,119 313.2,120.2 336.9,122.5 C360.5,124.8 388.2,137.7 409.4,140 C430.5,142.3 441.1,136.5 463.7,136.5 C486.4,136.5 518.9,140.9 545.3,140 C571.8,139.1 589.6,127.2 622.4,131.2 C655.1,135.3 709.2,156 741.7,164.5 C774.2,173 791,175 817.2,182 C843.4,189 876.1,198.3 898.8,206.5 C921.5,214.7 936.6,225.7 953.2,231 C969.8,236.2 991,236.8 998.5,238"/>
+              <path class="dm-core" stroke="url(#dm-i10-grad)" d="M1.5,238 C12.1,233.3 39.8,222.3 64.9,210 C90.1,197.8 118.8,178.5 152.6,164.5 C186.3,150.5 236.6,133 267.4,126 C298.1,119 313.2,120.2 336.9,122.5 C360.5,124.8 388.2,137.7 409.4,140 C430.5,142.3 441.1,136.5 463.7,136.5 C486.4,136.5 518.9,140.9 545.3,140 C571.8,139.1 589.6,127.2 622.4,131.2 C655.1,135.3 709.2,156 741.7,164.5 C774.2,173 791,175 817.2,182 C843.4,189 876.1,198.3 898.8,206.5 C921.5,214.7 936.6,225.7 953.2,231 C969.8,236.2 991,236.8 998.5,238"/>
+              <path class="dm-flow" stroke="rgba(255,255,255,.55)" d="M1.5,238 C12.1,233.3 39.8,222.3 64.9,210 C90.1,197.8 118.8,178.5 152.6,164.5 C186.3,150.5 236.6,133 267.4,126 C298.1,119 313.2,120.2 336.9,122.5 C360.5,124.8 388.2,137.7 409.4,140 C430.5,142.3 441.1,136.5 463.7,136.5 C486.4,136.5 518.9,140.9 545.3,140 C571.8,139.1 589.6,127.2 622.4,131.2 C655.1,135.3 709.2,156 741.7,164.5 C774.2,173 791,175 817.2,182 C843.4,189 876.1,198.3 898.8,206.5 C921.5,214.7 936.6,225.7 953.2,231 C969.8,236.2 991,236.8 998.5,238"/>
+              <g class="dm-shield">
+                <rect x="311" y="84" width="54" height="27" rx="7"/>
+                <text class="dm-shield-text" x="338" y="103" text-anchor="middle">I-10</text>
+              </g>
+              <g class="dm-shield">
+                <rect x="872" y="160" width="54" height="27" rx="7"/>
+                <text class="dm-shield-text" x="899" y="179" text-anchor="middle">I-10</text>
+              </g>
+            </g>
+            <g class="dm-layer" data-map-layer="us231" aria-hidden="true">
+              <path class="dm-casing" stroke="url(#dm-231-case-fade)" d="M542.3,333.2 C544.3,327.8 543.2,312.4 554.4,301 C565.6,289.6 601.3,278.6 609.4,264.6 C617.4,250.6 602.3,233.1 602.7,217 C603.1,200.9 608.5,182.3 611.8,168 C615.1,153.7 619.5,140.3 622.4,131.2 C625.2,122.1 626.4,123.6 628.7,113.4 C631,103.2 634.2,81.9 636,70 C637.7,58.1 638.5,46.7 639,42"/>
+              <path class="dm-core" stroke="url(#dm-231-core-fade)" d="M542.3,333.2 C544.3,327.8 543.2,312.4 554.4,301 C565.6,289.6 601.3,278.6 609.4,264.6 C617.4,250.6 602.3,233.1 602.7,217 C603.1,200.9 608.5,182.3 611.8,168 C615.1,153.7 619.5,140.3 622.4,131.2 C625.2,122.1 626.4,123.6 628.7,113.4 C631,103.2 634.2,81.9 636,70 C637.7,58.1 638.5,46.7 639,42"/>
+              <path class="dm-flow" stroke="url(#dm-231-flow-fade)" style="animation-delay:.55s" d="M542.3,333.2 C544.3,327.8 543.2,312.4 554.4,301 C565.6,289.6 601.3,278.6 609.4,264.6 C617.4,250.6 602.3,233.1 602.7,217 C603.1,200.9 608.5,182.3 611.8,168 C615.1,153.7 619.5,140.3 622.4,131.2 C625.2,122.1 626.4,123.6 628.7,113.4 C631,103.2 634.2,81.9 636,70 C637.7,58.1 638.5,46.7 639,42"/>
+              <circle class="dm-xdot" cx="622.4" cy="131.2" r="5.5"/>
+              <g class="dm-shield">
+                <rect x="528" y="205" width="64" height="27" rx="7"/>
+                <text class="dm-shield-text" x="560" y="224" text-anchor="middle">US 231</text>
+              </g>
+            </g>
+            <g class="dm-layer" data-map-layer="base" aria-hidden="true">
+              <circle class="dm-ping dm-ping--1" cx="579" cy="262" r="34" opacity=".45"/>
+              <circle class="dm-ping dm-ping--2" cx="579" cy="262" r="54" opacity=".45"/>
+              <circle class="dm-ping dm-ping--3" cx="579" cy="262" r="74" opacity=".45"/>
+              <g class="dm-sweep">
+                <path d="M579,262 L694,262 A115,115 0 0,0 633,160.5 Z" fill="url(#dm-sweep-grad)"/>
+              </g>
+              <circle class="dm-base-glow" cx="579" cy="262" r="17"/>
+              <circle class="dm-base-glow dm-base-glow--lg" cx="579" cy="262" r="34"/>
+              <circle class="dm-base-dot" cx="579" cy="262" r="9"/>
+              <circle class="dm-base-dot dm-base-dot--lg" cx="579" cy="262" r="18"/>
+              <text class="dm-label dm-label--kicker" x="567" y="253" text-anchor="end">DISPATCH BASE</text>
+              <text class="dm-label dm-label--base" x="567" y="277" text-anchor="end">Youngstown</text>
+            </g>
+            <g class="dm-layer" data-map-layer="cities" aria-hidden="true">
+              <g class="dm-city">
+                <circle class="dm-dot" cx="74" cy="246" r="7"/>
+                <circle class="dm-dot dm-dot--lg" cx="74" cy="246" r="16"/>
+                <text class="dm-label" x="84" y="250">Pensacola</text>
+              </g>
+              <g class="dm-city">
+                <circle class="dm-dot" cx="542" cy="333" r="7"/>
+                <circle class="dm-dot dm-dot--lg" cx="542" cy="333" r="16"/>
+                <text class="dm-label" x="554" y="337">Panama City</text>
+              </g>
+              <g class="dm-city">
+                <circle class="dm-dot" cx="959" cy="239" r="7"/>
+                <circle class="dm-dot dm-dot--lg" cx="959" cy="239" r="16"/>
+                <text class="dm-label" x="947" y="243" text-anchor="end">Tallahassee</text>
+              </g>
+              <g class="dm-city">
+                <circle class="dm-dot" cx="629" cy="114" r="7"/>
+                <circle class="dm-dot dm-dot--lg" cx="629" cy="114" r="16"/>
+                <text class="dm-label dm-label--sec" x="617" y="118" text-anchor="end">Cottondale</text>
+              </g>
+              <g class="dm-city">
+                <circle class="dm-dot" cx="741" cy="143" r="7"/>
+                <circle class="dm-dot dm-dot--lg" cx="741" cy="143" r="16"/>
+                <text class="dm-label dm-label--sec" x="753" y="147">Grand Ridge</text>
+              </g>
+              <g class="dm-city">
+                <circle class="dm-dot" cx="458" cy="140" r="7"/>
+                <circle class="dm-dot dm-dot--lg" cx="458" cy="140" r="16"/>
+                <text class="dm-label dm-label--sec" x="446" y="144" text-anchor="end">Ponce de Leon</text>
+              </g>
+            </g>
+          </svg>
+          <span class="dispatch-map-radius-tag" aria-hidden="true">100-mile radius</span>
+        </div>
+      </div>
+      <div class="dispatch-map-footbar">
+        <ul class="dispatch-map-legend">
+          <li class="dm-legend-item" data-map="base"><span class="dm-swatch dm-swatch--base" aria-hidden="true"></span>Dispatch base · Youngstown</li>
+          <li class="dm-legend-item" data-map="i10"><span class="dm-swatch dm-swatch--i10" aria-hidden="true"></span>Priority corridor · I-10</li>
+          <li class="dm-legend-item" data-map="us231"><span class="dm-swatch dm-swatch--us231" aria-hidden="true"></span>Priority corridor · US 231</li>
+          <li class="dm-legend-item" data-map="radius"><span class="dm-swatch dm-swatch--radius" aria-hidden="true"></span>Approximate 100-mile radius</li>
+          <li class="dm-legend-item" data-map="cities"><span class="dm-swatch dm-swatch--cities" aria-hidden="true"></span>Communities served</li>
+        </ul>
+        <div class="dispatch-map-actions">
+          <a href="tel:+18507408081" class="btn btn-primary btn-sm"><svg width="14" height="14" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call (850) 740-8081</a>
+          <a href="#coverage-checker" class="btn btn-outline btn-sm">Check Your ZIP</a>
+        </div>
+      </div>
+    </div>
+    <p class="dispatch-map-note">Schematic view of approximate straight-line positions — not to scale, and not a dispatch boundary, ETA, or service-eligibility decision. Dispatch confirms current availability and ETA for each call.</p>
   </div>
 </section>
 
