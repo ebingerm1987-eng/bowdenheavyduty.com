@@ -142,6 +142,14 @@ Status vocabulary: **NEXT** = recommended next coding task; **READY** = actionab
 - **Approach:** First decide whether the owner wants analytics and which provider; document data retention, consent/privacy text, and who can access reports before implementation. Prefer minimal event data; never send phone numbers, precise roadside locations, issue descriptions, PINs, or other customer information into analytics.
 - **Success criteria:** Owner-selected measurement approach is implemented with tested privacy controls and an actual baseline before optimization claims are made.
 
+### A9 — Homepage dispatch coverage map (owner-requested design feature)
+
+- **Priority:** P2 — completed 2026-12-22
+- **Status:** DONE — `python3 scripts/site_audit.py`, `node --check assets/main.js`, `node scripts/build_components.cjs --check`, and `git diff --check` all pass. Real-browser visual QA (desktop + 320–390 px) remains outstanding because no local browser runner is installed.
+- **Files:** `index.html`, `assets/style.css`; the audit's single-stylesheet-version rule required bumping `style.css?v=20261222a` across all 40 HTML pages.
+- **Implemented:** New `#dispatch-map` homepage section between "How It Works" and the work band: a static-first inline SVG schematic (equirectangular projection of approximate lat/lon positions, viewBox 1000×560) showing the approximate 100-mile straight-line radius ring around the Youngstown base (the ring passes through Pensacola, which is ~100 straight-line miles from the base), the I-10 corridor Pensacola→Tallahassee with route shields, the US 231 corridor Panama City→Youngstown→Cottondale ending at the FL/AL line, a Gulf coastline/state-line backdrop, and seven community markers. CSS-only radar sweep, sonar pings, corridor dash flow and ring drift; all motion disabled under `prefers-reduced-motion`. Legend rows spotlight their map layer via `:has()` under fine pointers only. The section carries an explicit not-to-scale/not-a-dispatch-boundary/ETA/eligibility note. No new prices, ETAs, ratings, coverage boundaries, or unsupported claims were added; route geometry was checked against US 231 and I-10 Florida sources.
+- **Validation:** audit, JS syntax, component `--check`, `git diff --check` on 2026-12-22.
+
 ## Items explicitly on hold
 
 Review [`APPROVAL-HOLD.md`](APPROVAL-HOLD.md) before touching these:
