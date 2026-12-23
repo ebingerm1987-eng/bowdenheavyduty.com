@@ -12,6 +12,8 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 
+from indexnow import find_keys
+
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED_CANONICAL_ORIGIN = ("https", "bowdenheavyduty.com")
 EXPECTED_BUSINESS_ADDRESS = {
@@ -741,6 +743,13 @@ def main() -> int:
     )
     if not valid_sitemap_line:
         errors.append("robots.txt: missing canonical HTTPS Sitemap URL ending in /sitemap.xml")
+
+    indexnow_keys = find_keys()
+    if len(indexnow_keys) != 1:
+        errors.append(
+            "IndexNow: expected one root <key>.txt file containing exactly its own name "
+            f"(no extra spaces or newline); found {len(indexnow_keys)}"
+        )
 
     thanks_audit = audits.get((ROOT / "thanks.html").resolve())
     if not thanks_audit or not any("noindex" in re.split(r"[\s,]+", content) for content in thanks_audit.robots):
