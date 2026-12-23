@@ -1,0 +1,1 @@
+<p class="hero-lead">We specialize in heavy-duty repair for semis on I-10. 24/7 mobile truck and trailer breakdown dispatch from {{coverage.base_city}}, {{coverage.base_state}}, serving {{coverage.corridor}}, including {{coverage.route_communities}}. Call <a href="{{phone_href}}">{{phone_display}}</a>; dispatch confirms availability and ETA.</p>

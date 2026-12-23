@@ -25,12 +25,12 @@ Dispatch confirms current availability and ETA for every call. Callers should pr
 The ZIP tool uses approximate straight-line distance to an estimated ZIP-code location, not road mileage, exact customer addresses, or dispatch eligibility. An “outside radius” or “no ZIP estimate” result is not a service-eligibility decision; call dispatch to confirm.
 
 ## VEHICLE TYPES SERVICED
-Commercial semi-trucks, fleets, trailers, buses, heavy equipment (skid steers, etc.), RVs/motorhomes, tow rigs, light-duty autos
+Primary specialty: heavy-duty vehicle repair, especially semi-trucks and commercial trucks broken down on I-10. We also service fleets, trailers, buses, heavy equipment (skid steers, etc.), RVs/motorhomes, tow rigs, and light-duty autos.
 
 ## SERVICES (with page anchors)
 - 24/7 Emergency Roadside Assistance — /services.html#roadside
   24/7 dispatch line; on-site response depends on location, technician availability, and current dispatch volume. Call to confirm availability.
-- Mobile Diesel & Auto Repair — /services.html#mobile-truck
+- Mobile Heavy-Duty Truck & Fleet Repair — /services.html#mobile-truck
   Engine, transmission, clutch, brakes, electrical, cooling/HVAC, hydraulics
 - Fleet Preventive Maintenance & Express Lube — /services.html#preventive-maintenance
   Scheduled PM, oil/fluid changes, grease service, fleet lube Express
@@ -43,7 +43,7 @@ Commercial semi-trucks, fleets, trailers, buses, heavy equipment (skid steers, e
 
 ## REPAIRS (detailed, with page anchors)
 - Engine & Emissions — /repairs.html#engine-emissions
-  Diesel engine repair/overhaul, exhaust systems, EGR/DPF repairs, cooling/HVAC
+  Diesel engine repair/overhaul, exhaust systems, EGR/DPF diagnostics and repairs, cooling/HVAC. DPF diagnostics and regeneration assistance are distinct from filter cleaning, which is not offered.
 - Electrical & Diagnostics — /repairs.html#electrical-diagnostics
   Computer diagnostics (OBD/computers), electrical system repair, sensor/gauge repair, alternator/starter/battery
 - Drivetrain & Chassis — /repairs.html#drivetrain-chassis
