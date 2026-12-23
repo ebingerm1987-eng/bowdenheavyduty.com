@@ -6197,3 +6197,25 @@ main > .section:nth-of-type(even) {
   .dispatch-map-svg .dm-ping { animation: none; }
   .dispatch-map-svg .dm-sweep { display: none; }
 }
+
+/* --- Homepage guides band (2026-12-23) ---------------------------------- */
+
+.home-guides-section {
+  background: #111925;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
+}
+
+@media (min-width: 1000px) {
+  .home-guides-section .articles-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* Inline contextual links inside article body copy */
+.inline-article-link {
+  color: #ff8b82;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.inline-article-link:hover { color: #ffc4bd; }
