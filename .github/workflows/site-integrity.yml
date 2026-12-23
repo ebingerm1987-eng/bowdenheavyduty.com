@@ -28,6 +28,8 @@ jobs:
           python-version: "3.12"
       - name: Audit GitHub Pages routes, content, assets, schema, and sitemap
         run: python3 scripts/site_audit.py
+      - name: Test IndexNow submission script
+        run: python3 scripts/test_indexnow.py
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
