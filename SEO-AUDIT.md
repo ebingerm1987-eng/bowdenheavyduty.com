@@ -95,7 +95,7 @@
 ## 4. Additional SEO Fixes (sitemap, canonicals, redirects)
 
 ### Finding: Sitemap was incomplete and pointed to redirects
-- **Before:** 16 URLs; 14 of 17 subpages missing. The 3 subpage URLs present were extensionless (`/repairs/performance-ecm-tuning`, etc.) — which `netlify.toml` 301-redirects to hub anchors (`/repairs.html#...`, `/services.html#...`), so the sitemap listed redirecting URLs.
+- **Before:** 16 URLs; 14 of 17 subpages missing. The 3 subpage URLs present were extensionless (repair and service paths without `.html`) — which `netlify.toml` 301-redirects to hub anchors (`/repairs.html#...`, `/services.html#...`), so the sitemap listed redirecting URLs.
 - **Fix applied:** Sitemap now has **30 URLs**. Added all 14 missing subpages; converted all subpage + 3 article URLs to `.html` (always resolves; extensionless only works with pretty-URL hosts). `thanks.html` correctly remains excluded (noindex). Validated as well-formed XML; every URL maps to an existing file.
 
 ### Finding: Subpage canonicals pointed to redirecting URLs

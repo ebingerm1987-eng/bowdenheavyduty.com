@@ -132,6 +132,7 @@ Status vocabulary: **NEXT** = recommended next coding task; **READY** = actionab
 
 - **Priority:** P2 — BLOCKED where owner confirmation is needed
 - **Status:** BLOCKED
+- **Service-list cleanup (2026-12-23):** Removed an unoffered repair page and its site listings, links, and sitemap entry at the owner's direction; eight repair detail pages remain. The remaining verification items below are unchanged.
 - **Files:** `APPROVAL-HOLD.md`, `POST-DEPLOY-CHECKLIST.md`, `terms.html`, `about.html`, `reviews.html`, service pages, JSON-LD.
 - **Owner to verify:** 24/7 dispatch language, certifications/licensure and years of experience, prices/minimum/callout/travel-charge wording, testimonial source/permission and historical amount/timing context, coverage/map/radius, and any fleet terms.
 - **Policy:** Preserve attributed customer testimonials as testimonials, not current quotes or response guarantees. No `Review`/`AggregateRating`, discount terms, exact prices, “no surprise fees,” guaranteed ETAs, or credentials in schema without reliable source data and permission.

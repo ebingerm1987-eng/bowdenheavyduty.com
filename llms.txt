@@ -43,7 +43,7 @@ Commercial semi-trucks, fleets, trailers, buses, heavy equipment (skid steers, e
 
 ## REPAIRS (detailed, with page anchors)
 - Engine & Emissions — /repairs.html#engine-emissions
-  Diesel engine repair/overhaul, ECM tuning, exhaust systems, EGR/DPF repairs, cooling/HVAC
+  Diesel engine repair/overhaul, exhaust systems, EGR/DPF repairs, cooling/HVAC
 - Electrical & Diagnostics — /repairs.html#electrical-diagnostics
   Computer diagnostics (OBD/computers), electrical system repair, sensor/gauge repair, alternator/starter/battery
 - Drivetrain & Chassis — /repairs.html#drivetrain-chassis
@@ -91,7 +91,7 @@ Pages:
   - /services/rv-repair.html
   - /services/auto-repair.html
   - /services/bus-repair.html
-- /repairs.html — Detailed repair capabilities (6 repair categories linking to 9 dedicated subpages under /repairs/)
+- /repairs.html — Detailed repair capabilities (6 repair categories linking to 8 dedicated subpages under /repairs/)
   - /repairs/axle-repair.html
   - /repairs/coolant-system-repair.html
   - /repairs/diagnostics-electrical-repair.html
@@ -99,7 +99,6 @@ Pages:
   - /repairs/express-lube.html
   - /repairs/hydraulics-repair.html
   - /repairs/oil-fluid.html
-  - /repairs/performance-ecm-tuning.html
   - /repairs/tire-repair.html
 - /service-area.html — Service area overview (Pensacola to Tallahassee, route schematic, approximate ZIP distance estimator, and what to share when calling)
 - /about.html — About us (story, team, milestones, certifications, and preview link to the shop gallery)
