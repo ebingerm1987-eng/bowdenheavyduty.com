@@ -43,6 +43,10 @@ function baseTokens() {
     phone_display: escapeHtml(config.business.phone_display),
     phone_href: escapeHtml(config.business.phone_href),
     email: escapeHtml(config.business.email),
+    'coverage.base_city': escapeHtml(coverage.base_city),
+    'coverage.base_state': escapeHtml(coverage.base_state),
+    'coverage.corridor': escapeHtml(coverage.corridor),
+    'coverage.route_communities': escapeHtml(routeCommunities),
     'coverage.summary': escapeHtml(coverageText.summary),
     'coverage.priority_zones': escapeHtml(coverageText.priority_zones),
     'coverage.counties': escapeHtml(coverageText.counties),
@@ -76,7 +80,8 @@ function fallbackTokens() {
 }
 
 function renderPartial(name, heroClass = 'page-hero-lead') {
-  const file = path.join(PARTIAL_DIR, `${name}.partial`);
+  const partialName = name === 'coverage-hero' && heroClass === 'hero-lead' ? 'homepage-hero' : name;
+  const file = path.join(PARTIAL_DIR, `${partialName}.partial`);
   let content = fs.readFileSync(file, 'utf8').trim();
   const tokens = { ...baseTokens(), hero_class: heroClass };
   if (name === 'coverage-card' || name === 'coverage-intro' || name === 'coverage-overview') {

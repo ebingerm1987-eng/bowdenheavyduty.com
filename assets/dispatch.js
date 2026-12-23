@@ -314,7 +314,7 @@
     const laborQty = totals.laborHours ? `${escapeHtml(totals.laborHours)} hr @ ${money(totals.hourlyRate)}/hr` : 'Labor';
     receiptPrintArea.innerHTML = `
       <header class="receipt-print-header">
-        <div><span class="receipt-print-brand">BOWDEN <strong>HEAVY DUTY</strong></span><p>Mobile Truck &amp; RV Repair · Florida Panhandle</p></div>
+        <div><span class="receipt-print-brand">BOWDEN <strong>HEAVY DUTY</strong></span><p>Mobile Heavy-Duty Repair · Florida Panhandle</p></div>
         <div class="receipt-print-contact"><strong>24/7 Dispatch</strong><br>(850) 740-8081<br>bowdenheavyduty@outlook.com<br>748 Greyhound Ln, Youngstown, FL 32466</div>
       </header>
       <div class="receipt-print-title-row"><div><p class="receipt-print-kicker">CUSTOMER COPY · DOT / MAINTENANCE RECORD</p><h1>Work Order &amp; Service Receipt</h1></div><div class="receipt-print-number"><span>Work order</span><strong>${escapeHtml(activeBooking.id || '—')}</strong></div></div>

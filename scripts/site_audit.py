@@ -559,9 +559,15 @@ def main() -> int:
             if (fields := candidate.strip().split())
         }
         responsive_hero = "/assets/photos/shop/responsive/shop-002-600.webp"
-        if responsive_hero not in home_srcsets:
-            errors.append(f"index.html: responsive hero candidate is missing from srcset: {responsive_hero}")
-        critical_webps = (*service_card_images, "/assets/photos/shop/shop-002.webp", responsive_hero)
+        mobile_hero = "/assets/photos/shop/responsive/shop-002-800.webp"
+        for candidate in (responsive_hero, mobile_hero):
+            if candidate not in home_srcsets:
+                errors.append(f"index.html: responsive hero candidate is missing from srcset: {candidate}")
+        hero_sizes = re.search(r'<img\b[^>]*src="/assets/photos/shop/shop-002\.webp"[^>]*\bsizes="([^"]+)"', home_audit.raw_html)
+        preload_sizes = re.search(r'<link\b[^>]*as="image"[^>]*href="/assets/photos/shop/shop-002\.webp"[^>]*\bimagesizes="([^"]+)"', home_audit.raw_html)
+        if not hero_sizes or not preload_sizes or hero_sizes.group(1) != preload_sizes.group(1) or "100vw" not in hero_sizes.group(1):
+            errors.append("index.html: hero image and preload sizes must match and use the full viewport for the desktop backdrop")
+        critical_webps = (*service_card_images, "/assets/photos/shop/shop-002.webp", responsive_hero, mobile_hero)
         for image_src in critical_webps:
             asset_path = ROOT / image_src.lstrip("/")
             try:
@@ -943,12 +949,41 @@ def main() -> int:
     confirmed_route_areas = {"Pensacola", "Tallahassee", "Cottondale", "Grand Ridge", "Ponce de Leon"}
     if not confirmed_route_areas.issubset(area_names):
         errors.append("services/roadside-assistance.html: Service schema must include the owner-confirmed route communities")
+    # The owner explicitly ruled out filter cleaning; do not let an offering return
+    # in a page, metadata, JSON-LD, or the crawler summary (negations are allowed).
+    filter_name = r"(?:DPF|(?:diesel[\s-]+)?particulate[\s-]+filters?)"
+    cleaning_word = r"(?:clean(?:ing|s|ed|out)?|wash(?:ing|es|ed)?)"
+    cleaning_claim = re.compile(
+        rf"\b{filter_name}[\s-]+(?:filter[\s-]+)?{cleaning_word}\b|"
+        rf"(?<!not )(?<!never )(?<!no )\b{cleaning_word}[\s-]+(?:of[\s-]+)?(?:the[\s-]+)?{filter_name}\b",
+        flags=re.I,
+    )
+    for relative_path in [*(str(page.relative_to(ROOT)) for page in html_files), "llms.txt"]:
+        content = (ROOT / relative_path).read_text(encoding="utf-8", errors="replace")
+        if cleaning_claim.search(content):
+            errors.append(f"{relative_path}: do not advertise filter cleaning; the owner confirmed it is not offered")
+    if "We do not clean diesel particulate filters" not in (ROOT / "repairs/egr-dpf-repair.html").read_text(encoding="utf-8", errors="replace"):
+        errors.append("repairs/egr-dpf-repair.html: retain the owner-confirmed filter-cleaning exclusion")
+
     if "Florida Panhandle Service Area" not in (ROOT / "index.html").read_text(encoding="utf-8", errors="replace"):
         errors.append("index.html: hero service-area badge must name the Florida Panhandle without implying an I-10-only route")
     home_title = home_audit.titles[0] if home_audit and home_audit.titles else ""
     home_description = home_audit.metadata.get("description", [""])[0] if home_audit else ""
     if "Florida Panhandle" not in home_title or "Pensacola to Tallahassee" not in home_description:
         errors.append("index.html: search snippet must reflect the Florida Panhandle and approved Pensacola-to-Tallahassee coverage")
+    if home_audit:
+        hero_h1 = re.search(r'<h1>(.*?)</h1>', home_audit.raw_html, flags=re.S)
+        hero_focus = re.search(r'<p class="hero-lead">(.*?)</p>', home_audit.raw_html, flags=re.S)
+        hero_tags = re.search(r'<div class="hero-service-tags"[^>]*>(.*?)</div>', home_audit.raw_html, flags=re.S)
+        if not hero_h1 or not all(term in hero_h1.group(1) for term in ("Heavy-Duty", "Truck Repair")):
+            errors.append("index.html: the main headline must prioritize heavy-duty truck repair")
+        if not hero_focus or "semis on I-10" not in hero_focus.group(1):
+            errors.append("index.html: the hero copy must identify semis on I-10 as a specialty")
+        if not hero_tags or "Semis" not in hero_tags.group(1) or "Heavy-duty trucks" not in hero_tags.group(1):
+            errors.append("index.html: the hero service types must prioritize semis and heavy-duty trucks")
+        for secondary_service in ("/services/rv-repair.html", "/services/auto-repair.html"):
+            if secondary_service not in {value for kind, value in home_audit.refs if kind == "href"}:
+                errors.append(f"index.html: retain the secondary service link {secondary_service}")
 
     area_path = ROOT / "service-area.html"
     if not area_path.is_file():
