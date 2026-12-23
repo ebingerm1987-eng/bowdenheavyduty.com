@@ -559,9 +559,15 @@ def main() -> int:
             if (fields := candidate.strip().split())
         }
         responsive_hero = "/assets/photos/shop/responsive/shop-002-600.webp"
-        if responsive_hero not in home_srcsets:
-            errors.append(f"index.html: responsive hero candidate is missing from srcset: {responsive_hero}")
-        critical_webps = (*service_card_images, "/assets/photos/shop/shop-002.webp", responsive_hero)
+        mobile_hero = "/assets/photos/shop/responsive/shop-002-800.webp"
+        for candidate in (responsive_hero, mobile_hero):
+            if candidate not in home_srcsets:
+                errors.append(f"index.html: responsive hero candidate is missing from srcset: {candidate}")
+        hero_sizes = re.search(r'<img\b[^>]*src="/assets/photos/shop/shop-002\.webp"[^>]*\bsizes="([^"]+)"', home_audit.raw_html)
+        preload_sizes = re.search(r'<link\b[^>]*as="image"[^>]*href="/assets/photos/shop/shop-002\.webp"[^>]*\bimagesizes="([^"]+)"', home_audit.raw_html)
+        if not hero_sizes or not preload_sizes or hero_sizes.group(1) != preload_sizes.group(1) or "100vw" not in hero_sizes.group(1):
+            errors.append("index.html: hero image and preload sizes must match and use the full viewport for the desktop backdrop")
+        critical_webps = (*service_card_images, "/assets/photos/shop/shop-002.webp", responsive_hero, mobile_hero)
         for image_src in critical_webps:
             asset_path = ROOT / image_src.lstrip("/")
             try:
