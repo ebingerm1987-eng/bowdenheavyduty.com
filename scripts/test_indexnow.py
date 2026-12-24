@@ -80,8 +80,21 @@ class IndexNowTest(unittest.TestCase):
         return reply(200, page.read_bytes()) if page.is_file() else reply(404)
 
     def run_main(self, *args):
-        with mock.patch.object(sys, "argv", ["indexnow.py", *args]), redirect_stdout(io.StringIO()):
+        self.output = io.StringIO()
+        with mock.patch.object(sys, "argv", ["indexnow.py", *args]), redirect_stdout(self.output):
             return indexnow.main()
+
+    def test_result_is_shown_on_the_github_run_page(self):
+        with mock.patch.dict(indexnow.os.environ, GITHUB_ACTIONS="true"):
+            self.assertEqual(self.run_main("--home"), 0)
+            self.assertIn("::notice title=IndexNow::IndexNow accepted 1 page(s) and the key is verified", self.output.getvalue())
+            self.assertEqual(self.payloads[0]["urlList"], [f"{SITE}/"])
+            self.statuses = [202]
+            self.run_main("--home")
+            self.assertIn("still being verified", self.output.getvalue())
+            self.statuses = [403] * indexnow.SUBMIT_ATTEMPTS
+            self.assertEqual(self.run_main("--home"), 1)
+            self.assertIn("::error title=IndexNow::IndexNow did not accept the submission (HTTP 403)", self.output.getvalue())
 
     def test_new_key_submits_the_whole_sitemap(self):
         self.assertEqual(self.run_main("--since", self.before_key), 0)

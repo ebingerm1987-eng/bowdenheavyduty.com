@@ -2,6 +2,7 @@
 """Tell IndexNow search engines (Bing, Yandex, and others) which pages changed.
 
   python3 scripts/indexnow.py --since <commit>   pages added, edited, or removed since a commit
+  python3 scripts/indexnow.py --home             the homepage only, to test the setup
   python3 scripts/indexnow.py --all              every sitemap page (use sparingly)
 
 Add --dry-run to print the list without contacting anything. Pages are only
@@ -17,6 +18,7 @@ from urllib.parse import unquote, urlsplit
 from urllib.request import Request, urlopen
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -28,6 +30,7 @@ HOST = "bowdenheavyduty.com"
 SITE = f"https://{HOST}"
 ENDPOINT = "https://api.indexnow.org/indexnow"  # Shares submissions with every participating engine.
 USER_AGENT = f"{HOST} IndexNow submitter"
+ACCEPTED = {200: "the key is verified", 202: "the key is still being verified, which needs no action"}
 KEY_RE = re.compile(r"[A-Za-z0-9-]{8,128}")
 # Bumping style.css?v=... rewrites every page without changing its content.
 ASSET_VERSION_RE = re.compile(rb"(/assets/[^\"'?\s]+)\?v=[\w.-]+")
@@ -116,7 +119,13 @@ def wait_until_live(urls: list[str]) -> list[str]:
         time.sleep(LIVE_POLL)
 
 
-def submit(urls: list[str], key: str) -> bool:
+def report(level: str, message: str) -> None:
+    """Print a result, shown at the top of the run page when in GitHub Actions."""
+    print(f"::{level} title=IndexNow::{message}" if os.environ.get("GITHUB_ACTIONS") else message, flush=True)
+
+
+def submit(urls: list[str], key: str) -> int | None:
+    """Submit URLs and return the final HTTP status, or None if IndexNow was unreachable."""
     payload = {"host": HOST, "key": key, "keyLocation": f"{SITE}/{key}.txt", "urlList": urls}
     request = Request(
         ENDPOINT,
@@ -132,19 +141,18 @@ def submit(urls: list[str], key: str) -> bool:
         except (OSError, HTTPException) as exc:
             status, detail = None, str(exc)
         print(f"IndexNow attempt {attempt}: HTTP {status} {detail}".rstrip(), flush=True)
-        if status in (200, 202):
-            return True
-        if status in (400, 422):  # The request itself is wrong; retrying cannot help.
-            return False
+        if status in ACCEPTED or status in (400, 422):  # 400 and 422 mean a bad request; retrying cannot help.
+            break
         if attempt < SUBMIT_ATTEMPTS:  # Includes 403, which can mean a new key is still being verified.
             time.sleep(SUBMIT_RETRY)
-    return False
+    return status
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--since", metavar="COMMIT")
+    mode.add_argument("--home", action="store_true")
     mode.add_argument("--all", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
@@ -154,9 +162,14 @@ def main() -> int:
         sys.exit(f"Expected one root <key>.txt file containing exactly its own name; found {len(keys)}.")
     key = keys[0]
 
-    urls = sitemap_urls(local_bytes("sitemap.xml") or b"") if args.all else changed_urls(args.since, key)
+    if args.home:
+        urls = [f"{SITE}/"]
+    elif args.all:
+        urls = sitemap_urls(local_bytes("sitemap.xml") or b"")
+    else:
+        urls = changed_urls(args.since, key)
     if not urls:
-        print("No indexable pages changed; nothing to submit.")
+        report("notice", "No indexable pages changed, so nothing was submitted.")
         return 0
     print(f"{len(urls)} URL(s) to submit:", *urls, sep="\n  ")
     if args.dry_run:
@@ -165,17 +178,19 @@ def main() -> int:
     key_url = f"{SITE}/{key}.txt"
     not_live = wait_until_live([key_url, *urls])
     if key_url in not_live:
-        print(f"FAIL: {key_url} is not live, so nothing was submitted.")
+        report("error", f"{key_url} is not live, so nothing was submitted.")
         return 1
     ready = [url for url in urls if url not in not_live]
-    submitted = submit(ready, key) if ready else True
     if not_live:
-        print("FAIL: not submitted, because the live page does not match this commit:", *not_live, sep="\n  ")
-    if not submitted:
-        print("FAIL: IndexNow did not accept the submission. Re-run this job later.")
-    elif ready:
-        print(f"Submitted {len(ready)} URL(s).")
-    return 0 if submitted and not not_live else 1
+        report("error", "Not submitted, because the live page does not match this commit: " + ", ".join(not_live))
+    if not ready:
+        return 1
+    status = submit(ready, key)
+    if status in ACCEPTED:
+        report("notice", f"IndexNow accepted {len(ready)} page(s) and {ACCEPTED[status]} (HTTP {status}).")
+    else:
+        report("error", f"IndexNow did not accept the submission (HTTP {status}). Re-run this job later.")
+    return 0 if status in ACCEPTED and not not_live else 1
 
 
 if __name__ == "__main__":
