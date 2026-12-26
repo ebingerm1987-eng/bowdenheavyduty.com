@@ -37,15 +37,17 @@ function setup(fetch, search = '') {
   const loadStatus = field('Loaded', true, false);
   const rollStatus = field('No', true, false);
   const airPressure = field('Low', true, false);
-  const panels = [[radio, service], [date, dotUnit, loadStatus, rollStatus, airPressure], [location, name, phone, email]].map((fields) => ({
+  const headings = [element(), element(), element()];
+  const dots = [element(), element(), element()];
+  const panels = [[radio, service], [date, dotUnit, loadStatus, rollStatus, airPressure], [location, name, phone, email]].map((fields, index) => ({
     classList: { toggle() {} },
     querySelectorAll(selector) { return selector === '[required]' ? fields.filter(f => f.required) : fields; },
-    querySelector() { return fields.find(f => f.attrs['aria-invalid'] === 'true'); }
+    querySelector(selector) { return selector === 'h3' ? headings[index] : fields.find(f => f.attrs['aria-invalid'] === 'true'); }
   }));
   const back = element(), next = element(), submit = element(), status = element(), success = element(), form = element();
   const wizard = element();
   Object.assign(wizard, {
-    querySelectorAll(selector) { return selector === '.wizard-panel' ? panels : []; },
+    querySelectorAll(selector) { return selector === '.wizard-panel' ? panels : selector === '.wizard-step-dot' ? dots : []; },
     querySelector(selector) { return ({ '[data-wizard-back]': back, '[data-wizard-next]': next, '[data-wizard-submit]': submit, '.wizard-status': status, '#booking-form': form, '.wizard-success': success, '[name="service_type"]': service })[selector] || null; },
   });
   class MockFormData {
@@ -56,7 +58,7 @@ function setup(fetch, search = '') {
   }
   const context = { document: { getElementById: () => wizard }, window: { location: { search } }, URLSearchParams, fetch, FormData: MockFormData };
   vm.runInNewContext(`const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit'; const WEB3FORMS_ACCESS_KEY = 'test-key';\n${wizardCode}`, context);
-  return { radio, service, email, next, submit, status, success, wizard, form };
+  return { radio, service, email, back, next, submit, status, success, wizard, form, headings, dots };
 }
 function advance(app) { app.next.listeners.click(); app.next.listeners.click(); }
 
@@ -118,6 +120,23 @@ test('validates steps, submits all fields, and handles success', async () => {
   app.wizard.listeners.change();
   assert.equal(app.success.hidden, true);
   assert.equal(app.submit.disabled, false);
+});
+
+test('step changes announce progress and move focus; invalid fields receive focus', () => {
+  const app = setup(async () => { throw new Error('request should not be sent'); });
+  assert.equal(app.dots[0].attrs['aria-current'], 'step');
+  app.radio.valid = false;
+  app.next.listeners.click();
+  assert.equal(app.radio.focused, true);
+  assert.equal(app.wizard.dataset.step, '0');
+  app.radio.valid = true;
+  app.next.listeners.click();
+  assert.equal(app.headings[1].focused, true);
+  assert.equal(app.dots[0].attrs['aria-current'], undefined);
+  assert.equal(app.dots[1].attrs['aria-current'], 'step');
+  app.back.listeners.click();
+  assert.equal(app.headings[0].focused, true);
+  assert.equal(app.dots[0].attrs['aria-current'], 'step');
 });
 
 test('API failures, invalid responses, and network errors show dispatch fallback', async () => {
