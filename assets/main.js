@@ -201,6 +201,13 @@ document.addEventListener('DOMContentLoaded', () => {
       const target = document.getElementById(decodeURIComponent(targetId.slice(1)));
       if (!target) return;
       event.preventDefault();
+      // A scripted scroll alone leaves keyboard and screen-reader users at the
+      // link, rather than at the content they just navigated to.
+      if (!target.hasAttribute('tabindex')) {
+        target.setAttribute('tabindex', '-1');
+        target.addEventListener('blur', () => target.removeAttribute('tabindex'), { once: true });
+      }
+      target.focus({ preventScroll: true });
       target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       history.pushState(null, '', targetId);
     });

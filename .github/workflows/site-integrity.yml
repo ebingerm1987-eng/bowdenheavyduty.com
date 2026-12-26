@@ -42,6 +42,8 @@ jobs:
         run: node --check assets/booking.js && node --check scripts/build_components.cjs
       - name: Test service-request wizard
         run: node --test scripts/test_booking_wizard.cjs
+      - name: Test in-page navigation accessibility
+        run: node --test scripts/test_anchor_navigation.cjs
       - name: Test coverage estimator
         run: node --test scripts/test_coverage_estimator.cjs
       - name: Test fleet account inquiry form

@@ -28,7 +28,7 @@
   <meta name="twitter:image" content="https://bowdenheavyduty.com/assets/og-image.png">
   <link rel="preload" href="/assets/fonts/inter-v5.3.1-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/archivo-black-v5.3.1-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/style.css?v=20261223a">
+  <link rel="stylesheet" href="/assets/style.css?v=20261226a">
   <noscript><style>#booking-wizard{display:none!important}</style></noscript>
   <script type="application/ld+json">
 {
@@ -222,17 +222,17 @@
         <div class="booking-wizard" id="booking-wizard" data-step="0">
       <div class="wizard-steps" role="list" aria-label="Booking progress">
         <div class="wizard-step-dot active" role="listitem"><span class="wizard-step-num">1</span>Service type</div>
-        <div class="wizard-step-bar"></div>
-        <div class="wizard-step-dot"><span class="wizard-step-num">2</span>Vehicle &amp; status</div>
-        <div class="wizard-step-bar"></div>
-        <div class="wizard-step-dot"><span class="wizard-step-num">3</span>Location &amp; submit</div>
+        <div class="wizard-step-bar" aria-hidden="true"></div>
+        <div class="wizard-step-dot" role="listitem"><span class="wizard-step-num">2</span>Vehicle &amp; status</div>
+        <div class="wizard-step-bar" aria-hidden="true"></div>
+        <div class="wizard-step-dot" role="listitem"><span class="wizard-step-num">3</span>Location &amp; submit</div>
       </div>
       <div class="wizard-progress-bar" aria-hidden="true"><div class="wizard-progress-fill"></div></div>
 
       <form id="booking-form" class="wizard" novalidate>
         <!-- STEP 1: urgency + service type -->
         <section class="wizard-panel active" aria-labelledby="w1-heading">
-          <h3 id="w1-heading">Step 1 — What do you need?</h3>
+          <h3 id="w1-heading" tabindex="-1">Step 1 — What do you need?</h3>
           <p class="section-sub">Choose how urgently you need service and what kind of work is needed.</p>
           <div class="wizard-choice-grid">
             <label class="wizard-choice">
@@ -264,7 +264,7 @@
 
         <!-- STEP 2: vehicle details + preferred timing -->
         <section class="wizard-panel" aria-labelledby="w2-heading">
-          <h3 id="w2-heading">Step 2 — Vehicle, load &amp; timing</h3>
+          <h3 id="w2-heading" tabindex="-1">Step 2 — Vehicle, load &amp; timing</h3>
           <p class="section-sub">Tell us about the rig, load, roadside status, and when you'd like service.</p>
           <div class="form-row two">
             <div class="form-group"><label for="w_vehicle">Vehicle Type</label>
@@ -336,12 +336,12 @@
 
         <!-- STEP 3: location + contact -->
         <section class="wizard-panel" aria-labelledby="w3-heading">
-          <h3 id="w3-heading">Step 3 — Location &amp; contact</h3>
+          <h3 id="w3-heading" tabindex="-1">Step 3 — Location &amp; contact</h3>
           <p class="section-sub">Enter the service location and contact details so dispatch can review your request.</p>
           <div class="form-row">
             <div class="form-group"><label for="booking-location">Service Location <span class="req" aria-hidden="true">*</span></label>
               <input id="booking-location" name="location" type="text" required aria-required="true" placeholder="e.g. nearest exit or mile marker">
-              <p class="form-note">Enter the service address or nearest town. Add the nearest town or landmark to help dispatch locate you. Pull over safely before calling or submitting.</p>
+              <p class="form-note">Enter the service address or nearest town and landmark. On I-10, include your direction of travel and nearest exit or mile marker. Pull over safely before calling or submitting.</p>
             </div>
           </div>
           <div class="form-row two">
@@ -536,7 +536,7 @@
   }
 }</script>
 <!-- bhd:site-config:end -->
-<script src="/assets/main.js?v=20261217e" defer></script>
-<script src="/assets/booking.js?v=20261217e" defer></script>
+<script src="/assets/main.js?v=20261226a" defer></script>
+<script src="/assets/booking.js?v=20261226a" defer></script>
 </body>
 </html>

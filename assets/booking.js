@@ -41,6 +41,8 @@
     stepDots.forEach((dot, i) => {
       dot.classList.toggle('active', i === current);
       dot.classList.toggle('done', i < current);
+      if (i === current) dot.setAttribute('aria-current', 'step');
+      else dot.removeAttribute('aria-current');
     });
     stepBars.forEach((bar, i) => bar.classList.toggle('done', i < current));
     if (progressFill) progressFill.style.width = `${((current + 1) / steps.length) * 100}%`;
@@ -62,6 +64,11 @@
       btnSubmit.hidden = !isLast;
       btnSubmit.setAttribute('aria-hidden', isLast ? 'false' : 'true');
     }
+  }
+
+  function focusStepHeading() {
+    const heading = steps[current].querySelector('h3');
+    if (heading) heading.focus();
   }
 
   function selected(name) {
@@ -87,7 +94,11 @@
     if (successMessage) successMessage.hidden = true;
   });
 
-  if (btnBack) btnBack.addEventListener('click', () => showStep(current - 1));
+  if (btnBack) btnBack.addEventListener('click', () => {
+    showStep(current - 1);
+    setStatus('', '');
+    focusStepHeading();
+  });
   if (btnNext) btnNext.addEventListener('click', () => {
     // Validate current step
     const panel = steps[current];
@@ -105,10 +116,13 @@
     });
     if (!valid) {
       setStatus('Please fill in the required fields to continue.', 'error');
+      const firstInvalid = panel.querySelector('[aria-invalid="true"]');
+      if (firstInvalid) firstInvalid.focus();
       return;
     }
     setStatus('', '');
     showStep(current + 1);
+    focusStepHeading();
   });
 
   if (btnSubmit) btnSubmit.addEventListener('click', async () => {
