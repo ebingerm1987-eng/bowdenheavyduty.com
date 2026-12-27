@@ -125,7 +125,7 @@ function applyComponent(html, name, content, legacyPattern, replacement) {
 function canonicalAreas() {
   return [
     ...coverage.cities.map((name) => ({
-      '@type': 'City', name, addressRegion: 'FL', addressCountry: 'US'
+      '@type': name === 'Youngstown' ? 'Place' : 'City', name
     })),
     ...coverage.counties.map((name) => ({
       '@type': 'AdministrativeArea', name: `${name} County, Florida`
@@ -155,6 +155,22 @@ function updateJsonLd(html) {
       if (types.some((type) => ['Service', 'AutoRepair', 'EmergencyService'].includes(type))) {
         value.areaServed = canonicalAreas();
         changed = true;
+      }
+      if (types.includes('AutoRepair')) {
+        // The verified 24/7 hours apply to phone dispatch, not shop visits.
+        value['@type'] = 'AutoRepair';
+        value.contactPoint = {
+          '@type': 'ContactPoint',
+          contactType: 'Emergency roadside dispatch',
+          telephone: config.business.phone_href.replace(/^tel:/, ''),
+          hoursAvailable: {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+              .map((day) => `https://schema.org/${day}`),
+            opens: '00:00',
+            closes: '23:59'
+          }
+        };
       }
       Object.values(value).forEach(walk);
     }
