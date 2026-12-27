@@ -7,6 +7,7 @@ from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+from urllib.robotparser import RobotFileParser
 import json
 import re
 import sys
@@ -28,7 +29,7 @@ SITE_CONFIG = json.loads((ROOT / "site-config.json").read_text(encoding="utf-8")
 COVERAGE_CONFIG = SITE_CONFIG["coverage"]
 EXPECTED_AREA_SERVED = [
     *[
-        {"@type": "City", "name": name, "addressRegion": "FL", "addressCountry": "US"}
+        {"@type": "Place" if name == "Youngstown" else "City", "name": name}
         for name in COVERAGE_CONFIG["cities"]
     ],
     *[
@@ -40,6 +41,19 @@ EXPECTED_AREA_SERVED = [
         for zone in COVERAGE_CONFIG["priority_zones"]
     ],
 ]
+EXPECTED_DISPATCH_CONTACT = {
+    "@type": "ContactPoint",
+    "contactType": "Emergency roadside dispatch",
+    "telephone": SITE_CONFIG["business"]["phone_href"].removeprefix("tel:"),
+    "hoursAvailable": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [f"https://schema.org/{day}" for day in (
+            "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"
+        )],
+        "opens": "00:00",
+        "closes": "23:59",
+    },
+}
 SAME_SITE_HOSTS = {"bowdenheavyduty.com", "www.bowdenheavyduty.com"}
 VOID_ELEMENTS = {
     "area", "base", "br", "col", "embed", "hr", "img", "input",
@@ -364,6 +378,7 @@ def main() -> int:
                     f"{page.relative_to(ROOT)}: gallery control label must match its visible photo caption"
                 )
 
+        auto_repair_count = 0
         for block_number, block in enumerate(parser.json_ld, start=1):
             json_ld_count += 1
             try:
@@ -390,6 +405,17 @@ def main() -> int:
                         errors.append(
                             f"{page.relative_to(ROOT)}: local business JSON-LD must use the dispatch number"
                         )
+                if "AutoRepair" in types:
+                    auto_repair_count += 1
+                    origin = "://".join(EXPECTED_CANONICAL_ORIGIN) + "/"
+                    if (entity.get("@id"), entity.get("url"), entity.get("name")) != (
+                        origin + "#business", origin, SITE_CONFIG["business"]["name"]
+                    ) or not isinstance(entity.get("address"), dict) or entity["address"].get("@type") != "PostalAddress":
+                        errors.append(f"{page.relative_to(ROOT)}: AutoRepair must identify the same named Youngstown business with its address")
+                    if entity.get("contactPoint") != EXPECTED_DISPATCH_CONTACT:
+                        errors.append(f"{page.relative_to(ROOT)}: AutoRepair must publish 24/7 dispatch ContactPoint hours")
+                    if {"openingHours", "openingHoursSpecification", "specialOpeningHoursSpecification"} & entity.keys():
+                        errors.append(f"{page.relative_to(ROOT)}: verified 24/7 hours apply to dispatch, not the shop")
                 if any(kind in {"Service", "AutoRepair", "EmergencyService"} for kind in types):
                     if entity.get("areaServed") != EXPECTED_AREA_SERVED:
                         errors.append(
@@ -399,6 +425,9 @@ def main() -> int:
                     errors.append(
                         f"{page.relative_to(ROOT)}: review/rating JSON-LD needs explicit verified approval"
                     )
+
+        if page == ROOT / "index.html" and auto_repair_count != 1:
+            errors.append("index.html: expected a single AutoRepair business node")
 
         for kind, raw_url in parser.refs:
             if kind in {"srcset", "imagesrcset"}:
@@ -648,6 +677,11 @@ def main() -> int:
                 or parsed_canonical.fragment
             ):
                 errors.append(f"{relative}: canonical must use the configured HTTPS site origin")
+            expected_path = "/" + relative.as_posix()
+            if relative.name == "index.html":
+                expected_path = expected_path.removesuffix("index.html")
+            if parsed_canonical.path != expected_path:
+                errors.append(f"{relative}: canonical must use the exact static route {expected_path}")
             if canonical in unique_canonicals:
                 errors.append(f"{relative}: duplicate indexable canonical also used by {unique_canonicals[canonical].relative_to(ROOT)}")
             else:
@@ -743,6 +777,12 @@ def main() -> int:
     )
     if not valid_sitemap_line:
         errors.append("robots.txt: missing canonical HTTPS Sitemap URL ending in /sitemap.xml")
+
+    robots = RobotFileParser()
+    robots.parse(robots_text.splitlines())
+    for canonical in unique_canonicals:
+        if not robots.can_fetch("Googlebot", canonical):
+            errors.append(f"robots.txt: Googlebot must be allowed to crawl {canonical}")
 
     indexnow_keys = find_keys()
     if len(indexnow_keys) != 1:

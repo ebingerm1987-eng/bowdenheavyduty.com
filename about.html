@@ -32,10 +32,7 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": [
-    "AutoRepair",
-    "EmergencyService"
-  ],
+  "@type": "AutoRepair",
   "@id": "https://bowdenheavyduty.com/#business",
   "name": "Bowden Heavy Duty",
   "url": "https://bowdenheavyduty.com/",
@@ -50,54 +47,34 @@
     "postalCode": "32466",
     "addressCountry": "US"
   },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 30.37,
-    "longitude": -85.54
-  },
-  "openingHours": "Mo-Su 00:00-23:59",
   "areaServed": [
     {
-      "@type": "City",
-      "name": "Youngstown",
-      "addressRegion": "FL",
-      "addressCountry": "US"
+      "@type": "Place",
+      "name": "Youngstown"
     },
     {
       "@type": "City",
-      "name": "Panama City",
-      "addressRegion": "FL",
-      "addressCountry": "US"
+      "name": "Panama City"
     },
     {
       "@type": "City",
-      "name": "Pensacola",
-      "addressRegion": "FL",
-      "addressCountry": "US"
+      "name": "Pensacola"
     },
     {
       "@type": "City",
-      "name": "Cottondale",
-      "addressRegion": "FL",
-      "addressCountry": "US"
+      "name": "Cottondale"
     },
     {
       "@type": "City",
-      "name": "Grand Ridge",
-      "addressRegion": "FL",
-      "addressCountry": "US"
+      "name": "Grand Ridge"
     },
     {
       "@type": "City",
-      "name": "Ponce de Leon",
-      "addressRegion": "FL",
-      "addressCountry": "US"
+      "name": "Ponce de Leon"
     },
     {
       "@type": "City",
-      "name": "Tallahassee",
-      "addressRegion": "FL",
-      "addressCountry": "US"
+      "name": "Tallahassee"
     },
     {
       "@type": "AdministrativeArea",
@@ -135,7 +112,26 @@
   "sameAs": [
     "https://facebook.com/BowdenHeavyDuty",
     "https://share.google/kUio5qlikarwmNVI3"
-  ]
+  ],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "Emergency roadside dispatch",
+    "telephone": "+18507408081",
+    "hoursAvailable": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "https://schema.org/Monday",
+        "https://schema.org/Tuesday",
+        "https://schema.org/Wednesday",
+        "https://schema.org/Thursday",
+        "https://schema.org/Friday",
+        "https://schema.org/Saturday",
+        "https://schema.org/Sunday"
+      ],
+      "opens": "00:00",
+      "closes": "23:59"
+    }
+  }
 }
 </script>
 </head>
