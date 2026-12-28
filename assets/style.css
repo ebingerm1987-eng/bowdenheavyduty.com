@@ -5042,6 +5042,8 @@ main > .section:nth-of-type(even) {
   grid-template-columns: minmax(0, 1fr);
   gap: var(--sp-8);
   align-items: start;
+  max-width: 720px;
+  margin-inline: auto;
 }
 .contact-info-col {
   display: flex;
@@ -5050,15 +5052,6 @@ main > .section:nth-of-type(even) {
   min-width: 0;
 }
 .contact-info-col .subpage-cta-row { margin-top: var(--sp-1); }
-.contact-info-card--wide .coverage-checker {
-  margin-top: 0;
-  min-width: 0;
-}
-@media (min-width: 900px) {
-  .contact-info-card--wide {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
 
 .article-related { padding-bottom: var(--sp-8); }
 
@@ -6196,18 +6189,6 @@ main > .section:nth-of-type(even) {
   .dispatch-map-svg .dm-ring,
   .dispatch-map-svg .dm-ping { animation: none; }
   .dispatch-map-svg .dm-sweep { display: none; }
-}
-
-/* --- Homepage guides band (2026-12-23) ---------------------------------- */
-
-.home-guides-section {
-  background: #111925;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 560px;
-}
-
-@media (min-width: 1000px) {
-  .home-guides-section .articles-grid { grid-template-columns: 1fr 1fr; }
 }
 
 /* Inline contextual links inside article body copy */
