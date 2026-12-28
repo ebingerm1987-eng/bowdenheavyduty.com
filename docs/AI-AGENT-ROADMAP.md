@@ -7,7 +7,7 @@
 
 ## How agents should use this roadmap
 
-- Read [`AGENTS.md`](AGENTS.md) before making changes. For generic prompts, take the highest-priority **NEXT** item that is not blocked and make progress on it.
+- Read [`AGENTS.md`](../AGENTS.md) before making changes. For generic prompts, take the highest-priority **NEXT** item that is not blocked and make progress on it.
 - A task is **DONE** only when source changes and the required checks are complete. Mark production/deployment verification separately; repository checks do not prove that GitHub Pages/GoDaddy is serving the latest files, form notifications, or dispatch process work.
 - Update statuses and notes here after each roadmap task. Keep work on the current Arena branch; update an existing open PR for that branch instead of creating a duplicate.
 - Explicit new owner instructions override this proposed order. Ask before making a factual or commercial commitment that the owner hasn't approved.
