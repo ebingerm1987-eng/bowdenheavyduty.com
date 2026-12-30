@@ -4628,6 +4628,7 @@ main > .section:nth-of-type(even) {
 .page-hero-bg[data-scene="roadside-aid"] { --page-hero-photo: url("/assets/photos/work/work-015-md.webp"); }
 .page-hero-bg[data-scene="rv-bay"]       { --page-hero-photo: url("/assets/photos/field/motorhome-engine-service.webp"); }
 .page-hero-bg[data-scene="lockout-bay"]  { --page-hero-photo: url("/assets/photos/shop/shop-004.webp"); }
+.page-hero-bg[data-scene="bay-county"] { --page-hero-photo: url("/assets/photos/shop/shop-031.webp"); }
 
 @media (max-width: 768px) {
   .page-hero-bg { --page-hero-photo: url("/assets/photos/work/responsive/work-002-600.webp"); }
@@ -4655,6 +4656,7 @@ main > .section:nth-of-type(even) {
   .page-hero-bg[data-scene="roadside-aid"] { --page-hero-photo: url("/assets/photos/work/responsive/work-015-600.webp"); }
   .page-hero-bg[data-scene="rv-bay"]       { --page-hero-photo: url("/assets/photos/field/responsive/motorhome-engine-service-600.webp"); }
   .page-hero-bg[data-scene="lockout-bay"]  { --page-hero-photo: url("/assets/photos/shop/responsive/shop-004-600.webp"); }
+  .page-hero-bg[data-scene="bay-county"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-031-600.webp"); }
 }
 
 /* Hero photo focal-point variants — cycle so landing pages differ in how the
