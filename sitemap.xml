@@ -2,16 +2,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://bowdenheavyduty.com/</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://bowdenheavyduty.com/services.html</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://bowdenheavyduty.com/repairs.html</loc>
   </url>
   <url>
     <loc>https://bowdenheavyduty.com/service-area.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://bowdenheavyduty.com/contact.html</loc>
@@ -23,6 +25,14 @@
   </url>
   <url>
     <loc>https://bowdenheavyduty.com/services/roadside-assistance.html</loc>
+  </url>
+  <url>
+    <loc>https://bowdenheavyduty.com/services/i-10-truck-repair-cottondale-grand-ridge.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://bowdenheavyduty.com/services/i-10-truck-repair-ponce-de-leon-tallahassee.html</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://bowdenheavyduty.com/services/truck-lockout-assistance.html</loc>
