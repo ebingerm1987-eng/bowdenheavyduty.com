@@ -342,3 +342,15 @@ Bing WMT flagged affected pages (including `/contact.html?service=*` query URLs 
 - **External links:** all https; hosts limited to Facebook, Yelp, Google share/review, MapQuest, The Truck Savers, FDOT, Love’s, Pilot, truckerpath, g.page, maps.google.com — consistent with the corridor-guide external references; nothing else.
 - **Branch vs `main` (diff main...HEAD): 89 files, +3406/−406, ZERO deleted files.** Full local CI-equivalent gate green: audit (66 pages / 48 JSON-LD / 43 sitemap URLs), IndexNow 7/7, Node suite 29/29, component check 66/66, `git diff --check` clean. Note: `site-integrity.yml` triggers on `pull_request` to `main` and pushes to `main` — this branch runs the identical steps locally; confirm green on the PR before merge.
 - **Merge blockers (owner):** (1) open/authorize PR from `arena/cfffce42-bowdenheavyduty-com` → `main` (no PR exists yet for this branch; other open PRs #14/#39 are unrelated branches and were not touched); (2) merge authorization; (3) after deploy — GitHub Pages build check, then Search Console + Bing Webmaster Tools re-crawl requests; (4) DPF scope decision; (5) GBP categories for trailer/heavy-equipment.
+
+## Pre-launch QA round 2 — 2026-12-30
+
+- **Fragment integrity:** all 511 internal `href="…#fragment"` links verified to resolve to an existing `id` in the target page (the earlier “missing” report was a query-string resolution bug in my checker — stripped `?` before resolving; 511/511 pass).
+- **Duplicate IDs / ARIA references:** zero duplicate `id` attributes on any page; every `aria-labelledby`/`describedby`/`controls` reference resolves on-page.
+- **`target="_blank"`:** every external new-tab link carries `rel="noopener"` (checked all pages).
+- **`noindex` hygiene:** no noindex page appears in the sitemap; verification metas (`google-site-verification`, `msvalidate.01`) correctly appear only on `index.html`.
+- **Contrast audit (WCAG):** body text #f0f6fc on all dark surfaces ≥14:1 (AAA); `--text-dim` effective value #b3c0d0 ≥7 (AAA); `--muted` effective #9aabc0 ≥6.58 on every surface (AA/AAA) — the apparent 3.2:1 base value is shadowed by a later `:root` override (verified cascade order); `.section-label` override #f08a70 also passes. No palette bug; overrides left untouched.
+- **Focus visibility:** 16 `:focus-visible` rules covering all interactive elements (incl. nav, gallery, lightbox, forms).
+- **Fonts:** `@font-face` for Inter and Archivo Black already declare `font-display: swap`; the two metric-adjusted system-fallback faces now also declare `font-display: swap` (CLS-safe). CSS version bumped to `style.css?v=20261230h` across all 46 pages referencing it.
+- **llms.txt paths:** every path referenced resolves to a file.
+- **Validation:** audit PASS (66/48/43/47); IndexNow 7/7; components 66/66; `node --check` clean; `git diff --check` clean.
