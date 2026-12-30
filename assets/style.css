@@ -6273,3 +6273,33 @@ main > .section:nth-of-type(even) {
     scroll-behavior: auto !important;
   }
 }
+
+/* Customer highlight quote — one service-matched Google review per landing page. */
+.subpage-quote {
+  margin: var(--sp-6) 0 0;
+  padding: var(--sp-5);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--yellow);
+  border-radius: var(--r-lg);
+  max-width: 860px;
+}
+.subpage-quote-stars {
+  color: var(--yellow);
+  font-size: 1rem;
+  letter-spacing: .18em;
+  margin-bottom: var(--sp-2);
+}
+.subpage-quote blockquote {
+  margin: 0 0 var(--sp-3);
+  font-size: var(--fs-md);
+  color: var(--text);
+  line-height: 1.55;
+}
+.subpage-quote-meta {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--text-dim);
+}
+.subpage-quote-meta strong { color: var(--text); }
+.subpage-quote-meta a { color: var(--yellow); text-decoration: underline; text-underline-offset: 3px; }
