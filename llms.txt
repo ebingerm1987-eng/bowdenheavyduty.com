@@ -1,6 +1,6 @@
 # Bowden Heavy Duty — llms.txt
 # Site guide for AI/LLM crawlers — Mobile Heavy-Duty Truck Repair
-# Last updated: 2026-12-30 (10 articles; Bay County landing page; sameAs entity links expanded)
+# Last updated: 2026-12-30 (10 articles; Bay County + Chipley landing pages; sameAs entity links expanded)
 
 ## SITE INFORMATION
 - Name: Bowden Heavy Duty
@@ -102,6 +102,8 @@ Pages:
   - /services/i-10-truck-repair-defuniak-springs.html (I-10 DeFuniak Springs corridor guide: Exit 70 / FL-285 and Exit 85 / US 331)
   - /services/i-10-truck-repair-ponce-de-leon-tallahassee.html
   - /services/i-10-truck-repair-marianna.html (I-10 Marianna corridor guide: Exit 142 / FL-71)
+  - /services/mobile-diesel-repair-panama-city.html (Mobile diesel & truck repair in Panama City and Bay County — towns, ZIPs, what to share when calling)
+  - /services/mobile-diesel-repair-chipley.html (Mobile diesel & truck repair in Chipley and Washington County — I-10 Exit 120 (SR 77), towns, ZIPs, county-seat coverage)
 - /repairs.html — Detailed repair capabilities (6 repair categories linking to 8 dedicated subpages under /repairs/)
   - /repairs/axle-repair.html
   - /repairs/coolant-system-repair.html
@@ -135,6 +137,7 @@ Pages:
 - /terms.html — Terms of Service
 
 ## RECENT UPDATES
+- 2026-12-30: New Washington County landing page — Mobile Diesel Repair in Chipley & Washington County (I-10 Exit 120 / SR 77).
 - 2026-12-30: New Bay County home-market landing page — Mobile Diesel Repair in Panama City & Bay County.
 - 2026-12-30: New article published — How to Read Diesel Fault Codes — and What to Do With Them.
 - 2026-12-30: New article published — What Does Mobile Diesel Repair Cost? The Factors Behind Your Quote.
