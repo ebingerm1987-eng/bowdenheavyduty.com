@@ -1,10 +1,9 @@
 /* Bowden Heavy Duty — humans.txt */
-/* Teammates */
-Manufacturer: Bowden Heavy Duty
-CEO: Kevin Bowden — Owner & Lead Technician
-COO: Kevin's Wife — Co-Owner & Operations
-Lead Technician: Kevin Bowden (MVAC Certified)
-Location: Youngstown, FL 32466
+/* Team */
+Owner & Lead Technician: Kevin Bowden — Licensed mechanic and former truck driver, 25+ years industry experience, MVAC certified
+Co-Owner & Operations: Melony Bowden — Dispatch, customer communication, scheduling, and day-to-day operations; woman-owned business partner
+Technician: MVAC-certified mechanic — diesel diagnostics, electrical troubleshooting, brake service, on-site repair
+Family- and woman-owned, based in Youngstown, FL 32466
 Contact: bowdenheavyduty@outlook.com
 Phone: (850) 740-8081
 

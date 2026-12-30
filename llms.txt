@@ -1,6 +1,6 @@
 # Bowden Heavy Duty — llms.txt
 # Site guide for AI/LLM crawlers — Mobile Heavy-Duty Truck Repair
-# Last updated: 2026-12-30
+# Last updated: 2026-12-30 (post-trim refresh)
 
 ## SITE INFORMATION
 - Name: Bowden Heavy Duty
@@ -109,15 +109,25 @@ Pages:
   - /repairs/tire-repair.html
 - /service-area.html — Service area overview (Pensacola to Tallahassee, route schematic, approximate ZIP distance estimator, and what to share when calling)
 - /about.html — About us (story, team, milestones, certifications, and preview link to the shop gallery)
-- /gallery.html — Shop & field photo gallery (39 photos of the mobile service truck, workshop, tools, and repair work with lightbox viewer)
+- /gallery.html — Shop & field photo gallery (46 photos of the mobile service truck, workshop, tools, office/dispatch workstation, and repair work with lightbox viewer)
 - /reviews.html — Customer reviews (25 Google review excerpts supplied by the owner)
 - /careers.html — Careers inquiry page (email or call with experience)
 - /fleet.html — Fleet account inquiry (submitted via Web3Forms), preventive maintenance program tiers, service recordkeeping support, and commercial billing review
 - /contact.html — Contact page with service request form (submitted via Web3Forms)
-- /articles/ — Articles & tips (blog listing, 4 articles)
+- /articles/ — Articles & tips (blog listing, 5 articles)
+  - /articles/what-to-do-when-your-semi-breaks-down-on-i-10.html (Emergency breakdown checklist for I-10)
+  - /articles/dot-inspection-requirements-every-fleet-manager-should-know.html (DOT inspection guide for fleet managers, §396.13/§396.17)
+  - /articles/signs-your-automobile-has-an-engine-performance-issue.html (Engine performance warning signs on light-duty vehicles)
+  - /articles/whats-causing-weak-airflow-in-your-semi-trucks-hvac-system.html (Weak HVAC airflow in semi trucks — airflow vs refrigerant triage)
+  - /articles/when-should-you-call-roadside-services-for-suspension-problems.html (When a suspension fault means calling roadside service)
 - /thanks.html — Thank you confirmation page
 - /privacy.html — Privacy Policy
 - /terms.html — Terms of Service
+
+## RECENT UPDATES
+- 2026-12-30: Site trimmed of unlinked noindex draft pages (Gretna/Midway route drafts; content recoverable in git history, not listed here until dispatch coverage is confirmed).
+- 2026-12-30: Landing pages given unique hero framing and photo placement; owner-uploaded field photos integrated (see gallery).
+- 2026-12-30: Articles carry full BlogPosting schema with dates and author (Kevin Bowden, Owner & Lead Technician).
 
 ## DESIGN / BRANDING
 - Color palette: Dark navy/black background (#0b0f17), industrial red (#dc2626), yellow accent (#fbbf24)

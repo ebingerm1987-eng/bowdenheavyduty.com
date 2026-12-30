@@ -1,4 +1,41 @@
 User-agent: *
 Allow: /
 
+# AI answer engines and crawlers — explicitly welcome so Bowden Heavy Duty
+# can be found and suggested when people ask for 24/7 heavy-duty repair in
+# the Florida Panhandle.
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
 Sitemap: https://bowdenheavyduty.com/sitemap.xml
+Sitemap: https://bowdenheavyduty.com/image-sitemap.xml

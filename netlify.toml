@@ -64,7 +64,7 @@
 [[headers]]
   for = "/assets/photos/*"
   [headers.values]
-    Cache-Control = "public, max-age=86400"
+    Cache-Control = "public, max-age=2592000"
 
 [[headers]]
   for = "/assets/fonts/*"

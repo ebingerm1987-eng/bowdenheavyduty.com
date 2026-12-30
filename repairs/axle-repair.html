@@ -28,7 +28,8 @@
   <link rel="apple-touch-icon" href="/assets/favicon-192.png">
   <link rel="preload" href="/assets/fonts/inter-v5.3.1-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/archivo-black-v5.3.1-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/style.css?v=20261230d">
+  <link rel="preload" as="image" href="/assets/photos/work/work-003-md.webp" imagesrcset="/assets/photos/work/responsive/work-003-600.webp 600w, /assets/photos/work/work-003-md.webp 700w" imagesizes="100vw" fetchpriority="high">
+  <link rel="stylesheet" href="/assets/style.css?v=20261230e">
 
   <script type="application/ld+json">
 {
@@ -157,6 +158,22 @@
             "@type": "Answer",
             "text": "Heavy-duty trucks, trailers and commercial vehicles are all covered. Call (850) 740-8081 with the symptoms and your location."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does an axle repair take on-site?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Many axle and wheel-end repairs are completed during a single visit, but the time depends on the fault and whether parts are on hand. Dispatch verifies availability and ETA the scope and ETA when you call."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you repair trailer axles too?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes \u2014 we service tractor and trailer axles, wheel-ends, bearings, seals, and driveline components for both trucks and trailers, at your location."
+          }
         }
       ]
     }
@@ -191,7 +208,7 @@
   </div>
 </header><main id="main-content">
 <section class="page-hero" aria-labelledby="page-hero-title">
-  <div class="page-hero-bg" data-scene="tires" aria-hidden="true"><div class="page-hero-grid"></div></div>
+  <div class="page-hero-bg" data-focus="right" data-scene="axle-bay" aria-hidden="true"><div class="page-hero-grid"></div></div>
   <div class="container page-hero-content">
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="/">Home</a>
@@ -218,19 +235,36 @@
 </section>
 <section class="section" id="body" aria-labelledby="body-heading">
   <div class="container">
-    <div class="subpage-lead-grid">
+    <div class="subpage-lead-grid" data-layout="reverse">
       <figure class="subpage-photo">
-  <img src="/assets/photos/shop/shop-014.webp" srcset="/assets/photos/shop/responsive/shop-014-600.webp 600w, /assets/photos/shop/responsive/shop-014-800.webp 800w, /assets/photos/shop/shop-014.webp 1200w" sizes="(max-width: 899px) calc(100vw - 2rem), 560px" alt="Technician mounting a commercial truck tire onto a wheel rim inside the shop" width="1200" height="800" loading="eager" decoding="async" fetchpriority="high">
+  <img src="/assets/photos/field/wheel-bearing-inspection.webp" srcset="/assets/photos/field/responsive/wheel-bearing-inspection-600.webp 600w, /assets/photos/field/responsive/wheel-bearing-inspection-800.webp 800w, /assets/photos/field/wheel-bearing-inspection.webp 1200w" sizes="(max-width: 899px) calc(100vw - 2rem), 560px" alt="Technician inspecting a heavy-duty truck wheel bearing and axle assembly during mobile repair" width="1200" height="800" loading="eager" decoding="async" fetchpriority="high">
   <figcaption>Technician mounting a commercial truck tire onto a wheel rim inside the shop</figcaption>
 </figure>
       <div class="subpage-lead-copy">
         <div class="section-label">Axle Repair</div>
         <h2 class="section-title" id="body-heading">Mobile Axle Repair — Drivetrain &amp; Axle Service</h2>
-        <p>Bowden Heavy Duty provides mobile axle repair services for heavy-duty trucks, trailers, and commercial vehicles. We diagnose and repair axle shaft damage and wear, axle bearing failures, differential issues, axle seal leaks, and axle housing cracks and damage. Our mobile units carry the tools and equipment needed to diagnose axle problems on-site and perform many repairs without a shop visit.</p>
+        <p>Bowden Heavy Duty provides mobile axle repair services for heavy-duty trucks, trailers, and commercial vehicles. We diagnose and repair axle shaft damage and wear, axle bearing failures, differential issues, axle seal leaks, and axle housing cracks and damage. Our mobile units carry the tools and equipment needed to diagnose axle problems on-site and perform many repairs without a shop visit. Out-of-service axle and bearing calls hit loaded rigs hardest — I-10 trucks west of Youngstown and farm and construction units working Washington and Holmes counties around Wausau and Esto.</p>
         <div class="subpage-cta-row"><a href="tel:+18507408081" class="btn btn-primary btn-lg">Call 24/7 Dispatch: (850) 740-8081</a>
   <a href="/contact.html?service=diesel-repair#service-form" class="btn btn-outline btn-lg">Request Axle Repair</a></div>
       </div>
     </div>
+
+    <div style="display:grid;grid-template-columns:1fr;gap:var(--sp-5);max-width:760px;">
+      <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--sp-5);">
+        <h3 style="font-family:Inter,sans-serif;font-size:var(--fs-base);font-weight:700;color:var(--text);margin-bottom:var(--sp-3);">Common causes of axle and driveline problems</h3>
+        <p style="font-size:var(--fs-sm);color:var(--text-dim);line-height:1.6;">Axle and driveline faults rarely appear out of nowhere. The issues we see most often on heavy-duty trucks and trailers are: worn wheel bearings and seals that leak grease, bent or cracked axle shafts from road impact or overloading, worn u-joints and driveline components that clunk or vibrate, loose or damaged lug nuts and wheel studs, and seized or damaged wheel-end parts. Trailer axles take a beating from loading, corrosion, and road debris, so early diagnosis matters.</p>
+      </div>
+      <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--sp-5);">
+        <h3 style="font-family:Inter,sans-serif;font-size:var(--fs-base);font-weight:700;color:var(--text);margin-bottom:var(--sp-3);">What to expect during mobile axle repair</h3>
+        <p style="font-size:var(--fs-sm);color:var(--text-dim);line-height:1.6;">On arrival, your mechanic examines the wheel-end, bearings, seals, axle shaft, and driveline components to find the exact fault. Most axle and wheel-end repairs are handled on-site with the tools on the truck; if a part has to be sourced, dispatch confirms availability and scope first. You get a plain-language explanation of what was wrong and what was done, a clear invoice, and no surprises. If the axle can't be safely fixed roadside, the options and next steps are laid out for you.</p>
+      </div>
+    </div>
+
+    <aside class="subpage-quote" aria-label="Customer review for axle and driveline repair">
+  <div class="subpage-quote-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+  <blockquote>“I had the tie rod ends, drag link and driver-side hub / wheel bearing replaced on my son’s 2017 F-250. Mr Bowden got it taken care of very quickly and at a great price. If you need anything I highly recommend giving him a call, he’s one of the best at what he does.”</blockquote>
+  <p class="subpage-quote-meta"><strong>Shane Meeks</strong> · Google review (excerpt) · <a href="/reviews.html">Read more reviews</a> · Individual experiences; not a quote or availability promise.</p>
+</aside>
 
     <div class="subpage-info-grid">
       <!-- bhd:coverage-card:start -->
@@ -257,7 +291,7 @@
   <h3 class="subpage-steps-heading" id="dispatch-steps-heading">How to Get Started</h3>
   <div class="steps-grid--3">
     <div class="subpage-step-card"><span class="subpage-step-num" aria-hidden="true">1</span><h4>Call or request service</h4><p>Call <a href="tel:+18507408081">(850) 740-8081</a> (24/7 dispatch) or use the service request form. Share your location, vehicle, and symptoms.</p></div>
-    <div class="subpage-step-card"><span class="subpage-step-num" aria-hidden="true">2</span><h4>Dispatch confirms</h4><p>Dispatch confirms the issue, current availability, ETA, scope of work, and pricing before work begins.</p></div>
+    <div class="subpage-step-card"><span class="subpage-step-num" aria-hidden="true">2</span><h4>Dispatch confirms</h4><p>The dispatcher confirms the issue, current availability, ETA, scope of work, and pricing before work begins.</p></div>
     <div class="subpage-step-card"><span class="subpage-step-num" aria-hidden="true">3</span><h4>On-site service</h4><p>A technician comes to your roadside location, jobsite, or fleet yard to diagnose the fault and discuss the available repair plan.</p></div>
   </div>
   <p class="subpage-ready-note"><strong>What to have ready:</strong> your location (city, highway mile marker, or yard address), vehicle year/make/model, and a brief description of the problem. <strong>Emergency?</strong> Call <a href="tel:+18507408081">(850) 740-8081</a> immediately—don't wait for a form reply. Pull over safely first.</p>
@@ -268,6 +302,7 @@
       <div class="section-label">More Repairs &amp; Services</div>
       <h3 class="related-heading">Related Repairs</h3>
       <p>Need help with something else? View a related page below, see <a href="/repairs.html">all repairs</a>, or call <a href="tel:+18507408081">(850) 740-8081</a>.</p>
+      <p class="related-reading" style="margin:0 0 var(--sp-4);font-size:var(--fs-sm);color:var(--text-dim);">Related reading: <a href="/articles/when-should-you-call-roadside-services-for-suspension-problems.html">When Should You Call Roadside Services for Suspension Problems?</a></p>
       <div class="related-grid">
         <a class="related-card" href="/repairs/diagnostics-electrical-repair.html"><strong>Truck Diagnostics</strong><span>Heavy-duty computer and electrical diagnosis.</span></a>
         <a class="related-card" href="/services/roadside-assistance.html"><strong>24/7 Roadside Assistance</strong><span>Urgent breakdown dispatch when a derate or fault stops you.</span></a>
@@ -286,6 +321,9 @@
 <details class="faq-item"><summary><span class="faq-q">What axle symptoms mean it is time to stop driving?</span><span class="faq-chevron" aria-hidden="true">+</span></summary><div class="faq-a"><p>Noise, vibration, a visible leak or an outright failure are all reasons to stop and call. Driving on a damaged axle can cause further drivetrain damage.</p></div></details>
 <details class="faq-item"><summary><span class="faq-q">Can axle problems be diagnosed where the truck sits?</span><span class="faq-chevron" aria-hidden="true">+</span></summary><div class="faq-a"><p>Yes. Our mobile units carry the tools and equipment to diagnose axle problems on site and perform many repairs without a shop visit.</p></div></details>
 <details class="faq-item"><summary><span class="faq-q">Do you work on trailers as well as tractors?</span><span class="faq-chevron" aria-hidden="true">+</span></summary><div class="faq-a"><p>Heavy-duty trucks, trailers and commercial vehicles are all covered. Call (850) 740-8081 with the symptoms and your location.</p></div></details>
+<details class="faq-item"><summary><span class="faq-q">How long does an axle repair take on-site?</span><span class="faq-chevron" aria-hidden="true">+</span></summary><div class="faq-a"><p>Many axle and wheel-end repairs are completed during a single visit, but the time depends on the fault and whether parts are on hand. Dispatch assesses availability and ETA the scope and ETA when you call.</p></div></details>
+<details class="faq-item"><summary><span class="faq-q">Do you repair trailer axles too?</span><span class="faq-chevron" aria-hidden="true">+</span></summary><div class="faq-a"><p>Yes — we service tractor and trailer axles, wheel-ends, bearings, seals, and driveline components for both trucks and trailers, at your location.</p></div></details>
+
 </div></div></div></section>
 </main>
 
@@ -320,6 +358,6 @@
 <div class="dispatch-bar" role="region" aria-label="24/7 Emergency Dispatch">
   <a href="tel:+18507408081" class="bar-text"><svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>24/7 Dispatch: (850) 740-8081</a>
 </div>
-<script src="/assets/main.js?v=20261230d" defer></script>
+<script src="/assets/main.js?v=20261230e" defer></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
   <h3 class="subpage-steps-heading" id="dispatch-steps-heading">How to Get Started</h3>
   <div class="steps-grid--3">
     <div class="subpage-step-card"><span class="subpage-step-num" aria-hidden="true">1</span><h4>Call or request service</h4><p>Call <a href="{{phone_href}}">{{phone_display}}</a> for an active breakdown instead of waiting for a form reply, or use the form for a non-urgent request. Share your location, vehicle, and symptoms.</p></div>
-    <div class="subpage-step-card"><span class="subpage-step-num" aria-hidden="true">2</span><h4>Dispatch confirms</h4><p>Dispatch confirms the issue, current availability, ETA, and scope of work before work begins.</p></div>
+    <div class="subpage-step-card"><span class="subpage-step-num" aria-hidden="true">2</span><h4>Dispatch confirms</h4><p>The dispatcher confirms the issue, current availability, ETA, and scope of work before work begins.</p></div>
     <div class="subpage-step-card"><span class="subpage-step-num" aria-hidden="true">3</span><h4>Next-step review</h4><p>Dispatch reviews the fault and discusses the available next step for your roadside location, jobsite, or fleet yard.</p></div>
   </div>
   <p class="subpage-ready-note"><strong>What to have ready:</strong> your location (city, highway mile marker, or yard address), vehicle year/make/model, and a brief description of the problem. <strong>Emergency?</strong> Call <a href="{{phone_href}}">{{phone_display}}</a> immediately—don't wait for a form reply. Pull over safely first.</p>

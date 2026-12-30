@@ -28,7 +28,8 @@
   <link rel="apple-touch-icon" href="/assets/favicon-192.png">
   <link rel="preload" href="/assets/fonts/inter-v5.3.1-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/archivo-black-v5.3.1-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/style.css?v=20261230d">
+  <link rel="preload" as="image" href="/assets/photos/shop/shop-004.webp" imagesrcset="/assets/photos/shop/responsive/shop-004-600.webp 600w, /assets/photos/shop/shop-004.webp 1200w" imagesizes="100vw" fetchpriority="high">
+  <link rel="stylesheet" href="/assets/style.css?v=20261230e">
 
   <script type="application/ld+json">
 {
@@ -173,6 +174,22 @@
             "@type": "Answer",
             "text": "Yes. Dispatch answers 24 hours a day, 7 days a week at (850) 740-8081. Service availability depends on location and current dispatch volume."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Will a lockout damage my truck or trailer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No \u2014 our lockout service uses professional lockout tools to restore entry safely, without causing damage to the vehicle, cab, or trailer locks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What information should I give for a lockout?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Give your exact location and the make and model of the vehicle or lock involved. For an active roadside lockout, call (850) 740-8081 rather than submitting the form."
+          }
         }
       ]
     }
@@ -207,7 +224,7 @@
   </div>
 </header><main id="main-content">
 <section class="page-hero" aria-labelledby="page-hero-title">
-  <div class="page-hero-bg" data-scene="roadside" aria-hidden="true"><div class="page-hero-grid"></div></div>
+  <div class="page-hero-bg" data-focus="top" data-scene="lockout-bay" aria-hidden="true"><div class="page-hero-grid"></div></div>
   <div class="container page-hero-content">
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="/">Home</a><span class="sep" aria-hidden="true">/</span>
@@ -232,15 +249,15 @@
 </section>
 <section class="section" id="body" aria-labelledby="body-heading">
   <div class="container">
-    <div class="subpage-lead-grid">
+    <div class="subpage-lead-grid" data-layout="reverse">
       <figure class="subpage-photo">
-  <img src="/assets/photos/shop/shop-004.webp" srcset="/assets/photos/shop/responsive/shop-004-600.webp 600w, /assets/photos/shop/responsive/shop-004-800.webp 800w, /assets/photos/shop/shop-004.webp 1200w" sizes="(max-width: 899px) calc(100vw - 2rem), 560px" alt="Close view of the Bowden Heavy Duty service truck door and box lettering listing lockouts and jump starts" width="1200" height="800" loading="eager" decoding="async" fetchpriority="high">
-  <figcaption>Close view of the Bowden Heavy Duty service truck door and box lettering listing lockouts and jump starts</figcaption>
+  <img src="/assets/photos/field/roadside-vehicle-assessment.webp" srcset="/assets/photos/field/responsive/roadside-vehicle-assessment-600.webp 600w, /assets/photos/field/responsive/roadside-vehicle-assessment-800.webp 800w, /assets/photos/field/roadside-vehicle-assessment.webp 1200w" sizes="(max-width: 899px) calc(100vw - 2rem), 560px" alt="Bowden Heavy Duty team member writing on a clipboard beside a blue SUV on the roadside during a lockout call" width="1200" height="800" loading="eager" decoding="async" fetchpriority="high">
+  <figcaption>Bowden Heavy Duty technician with a clipboard beside a disabled SUV during a roadside lockout call</figcaption>
 </figure>
       <div class="subpage-lead-copy">
         <div class="section-label">24/7 Roadside Lockout Help</div>
         <h2 class="section-title" id="body-heading">Mobile Truck &amp; Trailer Lockout Assistance</h2>
-        <p class="lead">When you are locked out of a commercial truck or trailer, call Bowden Heavy Duty dispatch at <a href="tel:+18507408081">(850) 740-8081</a>. Lockout help is part of the roadside assistance service. Tell dispatch where you are and what vehicle needs help so they can check current availability.</p>
+        <p class="lead">When you are locked out of a commercial truck or trailer, call Bowden Heavy Duty dispatch at <a href="tel:+18507408081">(850) 740-8081</a>. Lockout help is part of the roadside assistance service. Tell dispatch where you are — the US 231 interchange at Youngstown or a mile marker on I-10 — and what vehicle needs help so they can check current availability.</p>
         <div class="subpage-cta-row">
           <a class="btn btn-primary btn-lg" href="tel:+18507408081">Call 24/7 Dispatch: (850) 740-8081</a>
           <a class="btn btn-outline btn-lg" href="/contact.html?service=truck-trailer-lockout#service-form">Request Lockout Service</a>
@@ -251,9 +268,20 @@
     <aside class="roadside-route-panel roadside-route-panel--wide" aria-labelledby="lockout-area-title">
       <p class="roadside-route-kicker">Roadside service area</p>
       <h3 id="lockout-area-title">Truck lockout help from Pensacola to Tallahassee</h3>
-      <p>Mobile breakdown service is available from Pensacola to Tallahassee, including Cottondale, Grand Ridge, and Ponce de Leon. Dispatch confirms current availability and ETA for each call.</p>
+      <p>Lockout calls run the I-10 lanes between Pensacola and Tallahassee — including Love’s #453 at Cottondale (Exit 130) and Pilot #1446 at Ponce de Leon (Exit 96) — as well as US 231 at Youngstown. Dispatch confirms current availability and ETA for each call.</p>
       <a class="roadside-route-call" href="tel:+18507408081">Call dispatch: (850) 740-8081</a>
     </aside>
+
+    <div style="display:grid;grid-template-columns:1fr;gap:var(--sp-5);max-width:760px;">
+      <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--sp-5);">
+        <h3 style="font-family:Inter,sans-serif;font-size:var(--fs-base);font-weight:700;color:var(--text);margin-bottom:var(--sp-3);">Common lockout situations we handle</h3>
+        <p style="font-size:var(--fs-sm);color:var(--text-dim);line-height:1.6;">A lockout means a driver, fleet, or operator is locked out of a vehicle or a secured area and needs entry restored. The lockout situations we handle most often are: lost or locked-in-vehicle keys, locked-out truck cabs and trailer doors, lost keys for secured fuel or equipment areas, and lockout situations involving damaged or missing keys. When keys are gone or a lock is stuck, a professional lockout service is the fastest, safest way back to operation.</p>
+      </div>
+      <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--sp-5);">
+        <h3 style="font-family:Inter,sans-serif;font-size:var(--fs-base);font-weight:700;color:var(--text);margin-bottom:var(--sp-3);">What to expect during a lockout service</h3>
+        <p style="font-size:var(--fs-sm);color:var(--text-dim);line-height:1.6;">Your lockout gets resolved on-site with professional tools that restore entry without damaging the truck, cab, or equipment. Entry is recovered safely and quickly, and you receive a clear explanation of the situation, the work performed, and a transparent invoice. For a live roadside lockout, call (850) 740-8081 directly rather than waiting on a form reply.</p>
+      </div>
+    </div>
 
     <div class="subpage-info-grid">
       <div class="subpage-info-card">
@@ -300,6 +328,9 @@
       <details class="faq-item"><summary><span class="faq-q">Where is truck lockout assistance available?</span><span class="faq-chevron" aria-hidden="true">+</span></summary><div class="faq-a"><p>Truck and trailer breakdown service is available from Pensacola to Tallahassee, including Cottondale, Grand Ridge, and Ponce de Leon. Call dispatch to confirm availability and ETA for your location.</p></div></details>
       <details class="faq-item"><summary><span class="faq-q">What should I tell dispatch when I call?</span><span class="faq-chevron" aria-hidden="true">+</span></summary><div class="faq-a"><p>Share your nearest town or location, whether you need help with a truck or trailer, and a brief description of the lockout. Dispatch will check current availability for your location.</p></div></details>
       <details class="faq-item"><summary><span class="faq-q">Is dispatch available 24 hours a day?</span><span class="faq-chevron" aria-hidden="true">+</span></summary><div class="faq-a"><p>Yes. Dispatch answers 24 hours a day, 7 days a week at (850) 740-8081. Service availability depends on location and current dispatch volume.</p></div></details>
+<details class="faq-item"><summary><span class="faq-q">Will a lockout damage my truck or trailer?</span><span class="faq-chevron" aria-hidden="true">+</span></summary><div class="faq-a"><p>No — our lockout service uses professional lockout tools to restore entry safely, without causing damage to the vehicle, cab, or trailer locks.</p></div></details>
+<details class="faq-item"><summary><span class="faq-q">What information should I give for a lockout?</span><span class="faq-chevron" aria-hidden="true">+</span></summary><div class="faq-a"><p>Give your exact location and the make and model of the vehicle or lock involved. For an active roadside lockout, call (850) 740-8081 rather than submitting the form.</p></div></details>
+
     </div>
   </div></div>
 </section>
@@ -317,9 +348,19 @@
 <p class="footer-coverage">24/7 mobile breakdown dispatch from Youngstown, FL: approximate 100-mile straight-line radius; Pensacola to Tallahassee (Cottondale, Grand Ridge, and Ponce de Leon); priority I-10 and US 231 / Highway 231; six-county core Bay, Gulf, Washington, Holmes, Jackson, and Walton. Dispatch confirms availability and ETA.</p>
 <!-- bhd:footer-coverage:end -->
         <div class="social-links">
-          <a href="https://facebook.com/BowdenHeavyDuty" class="social-link" aria-label="Bowden Heavy Duty on Facebook" target="_blank" rel="noopener noreferrer">
-            <svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.2h2.4l.4-2.8h-2.8V9.2c0-.8.3-1.4 1.4-1.4h1.5V5.3c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8V11H8v2.8h2.5V21z"/></svg>
-          </a>
+
+        <a href="https://facebook.com/BowdenHeavyDuty" class="social-link" aria-label="Bowden Heavy Duty on Facebook" target="_blank" rel="noopener noreferrer">
+
+          <svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.2h2.4l.4-2.8h-2.8V9.2c0-.8.3-1.4 1.4-1.4h1.5V5.3c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8V11H8v2.8h2.5V21z"/></svg>
+
+        </a>
+
+        <a href="https://g.page/r/CVWGVFjChJe6EBM/review" class="social-link" aria-label="Review Bowden Heavy Duty on Google" target="_blank" rel="noopener noreferrer">
+
+          <svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.24 1.4-1.7 4.1-5.5 4.1-3.3 0-6-2.7-6-6.1s2.7-6.1 6-6.1c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.8 3.1 14.6 2.2 12 2.2 6.9 2.2 2.8 6.3 2.8 11.5S6.9 20.8 12 20.8c5.7 0 9.5-4.1 9.5-9.9 0-.7-.1-1.3-.2-1.8H12z"/></svg>
+
+        </a><a href="https://www.yelp.com/biz/bowden-heavy-duty-youngstown" class="social-link" aria-label="Bowden Heavy Duty on Yelp" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg></a>
+
         </div>
       </div>
       <div class="footer-col"><h2>Services</h2><ul><li><a href="/services/roadside-assistance.html">Roadside Assistance</a></li><li><a href="/services/mobile-truck-repair.html">Mobile Truck Repair</a></li><li><a href="/services/preventive-maintenance.html">Preventive Maintenance</a></li><li><a href="/services/dot-inspection.html">DOT Inspections</a></li><li><a href="/services/rv-repair.html">RV &amp; Motorhome Repair</a></li><li><a href="/services.html">All Services</a></li></ul></div><div class="footer-col"><h2>Repairs</h2><ul><li><a href="/repairs.html#engine-emissions">Engine &amp; Emissions</a></li><li><a href="/repairs.html#electrical-diagnostics">Electrical &amp; Diagnostics</a></li><li><a href="/repairs.html#drivetrain-chassis">Drivetrain &amp; Chassis</a></li><li><a href="/repairs.html#tires-wheels">Tires &amp; Wheels</a></li><li><a href="/repairs.html#oil-fluid-changes">Oil &amp; Fluid Changes</a></li></ul></div><div class="footer-col"><h2>Company</h2><ul><li><a href="/about.html">About Us</a></li><li><a href="/gallery.html">Shop Photos</a></li><li><a href="/service-area.html">Service Area</a></li><li><a href="/reviews.html">Reviews</a></li><li><a href="/careers.html">Careers</a></li><li><a href="/fleet.html">Fleet Accounts</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/articles/">Articles &amp; Tips</a></li></ul></div>
@@ -336,6 +377,6 @@
 <div class="dispatch-bar" role="region" aria-label="24/7 Emergency Dispatch">
   <a href="tel:+18507408081" class="bar-text"><svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>24/7 Dispatch: (850) 740-8081</a>
 </div>
-<script src="/assets/main.js?v=20261230d" defer></script>
+<script src="/assets/main.js?v=20261230e" defer></script>
 </body>
 </html>
