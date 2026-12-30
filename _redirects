@@ -1,5 +1,8 @@
 # Legacy redirects for Netlify/Cloudflare Pages only; GitHub Pages ignores this file.
 # GitHub Pages production links must use real static paths (for example, /services.html).
+# On GitHub Pages, the same legacy paths are served by noindex directory-index aliases
+# (for example, service/index.html, company/about/index.html) that meta-refresh to the
+# destinations below and carry a canonical link to the destination.
 /service /services.html 301
 /company/about /about.html 301
 /company/careers /careers.html 301

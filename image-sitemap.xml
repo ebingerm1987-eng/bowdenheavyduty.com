@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://bowdenheavyduty.com/about.html</loc>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/shop/shop-005.webp</image:loc>
       <image:caption>Bowden Heavy Duty team members standing beside the service truck</image:caption>
@@ -37,13 +38,15 @@
   </url>
   <url>
     <loc>https://bowdenheavyduty.com/articles/dot-inspection-requirements-every-fleet-manager-should-know.html</loc>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/shop/shop-005.webp</image:loc>
       <image:caption>Bowden Heavy Duty team members standing beside the mobile service truck</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/articles/index.html</loc>
+    <loc>https://bowdenheavyduty.com/articles/</loc>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/roadside/responsive/roadside-team-600.webp</image:loc>
       <image:caption>Bowden Heavy Duty roadside assistance technician assisting a broken-down semi-truck on I-10</image:caption>
@@ -67,6 +70,7 @@
   </url>
   <url>
     <loc>https://bowdenheavyduty.com/articles/signs-your-automobile-has-an-engine-performance-issue.html</loc>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/team/employee-1.webp</image:loc>
       <image:caption>Technician running engine diagnostics with a scan tablet under the hood</image:caption>
@@ -74,6 +78,7 @@
   </url>
   <url>
     <loc>https://bowdenheavyduty.com/articles/what-to-do-when-your-semi-breaks-down-on-i-10.html</loc>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/roadside/roadside-team.webp</image:loc>
       <image:caption>Bowden Heavy Duty roadside assistance technician assisting a broken-down semi-truck on I-10</image:caption>
@@ -81,6 +86,7 @@
   </url>
   <url>
     <loc>https://bowdenheavyduty.com/articles/whats-causing-weak-airflow-in-your-semi-trucks-hvac-system.html</loc>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/shop/shop-009.webp</image:loc>
       <image:caption>Bowden Heavy Duty team reviewing diagnostics on a service tablet beside the truck</image:caption>
@@ -88,6 +94,7 @@
   </url>
   <url>
     <loc>https://bowdenheavyduty.com/articles/when-should-you-call-roadside-services-for-suspension-problems.html</loc>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/shop/shop-014.webp</image:loc>
       <image:caption>Technician handling a heavy-duty commercial truck wheel inside the workshop</image:caption>
@@ -95,6 +102,7 @@
   </url>
   <url>
     <loc>https://bowdenheavyduty.com/gallery.html</loc>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/responsive/engine-bay-battery-check-600.webp</image:loc>
       <image:caption>Battery and engine-bay electrical check on a customer vehicle</image:caption>
@@ -282,6 +290,7 @@
   </url>
   <url>
     <loc>https://bowdenheavyduty.com/</loc>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/shop/shop-002.webp</image:loc>
       <image:caption>Bowden Heavy Duty service truck parked beside the covered workshop</image:caption>
@@ -313,6 +322,7 @@
   </url>
   <url>
     <loc>https://bowdenheavyduty.com/repairs/axle-repair.html</loc>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/wheel-bearing-inspection.webp</image:loc>
       <image:caption>Technician inspecting a heavy-duty truck wheel bearing and axle assembly during mobile repair</image:caption>
@@ -320,6 +330,7 @@
   </url>
   <url>
     <loc>https://bowdenheavyduty.com/repairs/coolant-system-repair.html</loc>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/shop/shop-007.webp</image:loc>
       <image:caption>Interior of the covered workshop with coolant jugs on the service cart, skid steer cooling fan, and shop tools</image:caption>
@@ -327,6 +338,7 @@
   </url>
   <url>
     <loc>https://bowdenheavyduty.com/repairs/diagnostics-electrical-repair.html</loc>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/team/employee-1.webp</image:loc>
       <image:caption>Technician operating a diagnostic scanner tablet directly over an open truck engine bay</image:caption>
@@ -334,6 +346,7 @@
   </url>
   <url>
     <loc>https://bowdenheavyduty.com/repairs/egr-repair.html</loc>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/work/work-008-md.webp</image:loc>
       <image:caption>Technician working in an open engine compartment during EGR and emissions system repair</image:caption>
@@ -341,6 +354,7 @@
   </url>
   <url>
     <loc>https://bowdenheavyduty.com/repairs/express-lube.html</loc>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/coolant-service.webp</image:loc>
       <image:caption>Technician performing coolant fluid service on a commercial truck engine during a mobile lube visit</image:caption>
@@ -348,6 +362,7 @@
   </url>
   <url>
     <loc>https://bowdenheavyduty.com/repairs/hydraulics-repair.html</loc>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/skid-steer-engine-service.webp</image:loc>
       <image:caption>Technician servicing the engine compartment of a tracked skid steer inside the shop</image:caption>
@@ -355,6 +370,7 @@
   </url>
   <url>
     <loc>https://bowdenheavyduty.com/repairs/oil-fluid.html</loc>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/shop/shop-005.webp</image:loc>
       <image:caption>Bowden Heavy Duty team members beside the service truck for oil and fluid change visits</image:caption>
@@ -362,6 +378,7 @@
   </url>
   <url>
     <loc>https://bowdenheavyduty.com/repairs/tire-repair.html</loc>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/roadside/tire-repair-action.webp</image:loc>
       <image:caption>Bowden Heavy Duty mechanic changing a tire on a car at the roadside</image:caption>
@@ -369,6 +386,7 @@
   </url>
   <url>
     <loc>https://bowdenheavyduty.com/service-area.html</loc>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/roadside-pickup-tire-service.webp</image:loc>
       <image:caption>Bowden Heavy Duty roadside service technician working on a vehicle along the Florida Panhandle highway</image:caption>
@@ -376,6 +394,7 @@
   </url>
   <url>
     <loc>https://bowdenheavyduty.com/services.html</loc>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/roadside/responsive/roadside-team-600.webp</image:loc>
       <image:caption>Bowden Heavy Duty roadside assistance team preparing for a dispatch</image:caption>
@@ -407,6 +426,7 @@
   </url>
   <url>
     <loc>https://bowdenheavyduty.com/services/auto-repair.html</loc>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/shop-engine-inspection.webp</image:loc>
       <image:caption>Bowden Heavy Duty technician leaning on the open hood of a Toyota light-duty vehicle inside the shop</image:caption>
@@ -414,6 +434,7 @@
   </url>
   <url>
     <loc>https://bowdenheavyduty.com/services/bus-repair.html</loc>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/roadside/bus-repair.webp</image:loc>
       <image:caption>School bus prepared for service with its stop sign extended</image:caption>
@@ -421,6 +442,7 @@
   </url>
   <url>
     <loc>https://bowdenheavyduty.com/services/dot-inspection.html</loc>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/shop/shop-009.webp</image:loc>
       <image:caption>Team member holding a diagnostic tablet beside the Bowden Heavy Duty service truck</image:caption>
@@ -428,6 +450,7 @@
   </url>
   <url>
     <loc>https://bowdenheavyduty.com/services/i-10-truck-repair-cottondale-grand-ridge.html</loc>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/engine-scan-diagnostics.webp</image:loc>
       <image:caption>Bowden Heavy Duty technician running engine diagnostics on a stranded truck along the I-10 Cottondale corridor</image:caption>
@@ -435,6 +458,7 @@
   </url>
   <url>
     <loc>https://bowdenheavyduty.com/services/i-10-truck-repair-ponce-de-leon-tallahassee.html</loc>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/engine-bay-battery-check.webp</image:loc>
       <image:caption>Bowden Heavy Duty technician checking a truck engine bay and battery during roadside service on the I-10 Ponce de Leon corridor</image:caption>
@@ -442,6 +466,7 @@
   </url>
   <url>
     <loc>https://bowdenheavyduty.com/services/mobile-truck-repair.html</loc>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/roadside/mobile-truck-roadside.webp</image:loc>
       <image:caption>Bowden Heavy Duty mechanic providing roadside service with the mobile truck nearby</image:caption>
@@ -449,6 +474,7 @@
   </url>
   <url>
     <loc>https://bowdenheavyduty.com/services/preventive-maintenance.html</loc>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/undercarriage-repair.webp</image:loc>
       <image:caption>Technician inspecting and servicing the undercarriage of a truck during preventive maintenance</image:caption>
@@ -456,6 +482,7 @@
   </url>
   <url>
     <loc>https://bowdenheavyduty.com/services/roadside-assistance.html</loc>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/roadside-customer-assist.webp</image:loc>
       <image:caption>Bowden Heavy Duty team beside a stopped SUV on the highway shoulder with the service truck behind them</image:caption>
@@ -463,6 +490,7 @@
   </url>
   <url>
     <loc>https://bowdenheavyduty.com/services/rv-repair.html</loc>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/motorhome-undercarriage-service.webp</image:loc>
       <image:caption>Technicians servicing the undercarriage of a semi truck during mobile RV and motorhome repair</image:caption>
@@ -470,6 +498,7 @@
   </url>
   <url>
     <loc>https://bowdenheavyduty.com/services/truck-lockout-assistance.html</loc>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/roadside-vehicle-assessment.webp</image:loc>
       <image:caption>Bowden Heavy Duty team member writing on a clipboard beside a blue SUV on the roadside during a lockout call</image:caption>

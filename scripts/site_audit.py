@@ -305,8 +305,32 @@ def main() -> int:
     html_files = sorted(ROOT.rglob("*.html"))
     # GitHub Pages cannot apply the legacy _redirects file. Keep the old DPF
     # URL as a noindex static alias to the EGR-only page, not as a landing page.
+    # The remaining legacy extensionless URLs become directory-index aliases so
+    # GitHub Pages serves them (with a trailing-slash redirect) before any
+    # third-party or cached link can 404.
     static_redirects = {
         "repairs/egr-dpf-repair.html": "/repairs/egr-repair.html",
+        "services/welding-fabrication.html": "/services.html",
+        "services/heavy-equipment-repair.html": "/repairs/hydraulics-repair.html",
+        "services/trailer-repair.html": "/services/mobile-truck-repair.html",
+        "repairs/brake-repair.html": "/repairs.html#drivetrain-chassis",
+        "repairs/diesel-engine-repair.html": "/repairs.html#engine-emissions",
+        "repairs/exhaust-system-repair.html": "/repairs.html#engine-emissions",
+        "repairs/hvac-ac-repair.html": "/services/mobile-truck-repair.html",
+        "repairs/suspension-repair.html": "/repairs.html#drivetrain-chassis",
+        "repairs/transmission-clutch-repair.html": "/repairs.html#drivetrain-chassis",
+        "repairs/performance-ecm-tuning.html": "/repairs/diagnostics-electrical-repair.html",
+        "company/about.html": "/about.html",
+        "company/careers.html": "/careers.html",
+        "company/privacy-policy.html": "/privacy.html",
+        "service/index.html": "/services.html",
+        "company/about/index.html": "/about.html",
+        "company/careers/index.html": "/careers.html",
+        "company/privacy-policy/index.html": "/privacy.html",
+        "services/specific-truck-modifications/index.html": "/services.html#services-body",
+        "repairs/suspension-repair/index.html": "/repairs.html#drivetrain-chassis",
+        "repairs/engine-repair-overhaul/index.html": "/repairs.html#engine-emissions",
+        "repairs/transmission-clutch-repair/index.html": "/repairs.html#drivetrain-chassis",
     }
     audits: dict[Path, PageAudit] = {}
     json_ld_count = 0
@@ -1113,6 +1137,8 @@ def main() -> int:
         sub_audit = audits.get(subpage.resolve())
         if not sub_audit:
             continue
+        if rel in static_redirects:
+            continue  # noindex legacy aliases are not service pages
         if url_path not in services_hub_hrefs:
             errors.append(f"services.html: missing link to dedicated service page {url_path}")
         bc_match = re.search(r'<nav class="breadcrumb"[^>]*>(.*?)</nav>', sub_audit.raw_html, flags=re.S)
