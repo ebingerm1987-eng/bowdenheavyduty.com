@@ -71,6 +71,10 @@
       <image:loc>https://bowdenheavyduty.com/assets/photos/shop/responsive/shop-005-600.webp</image:loc>
       <image:caption>Bowden Heavy Duty team members beside the mobile service truck at the shop yard</image:caption>
     </image:image>
+    <image:image>
+      <image:loc>https://bowdenheavyduty.com/assets/photos/field/responsive/coolant-service-600.webp</image:loc>
+      <image:caption>Bowden Heavy Duty technician pouring coolant into a vehicle radiator during a mobile cooling-system service</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://bowdenheavyduty.com/articles/signs-your-automobile-has-an-engine-performance-issue.html</loc>
@@ -514,6 +518,14 @@
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/shop/shop-005.webp</image:loc>
       <image:caption>Bowden Heavy Duty team members standing with the mobile service truck at the shop yard</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://bowdenheavyduty.com/articles/semi-truck-overheating-on-i-10.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://bowdenheavyduty.com/assets/photos/field/coolant-service.webp</image:loc>
+      <image:caption>Bowden Heavy Duty technician pouring coolant into a vehicle radiator through a funnel</image:caption>
     </image:image>
   </url>
 </urlset>
