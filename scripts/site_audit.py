@@ -8,6 +8,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 from urllib.robotparser import RobotFileParser
+import html as _html
 import json
 import re
 import sys
@@ -454,6 +455,35 @@ def main() -> int:
                     errors.append(
                         f"{page.relative_to(ROOT)}: review/rating JSON-LD needs explicit verified approval"
                     )
+
+        # FAQPage JSON-LD answers must mirror the visible FAQ text verbatim,
+        # so structured data can never silently drift from on-page content.
+        visible_source = re.sub(r"<!--.*?-->", " ", parser.raw_html, flags=re.S)
+        visible_source = re.sub(r"<(script|style)\b[^>]*>.*?</\1>", " ", visible_source, flags=re.S | re.I)
+        visible_text = re.sub(r"<[^>]+>", " ", visible_source)
+        visible_text = re.sub(r"\s+", " ", _html.unescape(visible_text))
+        for block_number, block in enumerate(parser.json_ld, start=1):
+            try:
+                data = json.loads(block)
+            except json.JSONDecodeError:
+                continue  # reported by the JSON-LD pass above
+            for entity in iter_json_objects(data):
+                if not isinstance(entity, dict):
+                    continue
+                node_type = entity.get("@type")
+                type_list = node_type if isinstance(node_type, list) else [node_type]
+                if "FAQPage" not in type_list:
+                    continue
+                for qa in entity.get("mainEntity", []) or []:
+                    if not isinstance(qa, dict):
+                        continue
+                    answer = (qa.get("acceptedAnswer") or {})
+                    answer_text = answer.get("text", "") if isinstance(answer, dict) else ""
+                    normalized = re.sub(r"\s+", " ", _html.unescape(str(answer_text))).strip()
+                    if normalized and normalized not in visible_text:
+                        errors.append(
+                            f"{page.relative_to(ROOT)}: FAQPage answer must match the visible FAQ text verbatim"
+                        )
 
         if page == ROOT / "index.html" and auto_repair_count != 1:
             errors.append("index.html: expected a single AutoRepair business node")
