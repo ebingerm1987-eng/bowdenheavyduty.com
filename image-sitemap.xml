@@ -67,6 +67,10 @@
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/responsive/undercarriage-repair-600.webp</image:loc>
       <image:caption>Bowden Heavy Duty technician working under a truck on the axle and suspension area</image:caption>
     </image:image>
+    <image:image>
+      <image:loc>https://bowdenheavyduty.com/assets/photos/shop/responsive/shop-005-600.webp</image:loc>
+      <image:caption>Bowden Heavy Duty team members beside the mobile service truck at the shop yard</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://bowdenheavyduty.com/articles/signs-your-automobile-has-an-engine-performance-issue.html</loc>
@@ -502,6 +506,14 @@
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/roadside-vehicle-assessment.webp</image:loc>
       <image:caption>Bowden Heavy Duty team member writing on a clipboard beside a blue SUV on the roadside during a lockout call</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://bowdenheavyduty.com/articles/fleet-preventive-maintenance-vs-breakdown-repair.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://bowdenheavyduty.com/assets/photos/shop/shop-005.webp</image:loc>
+      <image:caption>Bowden Heavy Duty team members standing with the mobile service truck at the shop yard</image:caption>
     </image:image>
   </url>
 </urlset>
