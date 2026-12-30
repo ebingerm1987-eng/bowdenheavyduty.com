@@ -1,6 +1,6 @@
 # Bowden Heavy Duty — llms.txt
 # Site guide for AI/LLM crawlers — Mobile Heavy-Duty Truck Repair
-# Last updated: 2026-12-30 (post-trim refresh)
+# Last updated: 2026-12-30 (8 articles; sameAs entity links expanded)
 
 ## SITE INFORMATION
 - Name: Bowden Heavy Duty
@@ -114,7 +114,7 @@ Pages:
 - /service-area.html — Service area overview (Pensacola to Tallahassee, route schematic, approximate ZIP distance estimator, and what to share when calling)
 - /about.html — About us (story, team, milestones, certifications, and preview link to the shop gallery)
 - /gallery.html — Shop & field photo gallery (46 photos of the mobile service truck, workshop, tools, office/dispatch workstation, and repair work with lightbox viewer)
-- /reviews.html — Customer reviews (25 Google review excerpts supplied by the owner)
+- /reviews.html — Customer reviews (29 Google review excerpts supplied by the owner)
 - /careers.html — Careers inquiry page (email or call with experience)
 - /fleet.html — Fleet account inquiry (submitted via Web3Forms), preventive maintenance program tiers, service recordkeeping support, and commercial billing review
 - /contact.html — Contact page with service request form (submitted via Web3Forms)
