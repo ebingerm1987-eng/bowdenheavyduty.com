@@ -10,11 +10,11 @@ This is the current actionable list. Completed history remains in `AI-AGENT-ROAD
 - [ ] Send marked production tests through the contact and fleet Web3Forms forms and confirm delivery to the intended inbox.
 - [ ] Identify or approve a dispatch backend. GitHub Pages cannot run `functions/api/bookings.js`; test authentication and work orders only after a backend is confirmed.
 - [ ] Complete real-device QA on iOS Safari and Android Chrome, including keyboard focus, mobile navigation, forms, and no-JavaScript phone fallbacks.
-- [ ] Before any merge, verify that PR #70's exact committed head passes all checks; do not rely on checks from a dirty working tree.
+- [x] Repository-side PR validation is complete for the current branch. Keep the exact committed head green and rerun checks after any subsequent commit; this does not authorize merge or deployment.
 
 ## Pre-merge audit — 2026-12-30
 
-- The earlier PR #70 head `28d2793` reproduced 11 static-audit failures in a temporary archive of the committed files. The branch update includes the required fixes and public IndexNow key; do not merge until the updated exact committed head passes CI.
+- The earlier PR #70 head `28d2793` reproduced 11 static-audit failures in a temporary archive of the committed files. The updated branch includes the required fixes and public IndexNow key. Static site audit and Cloudflare Pages have passed on the committed branch; revalidate after any subsequent commit and do not merge without authorization.
 - SEO review found no duplicate indexable titles, descriptions, or canonicals; metadata/social parity and sitemap/canonical checks pass. `llms.txt` describes dispatch-only hours, matches the verified 39-photo gallery, and no longer claims to be a full-site dump.
 - Redundancy review: repeated footer/coverage/dispatch markup is generated from shared partials and is intentional. The two public I-10 route guides have distinct route/operator/direction content and existing approval history, so they were not treated as disposable duplicates. Drafts remain unlinked and noindex, but the launch note now warns that they are still static files if merged.
 - `work-003-md.webp` and `work-012-md.webp` are unreferenced by public HTML; they were left for an explicit owner cleanup decision rather than deleted during this audit. `.arena/` is now ignored so QA screenshots stay out of commits.
