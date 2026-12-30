@@ -176,4 +176,7 @@
   if (form) form.addEventListener('submit', (event) => event.preventDefault());
 
   showStep(0);
+  // Reveal only after the enhancement is ready. A failed script load must not
+  // leave a visible form whose native default submission could expose fields in GET.
+  wizard.hidden = false;
 })();

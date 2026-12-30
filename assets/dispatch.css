@@ -4,6 +4,8 @@
    DISPATCH ADMIN
    ============================================ */
 .dispatch-guard { display: flex; align-items: center; justify-content: center; min-height: 60vh; }
+.dispatch-guard[hidden],
+.dispatch-dashboard[hidden] { display: none !important; }
 .dispatch-guard-card { max-width: 420px; text-align: center; }
 .dispatch-toolbar { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; margin-bottom: var(--sp-5); }
 .dispatch-filters { display: flex; gap: var(--sp-2); flex-wrap: wrap; }

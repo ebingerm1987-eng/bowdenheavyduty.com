@@ -3,9 +3,9 @@
 ## How to choose work
 
 1. Follow the user's latest explicit request first.
-2. For a broad prompt such as “work on the site,” “improve the website,” or “what should we work on?”, read [`AI-AGENT-ROADMAP.md`](docs/AI-AGENT-ROADMAP.md) and execute the highest-priority item marked **NEXT** or the highest-priority unblocked item. Don't spend the turn only brainstorming when a safe, actionable roadmap item exists.
+2. For a broad prompt such as “work on the site,” “improve the website,” or “what should we work on?”, read [`FOLLOW-UP.md`](docs/FOLLOW-UP.md) for the current queue and execute the highest-priority unblocked item. Use [`AI-AGENT-ROADMAP.md`](docs/AI-AGENT-ROADMAP.md) only for historical context. Don't spend the turn only brainstorming when a safe, actionable item exists.
 3. If a task needs a business fact, price, service promise, credential, or owner decision that is not in the current approved copy, treat it as **BLOCKED** and ask only the specific question needed. Never invent an answer to clear a blocker.
-4. After meaningful work, update the roadmap item's status and notes so the next agent can continue without repeating the audit.
+4. After meaningful work, update `docs/FOLLOW-UP.md` status and notes so the next agent can continue without repeating the audit.
 
 ## Site context
 
@@ -13,8 +13,16 @@
 - GitHub Pages serves static files only. It does not execute `functions/api/bookings.js` or apply Cloudflare/Netlify `_redirects` and `_headers` rules. Do not describe those as active production behavior unless the owner confirms a separate host using them. The form/API backend is not verified; GoDaddy is registrar/DNS only, not the backend.
 - Start with `index.html`, `services.html`, `repairs.html`, `contact.html`, and the relevant individual pages under `services/` and `repairs/`. Shared browser code is in `assets/main.js`; site styles are in `assets/style.css`.
 - Read [`POST-DEPLOY-CHECKLIST.md`](docs/POST-DEPLOY-CHECKLIST.md), [`BOOKING-SETUP.md`](docs/BOOKING-SETUP.md), and [`APPROVAL-HOLD.md`](docs/APPROVAL-HOLD.md) when touching deployment, form/dispatch, coverage, pricing, testimonials, or business claims. Some older audit documents describe historical states; verify their claims against current source before acting.
+- For a merge or deployment handoff, read [`GITHUB-PAGES-LAUNCH.md`](docs/GITHUB-PAGES-LAUNCH.md): production is GitHub Pages, and GoDaddy is DNS-only.
 - The canonical coverage source is `site-config.json`: 24/7 mobile roadside breakdown dispatch from Youngstown, an approximate 100-mile straight-line radius, the six-county core (Bay, Gulf, Washington, Holmes, Jackson, and Walton), the Pensacola-to-Tallahassee corridor including Cottondale, Grand Ridge, and Ponce de Leon, and priority I-10 and US 231 / Highway 231 zones. These are not exact dispatch boundaries or arrival promises; dispatch confirms current availability and ETA for each call, and the ZIP/radius estimator is not a service-availability decision.
 - Shared static components live in `partials/*.partial` and are generated into the normal HTML files by `node scripts/build_components.cjs`. Edit the config/partials, then run that command; CI runs `node scripts/build_components.cjs --check`. Do not replace the build-time partials with runtime HTML fetches, which would add a failure point on weak mobile connections.
+
+## Merge and GitHub Pages deployment contract
+
+- A feature-branch commit or local preview does **not** go live. This site publishes from legacy `main:/`, so production changes go live only after an authorized merge to `main` triggers the GitHub Pages build.
+- Before merging, commit and push every intended change to the current branch, update the existing PR description, review `git diff main...HEAD`, and require all PR checks to pass. A clean local working tree is not proof that the PR contains the fixes.
+- After an authorized merge, follow [`docs/GITHUB-PAGES-LAUNCH.md`](docs/GITHUB-PAGES-LAUNCH.md) and `docs/POST-DEPLOY-CHECKLIST.md`: confirm the Pages build, then verify the live site, old-URL behavior, assets, forms, and indexing. The IndexNow workflow runs on `main` pushes; do not manually resubmit unchanged URLs.
+- Existing `drafts/*.html`, `dispatch.html`, and legacy hosting files remain static repository content when merged. Do not add new internal pages or change/delete legacy hosting files without an explicit owner/host decision. `noindex` is not access control, and GitHub Pages will not execute the legacy Functions or apply `_redirects`/`_headers`.
 
 ## Required working practices
 
@@ -30,7 +38,7 @@
 ## Generic-prompt completion loop
 
 1. Check `git status --short --branch` and recent commits/PR context.
-2. Read the roadmap and current source for the selected task.
+2. Read `docs/FOLLOW-UP.md` and the current source for the selected task.
 3. Implement the smallest complete, testable change; ask only for blocked owner facts.
 4. Run checks, inspect `git diff`, and report what was validated versus what still requires owner or production action.
-5. Update the roadmap status. If the user asked for a PR, push only the current branch and update/create that branch's PR.
+5. Update `docs/FOLLOW-UP.md`. If the user asked for a PR, push only the current branch and update/create that branch's PR; never merge without an explicit merge request.

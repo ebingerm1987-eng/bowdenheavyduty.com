@@ -1,3 +1,4 @@
 .wrangler/
+.arena/
 __pycache__/
 *.pyc

@@ -8,6 +8,12 @@ const path = require('node:path');
 const ROOT = path.resolve(__dirname, '..');
 const CONFIG_PATH = path.join(ROOT, 'site-config.json');
 const PARTIAL_DIR = path.join(ROOT, 'partials');
+// These two public route guides use dispatch copy without pricing promises.
+// Keep the generic partial unchanged for the other service and repair pages.
+const I10_DISPATCH_PAGES = new Set([
+  'services/i-10-truck-repair-cottondale-grand-ridge.html',
+  'services/i-10-truck-repair-ponce-de-leon-tallahassee.html'
+]);
 const checkOnly = process.argv.includes('--check');
 const config = JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf8'));
 
@@ -221,12 +227,13 @@ function transformPage(html, relativePath) {
     // The lockout page has bespoke safety steps; do not replace them with the
     // generic repair-flow partial when its markup changes.
     if (relativePath !== 'services/truck-lockout-assistance.html') {
+      const dispatchPartial = I10_DISPATCH_PAGES.has(relativePath) ? 'dispatch-steps-i10' : 'dispatch-steps';
       html = applyComponent(
         html,
         'dispatch-steps',
-        renderPartial('dispatch-steps'),
+        renderPartial(dispatchPartial),
         /<div class="subpage-steps">[\s\S]*?<p class="subpage-ready-note">[\s\S]*?<\/p>\s*<\/div>/,
-        () => marked('dispatch-steps', renderPartial('dispatch-steps'))
+        () => marked('dispatch-steps', renderPartial(dispatchPartial))
       );
     }
   }

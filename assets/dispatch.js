@@ -274,7 +274,7 @@
     receiptModal.hidden = false;
     document.body.classList.add('receipt-modal-open');
     calculateReceipt();
-    const closeButton = receiptModal.querySelector('[data-receipt-close]');
+    const closeButton = receiptModal.querySelector('button[data-receipt-close]');
     if (closeButton) closeButton.focus();
     else if (receiptDialog) receiptDialog.focus();
   }
@@ -348,26 +348,43 @@
   }
 
   if (receiptModal) {
+    const focusableReceiptControls = () => {
+      if (!receiptDialog) return [];
+      return Array.from(receiptDialog.querySelectorAll('button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'))
+        .filter((element) => element.getClientRects().length > 0);
+    };
     receiptModal.addEventListener('click', (event) => {
       if (event.target.closest('[data-receipt-close]')) closeWorkOrder();
     });
-    receiptModal.addEventListener('keydown', (event) => {
-      if (event.key !== 'Tab' || !receiptDialog) return;
-      const focusable = Array.from(receiptDialog.querySelectorAll('button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'))
-        .filter((element) => element.offsetParent !== null);
-      if (!focusable.length) return;
+    document.addEventListener('keydown', (event) => {
+      if (receiptModal.hidden || !receiptDialog) return;
+      if (event.key === 'Escape') {
+        closeWorkOrder();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const focusable = focusableReceiptControls();
+      if (!focusable.length) {
+        event.preventDefault();
+        receiptDialog.focus();
+        return;
+      }
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
+      const outside = !receiptDialog.contains(document.activeElement);
+      if (outside || (event.shiftKey && document.activeElement === first)) {
         event.preventDefault();
-        last.focus();
+        (event.shiftKey ? last : first).focus();
       } else if (!event.shiftKey && document.activeElement === last) {
         event.preventDefault();
         first.focus();
       }
     });
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && !receiptModal.hidden) closeWorkOrder();
+    document.addEventListener('focusin', (event) => {
+      if (receiptModal.hidden || !receiptDialog || receiptDialog.contains(event.target)) return;
+      const focusable = focusableReceiptControls();
+      if (focusable.length) focusable[0].focus();
+      else receiptDialog.focus();
     });
   }
   const addPartButton = document.getElementById('receipt-add-part');

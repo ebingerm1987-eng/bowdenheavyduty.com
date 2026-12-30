@@ -65,7 +65,8 @@ function advance(app) { app.next.listeners.click(); app.next.listeners.click(); 
 test('contact page hosts the wizard and shared Web3Forms config; homepage links to it', () => {
   const contactHtml = fs.readFileSync('contact.html', 'utf8');
   assert.match(contactHtml, /id="booking-form"/);
-  assert.match(contactHtml, /id="booking-wizard"/);
+  assert.match(contactHtml, /id="booking-wizard" data-step="0" hidden/);
+  assert.match(wizardCode, /wizard\.hidden = false/);
   for (const name of ['urgency', 'service_type', 'location', 'name', 'phone', 'email', 'issue_description', 'dot_unit_number', 'load_status', 'roll_status', 'air_pressure_status']) {
     assert.match(contactHtml, new RegExp(`name="${name}"`));
   }
@@ -77,6 +78,12 @@ test('contact page hosts the wizard and shared Web3Forms config; homepage links 
   assert.doesNotMatch(indexHtml, /id="booking-form"/);
   assert.doesNotMatch(indexHtml, /id="booking-wizard"/);
   assert.match(indexHtml, /href="\/contact\.html#service-form"/);
+});
+
+test('reveals the wizard only after its enhancement initializes', () => {
+  const app = setup(async () => { throw new Error('request should not be sent'); });
+  assert.equal(app.wizard.hidden, false);
+  assert.match(fs.readFileSync('contact.html', 'utf8'), /id="booking-wizard" data-step="0" hidden/);
 });
 
 test('lockout page preselects only the requested service in the inquiry wizard', () => {
