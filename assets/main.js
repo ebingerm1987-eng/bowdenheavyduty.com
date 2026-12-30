@@ -4,59 +4,8 @@ const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 const WEB3FORMS_ACCESS_KEY = '1e8b3ad1-e99e-48f8-b7e5-fe9c1314e6be';
 document.documentElement.classList.add('js-enabled');
 document.addEventListener('DOMContentLoaded', () => {
-  // Main-page storytelling: reveal each major chapter as it enters the viewport.
-  // Keep all content visible when motion is reduced or IntersectionObserver is unavailable.
-  // Slim reading indicator gives long service pages a sense of progress without
-  // introducing a fixed side rail that would crowd narrow screens.
-  const progress = document.createElement('div');
-  progress.className = 'reading-progress';
-  progress.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(progress);
-  let progressFrame = 0;
-  let scrollableHeight = 0;
-  const measureScrollable = () => {
-    scrollableHeight = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-  };
-  const updateProgress = () => {
-    if (progressFrame) return;
-    progressFrame = window.requestAnimationFrame(() => {
-      progressFrame = 0;
-      const ratio = scrollableHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollableHeight)) : 0;
-      progress.style.transform = `scaleX(${ratio})`;
-    });
-  };
-  const refreshProgress = () => { measureScrollable(); updateProgress(); };
-  window.addEventListener('scroll', updateProgress, { passive: true });
-  window.addEventListener('resize', refreshProgress, { passive: true });
-  window.addEventListener('load', refreshProgress, { passive: true, once: true });
-  if ('ResizeObserver' in window) {
-    new ResizeObserver(refreshProgress).observe(document.documentElement);
-  }
-  refreshProgress();
-
-  const pageChapters = document.querySelectorAll('main > section');
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const observedChapters = [];
-    pageChapters.forEach((section, index) => {
-      if (index === 0) return;
-      section.classList.add('chapter-reveal');
-      section.style.setProperty('--chapter-index', index);
-      section.querySelectorAll(':scope > .container > .section-label, :scope > .container > .section-title, :scope > .container > .section-sub').forEach((item, itemIndex) => {
-        item.classList.add('chapter-heading-reveal');
-        item.style.setProperty('--heading-index', itemIndex);
-      });
-      observedChapters.push(section);
-    });
-    const chapterObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('chapter-visible');
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: 0.01, rootMargin: '0px 0px -2% 0px' });
-    observedChapters.forEach((section) => chapterObserver.observe(section));
-  }
-
+  // Keep the primary navigation and request paths functional without relying on
+  // scroll observers or decorative animation. Content is visible on first paint.
   const hamburger = document.querySelector('.hamburger');
   const navLinks = document.querySelector('.nav-links');
 
@@ -69,7 +18,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (hamburger && navLinks) {
     hamburger.addEventListener('click', () => {
-      setMenuOpen(hamburger.getAttribute('aria-expanded') !== 'true');
+      const opening = hamburger.getAttribute('aria-expanded') !== 'true';
+      setMenuOpen(opening);
+      if (opening) {
+        const firstLink = navLinks.querySelector('a');
+        if (firstLink) firstLink.focus({ preventScroll: true });
+      }
     });
     navLinks.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => setMenuOpen(false));
@@ -139,6 +93,7 @@ document.addEventListener('DOMContentLoaded', () => {
         coverageResult.dataset.state = 'unknown';
         coverageResult.textContent = `Coverage lookup is unavailable. Call ${phoneDisplay} to confirm your location, availability and ETA.`;
       });
+      coverageForm.hidden = false;
     }
 
     if (coverageInput && coverageResult && hasEstimatorConfig) {
@@ -190,6 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
           : `The estimated ZIP location is about ${miles} straight-line miles from ${coverage.base_city} and falls outside the approximate ${radiusMiles}-mile base radius. This does not assess priority corridors such as ${priorityZones}. Call ${phoneDisplay} to confirm availability and ETA.`;
         setResult(state, badge, message);
       });
+      coverageForm.hidden = false;
     }
   }
 
@@ -217,22 +173,27 @@ document.addEventListener('DOMContentLoaded', () => {
 /* ── Photo Gallery Lightbox ─────────────────────────────────────────────── */
 (function () {
   const cache = new Map();
+  let lastTrigger = null;
   function preload(url) {
     if (cache.has(url)) return;
     const img = new Image();
     img.onload = () => cache.set(url, true);
     img.src = url;
   }
-  function openLightbox(src, caption) {
+  function openLightbox(src, caption, trigger) {
     const lb    = document.getElementById('lightbox');
     const img   = document.getElementById('lightbox-img');
     const cap   = document.getElementById('lightbox-caption');
     const close = document.getElementById('lightbox-close');
     if (!lb || !img || !cap) return;
+    if (trigger) lastTrigger = trigger;
     if (img.getAttribute('src') !== src) { img.setAttribute('src', src); }
     img.decoding = 'async';
     img.alt = caption || '';
     cap.textContent = caption || '';
+    lb.tabIndex = -1;
+    lb.setAttribute('aria-describedby', 'lightbox-caption');
+    lb.hidden = false;
     lb.classList.add('active');
     lb.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -241,22 +202,26 @@ document.addEventListener('DOMContentLoaded', () => {
   function closeLightbox() {
     const lb = document.getElementById('lightbox');
     if (!lb) return;
+    const trigger = lastTrigger;
+    lastTrigger = null;
     lb.classList.remove('active');
     lb.setAttribute('aria-hidden', 'true');
+    lb.hidden = true;
     document.body.style.overflow = '';
+    if (trigger && typeof trigger.focus === 'function') trigger.focus();
   }
   document.querySelectorAll('.gallery-card').forEach(card => {
     card.addEventListener('click', () => {
       const src = card.dataset.fullsize;
       const caption = card.dataset.caption;
-      if (src) { preload(src); openLightbox(src, caption); }
+      if (src) { preload(src); openLightbox(src, caption, card); }
     });
     card.addEventListener('keydown', e => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         const src = card.dataset.fullsize;
         const caption = card.dataset.caption;
-        if (src) { preload(src); openLightbox(src, caption); }
+        if (src) { preload(src); openLightbox(src, caption, card); }
       }
     });
   });
@@ -271,6 +236,23 @@ document.addEventListener('DOMContentLoaded', () => {
     const lb = document.getElementById('lightbox');
     if (!lb || !lb.classList.contains('active')) return;
     if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'Tab') {
+      const focusable = Array.from(lb.querySelectorAll('button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])'))
+        .filter((element) => !element.disabled && element.getBoundingClientRect().width > 0);
+      if (!focusable.length) {
+        e.preventDefault();
+        lb.focus();
+      } else {
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        const outside = !lb.contains(document.activeElement);
+        if ((e.shiftKey && (outside || document.activeElement === first)) ||
+            (!e.shiftKey && (outside || document.activeElement === last))) {
+          e.preventDefault();
+          (e.shiftKey ? last : first).focus();
+        }
+      }
+    }
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
       e.preventDefault();
       const cards = Array.from(document.querySelectorAll('.gallery-card'));
@@ -283,8 +265,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (target) {
         const src = target.dataset.fullsize;
         const caption = target.dataset.caption;
-        if (src) { preload(src); openLightbox(src, caption); }
-        target.focus();
+        if (src) { preload(src); openLightbox(src, caption, target); }
       }
     }
   });
@@ -400,145 +381,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   buildDots();
   syncDots();
-})();
-
-/* ── Scroll-driven parallax (homepage photo band) ───────────────────────── */
-(function () {
-  const layers = Array.from(document.querySelectorAll('[data-parallax]'));
-  const items = Array.from(document.querySelectorAll('.work-item'))
-    .map((el) => ({ el, img: el.querySelector('img'), depth: parseFloat(el.dataset.depth || '0.1') }))
-    .filter((entry) => entry.img);
-  if (!layers.length && !items.length) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (!('IntersectionObserver' in window)) return;
-
-  let ticking = false;
-  const visible = new Set();
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      entry.target.classList.toggle('is-parallax-active', entry.isIntersecting);
-      if (entry.isIntersecting) visible.add(entry.target);
-      else visible.delete(entry.target);
-    });
-    if (visible.size) onScroll();
-  }, { rootMargin: '200px 0px' });
-
-  document.querySelectorAll('.work-band, .work-strip').forEach((el) => observer.observe(el));
-
-  function update() {
-    ticking = false;
-    if (!visible.size) return;
-    const viewport = window.innerHeight;
-    // Batch all geometry reads before mutating transforms to avoid layout thrashing.
-    const layerRects = layers.map((layer) => layer.getBoundingClientRect());
-    const itemRects = items.map((item) => item.el.getBoundingClientRect());
-
-    for (let i = 0; i < layers.length; i += 1) {
-      const rect = layerRects[i];
-      if (rect.bottom < -200 || rect.top > viewport + 200) continue;
-      // -1 → 1 across the viewport, translated gently so nothing gaps.
-      const progress = (rect.top + rect.height / 2 - viewport / 2) / viewport;
-      layers[i].style.transform = `translate3d(0, ${(-progress * 0.14 * viewport).toFixed(2)}px, 0)`;
-    }
-    for (let i = 0; i < items.length; i += 1) {
-      const rect = itemRects[i];
-      if (rect.bottom < -100 || rect.top > viewport + 100) continue;
-      const item = items[i];
-      const progress = (rect.top + rect.height / 2 - viewport / 2) / viewport;
-      item.img.style.transform = `translate3d(0, ${(progress * item.depth * 90).toFixed(2)}px, 0) scale(1.12)`;
-    }
-  }
-
-  function onScroll() {
-    if (!visible.size || ticking) return;
-    ticking = true;
-    window.requestAnimationFrame(update);
-  }
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
-})();
-
-/* ── Subtle motion layer ────────────────────────────────────────────────── */
-/* Pointer-tracked highlight on cards, one-time count-up on stat numbers, and
-   a guard so nothing animates for visitors who ask for reduced motion.      */
-(function () {
-  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const prefersReduced = () => motionQuery.matches;
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-  // A soft highlight follows the cursor across service/repair cards.
-  if (finePointer && !prefersReduced() && CSS.supports('background', 'radial-gradient(circle at 0 0, #000, transparent)')) {
-    const cards = document.querySelectorAll(
-      '.service-card, .service-list-item, .repair-category, .review-full-card, .trust-strip-item'
-    );
-    let rectCache = new WeakMap();
-    const clearRects = () => { rectCache = new WeakMap(); };
-    if (cards.length) {
-      window.addEventListener('scroll', clearRects, { passive: true });
-      window.addEventListener('resize', clearRects, { passive: true });
-    }
-    cards.forEach((card) => {
-      let frame = 0;
-      card.addEventListener('pointerenter', () => {
-        rectCache.set(card, card.getBoundingClientRect());
-      }, { passive: true });
-      card.addEventListener('pointermove', (event) => {
-        if (frame) return;
-        frame = window.requestAnimationFrame(() => {
-          let rect = rectCache.get(card);
-          if (!rect) {
-            rect = card.getBoundingClientRect();
-            rectCache.set(card, rect);
-          }
-          card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
-          card.style.setProperty('--my', `${event.clientY - rect.top}px`);
-          card.classList.add('pointer-lit');
-          frame = 0;
-        });
-      }, { passive: true });
-      card.addEventListener('pointerleave', () => {
-        if (frame) { window.cancelAnimationFrame(frame); frame = 0; }
-        rectCache.delete(card);
-        card.classList.remove('pointer-lit');
-      }, { passive: true });
-    });
-  }
-
-  // Count-up for the "25+ Years" style trust metrics — runs once, on view.
-  const counters = Array.from(document.querySelectorAll('[data-count]')).filter((el) => !el.dataset.countDone);
-  if (counters.length && 'IntersectionObserver' in window && !prefersReduced()) {
-    const runCount = (el) => {
-      const target = parseInt(el.dataset.count, 10);
-      if (!Number.isFinite(target)) return;
-      const suffix = el.dataset.countSuffix || '';
-      const duration = 900;
-      const start = performance.now();
-      const step = (now) => {
-        const progress = Math.min(1, (now - start) / duration);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        el.textContent = `${Math.round(target * eased)}${suffix}`;
-        if (progress < 1) window.requestAnimationFrame(step);
-      };
-      el.dataset.countDone = 'true';
-      window.requestAnimationFrame(step);
-    };
-    const countObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        runCount(entry.target);
-        countObserver.unobserve(entry.target);
-      });
-    }, { threshold: 0.6 });
-    counters.forEach((el) => countObserver.observe(el));
-  }
-
-  // If the visitor flips "reduce motion" on mid-session, stop in-flight effects.
-  motionQuery.addEventListener?.('change', (event) => {
-    if (!event.matches) return;
-    document.querySelectorAll('.pointer-lit').forEach((el) => el.classList.remove('pointer-lit'));
-  });
 })();
 
 /* ── Reviews search (progressive enhancement; all quotes stay in markup) ── */

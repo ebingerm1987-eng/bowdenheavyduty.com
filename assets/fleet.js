@@ -105,4 +105,8 @@
       submitButton.removeAttribute('aria-busy');
     }
   });
+
+  // Keep the native form hidden until its submit handler is installed. This
+  // prevents a script-load failure from turning an inquiry into a GET request.
+  form.hidden = false;
 })();

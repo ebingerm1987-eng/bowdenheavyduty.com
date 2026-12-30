@@ -2,19 +2,19 @@
 
 **Date:** 2026-12-11
 **Original audit branch:** `arena/6ff0c279-bowdenheavyduty-com` (from `main` @ `95947db`)
-**Scope:** Site-wide review after the SEO audit (`SEO-AUDIT.md`). Adds a subtle motion
+**Scope:** Site-wide review after earlier site audits. Adds a subtle motion
 layer, closes remaining crawl/indexing gaps, fixes performance hot spots, and hardens
 accessibility.
 
 ---
 
-> **Current source note (2026-12-11):** The experimental reveal and entrance effects described in this original work log were later removed. The unused `.fade-in`, `.reveal`, and `.stagger` marker classes and their redundant no-JavaScript reveal fallbacks have now been removed from page markup; no page content depends on a reveal class or observer. The homepage/contact no-JavaScript booking-wizard guard remains. Subpage hero text is static on first paint. Reduced-motion preferences disable animations, transitions, smooth scrolling, and hover/active transforms. Remaining motion is limited to purposeful UI feedback and homepage work-strip parallax, which opts out for reduced-motion users. Red text accents and solid CTA backgrounds now use contrast-checked palette values. Treat the dated entries below as historical unless they agree with current source.
+> **Current source note (updated 2026-12-30):** The experimental reveal and entrance effects described in this original work log were later removed. The unused `.fade-in`, `.reveal`, and `.stagger` marker classes and their redundant no-JavaScript reveal fallbacks have been removed from page markup; no page content depends on a reveal class or observer. The homepage/contact no-JavaScript booking-wizard guard remains. Subpage hero text is static on first paint. Reduced-motion preferences disable animations, transitions, smooth scrolling, and hover/active transforms. Decorative reading-progress, chapter-reveal, parallax, pointer-lit, and count-up behavior was removed in the 2026-12-30 optimization pass; remaining motion is limited to purposeful UI feedback. Red text accents and solid CTA backgrounds use contrast-checked palette values. Treat the dated entries below as historical unless they agree with current source.
 
 ## 1. Current motion and visibility policy
 
 - No page section, card, photo, or text block is hidden pending an `IntersectionObserver` callback.
 - Subpage headings do not depend on opacity entrance animations.
-- Hover lifts and pointer highlights are gated to appropriate input/motion preferences; parallax and count-up code return early for reduced-motion users.
+- Hover lifts are gated to appropriate input/motion preferences; decorative parallax, pointer highlights, and count-up code were removed rather than retained as reduced-motion-only effects.
 - The hero status-dot pulse and FAQ open animation run only under `prefers-reduced-motion: no-preference`.
 - The global reduced-motion stylesheet disables animation and transitions outright and removes hover/active transforms. Inactive wizard steps, the closed mobile menu, and the closed photo lightbox are intentional interactive states—not page content hidden by an entrance effect.
 

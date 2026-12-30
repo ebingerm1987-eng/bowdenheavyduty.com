@@ -50,7 +50,7 @@ function setup(zip, mutateConfig = () => {}, configText = null) {
   vm.runInNewContext(`document.addEventListener('DOMContentLoaded', () => {\n${estimatorSource}\n});`, context);
   listeners.DOMContentLoaded();
   listeners.submit({ preventDefault() {} });
-  return { input, result };
+  return { input, result, form };
 }
 
 function message(result) {
@@ -59,7 +59,8 @@ function message(result) {
 }
 
 test('known ZIP uses config radius, phone, and straight-line language', () => {
-  const { result } = setup('32466');
+  const { result, form } = setup('32466');
+  assert.equal(form.hidden, false);
   assert.equal(result.dataset.state, 'inside');
   assert.match(message(result), /0 straight-line miles/);
   assert.match(message(result), /100-mile radius/);
@@ -117,6 +118,7 @@ test('all estimator pages carry the shared config and adjacent disclaimer', () =
   for (const page of ['index.html', 'contact.html', 'service-area.html']) {
     const html = fs.readFileSync(page, 'utf8');
     assert.match(html, /id="bhd-site-config"/);
+    assert.match(html, /id="coverage-form"[^>]*hidden/);
     assert.match(html, /id="coverage-estimate-disclaimer"/);
     assert.match(html, /aria-describedby="coverage-result coverage-estimate-disclaimer"/);
     assert.match(html, /straight-line distance to an estimated ZIP-code location/);

@@ -1,5 +1,5 @@
 # Bowden Heavy Duty — llms.txt
-# Full site content for AI/LLM crawlers — Mobile Heavy-Duty Truck Repair
+# Site guide for AI/LLM crawlers — Mobile Heavy-Duty Truck Repair
 # Last updated: 2026-12-30
 
 ## SITE INFORMATION
@@ -8,7 +8,7 @@
 - Phone (24/7 Dispatch): (850) 740-8081
 - Email: bowdenheavyduty@outlook.com
 - Address: 748 Greyhound Ln, Youngstown, FL 32466
-- Hours: Open 24/7
+- Hours: 24/7 emergency dispatch; shop hours are not published
 - Payment: Credit cards accepted
 - Certifications: MVAC Certified Technicians
 - Legal: Family-owned and woman-owned American business
@@ -27,33 +27,38 @@ The ZIP tool uses approximate straight-line distance to an estimated ZIP-code lo
 ## VEHICLE TYPES SERVICED
 Primary specialty: heavy-duty vehicle repair, especially semi-trucks and commercial trucks broken down on I-10. We also service fleets, trailers, buses, heavy equipment (skid steers, etc.), RVs/motorhomes, tow rigs, and light-duty autos.
 
-## SERVICES (with page anchors)
+## SERVICES (dedicated page links)
 - 24/7 Emergency Roadside Assistance — /services/roadside-assistance.html
   24/7 dispatch line; on-site response depends on location, technician availability, and current dispatch volume. Call to confirm availability.
 - Mobile Heavy-Duty Truck & Fleet Repair — /services/mobile-truck-repair.html
   Mobile semi-truck repair and I-10 breakdown diagnostics; engine, transmission, clutch, brakes, electrical, cooling/HVAC, hydraulics
-- Fleet Preventive Maintenance & Express Lube — /services.html#preventive-maintenance
+- Fleet Preventive Maintenance & Express Lube — /services/preventive-maintenance.html
   Scheduled PM, oil/fluid changes, grease service, fleet lube Express
-- Federal DOT Inspections — /services.html#dot-inspections
+- Federal DOT Inspections — /services/dot-inspection.html
   Annual DOT and pre-trip inspections for interstate fleets and owner-operators
-- RV & Motorhome Diagnostics & Repair — /services.html#rv-repair
+- RV & Motorhome Diagnostics & Repair — /services/rv-repair.html
   Electrical, plumbing, appliances, HVAC, slide-outs, general RV service
-- Mobile Auto Repair (Light-Duty) — /services.html#auto-repair
+- Mobile Auto Repair (Light-Duty) — /services/auto-repair.html
   Brakes, suspension, steering, batteries, alternators, light-duty diagnostics
 
-## REPAIRS (detailed, with page anchors)
+## REPAIRS (category pages and dedicated detail links)
 - Engine & Emissions — /repairs.html#engine-emissions
-  Diesel engine repair/overhaul, exhaust systems, EGR/DPF diagnostics and repairs, cooling/HVAC. DPF diagnostics and regeneration assistance are distinct from filter cleaning, which is not offered.
+  Diesel engine repair/overhaul, exhaust systems, EGR diagnostics and repair, cooling/HVAC.
+  - EGR Repair & Diagnostics — /repairs/egr-repair.html
+  - Cooling System Repair — /repairs/coolant-system-repair.html
 - Electrical & Diagnostics — /repairs/diagnostics-electrical-repair.html
   Mobile diesel diagnostics and electrical repair for I-10 breakdowns; computer diagnostics (OBD/computers), electrical system repair, sensor/gauge repair, alternator/starter/battery
 - Drivetrain & Chassis — /repairs.html#drivetrain-chassis
   Transmission & clutch work, driveline/axle repair, brake systems (air & hydraulic), suspension repair (air ride, springs, shocks)
-- Hydraulics — /repairs.html#hydraulics
+  - Axle & Driveline Repair — /repairs/axle-repair.html
+- Hydraulics — /repairs/hydraulics-repair.html
   Hydraulic hose repair, cylinder service, pump diagnosis, heavy equipment hydraulics
-- Tires & Wheels — /repairs.html#tires-wheels
+- Tires & Wheels — /repairs/tire-repair.html
   Mobile tire repair/replacement (commercial truck, trailer, RV), lug nut service, wheel bearing service
 - Oil & Fluid Changes — /repairs.html#oil-fluid-changes
   Oil changes (diesel & gas), transmission fluid, coolant flush, power steering fluid, DEF fill, grease/lubing
+  - Oil & Fluid Service — /repairs/oil-fluid.html
+  - Express Lube — /repairs/express-lube.html
 - Commercial Fleet Accounts — /fleet.html
   PM program tiers for owner-operators, regional fleets, and enterprise fleets; maintenance recordkeeping support; consolidated billing by agreement and Net-30 terms subject to account review and written approval
 
@@ -65,7 +70,7 @@ Primary specialty: heavy-duty vehicle repair, especially semi-trucks and commerc
 ## BUSINESS MILESTONES
 - 2019: Kevin and Melony begin five years running Terra Firma dump trucks together
 - 2025: Bowden Heavy Duty founded as a full-time mobile-only repair business (incorporated 2025-02-19, Florida)
-- Today: Serving the Florida Panhandle 24/7
+- Today: 24/7 emergency dispatch across the Florida Panhandle; call to confirm availability
 
 ## KEY PRINCIPLES
 1. Honest Pricing — No surprise fees, no bait-and-switch
@@ -82,7 +87,7 @@ Primary specialty: heavy-duty vehicle repair, especially semi-trucks and commerc
 ## WEBSITE STRUCTURE
 Pages:
 - / — Home (service overview, field work band, featured reviews, direct contact info, shared priority-zone and approximate ZIP estimator components; story lives on /about.html and the service request form lives on /contact.html)
-- /services.html — All services (6 core service cards linking to dedicated subpages under /services/)
+- /services.html — All services (core service cards and I-10 route guides linking to dedicated subpages under /services/)
   - /services/roadside-assistance.html
   - /services/truck-lockout-assistance.html
   - /services/mobile-truck-repair.html
@@ -91,18 +96,20 @@ Pages:
   - /services/rv-repair.html
   - /services/auto-repair.html
   - /services/bus-repair.html
+  - /services/i-10-truck-repair-cottondale-grand-ridge.html
+  - /services/i-10-truck-repair-ponce-de-leon-tallahassee.html
 - /repairs.html — Detailed repair capabilities (6 repair categories linking to 8 dedicated subpages under /repairs/)
   - /repairs/axle-repair.html
   - /repairs/coolant-system-repair.html
   - /repairs/diagnostics-electrical-repair.html
-  - /repairs/egr-dpf-repair.html
+  - /repairs/egr-repair.html
   - /repairs/express-lube.html
   - /repairs/hydraulics-repair.html
   - /repairs/oil-fluid.html
   - /repairs/tire-repair.html
 - /service-area.html — Service area overview (Pensacola to Tallahassee, route schematic, approximate ZIP distance estimator, and what to share when calling)
 - /about.html — About us (story, team, milestones, certifications, and preview link to the shop gallery)
-- /gallery.html — Shop & field photo gallery (18 photos of the mobile service truck, workshop, tools, and repair work with lightbox viewer)
+- /gallery.html — Shop & field photo gallery (39 photos of the mobile service truck, workshop, tools, and repair work with lightbox viewer)
 - /reviews.html — Customer reviews (25 Google review excerpts supplied by the owner)
 - /careers.html — Careers inquiry page (email or call with experience)
 - /fleet.html — Fleet account inquiry (submitted via Web3Forms), preventive maintenance program tiers, service recordkeeping support, and commercial billing review

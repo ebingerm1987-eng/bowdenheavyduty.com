@@ -303,6 +303,11 @@ def main() -> int:
     if not cname_path.is_file() or cname_path.read_text(encoding="utf-8").strip() != "bowdenheavyduty.com":
         errors.append("CNAME: keep the GitHub Pages custom domain set to bowdenheavyduty.com")
     html_files = sorted(ROOT.rglob("*.html"))
+    # GitHub Pages cannot apply the legacy _redirects file. Keep the old DPF
+    # URL as a noindex static alias to the EGR-only page, not as a landing page.
+    static_redirects = {
+        "repairs/egr-dpf-repair.html": "/repairs/egr-repair.html",
+    }
     audits: dict[Path, PageAudit] = {}
     json_ld_count = 0
     page_hero_scenes: set[str] = set()
@@ -707,6 +712,26 @@ def main() -> int:
         errors.append(f"sitemap.xml: cannot parse XML: {exc}")
         sitemap_urls = []
 
+    for alias, target in static_redirects.items():
+        alias_path = ROOT / alias
+        alias_text = alias_path.read_text(encoding="utf-8", errors="replace") if alias_path.is_file() else ""
+        alias_audit = audits.get(alias_path.resolve())
+        if not alias_path.is_file():
+            errors.append(f"{alias}: static redirect alias is missing")
+            continue
+        if not alias_audit or not any(
+            "noindex" in re.split(r"[\s,]+", directive.lower())
+            for directive in alias_audit.robots
+        ):
+            errors.append(f"{alias}: static redirect alias must be noindex")
+        if f'content="0; url={target}"' not in alias_text:
+            errors.append(f"{alias}: static redirect must refresh to {target}")
+        if f'href="{target}"' not in alias_text:
+            errors.append(f"{alias}: static redirect needs a fallback link to {target}")
+        old_url = f"https://bowdenheavyduty.com/{alias}"
+        if old_url in sitemap_urls:
+            errors.append(f"sitemap.xml: redirect alias must be excluded: {old_url}")
+
     duplicate_sitemap_urls = sorted(url for url, count in Counter(sitemap_urls).items() if count > 1)
     if duplicate_sitemap_urls:
         errors.append("sitemap.xml: duplicate URLs: " + ", ".join(duplicate_sitemap_urls))
@@ -844,6 +869,11 @@ def main() -> int:
             noscript_rules = re.sub(r"\s+", "", noscript_text).lower()
             if "#booking-wizard{display:none!important}" not in noscript_rules:
                 errors.append(f"{relative_path}: hide the JavaScript-only booking wizard when scripts are disabled")
+            if 'id="booking-wizard" data-step="0" hidden' not in text:
+                errors.append(f"{relative_path}: keep the booking wizard hidden until its enhancement script is ready")
+            booking_js = (ROOT / "assets/booking.js").read_text(encoding="utf-8", errors="replace")
+            if "wizard.hidden = false" not in booking_js:
+                errors.append("assets/booking.js: reveal the booking wizard only after initialization")
 
     shared_subpages = (
         "services/mobile-truck-repair.html",
@@ -869,6 +899,12 @@ def main() -> int:
             errors.append(f"{relative_path}: ZIP estimator must read the shared site config")
 
     main_js = (ROOT / "assets/main.js").read_text(encoding="utf-8", errors="replace")
+    for relative_path in ("index.html", "contact.html", "service-area.html"):
+        estimator_source = (ROOT / relative_path).read_text(encoding="utf-8", errors="replace")
+        if not re.search(r'<form class="coverage-form"[^>]*\bhidden>', estimator_source):
+            errors.append(f"{relative_path}: keep the ZIP estimator hidden until its enhancement is ready")
+    if main_js.count("coverageForm.hidden = false") != 2:
+        errors.append("assets/main.js: reveal the ZIP estimator only after installing its submit handler")
     style_path = ROOT / "assets/style.css"
     style_css = style_path.read_text(encoding="utf-8", errors="replace")
     for scene in sorted(page_hero_scenes):
@@ -955,6 +991,24 @@ def main() -> int:
         errors.append("fleet.html: fleet inquiry form target is missing")
     elif "tel:+18507408081" not in {value for kind, value in fleet_audit.refs if kind == "href"}:
         errors.append("fleet.html: fleet inquiry page must provide a direct dispatch call link")
+    fleet_source = (ROOT / "fleet.html").read_text(encoding="utf-8", errors="replace")
+    if '<noscript><style>#fleet-account-form{display:none!important}</style></noscript>' not in fleet_source:
+        errors.append("fleet.html: hide the JavaScript-only fleet form when scripts are unavailable")
+    if 'id="fleet-account-form" class="fleet-account-form" novalidate hidden' not in fleet_source:
+        errors.append("fleet.html: keep the fleet form hidden until its enhancement script is ready")
+    fleet_js = (ROOT / "assets/fleet.js").read_text(encoding="utf-8", errors="replace")
+    if "form.hidden = false" not in fleet_js:
+        errors.append("assets/fleet.js: reveal the fleet form only after installing its submit handler")
+    fleet_form_end = fleet_source.find('</form>')
+    fleet_fallback = fleet_source.find('<noscript><p class="form-note">The online application requires JavaScript.')
+    if fleet_form_end < 0 or fleet_fallback <= fleet_form_end:
+        errors.append("fleet.html: keep the no-JavaScript dispatch fallback outside the hidden form")
+    dispatch_source = (ROOT / "dispatch.html").read_text(encoding="utf-8", errors="replace")
+    if '<form id="dispatch-pin-form" method="post" novalidate>' not in dispatch_source:
+        errors.append("dispatch.html: the PIN form must use POST rather than exposing the PIN in a GET query")
+    dispatch_css = (ROOT / "assets/dispatch.css").read_text(encoding="utf-8", errors="replace")
+    if ".dispatch-guard[hidden]" not in dispatch_css or ".dispatch-dashboard[hidden]" not in dispatch_css:
+        errors.append("assets/dispatch.css: hidden PIN guard and dashboard states must override display rules")
 
     roadside_text = (ROOT / "services/roadside-assistance.html").read_text(encoding="utf-8", errors="replace")
     if "realistic arrival window" in roadside_text.lower():
@@ -998,21 +1052,17 @@ def main() -> int:
     confirmed_route_areas = {"Pensacola", "Tallahassee", "Cottondale", "Grand Ridge", "Ponce de Leon"}
     if not confirmed_route_areas.issubset(area_names):
         errors.append("services/roadside-assistance.html: Service schema must include the owner-confirmed route communities")
-    # The owner explicitly ruled out filter cleaning; do not let an offering return
-    # in a page, metadata, JSON-LD, or the crawler summary (negations are allowed).
-    filter_name = r"(?:DPF|(?:diesel[\s-]+)?particulate[\s-]+filters?)"
-    cleaning_word = r"(?:clean(?:ing|s|ed|out)?|wash(?:ing|es|ed)?)"
-    cleaning_claim = re.compile(
-        rf"\b{filter_name}[\s-]+(?:filter[\s-]+)?{cleaning_word}\b|"
-        rf"(?<!not )(?<!never )(?<!no )\b{cleaning_word}[\s-]+(?:of[\s-]+)?(?:the[\s-]+)?{filter_name}\b",
+    # Owner direction: DPF services and regeneration/filter wording are removed.
+    # Keep EGR diagnostics and repair without reintroducing DPF through copy,
+    # metadata, JSON-LD, drafts, or the crawler summary.
+    dpf_wording = re.compile(
+        r"\bDPF\b|\b(?:diesel[\s-]+)?particulate[\s-]+filters?\b|\bregen(?:eration)?\b",
         flags=re.I,
     )
     for relative_path in [*(str(page.relative_to(ROOT)) for page in html_files), "llms.txt"]:
         content = (ROOT / relative_path).read_text(encoding="utf-8", errors="replace")
-        if cleaning_claim.search(content):
-            errors.append(f"{relative_path}: do not advertise filter cleaning; the owner confirmed it is not offered")
-    if "We do not clean diesel particulate filters" not in (ROOT / "repairs/egr-dpf-repair.html").read_text(encoding="utf-8", errors="replace"):
-        errors.append("repairs/egr-dpf-repair.html: retain the owner-confirmed filter-cleaning exclusion")
+        if dpf_wording.search(content):
+            errors.append(f"{relative_path}: remove DPF and regeneration wording; retain EGR-only diagnostics and repair")
 
     if "Florida Panhandle Service Area" not in (ROOT / "index.html").read_text(encoding="utf-8", errors="replace"):
         errors.append("index.html: hero service-area badge must name the Florida Panhandle without implying an I-10-only route")
@@ -1048,7 +1098,7 @@ def main() -> int:
     skip_dispatch_bar = {"dispatch.html", "company/about.html", "company/careers.html", "company/privacy-policy.html"}
     for page in html_files:
         rel = str(page.relative_to(ROOT))
-        if rel in skip_dispatch_bar:
+        if rel in skip_dispatch_bar or rel in static_redirects:
             continue
         if 'class="dispatch-bar"' not in audits[page.resolve()].raw_html:
             errors.append(f"{rel}: public page must include the sticky mobile dispatch call bar")
@@ -1114,10 +1164,11 @@ def main() -> int:
         if re.search(r"</svg>\s*<svg", raw_html):
             errors.append(f"{rel_html}: adjacent split <svg> elements should be merged into one SVG icon")
         if rel_html != "dispatch.html":
-            for m_css in re.finditer(r'<link\b[^>]*rel="stylesheet"[^>]*href="(/assets/style\.css[^"]*)"', raw_html):
-                stylesheet_hrefs.add(m_css.group(1))
-            for m_js in re.finditer(r'<script\b[^>]*src="(/assets/main\.js[^"]*)"', raw_html):
-                script_srcs.add(m_js.group(1))
+            if not rel_html.startswith("drafts/"):
+                for m_css in re.finditer(r'<link\b[^>]*rel="stylesheet"[^>]*href="(/assets/style\.css[^"]*)"', raw_html):
+                    stylesheet_hrefs.add(m_css.group(1))
+                for m_js in re.finditer(r'<script\b[^>]*src="(/assets/main\.js[^"]*)"', raw_html):
+                    script_srcs.add(m_js.group(1))
             if '<nav class="footer-legal">' in raw_html:
                 errors.append(f"{rel_html}: <nav class=\"footer-legal\"> must include aria-label=\"Legal\"")
             headings = [int(m.group(1)) for m in re.finditer(r"<h([1-6])\b[^>]*>", raw_html)]
@@ -1152,6 +1203,12 @@ def main() -> int:
         errors.append("assets/style.css: missing svg[viewBox=\"0 0 24 24\"] defensive max-size rule")
     if re.search(r"\.chapter-reveal\s*\{[^}]*opacity\s*:\s*0?\.\d+", style_css, flags=re.S):
         errors.append("assets/style.css: .chapter-reveal must not dim sections below opacity: 1 (tall mobile sections can stay faded)")
+    for fallback_selector in ("html:not(.js-enabled) .nav-links", "html:not(.js-enabled) .hamburger"):
+        if fallback_selector not in style_css:
+            errors.append(f"assets/style.css: missing no-JavaScript navigation fallback selector {fallback_selector}")
+    for obsolete_motion in ("chapter-reveal", "reading-progress", "data-parallax", "pointer-lit", "data-count"):
+        if obsolete_motion in main_js:
+            errors.append(f"assets/main.js: remove nonessential observer/decorative motion token {obsolete_motion}")
 
     # Subpage consistency, hub linking, gallery, and unique non-placeholder feature photos
     if home_audit:
@@ -1173,6 +1230,8 @@ def main() -> int:
     if 'class="subpage-assurance"' not in repairs_hub_text:
         errors.append("repairs.html: must include the .subpage-assurance strip")
     for repair_path in sorted((ROOT / "repairs").glob("*.html")):
+        if repair_path.relative_to(ROOT).as_posix() in static_redirects:
+            continue
         route = f"/repairs/{repair_path.name}"
         if route not in repairs_hub_hrefs:
             errors.append(f"repairs.html: must link to existing subpage {route}")
@@ -1227,6 +1286,8 @@ def main() -> int:
     for folder in ("services", "repairs"):
         for sub_path in sorted((ROOT / folder).glob("*.html")):
             rel_sub = sub_path.relative_to(ROOT).as_posix()
+            if rel_sub in static_redirects:
+                continue
             sub_text = sub_path.read_text(encoding="utf-8", errors="replace")
             for marker, desc in (
                 ('class="subpage-assurance"', ".subpage-assurance strip"),
@@ -1257,6 +1318,8 @@ def main() -> int:
 
     for repair_path in sorted((ROOT / "repairs").glob("*.html")):
         rel_rep = repair_path.relative_to(ROOT).as_posix()
+        if rel_rep in static_redirects:
+            continue
         rep_audit = audits.get(repair_path.resolve())
         rep_text = repair_path.read_text(encoding="utf-8", errors="replace")
         rep_hrefs = {v for k, v in rep_audit.refs if k == "href"} if rep_audit else set()

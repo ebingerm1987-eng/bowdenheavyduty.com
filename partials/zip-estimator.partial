@@ -1,4 +1,4 @@
-<form class="coverage-form" id="coverage-form" name="coverage-check" action="#coverage-checker" method="get" data-phone-display="{{phone_display}}" novalidate>
+<form class="coverage-form" id="coverage-form" name="coverage-check" action="#coverage-checker" method="get" data-phone-display="{{phone_display}}" novalidate hidden>
   <label class="visually-hidden" for="coverage-zip">Your five-digit ZIP code</label>
   <input id="coverage-zip" name="zip" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" placeholder="Enter ZIP code" aria-describedby="coverage-result coverage-estimate-disclaimer" required>
   <button type="submit" class="btn btn-primary">Check distance</button>

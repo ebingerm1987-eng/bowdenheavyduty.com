@@ -1724,8 +1724,8 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 }
 
 .social-link {
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: var(--r);
@@ -1991,6 +1991,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   transition: opacity 0.2s ease;
   padding: var(--sp-5);
 }
+.lightbox[hidden] { display: none !important; }
 .lightbox.active { opacity: 1; pointer-events: all; }
 
 .lightbox-img-wrap {
@@ -2322,6 +2323,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 .coverage-checker h3 { margin: 0 0 var(--sp-2); font-size: var(--fs-lg); }
 .coverage-checker > p { color: var(--text-dim); font-size: var(--fs-sm); margin-bottom: var(--sp-3); }
 .coverage-form { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.coverage-form[hidden] { display: none !important; }
 .coverage-form input {
   flex: 1 1 130px;
   min-width: 0;
@@ -2667,8 +2669,8 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
 .reviews-dot {
 
   position: relative;
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: none;
   padding: 0;
@@ -2692,8 +2694,8 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: 1px solid var(--border-2);
   background: var(--surface-2);
@@ -2926,6 +2928,8 @@ button:disabled,
 .fleet-application-aside span { color: var(--text-dim); font-size: var(--fs-xs); line-height: 1.55; }
 .fleet-application-form-wrap { min-width: 0; padding: clamp(1rem, 3vw, 2rem); border: 1px solid var(--border-2); border-radius: var(--r-xl); background: linear-gradient(145deg, rgba(28, 37, 51, 0.94), rgba(20, 26, 37, 0.98)); }
 .fleet-account-form { display: grid; gap: var(--sp-4); }
+.booking-wizard[hidden],
+.fleet-account-form[hidden] { display: none !important; }
 .fleet-account-form .form-row { margin: 0; }
 .fleet-account-form .form-group { min-width: 0; }
 .fleet-account-form input,
@@ -3104,24 +3108,6 @@ button:disabled,
 .page-hero .breadcrumb { margin-bottom: var(--sp-4); }
 @media (max-width: 599px) {
   .article-related .container { gap: var(--sp-2) var(--sp-4); }
-}
-
-.pointer-lit { position: relative; }
-.pointer-lit::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 0%), rgba(239, 68, 68, 0.10), transparent 65%);
-  transition: opacity 320ms ease;
-}
-.pointer-lit:hover::after { opacity: 1; }
-.pointer-lit > * { position: relative; z-index: 1; }
-@media (prefers-reduced-motion: reduce) {
-  .pointer-lit::after { display: none; }
 }
 
 .faq-section { padding-top: 0; padding-bottom: var(--sp-10); }
@@ -3342,13 +3328,9 @@ button:disabled,
 
 .work-band-bg {
   position: absolute;
-  inset: -18% 0;
+  inset: 0;
   z-index: -2;
   overflow: hidden;
-}
-.is-parallax-active .work-band-bg,
-.is-parallax-active .work-item img {
-  will-change: transform;
 }
 
 .work-band-bg img {
@@ -4550,16 +4532,6 @@ body { background-color: var(--bg); }
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .chapter-reveal {
-    opacity: 1;
-    transform: translate3d(0, 16px, 0);
-    transition: transform 520ms cubic-bezier(.2,.7,.2,1);
-    transition-delay: min(calc(var(--chapter-index, 0) * 18ms), 90ms);
-  }
-  .chapter-reveal.chapter-visible { opacity: 1; transform: none; }
-}
-
 main > .section,
 main > .work-band {
   position: relative;
@@ -4592,10 +4564,6 @@ main > .section:nth-of-type(even) {
 .section-label { letter-spacing: .18em; }
 @media (max-width: 700px) {
   main > .section::before, main > .work-band::before { width: 3px; }
-  .chapter-reveal { transform: translate3d(0, 18px, 0); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .chapter-reveal { opacity: 1; transform: none; }
 }
 
 .section-title,
@@ -4646,45 +4614,6 @@ main > .section:nth-of-type(even) {
 @media (prefers-reduced-motion: reduce) {
   .service-card, .service-card::before, .service-card-icon,
   .hero-badge .dot, .dispatch-bar, .btn { transition-duration: .01ms !important; animation-duration: .01ms !important; }
-}
-
-.reading-progress {
-  position: fixed;
-  z-index: 1201;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 3px;
-  transform: scaleX(0);
-  transform-origin: left center;
-  background: linear-gradient(90deg, var(--red), #f59e0b 78%, #fbbf24);
-  box-shadow: 0 0 12px rgba(239,68,68,.35);
-  pointer-events: none;
-  will-change: transform;
-}
-@media (max-width: 600px) {
-  .reading-progress { height: 2px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .reading-progress { box-shadow: none; }
-}
-
-@keyframes bowden-enter-content {
-  from { transform: translate3d(0, 12px, 0); }
-  to { transform: translate3d(0, 0, 0); }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .js-enabled .chapter-visible .services-grid > .service-card {
-    animation: bowden-enter-content 420ms cubic-bezier(.2,.75,.25,1) both;
-  }
-  .js-enabled .chapter-visible .services-grid > .service-card:nth-child(2) { animation-delay: 50ms; }
-  .js-enabled .chapter-visible .services-grid > .service-card:nth-child(3) { animation-delay: 100ms; }
-  .js-enabled .chapter-visible .services-grid > .service-card:nth-child(4) { animation-delay: 150ms; }
-  .js-enabled .chapter-visible .services-grid > .service-card:nth-child(5) { animation-delay: 200ms; }
-  .js-enabled .chapter-visible .services-grid > .service-card:nth-child(6) { animation-delay: 250ms; }
-  .js-enabled .chapter-visible .chapter-heading-reveal {
-    animation: bowden-enter-content 380ms calc(60ms + var(--heading-index, 0) * 50ms) cubic-bezier(.2,.75,.25,1) both;
-  }
 }
 
 .page-hero::before {
@@ -6200,3 +6129,86 @@ main > .section:nth-of-type(even) {
 }
 
 .inline-article-link:hover { color: #ffc4bd; }
+
+/* Keep primary navigation and request actions usable when JavaScript is
+   unavailable. The menu button is intentionally hidden in this state because
+   it cannot operate without the shared navigation script. */
+@media (max-width: 1439px) {
+  html:not(.js-enabled) .site-header {
+    position: relative;
+    height: auto;
+  }
+  html:not(.js-enabled) .header-inner {
+    height: auto;
+    min-height: var(--header-h);
+    flex-wrap: wrap;
+  }
+  html:not(.js-enabled) .hamburger { display: none; }
+  html:not(.js-enabled) .nav-links {
+    display: grid;
+    position: static;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    flex: 1 0 100%;
+    height: auto;
+    gap: 0;
+    padding: var(--sp-2) 0;
+  }
+  html:not(.js-enabled) .nav-links a {
+    width: 100%;
+    height: auto;
+    min-height: 44px;
+    padding: var(--sp-2) var(--sp-3);
+  }
+  html:not(.js-enabled) .nav-links > .nav-cta {
+    display: flex;
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: var(--sp-2) var(--sp-3);
+  }
+  html:not(.js-enabled) .nav-links > .nav-cta .nav-phone {
+    display: inline-flex;
+    min-height: 44px;
+  }
+}
+@media (min-width: 600px) and (max-width: 1439px) {
+  html:not(.js-enabled) .nav-links { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) and (max-width: 1439px) {
+  html:not(.js-enabled) .nav-links { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+@media (max-width: 360px) {
+  .reviews-nav { gap: 4px; }
+}
+
+/* Standalone mobile navigation and service links need a comfortable touch
+   target. Links embedded in a sentence remain inline and keep normal flow. */
+@media (max-width: 600px) {
+  .breadcrumb a,
+  .service-card-link,
+  .sli-link,
+  .repair-item-link,
+  .hub-jump-nav a,
+  .services-more-links a,
+  .footer-col a,
+  .footer-legal a,
+  .fleet-application-aside a {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .footer-col ul { gap: 0; }
+}
+
+/* Respect reduced-motion preferences across every decorative CSS effect too. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

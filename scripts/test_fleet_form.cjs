@@ -100,8 +100,19 @@ test('fleet form source posts to Web3Forms instead of /api/bookings', () => {
   assert.match(fleetCode, /fetch\(WEB3FORMS_ENDPOINT/);
   assert.doesNotMatch(fleetCode, /\/api\/bookings/);
   const html = fs.readFileSync('fleet.html', 'utf8');
-  assert.match(html, /id="fleet-account-form"/);
+  assert.match(html, /id="fleet-account-form" class="fleet-account-form" novalidate hidden/);
+  assert.match(fleetCode, /form\.hidden = false/);
+  assert.match(html, /<noscript><style>#fleet-account-form\{display:none!important\}<\/style><\/noscript>/);
   assert.match(html, /<noscript>.*tel:\+18507408081.*<\/noscript>/);
+  const formEnd = html.indexOf('</form>');
+  const fallback = html.indexOf('<noscript><p class="form-note">The online application requires JavaScript.');
+  assert.ok(formEnd >= 0 && fallback > formEnd, 'no-JS fleet fallback must remain visible outside the hidden form');
+});
+
+test('reveals the fleet form only after its submit handler is ready', () => {
+  const app = setup(async () => { throw new Error('unexpected fetch'); });
+  assert.equal(app.form.hidden, false);
+  assert.match(fs.readFileSync('fleet.html', 'utf8'), /id="fleet-account-form" class="fleet-account-form" novalidate hidden/);
 });
 
 test('updates suggested fleet tier from unit count', () => {
