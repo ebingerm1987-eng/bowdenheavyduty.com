@@ -1483,6 +1483,91 @@ def main() -> int:
         errors.append("gallery.html: gallery thumbnails should load 600w responsive images in src (keep 1200w in data-fullsize)")
 
 
+    # ------------------------------------------------------------------
+    # Anti-AI-slop guards. This is a real business live on GitHub Pages:
+    # no fabricated, templated, placeholder, or generic-filler content.
+    # ------------------------------------------------------------------
+    import itertools
+
+    def _visible_text(raw):
+        text = re.sub(r"<!--.*?-->", " ", raw, flags=re.S)
+        text = re.sub(r"<(script|style)\b[^>]*>.*?</\1>", " ", text, flags=re.S | re.I)
+        # Shared page chrome is excluded so near-duplicate checks compare real copy.
+        text = re.sub(r"<header\b.*?</header>", " ", text, flags=re.S | re.I)
+        text = re.sub(r"<footer\b.*?</footer>", " ", text, flags=re.S | re.I)
+        text = re.sub(r'<div class="dispatch-bar"[^>]*>.*?</div>', " ", text, flags=re.S | re.I)
+        text = re.sub(r"<[^>]+>", " ", text)
+        return re.sub(r"\s+", " ", _html.unescape(text)).strip()
+
+    placeholder_patterns = [
+        (r"lorem ipsum", "lorem ipsum filler text"),
+        (r"\b(todo|tbd)\b", "TODO/TBD marker"),
+        (r"coming soon|under construction", "unfinished-page marker"),
+        (r"sample (text|content)|dummy (text|content)|placeholder (text|content)", "sample/dummy content"),
+        (r"insert (your|text|the \w+ here)", "unfilled insertion prompt"),
+        (r"\[(first|last|full|your)?\s*(name|company|city|address|phone|email|date|business)\s*\]", "unfilled [bracket] placeholder"),
+        (r"\{\{", "unsubstituted build token {{...}}"),
+        (r"\bxxx+\b", "xxx placeholder"),
+    ]
+    ai_slop_vocabulary = [
+        r"in today'?s fast-paced",
+        r"ever-evolving|ever-changing",
+        r"\bdelve\b",
+        r"\btapestry\b",
+        r"game[- ]chang\w*",
+        r"navigating the (complex|ever)",
+        r"cutting-edge",
+        r"state-of-the-art",
+        r"world-class",
+        r"seamlessly?\b",
+        r"unlock the (full|power|potential)",
+        r"embark on",
+        r"elevate your",
+        r"unleash(ed|ing)?\b",
+        r"revolutioniz\w*",
+    ]
+    for page in html_files:
+        raw_html = page.read_text(encoding="utf-8", errors="replace")
+        rel_slop = page.relative_to(ROOT).as_posix()
+        visible = _visible_text(raw_html)
+        lowered = visible.lower()
+        for pattern, label in placeholder_patterns:
+            if re.search(pattern, lowered, flags=re.I):
+                errors.append(f"{rel_slop}: {label} found — remove it or replace it with real, owner-approved content")
+        for pattern in ai_slop_vocabulary:
+            if re.search(pattern, lowered, flags=re.I):
+                errors.append(f"{rel_slop}: generic AI-filler phrase matching /{pattern}/ found — rewrite with concrete, local, verifiable substance")
+        if re.search(r'alt="(image|photo|picture|img|icon|graphic|banner)( of)?"', raw_html, flags=re.I):
+            errors.append(f"{rel_slop}: generic image alt text — describe the actual photo")
+        if re.search(r"<img\b[^>]*src=\"https?://", raw_html, flags=re.I):
+            errors.append(f"{rel_slop}: externally hosted <img> — images must be local owner assets")
+
+    def _shingles(text, n=8):
+        tokens = text.lower().split()
+        if len(tokens) < 120:
+            return set()
+        return {tuple(tokens[i:i + n]) for i in range(len(tokens) - n + 1)}
+
+    indexable_pages = []
+    for page in html_files:
+        rel_slop = page.relative_to(ROOT).as_posix()
+        page_audit = audits.get(page.resolve())
+        if not page_audit:
+            continue
+        if any("noindex" in re.split(r"[\s,]+", directive.lower()) for directive in page_audit.robots):
+            continue  # noindex aliases and utility pages are not doorway risks
+        tokens = _visible_text(page_audit.raw_html).split()
+        shingles = _shingles(" ".join(tokens))
+        if shingles:
+            indexable_pages.append((rel_slop, shingles))
+    for (name_a, shingles_a), (name_b, shingles_b) in itertools.combinations(sorted(indexable_pages), 2):
+        containment = len(shingles_a & shingles_b) / min(len(shingles_a), len(shingles_b))
+        if containment >= 0.60:
+            errors.append(
+                f"near-duplicate pages: {name_a} and {name_b} share {containment:.0%} of 8-gram content — "
+                "this looks like a templated doorway page; merge, differentiate, or get owner approval"
+            )
+
     print(
         f"Audited {len(html_files)} HTML pages, {json_ld_count} JSON-LD blocks, "
         f"{len(sitemap_urls)} sitemap URLs, and {len(responsive_assets)} responsive images."
