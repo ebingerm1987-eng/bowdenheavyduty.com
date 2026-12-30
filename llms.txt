@@ -115,6 +115,7 @@ Pages:
 - /fleet.html — Fleet account inquiry (submitted via Web3Forms), preventive maintenance program tiers, service recordkeeping support, and commercial billing review
 - /contact.html — Contact page with service request form (submitted via Web3Forms)
 - /articles/ — Articles & tips (blog listing, 5 articles)
+  RSS feed for the articles: /feed.xml
   - /articles/what-to-do-when-your-semi-breaks-down-on-i-10.html (Emergency breakdown checklist for I-10)
   - /articles/dot-inspection-requirements-every-fleet-manager-should-know.html (DOT inspection guide for fleet managers, §396.13/§396.17)
   - /articles/signs-your-automobile-has-an-engine-performance-issue.html (Engine performance warning signs on light-duty vehicles)
