@@ -422,3 +422,13 @@ document.addEventListener('DOMContentLoaded', () => {
     input.focus();
   });
 })();
+
+/* ── Contact form: preselect the service from the ?service= query parameter ── */
+(function () {
+  const select = document.getElementById('w_service');
+  if (!select) return;
+  const requested = new URLSearchParams(window.location.search).get('service');
+  if (!requested) return;
+  const match = Array.from(select.options).find((option) => option.value === requested);
+  if (match) select.value = match.value;
+})();

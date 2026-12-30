@@ -312,8 +312,6 @@ def main() -> int:
     static_redirects = {
         "repairs/egr-dpf-repair.html": "/repairs/egr-repair.html",
         "services/welding-fabrication.html": "/services.html",
-        "services/heavy-equipment-repair.html": "/repairs/hydraulics-repair.html",
-        "services/trailer-repair.html": "/services/mobile-truck-repair.html",
         "repairs/brake-repair.html": "/repairs.html#drivetrain-chassis",
         "repairs/diesel-engine-repair.html": "/repairs.html#engine-emissions",
         "repairs/exhaust-system-repair.html": "/repairs.html#engine-emissions",
@@ -1296,8 +1294,9 @@ def main() -> int:
             errors.append(f"repairs.html: must link to existing subpage {route}")
 
     services_hub_text = (ROOT / "services.html").read_text(encoding="utf-8", errors="replace")
-    if services_hub_text.count('class="sli-media"') != 6:
-        errors.append("services.html: all 6 core service cards must include a .sli-media photo")
+    core_card_count = services_hub_text.count('class="service-list-item"')
+    if services_hub_text.count('class="sli-media"') != core_card_count:
+        errors.append("services.html: every core service card must include a .sli-media photo")
     services_hub_imgs = [
         re.sub(r"-600(?=\.webp$)", "", src.rsplit("/", 1)[-1])
         for src in re.findall(r'<img\b[^>]*\bsrc="([^"]+)"', services_hub_text)

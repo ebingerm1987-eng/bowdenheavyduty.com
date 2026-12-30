@@ -96,8 +96,12 @@ Pages:
   - /services/rv-repair.html
   - /services/auto-repair.html
   - /services/bus-repair.html
+  - /services/trailer-repair.html (Mobile trailer repair: air brakes, ABS, wheel-end bearings/seals, lighting, doors and liftgates)
+  - /services/heavy-equipment-repair.html (Heavy equipment field diagnostics and breakdown repair: skid steers and compact diesel equipment)
   - /services/i-10-truck-repair-cottondale-grand-ridge.html
+  - /services/i-10-truck-repair-defuniak-springs.html (I-10 DeFuniak Springs corridor guide: Exit 70 / FL-285 and Exit 85 / US 331)
   - /services/i-10-truck-repair-ponce-de-leon-tallahassee.html
+  - /services/i-10-truck-repair-marianna.html (I-10 Marianna corridor guide: Exit 142 / FL-71)
 - /repairs.html — Detailed repair capabilities (6 repair categories linking to 8 dedicated subpages under /repairs/)
   - /repairs/axle-repair.html
   - /repairs/coolant-system-repair.html
@@ -128,6 +132,7 @@ Pages:
 - /terms.html — Terms of Service
 
 ## RECENT UPDATES
+- 2026-12-30: New dedicated service pages — Mobile Trailer Repair and Heavy Equipment Repair (field diagnostics); I-10 corridor guides for DeFuniak Springs (Exit 70/85) and Marianna (Exit 142).
 - 2026-12-30: New article published — Semi Truck Overheating on I-10? Signs and What to Do.
 - 2026-12-30: New article published — Fleet Preventive Maintenance vs. Waiting for a Breakdown.
 - 2026-12-30: Site trimmed of unlinked noindex draft pages (Gretna/Midway route drafts; content recoverable in git history, not listed here until dispatch coverage is confirmed).

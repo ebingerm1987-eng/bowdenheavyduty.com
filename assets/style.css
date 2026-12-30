@@ -1659,7 +1659,7 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
 @media (min-width: 900px) {
-  .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; }
+  .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr 1fr; }
 }
 
 .footer-brand p {
