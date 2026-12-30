@@ -104,6 +104,8 @@ Pages:
   - /services/i-10-truck-repair-marianna.html (I-10 Marianna corridor guide: Exit 142 / FL-71)
   - /services/mobile-diesel-repair-panama-city.html (Mobile diesel & truck repair in Panama City and Bay County — towns, ZIPs, what to share when calling)
   - /services/mobile-diesel-repair-chipley.html (Mobile diesel & truck repair in Chipley and Washington County — I-10 Exit 120 (SR 77), towns, ZIPs, county-seat coverage)
+  - /services/mobile-diesel-repair-jackson-county.html (Mobile diesel & truck repair across Jackson County — Marianna county seat, towns and ZIPs from Alford to Sneads, yard/job site/I-10 shoulder coverage)
+  - /services/mobile-diesel-repair-walton-county.html (Mobile diesel & truck repair across Walton County — DeFuniak Springs county seat, Freeport and the I-10 corridor, yard/job site/shoulder coverage)
 - /repairs.html — Detailed repair capabilities (6 repair categories linking to 8 dedicated subpages under /repairs/)
   - /repairs/axle-repair.html
   - /repairs/coolant-system-repair.html
