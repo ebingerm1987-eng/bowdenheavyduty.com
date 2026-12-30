@@ -8,10 +8,12 @@ const path = require('node:path');
 const ROOT = path.resolve(__dirname, '..');
 const CONFIG_PATH = path.join(ROOT, 'site-config.json');
 const PARTIAL_DIR = path.join(ROOT, 'partials');
-// These two public route guides use dispatch copy without pricing promises.
+// These four public route guides use dispatch copy without pricing promises.
 // Keep the generic partial unchanged for the other service and repair pages.
 const I10_DISPATCH_PAGES = new Set([
   'services/i-10-truck-repair-cottondale-grand-ridge.html',
+  'services/i-10-truck-repair-defuniak-springs.html',
+  'services/i-10-truck-repair-marianna.html',
   'services/i-10-truck-repair-ponce-de-leon-tallahassee.html'
 ]);
 const checkOnly = process.argv.includes('--check');

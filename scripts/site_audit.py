@@ -8,6 +8,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 from urllib.robotparser import RobotFileParser
+import html as _html
 import json
 import re
 import sys
@@ -311,8 +312,6 @@ def main() -> int:
     static_redirects = {
         "repairs/egr-dpf-repair.html": "/repairs/egr-repair.html",
         "services/welding-fabrication.html": "/services.html",
-        "services/heavy-equipment-repair.html": "/repairs/hydraulics-repair.html",
-        "services/trailer-repair.html": "/services/mobile-truck-repair.html",
         "repairs/brake-repair.html": "/repairs.html#drivetrain-chassis",
         "repairs/diesel-engine-repair.html": "/repairs.html#engine-emissions",
         "repairs/exhaust-system-repair.html": "/repairs.html#engine-emissions",
@@ -454,6 +453,35 @@ def main() -> int:
                     errors.append(
                         f"{page.relative_to(ROOT)}: review/rating JSON-LD needs explicit verified approval"
                     )
+
+        # FAQPage JSON-LD answers must mirror the visible FAQ text verbatim,
+        # so structured data can never silently drift from on-page content.
+        visible_source = re.sub(r"<!--.*?-->", " ", parser.raw_html, flags=re.S)
+        visible_source = re.sub(r"<(script|style)\b[^>]*>.*?</\1>", " ", visible_source, flags=re.S | re.I)
+        visible_text = re.sub(r"<[^>]+>", " ", visible_source)
+        visible_text = re.sub(r"\s+", " ", _html.unescape(visible_text))
+        for block_number, block in enumerate(parser.json_ld, start=1):
+            try:
+                data = json.loads(block)
+            except json.JSONDecodeError:
+                continue  # reported by the JSON-LD pass above
+            for entity in iter_json_objects(data):
+                if not isinstance(entity, dict):
+                    continue
+                node_type = entity.get("@type")
+                type_list = node_type if isinstance(node_type, list) else [node_type]
+                if "FAQPage" not in type_list:
+                    continue
+                for qa in entity.get("mainEntity", []) or []:
+                    if not isinstance(qa, dict):
+                        continue
+                    answer = (qa.get("acceptedAnswer") or {})
+                    answer_text = answer.get("text", "") if isinstance(answer, dict) else ""
+                    normalized = re.sub(r"\s+", " ", _html.unescape(str(answer_text))).strip()
+                    if normalized and normalized not in visible_text:
+                        errors.append(
+                            f"{page.relative_to(ROOT)}: FAQPage answer must match the visible FAQ text verbatim"
+                        )
 
         if page == ROOT / "index.html" and auto_repair_count != 1:
             errors.append("index.html: expected a single AutoRepair business node")
@@ -664,6 +692,9 @@ def main() -> int:
             src = image.get("src", "(missing src)")
             if "alt" not in image:
                 errors.append(f"{relative}: image {image_number} ({src}) is missing alt text")
+            elif not str(image.get("alt") or "").strip():
+                # Bing Webmaster Tools reports empty alt attributes as missing.
+                errors.append(f"{relative}: image {image_number} ({src}) has empty alt text")
             for dimension in ("width", "height"):
                 value = image.get(dimension, "")
                 if not value or not value.isdigit() or int(value) <= 0:
@@ -984,6 +1015,10 @@ def main() -> int:
         "articles/signs-your-automobile-has-an-engine-performance-issue.html": ("tel:+18507408081", "/contact.html?service=diesel-repair#service-form"),
         "articles/whats-causing-weak-airflow-in-your-semi-trucks-hvac-system.html": ("tel:+18507408081", "/contact.html?service=diesel-repair#service-form"),
         "articles/when-should-you-call-roadside-services-for-suspension-problems.html": ("tel:+18507408081", "/contact.html?service=emergency-roadside#service-form"),
+        "articles/mobile-diesel-mechanic-roadside-call.html": ("tel:+18507408081", "/contact.html?service=diesel-repair#service-form"),
+        "articles/semi-truck-overheating-on-i-10.html": ("tel:+18507408081", "/repairs/coolant-system-repair.html"),
+        "articles/fleet-preventive-maintenance-vs-breakdown-repair.html": ("tel:+18507408081", "/fleet.html"),
+        "articles/what-to-do-when-your-semi-breaks-down-on-i-10.html": ("tel:+18507408081", "/contact.html?service=emergency-roadside#service-form"),
     }
     article_cta_pattern = re.compile(r'<a\s+href="([^"]+)"\s+class="btn btn-(?:primary|outline) btn-lg">')
     for relative_path, expected_targets in article_cta_targets.items():
@@ -992,6 +1027,21 @@ def main() -> int:
         for expected_target in expected_targets:
             if expected_target not in article_ctas:
                 errors.append(f"{relative_path}: service CTA row must lead directly to {expected_target}")
+    # Floor for any article NOT pinned above: every published article must still
+    # carry the dispatch call CTA and at least one outline next-step CTA.
+    article_paths = sorted((ROOT / "articles").glob("*.html"))
+    for article_path in article_paths:
+        if article_path.name == "index.html":
+            continue
+        rel_art = article_path.relative_to(ROOT).as_posix()
+        if rel_art in article_cta_targets:
+            continue
+        article_source = article_path.read_text(encoding="utf-8", errors="replace")
+        article_ctas = set(article_cta_pattern.findall(article_source))
+        if "tel:+18507408081" not in article_ctas:
+            errors.append(f"{rel_art}: article must carry the 24/7 dispatch call CTA (btn-lg)")
+        if not article_ctas - {"tel:+18507408081"}:
+            errors.append(f"{rel_art}: article must carry an outline next-step CTA (btn-lg)")
 
     conversion_pages = {
         "services/dot-inspection.html": "DOT inspection",
@@ -1263,8 +1313,9 @@ def main() -> int:
             errors.append(f"repairs.html: must link to existing subpage {route}")
 
     services_hub_text = (ROOT / "services.html").read_text(encoding="utf-8", errors="replace")
-    if services_hub_text.count('class="sli-media"') != 6:
-        errors.append("services.html: all 6 core service cards must include a .sli-media photo")
+    core_card_count = services_hub_text.count('class="service-list-item"')
+    if services_hub_text.count('class="sli-media"') != core_card_count:
+        errors.append("services.html: every core service card must include a .sli-media photo")
     services_hub_imgs = [
         re.sub(r"-600(?=\.webp$)", "", src.rsplit("/", 1)[-1])
         for src in re.findall(r'<img\b[^>]*\bsrc="([^"]+)"', services_hub_text)

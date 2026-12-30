@@ -47,6 +47,11 @@ function setup() {
         '[data-review-grid]': grid,
       }[selector] || null;
     },
+    // The reviewed slice runs to end-of-file; the contact-form ?service= preselect
+    // block that follows performs this lookup. Return null so it no-ops here.
+    getElementById() {
+      return null;
+    },
   };
   vm.runInNewContext(searchCode, { document });
   return { panel, input, clearButton, status, cards };
