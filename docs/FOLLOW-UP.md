@@ -81,6 +81,13 @@ Interactive ETA/price/GPS triage, discounts, unsupported location pages, and oth
 - Removed unreferenced `assets/favicon.png`, four unused `assets/photos/misc/` images, the duplicate `assets/photos/team/employee-1.jpg`, and unused `assets/photos/work/work-017-md.webp`.
 - Retained font licenses, editable SVG logo sources, current favicons, unused logo raster variants as brand source artwork, drafts, the IndexNow key, and legacy hosting/configuration files that still require an owner or host decision.
 
+## Whole-site polish sweep — 2026-12-30
+
+- **Found & fixed (small but high-impact):** `.well-known/security.txt` was malformed (leading-space field, missing RFC 9116-required `Expires`) — rewritten compliant (Contact/Expires/Preferred-Languages/Canonical/Policy). `humans.txt` credited "COO: Kevin's Wife" — now names Melony Bowden with an accurate role line. `site.webmanifest` theme_color was red `#dc2626` (off-brand, mismatched with every page's `#0b0f17`) — fixed; description now names Kevin & Melony. Public widget script cache-busters (`booking.js` on contact, `fleet.js` on fleet) aligned to the site-wide `?v=20261230e`; internal `dispatch.html` left untouched per the internal-page rule.
+- **Added:** `@page` + `@media print` stylesheet in `assets/style.css` — hides header nav, dispatch bar, CTA rows, hero backgrounds, and gallery; forces legible black-on-white output; contact details stay printable.
+- **Verified clean (no change needed):** no duplicate ids or heading-level skips on any page; no insecure `http://` links; every `target="_blank"` carries `rel="noopener"`; noindex pages absent from the sitemap; the `?service=` deep links into the booking wizard are valid (`booking.js` allow-lists and preselects them — verified, not a bug); JSON-LD telephone/NAP consistent; no `console.*` in shipped JS; lightbox sets alt text dynamically; og-image.png, manifest, and favicon artifacts all exist; scan found no placeholder/lorem/TODO text and no common misspellings; phone numbers and `tel:` hrefs consistent site-wide.
+- **Validation:** `site_audit.py` PASS; `node --check` PASS for `main.js`/`booking.js`/`fleet.js`; `site.webmanifest` parses; CSS braces balanced; `git diff --check` clean.
+
 ## Operational references
 
 - `AGENTS.md` — working instructions and current-queue pointer.

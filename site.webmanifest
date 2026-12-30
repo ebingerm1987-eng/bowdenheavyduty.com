@@ -1,13 +1,13 @@
 {
   "name": "Bowden Heavy Duty",
   "short_name": "Bowden HD",
-  "description": "24/7 mobile heavy-duty truck breakdown repair for commercial rigs, with I-10 priority from Pensacola to Tallahassee, including Cottondale, Grand Ridge, and Ponce de Leon. Owned and operated by Kevin — licensed mechanic and former truck driver with 25+ years experience.",
+  "description": "24/7 mobile heavy-duty truck breakdown dispatch from Youngstown, FL — Pensacola to Tallahassee (Cottondale, Grand Ridge, Ponce de Leon), priority I-10 and US 231. Family- and woman-owned by Kevin and Melony Bowden.",
   "start_url": "/",
   "display": "standalone",
   "orientation": "any",
   "scope": "/",
   "lang": "en-US",
-  "theme_color": "#dc2626",
+  "theme_color": "#0b0f17",
   "background_color": "#0b0f17",
   "icons": [
     {

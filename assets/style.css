@@ -6303,3 +6303,17 @@ main > .section:nth-of-type(even) {
 }
 .subpage-quote-meta strong { color: var(--text); }
 .subpage-quote-meta a { color: var(--yellow); text-decoration: underline; text-underline-offset: 3px; }
+
+
+/* Print — strip interactive chrome and print legible dark text on white. */
+@page { margin: 1.6cm; }
+@media print {
+  * { background: transparent !important; background-image: none !important; color: #111 !important; box-shadow: none !important; text-shadow: none !important; border-color: #999 !important; }
+  .site-header, .dispatch-bar, .skip-link, .page-hero-bg,
+  .subpage-cta-row, .reviews-cta-row, .form-submit-row, .wizard-actions,
+  .gallery-teaser-grid, .no-print { display: none !important; }
+  a { text-decoration: underline; }
+  h1, h2, h3, h4, figure, .related-card, .subpage-quote, .subpage-info-card { break-inside: avoid; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  img { max-width: 100% !important; }
+}
