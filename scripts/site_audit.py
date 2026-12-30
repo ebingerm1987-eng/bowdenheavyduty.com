@@ -1016,6 +1016,7 @@ def main() -> int:
         "articles/whats-causing-weak-airflow-in-your-semi-trucks-hvac-system.html": ("tel:+18507408081", "/contact.html?service=diesel-repair#service-form"),
         "articles/when-should-you-call-roadside-services-for-suspension-problems.html": ("tel:+18507408081", "/contact.html?service=emergency-roadside#service-form"),
         "articles/mobile-diesel-mechanic-roadside-call.html": ("tel:+18507408081", "/contact.html?service=diesel-repair#service-form"),
+        "articles/mobile-diesel-repair-cost-factors.html": ("tel:+18507408081", "/contact.html?service=diesel-repair#service-form"),
         "articles/semi-truck-overheating-on-i-10.html": ("tel:+18507408081", "/repairs/coolant-system-repair.html"),
         "articles/fleet-preventive-maintenance-vs-breakdown-repair.html": ("tel:+18507408081", "/fleet.html"),
         "articles/what-to-do-when-your-semi-breaks-down-on-i-10.html": ("tel:+18507408081", "/contact.html?service=emergency-roadside#service-form"),
