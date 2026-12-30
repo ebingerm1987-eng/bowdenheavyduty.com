@@ -9,8 +9,12 @@
  * If the D1 binding is not configured, new bookings are gracefully forwarded
  * to Web3Forms so the site keeps collecting requests without any downtime.
  *
+ * Note: this function is dormant on GitHub Pages (Pages does not run
+ * Functions); it is retained for a separate Cloudflare Pages deployment.
+ * Cross-origin access is restricted to the two site origins.
+ *
  * Endpoints:
- *   GET    /api/bookings (X-Dispatch-PIN header; legacy ?pin= also accepted) → list bookings
+ *   GET    /api/bookings (X-Dispatch-PIN header only)                     → list bookings
  *   POST   /api/bookings                                              → create booking (public)
  *   POST   /api/bookings { dispatch_pin, action: "auth" }             → verify dispatch PIN
  *   PATCH  /api/bookings (X-Dispatch-PIN header)                       → update booking status
@@ -166,10 +170,19 @@ export default async function handler(request, ctx) {
   const db = env.DB;
   const method = (request.method || 'GET').toUpperCase();
 
+  // Same-origin API in production; restrict cross-origin access to our own
+  // origins instead of wildcarding the world.
+  const ALLOWED_ORIGINS = new Set([
+    'https://bowdenheavyduty.com',
+    'https://www.bowdenheavyduty.com',
+  ]);
+  const origin = request.headers.get('Origin') || '';
+  const allowOrigin = ALLOWED_ORIGINS.has(origin) ? origin : 'https://bowdenheavyduty.com';
   const corsHeaders = {
-    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Origin': allowOrigin,
     'Access-Control-Allow-Methods': 'GET, POST, PATCH, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type, Accept, X-Dispatch-PIN',
+    'Vary': 'Origin',
   };
 
   if (method === 'OPTIONS') {
@@ -178,8 +191,8 @@ export default async function handler(request, ctx) {
 
   // ── Dispatch PIN authentication (GET list / PATCH update) ──────────────
   if (method === 'GET' || method === 'PATCH') {
-    const url = new URL(request.url);
-    const providedPin = request.headers.get('X-Dispatch-PIN') || url.searchParams.get('pin') || '';
+    // Header-only dispatch PIN — never accept it via query string (leaks via logs/history).
+    const providedPin = request.headers.get('X-Dispatch-PIN') || '';
     const expectedPin = env.DISPATCH_PIN ? String(env.DISPATCH_PIN) : '';
     if (!expectedPin || !pinMatches(providedPin, expectedPin)) {
       return new Response(

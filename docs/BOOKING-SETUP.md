@@ -70,7 +70,7 @@ separately deployed compatible backend.
 | --- | --- |
 | `POST /api/bookings` | Public — creates a booking. Returns `{ ok, id, status }` on success. |
 | `POST /api/bookings` with `{ "action": "auth", "dispatch_pin": "..." }` | Verifies the dispatch PIN (used by the dashboard login). |
-| `GET /api/bookings` with the `X-Dispatch-PIN` header | Lists bookings, newest first (PIN required; the legacy `?pin=` query is also accepted). |
+| `GET /api/bookings` with the `X-Dispatch-PIN` header | Lists bookings, newest first (PIN required; header-only — the legacy `?pin=` query is no longer accepted). Cross-origin access is restricted to the two site origins; same-origin calls are unaffected. |
 | `PATCH /api/bookings` with the `X-Dispatch-PIN` header and `{ id, status }` | Updates a booking status — `new`, `dispatched`, or `completed` (PIN required). |
 
 The Fleet Account Application and dispatch dashboard call `/api/bookings`;
