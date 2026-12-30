@@ -114,7 +114,8 @@ Pages:
 - /careers.html — Careers inquiry page (email or call with experience)
 - /fleet.html — Fleet account inquiry (submitted via Web3Forms), preventive maintenance program tiers, service recordkeeping support, and commercial billing review
 - /contact.html — Contact page with service request form (submitted via Web3Forms)
-- /articles/ — Articles & tips (blog listing, 4 articles)
+- /articles/ — Articles & tips (blog listing, 5 articles)
+  - /articles/what-to-do-when-your-semi-breaks-down-on-i-10.html (Emergency breakdown checklist for I-10)
 - /thanks.html — Thank you confirmation page
 - /privacy.html — Privacy Policy
 - /terms.html — Terms of Service

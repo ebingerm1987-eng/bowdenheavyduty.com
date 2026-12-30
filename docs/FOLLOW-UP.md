@@ -48,6 +48,33 @@ Interactive ETA/price/GPS triage, discounts, unsupported location pages, and oth
 - EGR-only follow-up local validation passed: 41 HTML pages/33 JSON-LD blocks/35 sitemap URLs/47 responsive images; component, syntax, 7 IndexNow, and 23 Node unit tests; 296 browser checks across 37 landing files with zero issues; axe across 38 pages/76 combinations with zero violations or page errors; 36 responsive-image checks, 8 focused EGR/redirect checks, and gallery, blocked-script fallback, and keyboard checks.
 - This is source/local launch preparation only. Merge authorization, deployment, live GitHub Pages/DNS/redirect/asset checks, real form delivery, indexing, and real-device QA remain in P0.
 
+## Landing-page visual uniqueness pass — 2026-12-30
+
+- **Problem:** 19 landing pages (`services/*`, `repairs/*`, `service-area.html`) shared only 7 hero background images — "roadside" repeated 6×, "workshop" 5× — and the mobile CSS forced the *same* `shop-002-600` background on every page. This is the kind of visual repetition that can look doorway-page-like and risk spam classification.
+- **Fix — unique hero backgrounds:** Assigned each landing page a distinct `data-scene` value mapped to a unique background photo in `assets/style.css` (19 unique backgrounds for 19 pages, none reused). Each background is also distinct from that page's lead feature photo. Restored the 7 original shared scenes (`roadside`, `workshop`, `tires`, `equipment`, `company`, `semi`, `diagnostics`) for non-landing pages (about, contact, articles, legal) that still use them.
+- **Fix — office-photo guardrail:** Replaced flagged office/sign photos (`shop-006`, `shop-010`, `shop-011`, `shop-012`) with non-office photos as backgrounds, matching `site_audit.py`'s office-photo rule.
+- **Fix — mobile backgrounds:** Added per-scene 600px mobile variants for every new landing-page background (created missing `work-*-600` derivatives with ImageMagick) so mobile no longer serves one shared background on all pages.
+- **Verified uniqueness:** 19 hero backgrounds all distinct; 18 lead feature photos all distinct; no image used as both a hero background and a lead photo on any landing page. No office photos as CSS backgrounds.
+- **Validation:** `site_audit.py` PASS (42 HTML pages, 34 JSON-LD blocks, 36 sitemap URLs); `node scripts/build_components.cjs --check` PASS; `node --check assets/main.js` PASS; `git diff --check` clean.
+
+## Landing-page content-quality pass — 2026-12-30
+
+- **Problem:** Beyond visual repetition, the landing pages needed genuinely unique, high-quality service-specific words — not thin or repetitive — to avoid doorway-page signals and support findability and calls. Repetition analysis confirmed the only shared body text across the 19 landing pages was the intentional canonical coverage/dispatch disclaimer (good for NAP consistency); service content was already unique, but the 8 repair pages were thin (3 FAQs, ~900 words) versus service pages (5–6 FAQs).
+- **Fix — unique service content blocks:** Added a unique, service-specific two-card content block to each of the 8 repair pages and 7 thinner service pages (15 pages total), inserted before the `subpage-info-grid`. Each block has two inline-styled cards: "Common causes of [service]" / "What to expect during [service]" (or equivalent service-specific headings). The copy is factual and service-specific with no invented prices, ETAs, credentials, or coverage claims.
+- **Fix — deepened FAQs:** Added 2 unique, service-specific FAQ items to each enriched page, bringing every repair and service landing page to 5+ FAQs.
+- **Fix — FAQ schema sync:** Regenerated each page's `FAQPage` JSON-LD `mainEntity` to exactly match the visible FAQ items (verified: visible FAQ count == schema FAQ count on all 15 pages; all JSON-LD blocks parse).
+- **Fix — EGR scope compliance:** The EGR page's added content initially contained a DPF scope clarification that tripped the audit's EGR-only rule; rephrased the FAQ to "Do you service emissions filter systems?" with EGR-only wording so `site_audit.py` passes.
+- **Validation:** `site_audit.py` PASS (42 HTML pages, 34 JSON-LD blocks, 36 sitemap URLs); `node scripts/build_components.cjs --check` PASS; `git diff --check` clean. Word counts now 924–1159 per landing page with 5–7 FAQs. Repetition re-check confirms shared text remains only page chrome (nav/footer/canonical disclaimer); service-specific content is unique per page.
+
+## SEO research-and-development pass — 2026-12-30
+
+- **Research:** Benchmarked the site against current local-SEO and service-area-business best practices (Google Business Profile relevance/distance/prominence, E-E-A-T, review velocity, mobile-mechanic category signals). Confirmed the site already passes technical SEO (unique titles/descriptions, canonicals, sitemap, JSON-LD, FAQ/Breadcrumb/Service schema, responsive images, accessibility).
+- **Implemented — review velocity (prominence signal):** Added a Google review CTA (`g.page/r/CVWGVFjChJe6EBM/review`) to the footer `social-links` block on every indexable page alongside the existing Facebook link, so every page reinforces review collection — a top local ranking factor.
+- **Implemented — image SEO + accessibility:** Added descriptive `alt` text to the ~10 content card images in `services.html` and `articles/index.html` that previously had empty alt text (logos correctly remain `alt=""`).
+- **Implemented — high-quality content page:** Created `/articles/what-to-do-when-your-semi-breaks-down-on-i-10.html`, a genuinely useful, step-by-step emergency-breakdown guide targeting the core "semi broke down on I-10" query. Includes BlogPosting + BreadcrumbList schema, internal links to the relevant service/repair pages, a call-dispatch CTA, and a related-nav row. Added to `sitemap.xml`, the articles index (front of grid), and `llms.txt`.
+- **Considered but correctly rejected:** Added `openingHoursSpecification` to business schema, then reverted — `site_audit.py` enforces that 24/7 applies to dispatch, not the shop, and the business schema already publishes 24/7 dispatch via `contactPoint`. Correct to keep the guardrail.
+- **Validation:** `site_audit.py` PASS (42 HTML pages, 34 JSON-LD blocks, 36 sitemap URLs); `node scripts/build_components.cjs --check` PASS; `node --check assets/main.js` PASS; `git diff --check` clean. Source/local only — production verification (deploy, indexing, Search Console query data) remains P0.
+
 ## Cleanup completed — 2026-12-30
 
 - Removed the superseded `SEO-AUDIT.md`, `CUSTOMER-WALKTHROUGH.md`, and `OWNER-GROWTH-PLAN.md` history logs. Their still-relevant actions are consolidated above; optional paid scopes remain parked for written owner approval.

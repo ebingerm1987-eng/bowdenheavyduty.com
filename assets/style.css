@@ -4833,6 +4833,9 @@ main > .section:nth-of-type(even) {
   background-size: cover, cover, cover;
 }
 
+/* Unique hero background per landing page — each page uses a distinct photo so
+   no two landing pages share the same background (avoids doorway-page repetition).
+   Non-landing pages (about, contact, articles, legal) keep the original shared scenes. */
 .page-hero-bg[data-scene="roadside"] { --page-hero-photo: url("/assets/photos/work/work-002-md.webp"); }
 .page-hero-bg[data-scene="workshop"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-007-600.webp"); }
 .page-hero-bg[data-scene="tires"] { --page-hero-photo: url("/assets/photos/work/work-015-md.webp"); }
@@ -4841,9 +4844,49 @@ main > .section:nth-of-type(even) {
 .page-hero-bg[data-scene="semi"] { --page-hero-photo: url("/assets/photos/equipment/truck.webp"); }
 .page-hero-bg[data-scene="diagnostics"] { --page-hero-photo: url("/assets/photos/team/employee-1.webp"); }
 
+/* Landing pages — one unique background each (non-office photos only). */
+.page-hero-bg[data-scene="axle-bay"]      { --page-hero-photo: url("/assets/photos/work/work-003-md.webp"); }
+.page-hero-bg[data-scene="cooling-bay"]   { --page-hero-photo: url("/assets/photos/work/work-005-md.webp"); }
+.page-hero-bg[data-scene="diagnostics-bay"] { --page-hero-photo: url("/assets/photos/shop/shop-001.webp"); }
+.page-hero-bg[data-scene="egr-bay"]      { --page-hero-photo: url("/assets/photos/work/work-011-md.webp"); }
+.page-hero-bg[data-scene="lube-bay"]     { --page-hero-photo: url("/assets/photos/shop/shop-002.webp"); }
+.page-hero-bg[data-scene="hydraulics-bay"] { --page-hero-photo: url("/assets/photos/shop/shop-004.webp"); }
+.page-hero-bg[data-scene="fluid-bay"]    { --page-hero-photo: url("/assets/photos/shop/shop-005.webp"); }
+.page-hero-bg[data-scene="tire-bay"]     { --page-hero-photo: url("/assets/photos/shop/shop-013.webp"); }
+.page-hero-bg[data-scene="panhandle-map"] { --page-hero-photo: url("/assets/photos/work/work-030-md.webp"); }
+.page-hero-bg[data-scene="auto-bay"]     { --page-hero-photo: url("/assets/photos/shop/shop-014.webp"); }
+.page-hero-bg[data-scene="bus-bay"]      { --page-hero-photo: url("/assets/photos/shop/shop-015.webp"); }
+.page-hero-bg[data-scene="inspection-bay"] { --page-hero-photo: url("/assets/photos/shop/shop-008.webp"); }
+.page-hero-bg[data-scene="cottondale-route"] { --page-hero-photo: url("/assets/photos/work/work-002-md.webp"); }
+.page-hero-bg[data-scene="ponce-route"]  { --page-hero-photo: url("/assets/photos/work/work-008-md.webp"); }
+.page-hero-bg[data-scene="mobile-bay"]   { --page-hero-photo: url("/assets/photos/work/work-013-md.webp"); }
+.page-hero-bg[data-scene="pm-bay"]       { --page-hero-photo: url("/assets/photos/shop/shop-030.webp"); }
+.page-hero-bg[data-scene="roadside-aid"] { --page-hero-photo: url("/assets/photos/work/work-015-md.webp"); }
+.page-hero-bg[data-scene="rv-bay"]       { --page-hero-photo: url("/assets/photos/shop/shop-031.webp"); }
+.page-hero-bg[data-scene="lockout-bay"]  { --page-hero-photo: url("/assets/photos/shop/shop-032.webp"); }
+
 @media (max-width: 768px) {
   .page-hero-bg { --page-hero-photo: url("/assets/photos/shop/responsive/shop-002-600.webp"); }
   .page-hero-bg[data-scene="semi"] { --page-hero-photo: url("/assets/photos/equipment/truck-600.webp"); }
+  .page-hero-bg[data-scene="axle-bay"]      { --page-hero-photo: url("/assets/photos/work/responsive/work-003-600.webp"); }
+  .page-hero-bg[data-scene="cooling-bay"]   { --page-hero-photo: url("/assets/photos/work/responsive/work-005-600.webp"); }
+  .page-hero-bg[data-scene="diagnostics-bay"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-001-600.webp"); }
+  .page-hero-bg[data-scene="egr-bay"]      { --page-hero-photo: url("/assets/photos/work/responsive/work-011-600.webp"); }
+  .page-hero-bg[data-scene="lube-bay"]     { --page-hero-photo: url("/assets/photos/shop/responsive/shop-002-600.webp"); }
+  .page-hero-bg[data-scene="hydraulics-bay"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-004-600.webp"); }
+  .page-hero-bg[data-scene="fluid-bay"]    { --page-hero-photo: url("/assets/photos/shop/responsive/shop-005-600.webp"); }
+  .page-hero-bg[data-scene="tire-bay"]     { --page-hero-photo: url("/assets/photos/shop/responsive/shop-013-600.webp"); }
+  .page-hero-bg[data-scene="panhandle-map"] { --page-hero-photo: url("/assets/photos/work/responsive/work-030-600.webp"); }
+  .page-hero-bg[data-scene="auto-bay"]     { --page-hero-photo: url("/assets/photos/shop/responsive/shop-014-600.webp"); }
+  .page-hero-bg[data-scene="bus-bay"]      { --page-hero-photo: url("/assets/photos/shop/responsive/shop-015-600.webp"); }
+  .page-hero-bg[data-scene="inspection-bay"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-008-600.webp"); }
+  .page-hero-bg[data-scene="cottondale-route"] { --page-hero-photo: url("/assets/photos/work/responsive/work-002-600.webp"); }
+  .page-hero-bg[data-scene="ponce-route"]  { --page-hero-photo: url("/assets/photos/work/responsive/work-008-600.webp"); }
+  .page-hero-bg[data-scene="mobile-bay"]   { --page-hero-photo: url("/assets/photos/work/responsive/work-013-600.webp"); }
+  .page-hero-bg[data-scene="pm-bay"]       { --page-hero-photo: url("/assets/photos/shop/responsive/shop-030-600.webp"); }
+  .page-hero-bg[data-scene="roadside-aid"] { --page-hero-photo: url("/assets/photos/work/responsive/work-015-600.webp"); }
+  .page-hero-bg[data-scene="rv-bay"]       { --page-hero-photo: url("/assets/photos/shop/responsive/shop-031-600.webp"); }
+  .page-hero-bg[data-scene="lockout-bay"]  { --page-hero-photo: url("/assets/photos/shop/responsive/shop-032-600.webp"); }
 }
 
 .page-hero-grid { z-index: 1; opacity: .34; }
