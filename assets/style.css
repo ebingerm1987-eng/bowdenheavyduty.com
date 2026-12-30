@@ -4866,7 +4866,9 @@ main > .section:nth-of-type(even) {
 .page-hero-bg[data-scene="lockout-bay"]  { --page-hero-photo: url("/assets/photos/shop/shop-004.webp"); }
 
 @media (max-width: 768px) {
-  .page-hero-bg { --page-hero-photo: url("/assets/photos/shop/responsive/shop-002-600.webp"); }
+  .page-hero-bg { --page-hero-photo: url("/assets/photos/work/responsive/work-002-600.webp"); }
+  .page-hero-bg[data-scene="diagnostics"] { --page-hero-photo: url("/assets/photos/team/responsive/employee-1-400.webp"); }
+  .page-hero-bg[data-scene="roadside"] { --page-hero-photo: url("/assets/photos/work/responsive/work-002-600.webp"); }
   .page-hero-bg[data-scene="semi"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-035-600.webp"); }
   .page-hero-bg[data-scene="company"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-017-600.webp"); }
   .page-hero-bg[data-scene="workshop"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-033-600.webp"); }

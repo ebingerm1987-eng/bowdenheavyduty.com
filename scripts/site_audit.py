@@ -1015,6 +1015,10 @@ def main() -> int:
         "articles/signs-your-automobile-has-an-engine-performance-issue.html": ("tel:+18507408081", "/contact.html?service=diesel-repair#service-form"),
         "articles/whats-causing-weak-airflow-in-your-semi-trucks-hvac-system.html": ("tel:+18507408081", "/contact.html?service=diesel-repair#service-form"),
         "articles/when-should-you-call-roadside-services-for-suspension-problems.html": ("tel:+18507408081", "/contact.html?service=emergency-roadside#service-form"),
+        "articles/mobile-diesel-mechanic-roadside-call.html": ("tel:+18507408081", "/contact.html?service=diesel-repair#service-form"),
+        "articles/semi-truck-overheating-on-i-10.html": ("tel:+18507408081", "/repairs/coolant-system-repair.html"),
+        "articles/fleet-preventive-maintenance-vs-breakdown-repair.html": ("tel:+18507408081", "/fleet.html"),
+        "articles/what-to-do-when-your-semi-breaks-down-on-i-10.html": ("tel:+18507408081", "/contact.html?service=emergency-roadside#service-form"),
     }
     article_cta_pattern = re.compile(r'<a\s+href="([^"]+)"\s+class="btn btn-(?:primary|outline) btn-lg">')
     for relative_path, expected_targets in article_cta_targets.items():
@@ -1023,6 +1027,21 @@ def main() -> int:
         for expected_target in expected_targets:
             if expected_target not in article_ctas:
                 errors.append(f"{relative_path}: service CTA row must lead directly to {expected_target}")
+    # Floor for any article NOT pinned above: every published article must still
+    # carry the dispatch call CTA and at least one outline next-step CTA.
+    article_paths = sorted((ROOT / "articles").glob("*.html"))
+    for article_path in article_paths:
+        if article_path.name == "index.html":
+            continue
+        rel_art = article_path.relative_to(ROOT).as_posix()
+        if rel_art in article_cta_targets:
+            continue
+        article_source = article_path.read_text(encoding="utf-8", errors="replace")
+        article_ctas = set(article_cta_pattern.findall(article_source))
+        if "tel:+18507408081" not in article_ctas:
+            errors.append(f"{rel_art}: article must carry the 24/7 dispatch call CTA (btn-lg)")
+        if not article_ctas - {"tel:+18507408081"}:
+            errors.append(f"{rel_art}: article must carry an outline next-step CTA (btn-lg)")
 
     conversion_pages = {
         "services/dot-inspection.html": "DOT inspection",
