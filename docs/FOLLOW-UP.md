@@ -240,6 +240,15 @@ Starting from `/index.html` and walking the highest-value pages (services hub, r
 - **Honest scope note:** this was a correctness sweep of existing copy — no offers, prices, hours, credentials, coverage, or service scope were added, removed, or reworded beyond the splice fixes. Guarantees about ranking/indexing remain impossible from the repo; see the 2026-12-30 indexing-readiness section for manual GSC/Bing steps.
 - **Validation:** `site_audit.py` PASS after the new guard (61 pages/41 JSON-LD/36 sitemap URLs/47 images) with FAQ-parity guard active; `build_components.cjs --check` PASS (61/61); `node --check assets/main.js` PASS; `node --input-type=module --check < functions/api/bookings.js` PASS; `git diff --check` clean.
 
+## Bing Webmaster Tools “image alt missing” warning — 2026-12-30
+
+Bing WMT flagged affected pages (including `/contact.html?service=*` query URLs and the five articles — sorted by crawl depth; the report appears to cover a crawl of the pre-branch live site) for images with no usable alt. Root cause on the current site: the decorative header and footer logo images used `alt=""` (legitimate ARIA-wise inside `aria-hidden` wrappers, but Bing reports empty alt as “missing”).
+
+- **Fix (site-wide, 78 images):** every `<img>` now carries non-empty, accurate alt text — header logos (`class="logo-img"`, 39 pages), footer/brand logos (`class="footer-logo-img"`, 37 pages), and the gallery lightbox template image (`alt="Bowden Heavy Duty photo"`; JS still replaces it with the photo caption on open, per `main.js`). No other empty-`alt` images remain anywhere (`grep` verified zero).
+- **Audit regression guard (`scripts/site_audit.py`):** the existing image check now also fails when an image’s alt attribute is present but empty (`has empty alt text`). Verified with a sabotage test (emptied one alt → audit FAIL; restored → PASS). Gallery caption↔alt parity rule unchanged.
+- **Not Bing-relevant but noted:** Bing may still show the warning until its next crawl of the deployed site; the fix only reaches the live site after this branch is merged to `main` and Pages redeploys.
+- **Validation:** `site_audit.py` PASS (61 pages/41 JSON-LD/36 sitemap URLs/47 images, stricter alt rule active); `build_components.cjs --check` PASS (61/61); `node --check assets/main.js` PASS; `git diff --check` clean.
+
 ## Operational references
 
 - `AGENTS.md` — working instructions and current-queue pointer.

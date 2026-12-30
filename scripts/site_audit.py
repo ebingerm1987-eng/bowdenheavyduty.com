@@ -694,6 +694,9 @@ def main() -> int:
             src = image.get("src", "(missing src)")
             if "alt" not in image:
                 errors.append(f"{relative}: image {image_number} ({src}) is missing alt text")
+            elif not str(image.get("alt") or "").strip():
+                # Bing Webmaster Tools reports empty alt attributes as missing.
+                errors.append(f"{relative}: image {image_number} ({src}) has empty alt text")
             for dimension in ("width", "height"):
                 value = image.get(dimension, "")
                 if not value or not value.isdigit() or int(value) <= 0:
