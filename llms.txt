@@ -1,6 +1,6 @@
 # Bowden Heavy Duty — llms.txt
 # Full site content for AI/LLM crawlers — Mobile Heavy-Duty Truck Repair
-# Last updated: 2026
+# Last updated: 2026-12-30
 
 ## SITE INFORMATION
 - Name: Bowden Heavy Duty
@@ -28,10 +28,10 @@ The ZIP tool uses approximate straight-line distance to an estimated ZIP-code lo
 Primary specialty: heavy-duty vehicle repair, especially semi-trucks and commercial trucks broken down on I-10. We also service fleets, trailers, buses, heavy equipment (skid steers, etc.), RVs/motorhomes, tow rigs, and light-duty autos.
 
 ## SERVICES (with page anchors)
-- 24/7 Emergency Roadside Assistance — /services.html#roadside
+- 24/7 Emergency Roadside Assistance — /services/roadside-assistance.html
   24/7 dispatch line; on-site response depends on location, technician availability, and current dispatch volume. Call to confirm availability.
-- Mobile Heavy-Duty Truck & Fleet Repair — /services.html#mobile-truck
-  Engine, transmission, clutch, brakes, electrical, cooling/HVAC, hydraulics
+- Mobile Heavy-Duty Truck & Fleet Repair — /services/mobile-truck-repair.html
+  Mobile semi-truck repair and I-10 breakdown diagnostics; engine, transmission, clutch, brakes, electrical, cooling/HVAC, hydraulics
 - Fleet Preventive Maintenance & Express Lube — /services.html#preventive-maintenance
   Scheduled PM, oil/fluid changes, grease service, fleet lube Express
 - Federal DOT Inspections — /services.html#dot-inspections
@@ -44,8 +44,8 @@ Primary specialty: heavy-duty vehicle repair, especially semi-trucks and commerc
 ## REPAIRS (detailed, with page anchors)
 - Engine & Emissions — /repairs.html#engine-emissions
   Diesel engine repair/overhaul, exhaust systems, EGR/DPF diagnostics and repairs, cooling/HVAC. DPF diagnostics and regeneration assistance are distinct from filter cleaning, which is not offered.
-- Electrical & Diagnostics — /repairs.html#electrical-diagnostics
-  Computer diagnostics (OBD/computers), electrical system repair, sensor/gauge repair, alternator/starter/battery
+- Electrical & Diagnostics — /repairs/diagnostics-electrical-repair.html
+  Mobile diesel diagnostics and electrical repair for I-10 breakdowns; computer diagnostics (OBD/computers), electrical system repair, sensor/gauge repair, alternator/starter/battery
 - Drivetrain & Chassis — /repairs.html#drivetrain-chassis
   Transmission & clutch work, driveline/axle repair, brake systems (air & hydraulic), suspension repair (air ride, springs, shocks)
 - Hydraulics — /repairs.html#hydraulics
