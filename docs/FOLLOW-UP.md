@@ -15,7 +15,7 @@ This is the current actionable list. Completed history remains in `AI-AGENT-ROAD
 ## Pre-merge audit — 2026-12-30
 
 - The earlier PR #70 head `28d2793` reproduced 11 static-audit failures in a temporary archive of the committed files. The updated branch includes the required fixes and public IndexNow key. Static site audit and Cloudflare Pages have passed on the committed branch; revalidate after any subsequent commit and do not merge without authorization.
-- SEO review found no duplicate indexable titles, descriptions, or canonicals; metadata/social parity and sitemap/canonical checks pass. `llms.txt` describes dispatch-only hours, matches the verified 39-photo gallery, and no longer claims to be a full-site dump.
+- SEO review found no duplicate indexable titles, descriptions, or canonicals; metadata/social parity and sitemap/canonical checks pass. `llms.txt` describes dispatch-only hours, matches the verified 46-photo gallery, and no longer claims to be a full-site dump.
 - Redundancy review: repeated footer/coverage/dispatch markup is generated from shared partials and is intentional. The two public I-10 route guides have distinct route/operator/direction content and existing approval history, so they were not treated as disposable duplicates. Drafts remain unlinked and noindex, but the launch note now warns that they are still static files if merged.
 - `work-003-md.webp` and `work-012-md.webp` are unreferenced by public HTML; they were left for an explicit owner cleanup decision rather than deleted during this audit. `.arena/` is now ignored so QA screenshots stay out of commits.
 
@@ -314,3 +314,17 @@ Bing WMT flagged affected pages (including `/contact.html?service=*` query URLs 
 - **Checked and found OK (no change needed):** robots.txt (explicit AI-crawler welcomes + both sitemaps); noindex on thanks/404/dispatch; image-sitemap covers every photo-bearing sitemap URL (the 7 missing sitemap URLs — repairs/contact/fleet/reviews/careers/privacy/terms — carry no photos); all favicon/manifest assets present and valid (ICO magic + 3 images; PNG dims match manifest); JSON-LD entity `@id` references resolve (`#business` defined on index/services/about and referenced by articles/services); RSS alternate present on all article pages; CNAME matches domain; `.nojekyll`, 404 page, humans.txt, IndexNow key file all in place.
 - **Validation:** `site_audit.py` PASS (66 pages / 48 JSON-LD blocks / 43 sitemap URLs); `test_indexnow.py` 7/7; Node suite 29/29; `build_components.cjs --check` PASS (66/66); `node --input-type=module --check < functions/api/bookings.js` PASS; `git diff --check` clean; all JSON-LD re-parsed.
 - **Manual follow-ups (off-site):** merge to `main` is required before any of this reaches production; re-run Search Console / Bing Webmaster Tools coverage after deploy; DPF scope decision still pending from owner (audit guard and hold docs unchanged); optional `.well-known/security.txt` not added (maintenance burden, low SEO value) — revisit if the owner wants it.
+
+## Growth addition #6 — Repository & project hygiene sweep — 2026-12-30
+
+- **Sitemap lastmod verified uniform:** all 43 sitemap URLs carry `2026-12-30`; zero entries missing lastmod — freshness signal consistent for re-crawl heuristics.
+- **Heading hierarchy audit (all indexable pages):** every page has a single first `h1` and no skipped heading levels; `dispatch.html`’s former double-`h1` was the only violation (fixed in #5). No page starts below h1. No skips remain.
+- **Forms:** `autocomplete`/`inputmode` already correct on name/tel/email/postal-code/organization across contact, fleet, careers and ZIP estimators (spot-checked `contact.html` wizard, `fleet.html` inquiry, both coverage ZIP inputs). No changes needed.
+- **Mixed content / console noise:** zero `src|href="http://` occurrences; zero `console.log` in shipped JS; `prefers-reduced-motion` honored in three CSS blocks; no stale `?v=` asset references.
+- **CI (`site-integrity.yml`) coverage confirmed:** runs the full local gate (audit, IndexNow tests, Node suite, component check, module syntax) — local pass now equals CI pass. IndexNow workflow correctly ignores `?v=`-only churn (`ASSET_VERSION_RE`); left as-is.
+- **Drafts directory:** contains only a README — no noindex-leak risk.
+- **Entity/schema:** `@id` references resolve (`#business` defined on index/services/about and referenced elsewhere); reviews/careers intentionally carry BreadcrumbList only (no invented Review/AggregateRating schema, per P1 hold).
+- **New: `.editorconfig`** — root, UTF-8, LF, 2-space indent, final newline; markdown keeps trailing whitespace; binary assets exempt. Verified zero trailing whitespace in tracked text files, so the config is honest as of this commit.
+- **Doc accuracy:** corrected the one present-tense stale number in this queue (39→46-photo gallery reference). Historical log entries intentionally left as written.
+- **Validation:** `site_audit.py` PASS (66 pages / 48 JSON-LD blocks / 43 sitemap URLs); Node suite 29/29; component check 66/66; `git diff --check` clean.
+- **Off-site blockers unchanged:** merge authorization, Search Console / Bing re-crawl, GBP categories, DPF scope — all require the owner. No merge or deployment authorized or performed.
