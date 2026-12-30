@@ -439,3 +439,14 @@ Scope: build on/improve the site beyond the prior QA pass. One new content asset
 ### Chipley page addendum — contextual cross-links (2026-12-30, commit a11145b)
 
 Four existing pages already mention Chipley/Washington County in editorial copy; those mentions now link to the new landing page: `repairs/diagnostics-electrical-repair.html`, `repairs/hydraulics-repair.html`, `services/bus-repair.html`, `services/preventive-maintenance.html`. No new copy, no anchor stuffing — audit PASS (70/52/47/47) and components 70/70 after the change; PR #74 CI green (Static site audit 9s, Cloudflare Pages pass). Still in draft: PR #74 unmerged awaiting owner authorization.
+
+## Pre-merge QA pass & merge authorization — 2026-12-30 (PR #74 branch)
+
+User authorized merging this branch (“let's merge”, 2026-12-30) after a full QA sweep. Pre-merge state of the branch: 60 files vs `main` (+1,690/−56), zero deletions, working tree clean, commits 8b9c89a → 866c06f → 4c5d72e → a11145b → 53aef29.
+
+**QA battery (all local, run against the branch tip) — PASS:**
+- `scripts/site_audit.py`: 70 pages / 52 JSON-LD blocks / 47 sitemap URLs / 47 responsive images — PASS with anti-slop gates active.
+- Standalone battery: 52/52 JSON-LD blocks parse; exactly one H1 on every indexable page; titles and descriptions unique sitewide (descriptions ≥120 chars); all indexable pages self-canonical on the apex domain; 3,762 internal href/src/srcset targets resolve (query strings stripped correctly); 557 internal #fragment links verified against target ids; sitemap.xml 47 URLs — no duplicates, no missing files, no noindex entries, and every indexable page present (articles index maps to `/articles/`); image-sitemap.xml 110 entries — every referenced file present; feed.xml 10 items, unique GUIDs; llms.txt listed paths all resolve; site.webmanifest icons exist; `_redirects` file targets and their #fragments all resolve (incl. services/repairs fragments); all og:image files present.
+- False positives from a first-pass checklist (query strings, `sms:` links, directory-index sitemap URLs, `_redirects` fragments) were script bugs, not site defects — corrected and re-verified.
+- Node suites 29/29; component check 70/70; XML re-parse OK; `git diff --check` clean; PR #74 CI green on the branch tip (Static site audit pass 10s, Cloudflare Pages pass).
+- **Not verifiable locally (owner-side, post-deploy):** live rendering/CWV/Lighthouse, Web3Forms delivery, Search Console/Bing re-crawl + IndexNow submission for the new URLs (Bay County, Chipley), GBP/review velocity/citations/backlinks, estimator ZIPs 32438/32456 confirmation, DPF scope decision.
