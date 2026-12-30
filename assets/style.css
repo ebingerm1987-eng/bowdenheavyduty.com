@@ -4889,6 +4889,13 @@ main > .section:nth-of-type(even) {
   .page-hero-bg[data-scene="lockout-bay"]  { --page-hero-photo: url("/assets/photos/shop/responsive/shop-004-600.webp"); }
 }
 
+/* Hero photo focal-point variants — cycle so landing pages differ in how the
+   background photo is framed behind the text, not just which photo is used. */
+.page-hero-bg[data-focus="left"]  { background-position: center, center, 28% 54%; }
+.page-hero-bg[data-focus="top"]   { background-position: center, center, center 20%; }
+.page-hero-bg[data-focus="low"]   { background-position: center, center, center 82%; }
+.page-hero-bg[data-focus="right"] { background-position: center, center, 74% 54%; }
+
 .page-hero-grid { z-index: 1; opacity: .34; }
 
 @media (max-width: 700px) {
@@ -5113,6 +5120,17 @@ main > .section:nth-of-type(even) {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     gap: var(--sp-8);
     align-items: center;
+  }
+  /* Reversed lead layout: copy on the left, photo on the right. Used on
+     alternating landing pages so each page's picture placement differs. */
+  .subpage-lead-grid[data-layout="reverse"] {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  }
+  .subpage-lead-grid[data-layout="reverse"] .subpage-photo {
+    order: 2;
+  }
+  .subpage-lead-grid[data-layout="reverse"] .subpage-lead-copy {
+    order: 1;
   }
 }
 .subpage-photo {
