@@ -4632,6 +4632,7 @@ main > .section:nth-of-type(even) {
 .page-hero-bg[data-scene="chipley-bay"] { --page-hero-photo: url("/assets/photos/roadside/mobile-truck-roadside.webp"); }
 .page-hero-bg[data-scene="jackson-county"] { --page-hero-photo: url("/assets/photos/shop/shop-034.webp"); }
 .page-hero-bg[data-scene="walton-county"] { --page-hero-photo: url("/assets/photos/roadside/vehicle-roadside-service.webp"); }
+.page-hero-bg[data-scene="holmes-county"] { --page-hero-photo: url("/assets/photos/roadside/roadside-team.webp"); }
 
 @media (max-width: 768px) {
   .page-hero-bg { --page-hero-photo: url("/assets/photos/work/responsive/work-002-600.webp"); }
@@ -4663,6 +4664,7 @@ main > .section:nth-of-type(even) {
   .page-hero-bg[data-scene="chipley-bay"] { --page-hero-photo: url("/assets/photos/roadside/responsive/mobile-truck-roadside-600.webp"); }
   .page-hero-bg[data-scene="jackson-county"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-034-600.webp"); }
   .page-hero-bg[data-scene="walton-county"] { --page-hero-photo: url("/assets/photos/roadside/responsive/vehicle-roadside-service-600.webp"); }
+  .page-hero-bg[data-scene="holmes-county"] { --page-hero-photo: url("/assets/photos/roadside/responsive/roadside-team-600.webp"); }
 }
 
 /* Hero photo focal-point variants — cycle so landing pages differ in how the
