@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>How to Read Diesel Fault Codes | Bowden Heavy Duty</title>
+  <meta name="description" content="SPN, FMI and P-codes in plain English — what a diesel fault code does and doesn't tell you, what to capture before clearing one, and when to call mobile diagnostics.">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-64.png" type="image/png" sizes="64x64">
+  <link rel="canonical" href="https://bowdenheavyduty.com/articles/diesel-fault-codes-explained.html">
+  <meta name="theme-color" content="#0b0f17">
+  <meta name="format-detection" content="telephone=yes">
+  <link rel="apple-touch-icon" href="/assets/favicon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Read Diesel Fault Codes | Bowden Heavy Duty">
+  <meta property="og:description" content="SPN, FMI and P-codes in plain English — what a diesel fault code does and doesn't tell you, what to capture before clearing one, and when to call mobile diagnostics.">
+  <meta property="og:url" content="https://bowdenheavyduty.com/articles/diesel-fault-codes-explained.html">
+  <meta property="og:image" content="https://bowdenheavyduty.com/assets/photos/og/og-article-fault-codes.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bowden Heavy Duty technician diagnosing the charging and starting system in an engine bay">
+  <meta property="og:site_name" content="Bowden Heavy Duty">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2026-12-30T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-30T00:00:00Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Read Diesel Fault Codes | Bowden Heavy Duty">
+  <meta name="twitter:description" content="SPN, FMI and P-codes in plain English — what a diesel fault code does and doesn't tell you, what to capture before clearing one, and when to call mobile diagnostics.">
+  <meta name="twitter:image" content="https://bowdenheavyduty.com/assets/photos/og/og-article-fault-codes.jpg">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://bowdenheavyduty.com/articles/diesel-fault-codes-explained.html#article",
+      "mainEntityOfPage": "https://bowdenheavyduty.com/articles/diesel-fault-codes-explained.html",
+      "headline": "How to Read Diesel Fault Codes — and What to Do With Them",
+      "url": "https://bowdenheavyduty.com/articles/diesel-fault-codes-explained.html",
+      "inLanguage": "en-US",
+      "author": {
+        "@type": "Person",
+        "name": "Kevin Bowden",
+        "jobTitle": "Owner & Lead Technician",
+        "description": "Licensed mechanic, former truck driver, 25+ years of industry experience. MVAC-certified."
+      },
+      "publisher": {
+        "@id": "https://bowdenheavyduty.com/#business"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Diesel Engine Diagnostics"
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://bowdenheavyduty.com/articles/#blog",
+        "name": "Bowden Heavy Duty Articles & Tips"
+      },
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "image": "https://bowdenheavyduty.com/assets/photos/og/og-article-fault-codes.jpg"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://bowdenheavyduty.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Articles & Tips",
+          "item": "https://bowdenheavyduty.com/articles/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to Read Diesel Fault Codes",
+          "item": "https://bowdenheavyduty.com/articles/diesel-fault-codes-explained.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should I clear the code myself before the mechanic arrives?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No — not if you can avoid it. Clearing erases freeze-frame data and stored records the scan uses to pinpoint the cause. If the truck is safe to operate and you must clear one to limp to a rest area, write down the exact code, lamp status and freeze-frame values first, and tell dispatch what was cleared and when."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did the same code come back right after the part was replaced?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A returning code almost always points back to the circuit, not the component — chafed wiring, a corroded connector, a bad ground or a shared reference. It can also mean the original code named a symptom rather than the cause, which is why diagnosis starts with the circuit and the data, not the parts counter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between an active, pending and stored code?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Active codes are faulting right now and may light the lamp or cut power; pending codes saw a fault that has not yet met the calibration’s confirmation threshold; stored codes are history. Pending codes are early warnings — fix them before they become a derate on the shoulder."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can any scanner read a heavy-duty diesel code?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Light-duty OBD-II readers pull P-codes on pickups, but heavy-duty J1939 SPN/FMI codes on Class 8 trucks need a commercial-grade tool with the right vehicle protocols. That is exactly the tooling we carry on the mobile truck — the scan happens at the truck, wherever it stopped."
+          }
+        }
+      ]
+    }
+  ]
+}</script>
+  <link rel="preload" href="/assets/fonts/inter-v5.3.1-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/archivo-black-v5.3.1-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="/assets/photos/field/engine-scan-diagnostics.webp" imagesrcset="/assets/photos/field/responsive/engine-scan-diagnostics-600.webp 600w, /assets/photos/field/responsive/engine-scan-diagnostics-800.webp 800w, /assets/photos/field/engine-scan-diagnostics.webp 1200w" imagesizes="(max-width: 800px) calc(100vw - 2rem), 760px" fetchpriority="high">
+  <link rel="alternate" type="application/rss+xml" title="Bowden Heavy Duty Articles &amp; Tips" href="/feed.xml">
+  <link rel="stylesheet" href="/assets/style.css?v=20261230k">
+
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header" role="banner">
+  <div class="container header-inner">
+    <a href="/" class="site-logo" aria-label="Bowden Heavy Duty - Home">
+      <span class="logo-mark" aria-hidden="true"><img class="logo-img" src="/assets/photos/logo/logo-128.webp" alt="Bowden Heavy Duty logo" width="116" height="116" loading="eager" decoding="async"></span><span class="site-logo-text">Bowden Heavy Duty<span class="site-logo-tagline">Mobile Heavy-Duty Repair</span></span>
+    </a>
+    <nav class="nav-links" id="nav" aria-label="Primary navigation">
+      <a href="/">Home</a>
+      <a href="/services.html">Services</a>
+      <a href="/repairs.html">Repairs</a>
+      <a href="/about.html">About</a>
+      <a href="/reviews.html">Reviews</a>
+      <a href="/careers.html">Careers</a>
+      <a href="/fleet.html">Fleet Accounts</a><a href="/contact.html">Contact</a><a href="/services.html#route-guides">I-10 Guides</a>
+
+    <div class="nav-cta">
+      <a href="tel:+18507408081" class="nav-phone" aria-label="Call dispatch (850) 740-8081">
+        <svg width="14" height="14" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        (850) 740-8081
+      </a>
+      <a href="/contact.html#service-form" class="btn btn-primary btn-sm">Service Request <svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div></nav>
+    <button type="button" class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-controls="nav" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main id="main-content">
+<section class="page-hero" aria-labelledby="page-hero-title">
+  <div class="page-hero-bg" data-scene="semi" aria-hidden="true"><div class="page-hero-grid"></div></div>
+  <div class="container page-hero-content">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="/articles/">Articles &amp; Tips</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span class="current" aria-current="page">How to Read Diesel Fault Codes</span>
+    </nav>
+    <h1 class="page-hero-title" id="page-hero-title">How to Read Diesel Fault Codes — and What to Do With Them</h1>
+    <p class="page-hero-lead">That warning lamp is not the breakdown — it is the truck telling you which system is unhappy. Here is how diesel fault codes actually work, what to capture before anyone clears the light, and the point at which you stop guessing and call mobile diagnostics.</p>
+    <p class="article-byline" style="font-size:var(--fs-sm);color:var(--text-dim);margin-top:var(--sp-4);letter-spacing:0.02em;">By <strong>Kevin Bowden</strong> &middot; Owner &amp; Lead Technician &middot; Published December 30, 2026 &middot; Updated December 30, 2026</p>
+  </div>
+</section>
+<section class="subpage-assurance" aria-label="Bowden Heavy Duty service commitments">
+  <div class="container subpage-assurance-grid">
+    <a class="subpage-assurance-item dispatch-assurance" href="tel:+18507408081">
+      <span class="assurance-icon" aria-hidden="true">24/7</span>
+      <span><strong>Dispatch is always open</strong><small>Call (850) 740-8081</small></span>
+    </a>
+    <div class="subpage-assurance-item">
+      <span class="assurance-icon" aria-hidden="true">✓</span>
+      <span><strong>Pensacola to Tallahassee</strong><small>Mobile service comes to your location</small></span>
+    </div>
+    <div class="subpage-assurance-item">
+      <span class="assurance-icon" aria-hidden="true">✓</span>
+      <span><strong>Net-30 by approval</strong><small>Confirmed in writing during account setup</small></span>
+    </div>
+  </div>
+</section>
+<section class="section" id="body" aria-labelledby="body-heading">
+  <div class="container">
+    <div class="section-label">Diagnostics &amp; Electrical</div>
+    <p style="font-size:var(--fs-sm);color:var(--muted);margin:calc(-1 * var(--sp-3)) 0 var(--sp-5);">Published December 30, 2026 &middot; Updated December 30, 2026 &middot; By Kevin Bowden, Owner &amp; Lead Technician</p>
+    <figure class="subpage-photo article-lead-photo"><img src="/assets/photos/field/engine-scan-diagnostics.webp" srcset="/assets/photos/field/responsive/engine-scan-diagnostics-600.webp 600w, /assets/photos/field/responsive/engine-scan-diagnostics-800.webp 800w, /assets/photos/field/engine-scan-diagnostics.webp 1200w" sizes="(max-width: 800px) calc(100vw - 2rem), 760px" alt="Bowden Heavy Duty technician reading diesel fault codes on an in-cab-grade scan tool in the engine bay" width="1200" height="800" loading="eager" decoding="async"><figcaption>The fault code is the starting point of the diagnosis — never the end of it.</figcaption></figure>
+    <h2 class="section-title" id="body-heading">Two Dialects: OBD-II P-Codes and J1939 SPN/FMI</h2>
+    <p style="color:var(--text-dim);margin-bottom:var(--sp-4);max-width:760px;">Small diesels and pickups speak OBD-II: a letter and four digits, like <strong>P0087</strong> (low fuel-rail pressure). Class 8 commercial trucks speak SAE J1939: an <strong>SPN</strong> (Suspect Parameter Number — which parameter or system) and an <strong>FMI</strong> (Failure Mode Identifier — how it failed). A code like <em>SPN 168 FMI 0</em> means the charging/battery voltage parameter reported data valid but above the normal range. You do not need to memorize the dictionary — you need to know which dialect your truck speaks and resist the urge to clear the lamp before anyone reads it.</p>
+
+    <h2 class="section-title" id="mean-heading">What a Fault Code Is — and What It Isn&rsquo;t</h2>
+    <p style="color:var(--text-dim);margin-bottom:var(--sp-4);max-width:760px;">A fault code is the module&rsquo;s report of <strong>what</strong> looked wrong and <strong>when</strong>, not a verdict on <strong>why</strong>. A low-oil-pressure code can be an actual pressure problem, a failing sender, or a wiring fault — the code cannot tell them apart. That is why a real diagnosis crosses the code against freeze-frame data (engine speed, load, hours, temperatures at the moment it faulted) and against physical tests: voltage drop, resistance, pressure, flow and continuity. Anyone who replaces the part named in the code without testing is gambling with your tow bill.</p>
+
+    <h2 class="section-title" id="capture-heading">What to Capture Before Anything Gets Cleared</h2>
+    <ol style="color:var(--text-dim);max-width:760px;line-height:1.8;padding-left:var(--sp-5);margin-bottom:var(--sp-4);">
+      <li><strong>The exact code(s)</strong> — SPN/FMI or P-number, plus whether the tool flags them active, pending or stored.</li>
+      <li><strong>Freeze-frame data</strong> — engine hours, rpm, load, coolant/EGT temperature and vehicle speed at the moment the fault set.</li>
+      <li><strong>Lamp behavior</strong> — did the check-engine light come on and stay on, flash, or never light? Flashing or solid amber vs. red stop-engine lamps are different urgency tiers.</li>
+      <li><strong>Timeline and triggers</strong> — when it started, what changed (fuel, filters, a missed service, a jump, a tow), and what the truck was doing at the time.</li>
+      <li><strong>Any recent work</strong> — a week-old sensor swap or chafed-wire repair can hold the answer to this code.</li>
+      <li><strong>Photos of the dash</strong> at the moment it faulted, and the stored code list from your own reader if you have one.</li>
+    </ol>
+    <p style="color:var(--text-dim);margin-bottom:var(--sp-4);max-width:760px;">Hand that list to dispatch or the technician and the on-site diagnosis starts a chapter ahead. Clear codes only as a deliberate diagnostic step — never as a fix.</p>
+
+    <h2 class="section-title" id="common-heading">The Codes You&rsquo;ll Actually See on a Heavy-Duty Diesel</h2>
+    <div style="display:grid;gap:var(--sp-4);grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:var(--sp-6) 0;">
+      <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--sp-5);"><h3 style="font-family:Inter,sans-serif;font-size:var(--fs-base);font-weight:700;color:var(--text);margin-bottom:var(--sp-3);">SPN 168 — Battery / charging voltage</h3><p style="font-size:var(--fs-sm);color:var(--text-dim);line-height:1.6;">The electrical system&rsquo;s health report. Low voltage points to cables, grounds, alternator output or dying batteries; high voltage points at the regulator. On a diesel, this one lamp cascades into everything electronic the truck owns. See <a class="inline-article-link" href="/repairs/diagnostics-electrical-repair.html">diagnostics &amp; electrical repair</a>.</p></div>
+      <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--sp-5);"><h3 style="font-family:Inter,sans-serif;font-size:var(--fs-base);font-weight:700;color:var(--text);margin-bottom:var(--sp-3);">SPN 110 — Engine coolant temperature</h3><p style="font-size:var(--fs-sm);color:var(--text-dim);line-height:1.6;">Data valid but above the normal range (FMI 0) is the truck protecting itself from a boil-over — low coolant, a stuck thermostat, a plugged radiator or a windmilling fan clutch. This is never a &ldquo;clear it and drive&rdquo; code. See <a class="inline-article-link" href="/repairs/coolant-system-repair.html">mobile coolant system repair</a>.</p></div>
+      <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--sp-5);"><h3 style="font-family:Inter,sans-serif;font-size:var(--fs-base);font-weight:700;color:var(--text);margin-bottom:var(--sp-3);">SPN 100 — Engine oil pressure</h3><p style="font-size:var(--fs-sm);color:var(--text-dim);line-height:1.6;">FMI 1 (data valid but below normal) is a stop-and-investigate code — actual low pressure, a failing oil-pressure switch, or circuit trouble that must be separated before the engine makes a metal-on-metal decision for you. See <a class="inline-article-link" href="/repairs/diagnostics-electrical-repair.html">diagnostics &amp; electrical repair</a>.</p></div>
+      <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--sp-5);"><h3 style="font-family:Inter,sans-serif;font-size:var(--fs-base);font-weight:700;color:var(--text);margin-bottom:var(--sp-3);">SPN 97 — Water in fuel</h3><p style="font-size:var(--fs-sm);color:var(--text-dim);line-height:1.6;">The separator did its job — fuel with water in it reached the sensor. Left alone it ends in injector or pump damage. The fix is usually draining and resolving the source (tank condensation, bad fuel), not parts.</p></div>
+      <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--sp-5);"><h3 style="font-family:Inter,sans-serif;font-size:var(--fs-base);font-weight:700;color:var(--text);margin-bottom:var(--sp-3);">P0087 — Fuel rail / supply pressure low</h3><p style="font-size:var(--fs-sm);color:var(--text-dim);line-height:1.6;">On smaller diesels and pickups: the high-pressure side is not making rail pressure — filter restriction, lift-pump weakness, a suction leak, or failing injection hardware. Pair it with freeze frame (under load it means one thing, at idle another) before touching parts.</p></div>
+      <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--sp-5);"><h3 style="font-family:Inter,sans-serif;font-size:var(--fs-base);font-weight:700;color:var(--text);margin-bottom:var(--sp-3);">P0401 — EGR flow insufficient</h3><p style="font-size:var(--fs-sm);color:var(--text-dim);line-height:1.6;">A classic on diesels with an EGR system: flow below the calibrated expectation, usually because of carbon — not electrically failed parts. Diagnostics before cleaning or replacement matters here; the pattern in the data tells the difference. See <a class="inline-article-link" href="/repairs/egr-repair.html">EGR repair &amp; diagnostics</a>.</p></div>
+    </div>
+
+    <h2 class="section-title" id="when-call-heading">Keep Driving or Call Now: the Honest Split</h2>
+    <p style="color:var(--text-dim);margin-bottom:var(--sp-4);max-width:760px;"><strong>Call now</strong> for any red stop-engine lamp, any oil-pressure or overheating code, water in fuel combined with rough running, or a derate (reduced power) that appeared while the truck was working — every one of those protects the engine from &ldquo;trying to finish the load.&rdquo; <strong>Schedule, don&rsquo;t panic</strong> for stored or pending codes with no lamp and no drivability change — get them read at the next service window, not ignored until they mature into the two o&rsquo;clock breakdown. If you are on I-10 and the truck is losing power, treat it as a call, not a gamble: <a class="inline-article-link" href="/articles/what-to-do-when-your-semi-breaks-down-on-i-10.html">the I-10 breakdown checklist</a> covers the shoulder protocol.</p>
+
+    <h2 class="section-title" id="what-we-do-heading">What Happens When We Read the Code on Site</h2>
+    <p style="color:var(--text-dim);margin-bottom:var(--sp-4);max-width:760px;">The commercial scan tool reads J1939 SPN/FMI and OBD P-codes, then the diagnosis crosses the freeze frame against live data — sensor voltages, commanded vs. actual values, pressures and temperatures — and against a physical test of the suspect circuit. From there you get the finding in plain English, the options and what each costs, before any work is authorized. See <a class="inline-article-link" href="/articles/mobile-diesel-mechanic-roadside-call.html">what a mobile diesel mechanic does on a breakdown call</a> and <a class="inline-article-link" href="/articles/mobile-diesel-repair-cost-factors.html">how the quote gets built</a> — or just call <a class="inline-article-link" href="tel:+18507408081">(850) 740-8081</a> and describe the lamp and the symptoms.</p>
+
+    <h2 class="section-title" id="faq-heading">Frequently Asked Questions</h2>
+    <div style="display:grid;gap:var(--sp-4);max-width:760px;margin-bottom:var(--sp-6);">
+      <div><h3 style="font-family:Inter,sans-serif;font-size:var(--fs-base);font-weight:700;color:var(--text);">Should I clear the code myself before the mechanic arrives?</h3><p style="color:var(--text-dim);line-height:1.7;">No — not if you can avoid it. Clearing erases freeze-frame data and stored records the scan uses to pinpoint the cause. If the truck is safe to operate and you must clear one to limp to a rest area, write down the exact code, lamp status and freeze-frame values first, and tell dispatch what was cleared and when.</p></div>
+      <div><h3 style="font-family:Inter,sans-serif;font-size:var(--fs-base);font-weight:700;color:var(--text);">Why did the same code come back right after the part was replaced?</h3><p style="color:var(--text-dim);line-height:1.7;">A returning code almost always points back to the circuit, not the component — chafed wiring, a corroded connector, a bad ground or a shared reference. It can also mean the original code named a symptom rather than the cause, which is why diagnosis starts with the circuit and the data, not the parts counter.</p></div>
+      <div><h3 style="font-family:Inter,sans-serif;font-size:var(--fs-base);font-weight:700;color:var(--text);">What&rsquo;s the difference between an active, pending and stored code?</h3><p style="color:var(--text-dim);line-height:1.7;">Active codes are faulting right now and may light the lamp or cut power; pending codes saw a fault that has not yet met the calibration&rsquo;s confirmation threshold; stored codes are history. Pending codes are early warnings — fix them before they become a derate on the shoulder.</p></div>
+      <div><h3 style="font-family:Inter,sans-serif;font-size:var(--fs-base);font-weight:700;color:var(--text);">Can any scanner read a heavy-duty diesel code?</h3><p style="color:var(--text-dim);line-height:1.7;">Light-duty OBD-II readers pull P-codes on pickups, but heavy-duty J1939 SPN/FMI codes on Class 8 trucks need a commercial-grade tool with the right vehicle protocols. That is exactly the tooling we carry on the mobile truck — the scan happens at the truck, wherever it stopped.</p></div>
+    </div>
+
+    <h2 class="section-title" id="coverage-heading">Where We Come to You</h2>
+    <p style="color:var(--text-dim);margin-bottom:var(--sp-6);max-width:760px;">24/7 mobile dispatch from Youngstown, FL — approximate 100-mile straight-line radius, Pensacola to Tallahassee including Cottondale, Grand Ridge and Ponce de Leon, with priority I-10 and US 231 corridor coverage in the six-county core. Dispatch confirms current availability and ETA on every call — see <a class="inline-article-link" href="/service-area.html">Service Area</a> for the full coverage breakdown and what to share when you call.</p>
+
+    <aside class="subpage-scope-card subpage-scope-card--wide" aria-labelledby="scan-heading" style="margin-top:var(--sp-6);">
+      <h3 id="scan-heading">Warning lamp on and no idea why?</h3>
+      <p>Call dispatch, describe the lamp and the symptoms, and we will confirm availability, ETA and the plan before any work begins. Or request service online and we will call you back.</p>
+      <div class="subpage-cta-row"><a href="tel:+18507408081" class="btn btn-primary">Call 24/7 Dispatch: (850) 740-8081</a><a href="/contact.html?service=diesel-repair#service-form" class="btn btn-outline">Request Mobile Diesel Repair</a></div>
+    </aside>
+<div class="subpage-cta-row"><a href="tel:+18507408081" class="btn btn-primary btn-lg">Call 24/7 Dispatch: (850) 740-8081</a><a href="/contact.html?service=diesel-repair#service-form" class="btn btn-outline btn-lg">Request Mobile Diesel Repair</a></div>
+  </div>
+</section>
+<nav class="article-related" aria-label="Related Bowden Heavy Duty pages"><div class="container"><span class="article-related-label">Related</span><a href="/articles/">All Articles &amp; Tips</a><a href="/repairs/diagnostics-electrical-repair.html">Diagnostics &amp; Electrical</a><a href="/articles/mobile-diesel-repair-cost-factors.html">Mobile Diesel Repair Cost</a><a href="/contact.html#service-form">Request Service</a></div></nav>
+</main>
+
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div style="display:flex;align-items:center;gap:var(--sp-3);">
+          <div class="footer-logo-mark" aria-hidden="true"><img class="footer-logo-img" src="/assets/photos/logo/logo-128.webp" alt="Bowden Heavy Duty logo" width="112" height="112" loading="lazy" decoding="async"></div>
+          <div class="footer-logo-text">Bowden Heavy Duty</div>
+        </div>
+        <!-- bhd:footer-coverage:start -->
+<p class="footer-coverage">24/7 mobile breakdown dispatch from Youngstown, FL: approximate 100-mile straight-line radius; Pensacola to Tallahassee (Cottondale, Grand Ridge, and Ponce de Leon); priority I-10 and US 231 / Highway 231; six-county core Bay, Gulf, Washington, Holmes, Jackson, and Walton. Dispatch confirms availability and ETA.</p>
+<!-- bhd:footer-coverage:end -->
+        <div class="social-links">
+
+        <a href="https://facebook.com/BowdenHeavyDuty" class="social-link" aria-label="Bowden Heavy Duty on Facebook" target="_blank" rel="noopener noreferrer">
+
+          <svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 21v-7.2h2.4l.4-2.8h-2.8V9.2c0-.8.3-1.4 1.4-1.4h1.5V5.3c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8V11H8v2.8h2.5V21z"/></svg>
+
+        </a>
+
+        <a href="https://g.page/r/CVWGVFjChJe6EBM/review" class="social-link" aria-label="Review Bowden Heavy Duty on Google" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.24 1.4-1.7 4.1-5.5 4.1-3.3 0-6-2.7-6-6.1s2.7-6.1 6-6.1c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.8 3.1 14.6 2.2 12 2.2 6.9 2.2 2.8 6.3 2.8 11.5S6.9 20.8 12 20.8c5.7 0 9.5-4.1 9.5-9.9 0-.7-.1-1.3-.2-1.8H12z"/></svg></a><a href="https://www.yelp.com/biz/bowden-heavy-duty-youngstown" class="social-link" aria-label="Bowden Heavy Duty on Yelp" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#9aabc0" aria-hidden="true"><path d="M12 2l2.9 6.9 7.4.4-5.7 4.8 1.8 7.1L12 17.7 5.6 21.2l1.8-7.1-5.7-4.8 7.4-.4L12 2z"/></svg></a>
+
+        </div>
+      </div>
+      <div class="footer-col"><h2>Services</h2><ul><li><a href="/services/roadside-assistance.html">Roadside Assistance</a></li><li><a href="/services/mobile-truck-repair.html">Mobile Truck Repair</a></li><li><a href="/services/trailer-repair.html">Trailer Repair</a></li><li><a href="/services/heavy-equipment-repair.html">Heavy Equipment Repair</a></li><li><a href="/services/preventive-maintenance.html">Preventive Maintenance</a></li><li><a href="/services/dot-inspection.html">DOT Inspections</a></li><li><a href="/services/rv-repair.html">RV &amp; Motorhome Repair</a></li><li><a href="/services.html">All Services</a></li></ul></div><div class="footer-col"><h2>Repairs</h2><ul><li><a href="/repairs.html#engine-emissions">Engine &amp; Emissions</a></li><li><a href="/repairs.html#electrical-diagnostics">Electrical &amp; Diagnostics</a></li><li><a href="/repairs.html#drivetrain-chassis">Drivetrain &amp; Chassis</a></li><li><a href="/repairs.html#tires-wheels">Tires &amp; Wheels</a></li><li><a href="/repairs.html#oil-fluid-changes">Oil &amp; Fluid Changes</a></li></ul></div><div class="footer-col"><h2>I-10 Guides</h2><ul><li><a href="/services/i-10-truck-repair-cottondale-grand-ridge.html">Cottondale &amp; Grand Ridge</a></li><li><a href="/services/i-10-truck-repair-defuniak-springs.html">DeFuniak Springs</a></li><li><a href="/services/i-10-truck-repair-ponce-de-leon-tallahassee.html">Ponce de Leon &amp; Tallahassee</a></li><li><a href="/services/i-10-truck-repair-marianna.html">Marianna</a></li><li><a href="/services.html#route-guides">All Route Guides</a></li></ul></div><div class="footer-col"><h2>Company</h2><ul><li><a href="/about.html">About Us</a></li><li><a href="/gallery.html">Shop Photos</a></li><li><a href="/service-area.html">Service Area</a></li><li><a href="/reviews.html">Reviews</a></li><li><a href="/careers.html">Careers</a></li><li><a href="/fleet.html">Fleet Accounts</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/articles/">Articles &amp; Tips</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Bowden Heavy Duty. All rights reserved. | 748 Greyhound Ln, Youngstown, FL 32466</p>
+      <nav class="footer-legal" aria-label="Legal">
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<div class="dispatch-bar" role="region" aria-label="24/7 Emergency Dispatch">
+  <a href="tel:+18507408081" class="bar-text"><svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>24/7 Dispatch: (850) 740-8081</a>
+</div>
+<script src="/assets/main.js?v=20261230e" defer></script>
+</body>
+</html>

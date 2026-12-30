@@ -24,6 +24,21 @@
 - After an authorized merge, follow [`docs/GITHUB-PAGES-LAUNCH.md`](docs/GITHUB-PAGES-LAUNCH.md) and `docs/POST-DEPLOY-CHECKLIST.md`: confirm the Pages build, then verify the live site, old-URL behavior, assets, forms, and indexing. The IndexNow workflow runs on `main` pushes; do not manually resubmit unchanged URLs.
 - Existing `drafts/*.html`, `dispatch.html`, and legacy hosting files remain static repository content when merged. Do not add new internal pages or change/delete legacy hosting files without an explicit owner/host decision. `noindex` is not access control, and GitHub Pages will not execute the legacy Functions or apply `_redirects`/`_headers`.
 
+## No AI-slop / no fabricated pages (non-negotiable)
+
+This is a **real business whose site goes live the moment a PR merges to `main`** (GitHub Pages publishes `main:/` to bowdenheavyduty.com). Nothing in a PR is a sandbox draft — anything unreviewed that merges is publicly served. Every agent that touches content works under these rules:
+
+- **Never invent business facts.** No invented prices, discounts, response times, ETAs, radius boundaries, service availability or coverage claims, certifications, licenses, years in business, awards, review counts or ratings, staff names, or customer details. Every factual claim must trace to one of: `site-config.json`, owner-approved copy already in the repo, `docs/APPROVAL-HOLD.md`-approved material, or a public verifiable source that is cited on the page (e.g., the FDOT exit list or truck-stop listings linked from the corridor guides). If you cannot source a claim, do not print it — ask, or omit it.
+- **No templated doorway pages.** A new indexable page must carry genuinely useful content that does not already exist on the site. If the only differences from an existing page are place names and a swapped title, it fails review **and CI** — `scripts/site_audit.py` computes 8-gram containment across all indexable pages and fails the build above 60%. Default to improving existing pages. A new local/landing page requires owner-approved, genuinely useful local content plus the standard "dispatch confirms availability and ETA" caveat, and the one-at-a-time process used for the corridor guides.
+- **No AI imagery, stock hotlinks, or generic visuals.** Owner job photos only, local files, descriptive alt text. `site_audit.py` rejects externally hosted `<img>` and generic alts ("image", "photo", ...).
+- **No placeholder or filler text.** Lorem ipsum, TODO/TBD, "coming soon", bracketed inserts, unsubstituted `{{tokens}}`, "sample/dummy content" — all hard-fail the audit.
+- **No generic AI-filler phrasing.** Write concrete, operational, local copy — what a driver or dispatcher actually needs. Banned-by-audit examples: "in today's fast-paced", "delve", "ever-evolving", "game-changing", "state-of-the-art", "world-class", "seamless", "elevate your", "unleash", "revolutionize". If a sentence would fit any company in any industry, rewrite it with this business's actual details.
+- **Reviews and ratings** appear only as owner-supplied excerpts; no `Review`/`AggregateRating` schema, ever, without explicit verified owner approval.
+- **Honesty in reporting.** End every content task by stating what was verified (checks, gates, sources) and what was not (live rendering, field CWV, form delivery, GSC/Bing treatment). Never report repository checks as production proof.
+- **Open-ended prompts** ("make it better", "add pages") do not authorize fabrication. If the missing ingredient is an owner fact (price, credential, local coverage, scope decision), ask for that specific fact; do not fill the gap with plausible invention to satisfy the request.
+
+`scripts/site_audit.py` enforces the mechanical subset of these rules in CI (see its "Anti-AI-slop guards" section); the rest are enforced by review of the PR diff. When in doubt, leave the page smaller, truer, and more specific.
+
 ## Required working practices
 
 - Work only on the current Arena branch. Do not switch or rename branches. Keep changes scoped to the user's request or one coherent roadmap item.
