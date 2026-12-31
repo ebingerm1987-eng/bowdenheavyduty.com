@@ -3582,6 +3582,7 @@ body { background-color: var(--bg); }
 
 /* The service truck is the homepage backdrop at every width. The mobile
    caption and service tags stay in normal flow below the call to action. */
+.hero-slogan { font-size: var(--fs-md); font-weight: 700; color: #ffe08a; margin: 0 0 var(--sp-4); letter-spacing: .01em; }
 .hero-lead a { color: #ffe08a; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
 .hero-lead a:hover { color: #fff; }
 
