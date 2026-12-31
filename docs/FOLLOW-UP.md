@@ -643,3 +643,25 @@ Owner go-ahead received in-session: "Yes, build Holmes County now." The flag fro
 - The EGR article stays strictly inside the owner-approved scope (EGR diagnostics and repair). An “aftertreatment/DPF” article was deliberately **not** published: audit gates forbid the wording; EGR content covers the adjacent diagnostic value without implying unoffered capability.
 - No credential, price, ETA, coverage or review claims were invented anywhere in the three articles. Prices remain deliberately absent (owner decision); CTAs point to dispatch and the service form.
 - Youngstown dispatch framing kept; no new counties or exits were claimed.
+
+## Shipped: PR #77 merged to main — 2026-12-31
+
+**Merged:** PR #77 (arena/c601e567-bowdenheavyduty-com -> main, merge commit 744ae63) carries the Dec-30 CTR rewrite (2c5a454) and the three Dec-31 articles (2de9bb3). Cloudflare Pages + static-site CI passed on the PR. Live homepage verified serving the brand-first title after cache TTL ("Bowden Heavy Duty | 24/7 Mobile Semi-Truck Repair, Florida Panhandle"). The owner search-visibility 90-day plan was delivered as a private Google Doc ("Bowden Heavy Duty - Search Visibility Plan (Dec 31, 2026)"): GSC re-indexing batches, GBP field-by-field, citation sweep, 30/60/90 calendar. GSC/GBP actions remain owner tasks.
+
+## Near-me content & anti-spam quality pass — 2026-12-31 (branch arena/bd7979e3-bowdenheavyduty-com, pre-merge)
+
+**Trigger:** owner asked to build more of the site for search visibility and to remove anything that would get it marked as spam, upgrading or cutting pages as needed. Evidence gathered first: `site_audit.py --report` (worst 8-gram containment 22% chipley<->panama-city vs 60% fail gate; thinnest indexable 264 words careers.html), titles use "near me" on 5 of 73 pages (no stuffing), zero hidden-text blocks, zero alt stuffing, no aggregateRating/priceRange, sitemap<->indexable bijection exact. Conclusion: **no mass deletion warranted**; the anti-slop gates are far from tripped and the local pages carry unique content. Cutting real pages without per-URL impression data would be guesswork and could erase local-relevance signals. Decision taken in-repo: upgrade quality, don't cut.
+
+**What shipped:**
+1. Three new original near-me articles targeting the GSC head terms, with the service pages keeping transactional intent: `/articles/mobile-tire-repair-semi-trucks.html` (mobile tire repair near me), `/articles/mobile-bus-repair-near-me.html` (bus repair), `/articles/mobile-rv-repair-near-me.html` (rv repair near me). ~1,100-1,400 words each; BlogPosting+BreadcrumbList JSON-LD; visible bylines; unique hero scenes (`tire-roadside` new in `style.css`, `bus-bay`/`rv-bay` reused); three new 1200x630 share crops (`assets/photos/og/og-article-tire-repair.jpg`, `og-article-bus-repair.jpg`, `og-article-rv-repair.jpg`). Wired into `articles/index.html` (cards + ItemList positions 14-16), `feed.xml` (16 items), `sitemap.xml` (56 URLs), `image-sitemap.xml` (119 entries), `llms.txt` (16 articles + log).
+2. **Sitewide rendering bug fixed:** double-escaped `&amp;amp;` in the shared footer I-10 Guides column (Panama City &amp; Bay County / Chipley &amp; Washington County) rendered as a literal "&amp;" on every page — corrected to `&amp;` in 55 files.
+3. Fixed a duplicated "Request Service" link in the EGR article's related-nav.
+4. CSS cache-buster bumped `?v=20261231a` -> `?v=20261231b` sitewide (56 files) for the new scene.
+
+**Validation:** `site_audit.py` PASS (79 pages / 61 JSON-LD blocks / 56 sitemap URLs) · `qa_check.py` PASS (4,629 internal targets, 659 fragments, RSS 16 items, llms.txt 55 paths) · `build_components.cjs --check` 79/79 · Node tests 29/29 · `git diff --check` clean · new articles' JSON-LD parses; anti-dup report unchanged (new articles ≤14% containment).
+
+**NOT done / notes:**
+- Merge to main NOT authorized — branch carries the work; PR opened, not merged.
+- Bing: owner reported BWT verified and both sitemaps submitted (Dec 31). IndexNow fires only on main pushes; merging this branch will trigger the workflow for changed pages. Do not manually resubmit unchanged URLs.
+- Cut candidates, if the owner wants them, must be decided with GSC page-level impressions/clicks: the 9 local landing pages (4 I-10 route guides + 5 county pages) and the legal pages are the thin/overlapping ones on paper but none trip any gate; do not delete without that data and an explicit owner decision.
+- Production verification, real-device QA, and measurement of CTR/position after re-crawl remain P0/owner items. No ranking movement is claimed.
