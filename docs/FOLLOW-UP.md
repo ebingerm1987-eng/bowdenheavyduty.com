@@ -714,3 +714,8 @@ Expanded careers.html (thinnest indexable page, ~436 raw words) with an honest "
 Legacy directory-style pages verified as proper noindex + canonical "Page Moved" redirect stubs (company/about/index.html, company/careers*, company/privacy-policy.html, repairs/suspension-repair/index.html, repairs/engine-repair-overhaul/index.html, repairs/transmission-clutch-repair/index.html, services/specific-truck-modifications/index.html, service/index.html) — not duplicate content, no deletion required.
 Inverse FAQ audit (visible FAQ with no schema, both markup styles): 0 mismatches site-wide.
 Validation: site_audit PASS (81 pages / 64 JSON-LD), qa_check PASS, components 81/81, node tests 29/29, git diff --check clean.
+
+## About page expansion — 2026-12-31
+
+about.html (~858 raw words) gained an honest FAQ section: 5 Q&As (family-owned status, mobile-first/no waiting bay, who answers the phone, six-county core coverage, price-before-work). FAQPage JSON-LD added with exact visible<->schema parity — note the audit compares answers verbatim after entity unescape, so visible and schema apostrophes must match character-for-character. Word count now ~1,098.
+Validation: site_audit PASS (81 pages / 65 JSON-LD), qa_check PASS, components 81/81, node tests 29/29, git diff --check clean.
