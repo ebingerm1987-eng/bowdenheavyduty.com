@@ -6122,3 +6122,7 @@ h2:target, h3:target { outline: 2px solid var(--yellow); outline-offset: 3px; bo
    older engines; no layout or spacing rules change. */
 h1, h2, h3, .page-hero-title, .section-title { text-wrap: balance; }
 p, .lead, .faq-a p, .excerpt { text-wrap: pretty; }
+
+/* Footer county guide links (inside footer-coverage sentence) — 2026-12-31 */
+.footer-coverage a { color: var(--yellow); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 210, 63, .35); }
+.footer-coverage a:hover { text-decoration-color: var(--yellow); }
