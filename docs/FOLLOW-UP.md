@@ -675,3 +675,13 @@ Owner go-ahead received in-session: "Yes, build Holmes County now." The flag fro
 **Cut/consolidation path (owner decision, not done):** pulling 28-day GSC page-level impressions/clicks and removing or consolidating pages with zero impressions after the CTR rewrite re-crawl. That requires the owner to export GSC and approve deletions of owner-approved pages — not done unilaterally.
 
 **Re-checks after the lastmod bump:** `site_audit.py` PASS (79 pages / 61 JSON-LD blocks / 56 URLs) · `qa_check.py` PASS (4,629 targets, 659 fragments) · sitemap/image-sitemap/feed XML parse · `git diff --check` clean.
+
+## RSS autodiscovery + inbound-link strengthening — 2026-12-31 (branch arena/bd7979e3-bowdenheavyduty-com, pre-merge)
+
+**RSS autodiscovery (Bing/Feedly/AI-crawler discovery):** `<link rel="alternate" type="application/rss+xml" ... href="/feed.xml">` added to the 39 indexable content pages that lacked it (articles/ already carried it). `feed.xml` is unchanged (16 items, valid pubDates).
+
+**Inbound links to the three near-me articles:** the I-10 breakdown article now links the tire guide ("what a mobile tire call actually looks like") alongside mobile tire repair; the DOT inspection article links the bus guide where it names buses in the GVWR scope; the matching service pages (repairs/tire-repair, services/bus-repair, services/rv-repair) each carry a related-reading link to their article.
+
+**Orphan check (all indexable URLs):** every sitemap URL has ≥3 inbound HTML links; zero orphans.
+
+**Validation:** `site_audit.py` PASS (79/61/56) · `qa_check.py` PASS (4,629 targets, 659 fragments) · components --check 79/79 · `git diff --check` clean · node tests 29/29.
