@@ -6115,3 +6115,10 @@ main > .section:nth-of-type(even) {
 p, li, .faq-q, figcaption { overflow-wrap: break-word; }
 /* Fragment-jump feedback for bookmarked headings (e.g. /repairs.html#tires-wheels) */
 h2:target, h3:target { outline: 2px solid var(--yellow); outline-offset: 3px; border-radius: 2px; }
+
+/* TYPOGRAPHY BALANCE — 2026-12-31 */
+/* Progressive enhancement: balance display type so headings don't strand a
+   single word on the last line, and keep paragraph rags tidy. Ignored by
+   older engines; no layout or spacing rules change. */
+h1, h2, h3, .page-hero-title, .section-title { text-wrap: balance; }
+p, .lead, .faq-a p, .excerpt { text-wrap: pretty; }
