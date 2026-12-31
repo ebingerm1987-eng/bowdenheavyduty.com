@@ -2282,7 +2282,6 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
     padding-bottom: max(.25rem, env(safe-area-inset-bottom));
     padding-left: max(1rem, env(safe-area-inset-left));
   }
-  body:has(.dispatch-bar) .site-footer { padding-bottom: 6rem; }
 }
 .career-contact-card {
   display: flex;
@@ -6098,3 +6097,21 @@ main > .section:nth-of-type(even) {
   h1, h2, h3, h4 { break-after: avoid; }
   img { max-width: 100% !important; }
 }
+
+/* MOBILE & PERFORMANCE POLISH — 2026-12-31 */
+/* The mobile dispatch bar is display:flex below 768px; keep the footer
+   bottom padding that keeps it from covering legal links on the same
+   breakpoint (previously only applied below 600px). */
+@media (max-width: 768px) {
+  body:has(.dispatch-bar) .site-footer { padding-bottom: 5rem; }
+}
+/* Open mobile menu links: guarantee >=44px tap targets */
+@media (max-width: 1440px) {
+  .nav-links.open a { min-height: 48px; }
+  .nav-links.open .nav-cta .nav-phone,
+  .nav-links.open .nav-cta .btn { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; }
+}
+/* Long URLs/tokens must not force horizontal scroll on narrow screens */
+p, li, .faq-q, figcaption { overflow-wrap: break-word; }
+/* Fragment-jump feedback for bookmarked headings (e.g. /repairs.html#tires-wheels) */
+h2:target, h3:target { outline: 2px solid var(--yellow); outline-offset: 3px; border-radius: 2px; }
