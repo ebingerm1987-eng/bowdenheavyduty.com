@@ -4659,6 +4659,8 @@ main > .section:nth-of-type(even) {
 .page-hero-bg[data-scene="winterize-bay"] { --page-hero-photo: url("/assets/photos/field/coolant-service.webp"); }
 .page-hero-bg[data-scene="tire-roadside"] { --page-hero-photo: url("/assets/photos/roadside/tire-repair-action.webp"); }
 .page-hero-bg[data-scene="truck"] { --page-hero-photo: url("/assets/photos/work/work-013-md.webp"); }
+.page-hero-bg[data-scene="fleet-bay"] { --page-hero-photo: url("/assets/photos/shop/shop-005.webp"); }
+.page-hero-bg[data-scene="why-bay"] { --page-hero-photo: url("/assets/photos/shop/shop-016.webp"); }
 .page-hero-bg[data-scene="rv-article-bay"] { --page-hero-photo: url("/assets/photos/roadside/mobile-team.webp"); }
 
 @media (max-width: 768px) {
@@ -4699,6 +4701,8 @@ main > .section:nth-of-type(even) {
   .page-hero-bg[data-scene="winterize-bay"] { --page-hero-photo: url("/assets/photos/field/responsive/coolant-service-600.webp"); }
   .page-hero-bg[data-scene="tire-roadside"] { --page-hero-photo: url("/assets/photos/roadside/responsive/tire-repair-action-600.webp"); }
   .page-hero-bg[data-scene="truck"]   { --page-hero-photo: url("/assets/photos/work/responsive/work-013-600.webp"); }
+  .page-hero-bg[data-scene="fleet-bay"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-005-600.webp"); }
+  .page-hero-bg[data-scene="why-bay"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-016-600.webp"); }
   .page-hero-bg[data-scene="rv-article-bay"] { --page-hero-photo: url("/assets/photos/roadside/responsive/mobile-team-600.webp"); }
 }
 
