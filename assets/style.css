@@ -2894,7 +2894,7 @@ button:disabled,
 .nav-links a { padding-inline: 0.375rem; }
 .nav-links > .nav-cta .nav-phone { padding-inline: 0.75rem; }
 .nav-links > .nav-cta .btn { padding-inline: 0.75rem; }
-@media (max-width: 1439px) {
+@media (max-width: 1339px) {
   .nav-links { display: none; }
   .nav-links.open {
     position: absolute;
@@ -4647,7 +4647,7 @@ main > .section:nth-of-type(even) {
 .page-hero-bg[data-scene="mobile-bay"]   { --page-hero-photo: url("/assets/photos/work/work-013-md.webp"); }
 .page-hero-bg[data-scene="pm-bay"]       { --page-hero-photo: url("/assets/photos/shop/shop-030.webp"); }
 .page-hero-bg[data-scene="roadside-aid"] { --page-hero-photo: url("/assets/photos/work/work-015-md.webp"); }
-.page-hero-bg[data-scene="rv-bay"]       { --page-hero-photo: url("/assets/photos/field/motorhome-engine-service.webp"); }
+.page-hero-bg[data-scene="rv-bay"]       { --page-hero-photo: url("/assets/photos/roadside/roadside-team.webp"); }
 .page-hero-bg[data-scene="lockout-bay"]  { --page-hero-photo: url("/assets/photos/shop/shop-004.webp"); }
 .page-hero-bg[data-scene="bay-county"] { --page-hero-photo: url("/assets/photos/shop/shop-031.webp"); }
 .page-hero-bg[data-scene="chipley-bay"] { --page-hero-photo: url("/assets/photos/roadside/mobile-truck-roadside.webp"); }
@@ -4659,6 +4659,7 @@ main > .section:nth-of-type(even) {
 .page-hero-bg[data-scene="winterize-bay"] { --page-hero-photo: url("/assets/photos/field/coolant-service.webp"); }
 .page-hero-bg[data-scene="tire-roadside"] { --page-hero-photo: url("/assets/photos/roadside/tire-repair-action.webp"); }
 .page-hero-bg[data-scene="truck"] { --page-hero-photo: url("/assets/photos/work/work-013-md.webp"); }
+.page-hero-bg[data-scene="rv-article-bay"] { --page-hero-photo: url("/assets/photos/roadside/mobile-team.webp"); }
 
 @media (max-width: 768px) {
   .page-hero-bg { --page-hero-photo: url("/assets/photos/work/responsive/work-002-600.webp"); }
@@ -4684,7 +4685,7 @@ main > .section:nth-of-type(even) {
   .page-hero-bg[data-scene="mobile-bay"]   { --page-hero-photo: url("/assets/photos/work/responsive/work-013-600.webp"); }
   .page-hero-bg[data-scene="pm-bay"]       { --page-hero-photo: url("/assets/photos/shop/responsive/shop-030-600.webp"); }
   .page-hero-bg[data-scene="roadside-aid"] { --page-hero-photo: url("/assets/photos/work/responsive/work-015-600.webp"); }
-  .page-hero-bg[data-scene="rv-bay"]       { --page-hero-photo: url("/assets/photos/field/responsive/motorhome-engine-service-600.webp"); }
+  .page-hero-bg[data-scene="rv-bay"] { --page-hero-photo: url("/assets/photos/roadside/responsive/roadside-team-600.webp"); }
   .page-hero-bg[data-scene="lockout-bay"]  { --page-hero-photo: url("/assets/photos/shop/responsive/shop-004-600.webp"); }
   .page-hero-bg[data-scene="bay-county"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-031-600.webp"); }
   .page-hero-bg[data-scene="chipley-bay"] { --page-hero-photo: url("/assets/photos/roadside/responsive/mobile-truck-roadside-600.webp"); }
@@ -4696,6 +4697,18 @@ main > .section:nth-of-type(even) {
   .page-hero-bg[data-scene="winterize-bay"] { --page-hero-photo: url("/assets/photos/field/responsive/coolant-service-600.webp"); }
   .page-hero-bg[data-scene="tire-roadside"] { --page-hero-photo: url("/assets/photos/roadside/responsive/tire-repair-action-600.webp"); }
   .page-hero-bg[data-scene="truck"]   { --page-hero-photo: url("/assets/photos/work/responsive/work-013-600.webp"); }
+  .page-hero-bg[data-scene="rv-article-bay"] { --page-hero-photo: url("/assets/photos/roadside/responsive/mobile-team-600.webp"); }
+}
+
+@media (min-width: 769px) and (max-width: 1023px) {
+  .page-hero-bg[data-scene="bay-county"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-031-800.webp"); }
+  .page-hero-bg[data-scene="chipley-bay"] { --page-hero-photo: url("/assets/photos/roadside/responsive/mobile-truck-roadside-800.webp"); }
+  .page-hero-bg[data-scene="jackson-county"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-034-800.webp"); }
+  .page-hero-bg[data-scene="walton-county"] { --page-hero-photo: url("/assets/photos/roadside/responsive/vehicle-roadside-service-800.webp"); }
+  .page-hero-bg[data-scene="holmes-county"] { --page-hero-photo: url("/assets/photos/roadside/responsive/roadside-team-800.webp"); }
+  .page-hero-bg[data-scene="rv-article-bay"] { --page-hero-photo: url("/assets/photos/roadside/responsive/mobile-team-800.webp"); }
+  .page-hero-bg[data-scene="winterize-bay"] { --page-hero-photo: url("/assets/photos/field/responsive/coolant-service-800.webp"); }
+  .page-hero-bg[data-scene="tire-roadside"] { --page-hero-photo: url("/assets/photos/roadside/responsive/tire-repair-action-800.webp"); }
 }
 
 /* Hero photo focal-point variants — cycle so landing pages differ in how the
