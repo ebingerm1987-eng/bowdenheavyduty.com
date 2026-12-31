@@ -4,13 +4,22 @@
 
 This is the current actionable list. Completed history remains in `AI-AGENT-ROADMAP.md`; `APPROVAL-HOLD.md` remains controlling for business claims and owner decisions.
 
+## Current status — 2026-12-31 (end of day, post PR #80 sweep)
+
+- **PR #80 (`arena/ec276820-bowdenheavyduty-com`) now carries the canonical extensionless URL sweep** (`2f5a499`) merged with current `main` (`3a577f8`, resolving conflicts in the two noindex stubs by keeping main's `noindex, follow`). Internal links, canonicals, `sitemap.xml` (62 locs), `image-sitemap.xml`, `feed.xml`, `llms.txt`, JSON-LD, og:urls, `_redirects` (no redirects/loops/chains; `/x.html` → `/x` consolidation, apex unchanged) all match the single canonical set: apex + extensionless, trailing slash only for directory indexes, `/` home. All gates green post-merge (qa_check 5,560 targets / 727 fragments; site_audit PASS; node 29/29; indexnow 8/8; partials 85/85).
+- **Owner authorized merge of PR #80 on 2026-12-31.** After merge, GitHub Pages publishes `main:/`; live verification of the new markup is owner-verifiable only. The www property still serves pre-cleanup content until the owner re-points/301s www → apex and requests GSC validation on both properties; the www-property flag cannot be cleared from this repo.
+- **IndexNow:** the merge push auto-triggers `.github/workflows/indexnow.yml` (paths `**.html`, `sitemap.xml`, `*.txt`), which submits URLs changed since the pre-merge `main` tip once the live site serves them (cache-busted GET, ≤10 min wait). Bing WMT URL Inspection still recommended for indexnow key + county pages (steps below, unchanged).
+- **SEO/CTR baseline (www property, 28 days):** 35 clicks / 4.2K impressions / 0.8% CTR / avg position 21.8. Actionable plan with paste-ready drafts: `docs/SEO-CTR-PLAN-2026-12-31.md`. GSC export no longer missing (see P2). No rankings promised anywhere; DPF impressions are addressed with an honest gap strategy, not new service claims.
+- **County-page sitemap confirmation:** `sitemap.xml` lists `/services/mobile-diesel-repair-jackson-county`, `-holmes-county`, `-walton-county` in canonical extensionless form (verified both pre-sweep on `main` and post-sweep on this branch).
+- **Repo hygiene audit (2026-12-31):** no untracked files, no scratch scripts or temp artifacts committed; content duplicates are intentional (stub aliases, twin partials used by the build, shared favicon/logo artwork); `drafts/` holds only its owner-approved README; gates all pass. Keep/Delete/Owner-check table in the PR/branch notes.
+
 ## P0 — Production and operations (blocked pending authorization)
 
 - [ ] Authorize deployment, then verify live GitHub Pages rendering, assets, DNS, apex/`www` redirects, statuses, and cache headers. Repository checks do not prove production delivery.
 - [ ] Send marked production tests through the contact and fleet Web3Forms forms and confirm delivery to the intended inbox.
 - [ ] Identify or approve a dispatch backend. GitHub Pages cannot run `functions/api/bookings.js`; test authentication and work orders only after a backend is confirmed.
 - [ ] Complete real-device QA on iOS Safari and Android Chrome, including keyboard focus, mobile navigation, forms, and no-JavaScript phone fallbacks.
-- [x] Repository-side PR validation is complete for the current branch. Keep the exact committed head green and rerun checks after any subsequent commit; this does not authorize merge or deployment.
+- [x] Repository-side PR validation is complete for the current branch. Keep the exact committed head green and rerun checks after any subsequent commit. Merge to `main` authorized by the owner on 2026-12-31; production verification (live rendering, DNS, apex/`www`, cache headers) remains owner-verifiable.
 
 ## Pre-merge audit — 2026-12-30
 
@@ -32,7 +41,7 @@ This is the current actionable list. Completed history remains in `AI-AGENT-ROAD
 - [ ] If more city-specific landing pages are wanted, obtain owner-approved, genuinely useful local content first; do not create thin doorway pages.
 - [ ] Evaluate responsive candidates for the CSS page-hero backgrounds; some still reference original photo files.
 - [ ] Measure Lighthouse and Core Web Vitals after an authorized deployment; no production performance gain is assumed yet.
-- [ ] Obtain a Search Console query/page export and verify selected canonicals and indexing. Do not infer rankings or query volume from the aggregate snapshot.
+- [x] Obtain a Search Console query/page export and verify selected canonicals and indexing. Done 2026-12-31 — www property snapshot: 35 clicks / 4.2K impressions / 0.8% CTR / avg position 21.8 (top queries tabulated in `docs/SEO-CTR-PLAN-2026-12-31.md`, incl. page-to-query mapping and paste-ready title/description drafts). Do not infer rankings from the aggregate snapshot; re-measure on the apex property after re-crawl.
 - [ ] Decide whether analytics is wanted; complete privacy/consent review before adding a provider.
 
 ## P3 — Standalone projects (owner decision required before work starts)
