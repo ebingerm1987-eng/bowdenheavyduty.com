@@ -1,6 +1,6 @@
 # Bowden Heavy Duty — llms.txt
 # Site guide for AI/LLM crawlers — Mobile Heavy-Duty Truck Repair
-# Last updated: 2026-12-31 (20 articles; near-me repair guides for tires, buses, RVs, the diesel no-start guide, the mobile-vs-tow decision guide, the spring truck prep seasonal guide, and the I-10 lockout guide; sitewide ampersand footer fix)
+# Last updated: 2026-12-31 (21 articles; near-me repair guides for tires, buses, RVs, the diesel no-start guide, the mobile-vs-tow decision guide, the spring truck prep seasonal guide, the I-10 lockout guide, and the I-10 trailer repair guide; sitewide ampersand footer fix)
 
 ## SITE INFORMATION
 - Name: Bowden Heavy Duty
@@ -123,7 +123,7 @@ Pages:
 - /careers.html — Careers inquiry page (email or call with experience)
 - /fleet.html — Fleet account inquiry (submitted via Web3Forms), preventive maintenance program tiers, service recordkeeping support, and commercial billing review
 - /contact.html — Contact page with service request form (submitted via Web3Forms)
-- /articles/ — Articles & tips (blog listing, 20 articles)
+- /articles/ — Articles & tips (blog listing, 21 articles)
   RSS feed for the articles: /feed.xml
   - /articles/what-to-do-when-your-semi-breaks-down-on-i-10.html (Emergency breakdown checklist for I-10)
   - /articles/dot-inspection-requirements-every-fleet-manager-should-know.html (DOT inspection guide for fleet managers, §396.13/§396.17)
@@ -145,6 +145,7 @@ Pages:
   - /articles/mobile-diesel-repair-vs-tow-shop.html (The three questions that settle mobile-vs-tow on the shoulder — roadside scope vs shop-only scope, honest decision framework before dispatch rolls)
   - /articles/spring-truck-prep-florida-panhandle.html (Post-winter checklist for the Panhandle — batteries, coolant strength, belts, hoses, tires, grounds, pollen-season wipers — before summer heat returns)
   - /articles/locked-out-of-your-truck-on-i-10.html (Locked out of your truck or trailer on I-10 — first five minutes, what never to force, what a lockout call actually involves, and when to call 911 first)
+  - /articles/trailer-down-on-i-10.html (Trailer down on I-10 — air brakes, ABS, wheel-end bearings/seals, lighting, doors and liftgates; what roadside trailer repair covers and what needs a shop)
 - /thanks.html — Thank you confirmation page
 - /privacy.html — Privacy Policy
 - /terms.html — Terms of Service
