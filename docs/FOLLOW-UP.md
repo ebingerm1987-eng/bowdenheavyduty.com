@@ -693,3 +693,10 @@ Owner go-ahead received in-session: "Yes, build Holmes County now." The flag fro
 **Post-fix re-measure:** 0 titles >62, 0 descriptions >160, 0 duplicate titles, 0 duplicate descriptions (indexable set, n=56).
 **FAQPage parity audit (visible vs JSON-LD mainEntity across all 79 pages):** 1 mismatch fixed — articles/diesel-fault-codes-explained.html schema question wording aligned to the visible on-page question ("What's the difference between an active, pending and stored code?"). Full re-audit after fix: 0 mismatches site-wide (both FAQ markup patterns checked: details.faq-item faq-q span, article h3 grid).
 No pages cut, no new pages, no content claims changed. Validation: site_audit PASS, qa_check PASS, components 79/79, node tests 29/29, XML parse OK, git diff --check clean.
+
+## Diesel no-start guide article — 2026-12-31
+
+New indexable article: /articles/diesel-truck-wont-start.html — "Why Won't My Diesel Truck Start? What to Check First" (~1,200 words; no-crank vs cranks-but-won't-fire branch diagnosis, ordered roadside checks, cold-snap vs died-under-load difference, "no starter fluid in modern diesels" guidance, coverage + dispatch CTA). FAQPage schema matches the 4 visible h3 questions verbatim (parity verified). og:image: new assets/photos/og/og-article-no-start.jpg (generated, resized to 1200x630). Lead photo: existing /assets/photos/field/engine-bay-battery-check.webp (+responsive variants already present).
+Wiring: articles/index.html (card + ItemList position 17), feed.xml (17 items, lastBuildDate 2026-12-31), sitemap.xml (57 URLs), image-sitemap.xml (50 <url> entries, new page→engine-bay-battery-check.webp pair), llms.txt (17 articles; new line), inbound links from services/mobile-truck-repair.html and services/roadside-assistance.html related-reading blocks.
+Validation: site_audit PASS (80 pages / 62 JSON-LD / 57 URLs), qa_check PASS, components 80/80, node tests 29/29, XML parse OK, FAQ parity exact 4/4, sitewide orphan scan: 0 URLs with 0 inbound hrefs, git diff --check clean.
+Also this pass: llms.txt count audit (16 articles confirmed before this add), alt-text audit of all 80 pages (0 missing/generic/short alts).

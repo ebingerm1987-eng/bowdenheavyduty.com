@@ -6,7 +6,15 @@
     <atom:link href="https://bowdenheavyduty.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Shop-floor repair guides, tips and field notes from Bowden Heavy Duty — mobile heavy-duty repair across the Florida Panhandle.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 31 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 31 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Diesel Truck Won't Start? What to Check First</title>
+      <link>https://bowdenheavyduty.com/articles/diesel-truck-wont-start.html</link>
+      <guid isPermaLink="true">https://bowdenheavyduty.com/articles/diesel-truck-wont-start.html</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+      <description>No-crank vs cranks-but-wont-fire: the ordered checks to run and the faults mobile diagnostics confirms on site when a diesel truck will not start.</description>
+      <author>bowdenheavyduty@outlook.com (Kevin Bowden)</author>
+    </item>
     <item>
       <title>RV Repair Near Me: Before the Tech Arrives</title>
       <link>https://bowdenheavyduty.com/articles/mobile-rv-repair-near-me.html</link>
