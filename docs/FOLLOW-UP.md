@@ -700,3 +700,10 @@ New indexable article: /articles/diesel-truck-wont-start.html — "Why Won't My 
 Wiring: articles/index.html (card + ItemList position 17), feed.xml (17 items, lastBuildDate 2026-12-31), sitemap.xml (57 URLs), image-sitemap.xml (50 <url> entries, new page→engine-bay-battery-check.webp pair), llms.txt (17 articles; new line), inbound links from services/mobile-truck-repair.html and services/roadside-assistance.html related-reading blocks.
 Validation: site_audit PASS (80 pages / 62 JSON-LD / 57 URLs), qa_check PASS, components 80/80, node tests 29/29, XML parse OK, FAQ parity exact 4/4, sitewide orphan scan: 0 URLs with 0 inbound hrefs, git diff --check clean.
 Also this pass: llms.txt count audit (16 articles confirmed before this add), alt-text audit of all 80 pages (0 missing/generic/short alts).
+
+## Mobile-vs-tow decision article — 2026-12-31
+
+New indexable article: /articles/mobile-diesel-repair-vs-tow-shop.html — "Mobile Repair or Tow to a Shop? How to Decide" (~1,100 words; three decision questions, roadside-scope vs shop-only-scope grid, where towing actually wins/loses, FAQ with exact 4/4 JSON-LD<->visible parity). og:image: assets/photos/og/og-article-mobile-vs-tow.jpg (generated, resized to 1200x630). Lead photo: existing /assets/photos/field/roadside-customer-assist.webp (+responsive variants).
+Wiring: articles/index.html (card + ItemList position 18), feed.xml (18 items; lastBuildDate weekday fixed to Thu, matching 2026-12-31), sitemap.xml (58 URLs), image-sitemap.xml (51 entries), llms.txt (18 articles), inbound links from services/mobile-truck-repair.html and services/roadside-assistance.html related-reading blocks (4 inbound hrefs total incl. listing card).
+Validation: site_audit PASS (81 pages / 63 JSON-LD / 58 URLs), qa_check PASS, components 81/81, node tests 29/29, XML parse OK, FAQ parity exact 4/4, anti-slop near-duplicate 8-gram detector clean on the new page, git diff --check clean.
+Also this pass: generic-anchor audit (0 generic "click here/read more" anchors sitewide), bare http:// sweep (0; all external links https), tel: consistency audit (all 412 tel: links use +18507408081).

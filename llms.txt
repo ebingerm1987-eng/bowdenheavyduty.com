@@ -1,6 +1,6 @@
 # Bowden Heavy Duty — llms.txt
 # Site guide for AI/LLM crawlers — Mobile Heavy-Duty Truck Repair
-# Last updated: 2026-12-31 (17 articles; near-me repair guides for tires, buses, RVs, and the diesel no-start troubleshooting guide; sitewide ampersand footer fix)
+# Last updated: 2026-12-31 (18 articles; near-me repair guides for tires, buses, RVs, the diesel no-start troubleshooting guide, and the mobile-vs-tow decision guide; sitewide ampersand footer fix)
 
 ## SITE INFORMATION
 - Name: Bowden Heavy Duty
@@ -123,7 +123,7 @@ Pages:
 - /careers.html — Careers inquiry page (email or call with experience)
 - /fleet.html — Fleet account inquiry (submitted via Web3Forms), preventive maintenance program tiers, service recordkeeping support, and commercial billing review
 - /contact.html — Contact page with service request form (submitted via Web3Forms)
-- /articles/ — Articles & tips (blog listing, 17 articles)
+- /articles/ — Articles & tips (blog listing, 18 articles)
   RSS feed for the articles: /feed.xml
   - /articles/what-to-do-when-your-semi-breaks-down-on-i-10.html (Emergency breakdown checklist for I-10)
   - /articles/dot-inspection-requirements-every-fleet-manager-should-know.html (DOT inspection guide for fleet managers, §396.13/§396.17)
@@ -142,6 +142,7 @@ Pages:
   - /articles/mobile-bus-repair-near-me.html (Passengers-first bus-down sequence, what mobile bus repair covers on site, how to report a school/shuttle/transit bus fault)
   - /articles/mobile-rv-repair-near-me.html (Motorhome loses power/AC/slide-out — the safe checklist before calling, what mobile RV repair covers on site, Florida freeze and summer heat angles)
   - /articles/diesel-truck-wont-start.html (No-crank vs cranks-but-wont-fire: ordered roadside checks, what kills batteries and fuel delivery at 2 a.m., what dispatch needs staged first)
+  - /articles/mobile-diesel-repair-vs-tow-shop.html (The three questions that settle mobile-vs-tow on the shoulder — roadside scope vs shop-only scope, honest decision framework before dispatch rolls)
 - /thanks.html — Thank you confirmation page
 - /privacy.html — Privacy Policy
 - /terms.html — Terms of Service
