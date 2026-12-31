@@ -4727,8 +4727,11 @@ main > .section:nth-of-type(even) {
 .page-hero-bg[data-focus="right"] { background-position: center, center, 74% 54%; }
 
 /* Branded landing-page background: each page keeps its own owner job photo, while
-   a subtle technical overlay and the real BHD lockup give the series a custom,
-   consistent visual identity. Decorative only (hero background is aria-hidden). */
+   a subtle technical overlay and the slogan lockup (BHD badge + "We're already on
+   the way." + Bowden Heavy Duty, built from the site fonts as vector outlines by
+   scripts/build_brand_svgs.py) give the series a custom, consistent identity.
+   Decorative only: the hero background is aria-hidden and the slogan is real text
+   on the homepage hero. */
 .page-hero-bg.bhd-branded::before {
   content: "";
   position: absolute;
@@ -4744,15 +4747,15 @@ main > .section:nth-of-type(even) {
   position: absolute;
   right: clamp(1.25rem, 4vw, 3.5rem);
   bottom: clamp(1.25rem, 3vw, 2.5rem);
-  width: clamp(190px, 26vw, 320px);
-  aspect-ratio: 360 / 84;
-  border: 1px solid rgba(237, 189, 104, .2);
-  border-radius: 10px;
+  width: clamp(250px, 31vw, 420px);
+  aspect-ratio: 658 / 132;
+  border: 1px solid rgba(237, 189, 104, .22);
+  border-radius: 12px;
   background:
-    url("/assets/logo-lockup.svg") center / 88% auto no-repeat,
-    linear-gradient(135deg, rgba(10, 16, 25, .82), rgba(16, 25, 37, .66));
+    url("/assets/slogan-lockup.svg?v=1") center / 100% auto no-repeat,
+    linear-gradient(135deg, rgba(10, 16, 25, .88), rgba(16, 25, 37, .74));
   box-shadow: 0 12px 32px rgba(0, 0, 0, .38), inset 0 1px rgba(255, 255, 255, .06);
-  opacity: .62;
+  opacity: .78;
   pointer-events: none;
 }
 
@@ -4760,12 +4763,12 @@ main > .section:nth-of-type(even) {
   .page-hero-bg.bhd-branded::after {
     right: 1rem;
     bottom: 1rem;
-    width: 168px;
+    width: 230px;
     border: 0;
     border-radius: 0;
-    background: url("/assets/logo-lockup.svg") center / contain no-repeat;
+    background: url("/assets/slogan-lockup.svg?v=1") center / contain no-repeat;
     box-shadow: none;
-    opacity: .2;
+    opacity: .26;
   }
 }
 
