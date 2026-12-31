@@ -663,7 +663,7 @@ def main() -> int:
             "/assets/photos/work/work-008-md.webp",
             "/assets/photos/shop/shop-009.webp",
             "/assets/photos/work/work-005-md.webp",
-            "/assets/photos/field/motorhome-engine-service.webp",
+            "/assets/photos/roadside/mobile-team.webp",
             "/assets/photos/field/engine-bay-battery-check.webp",
         )
         work_band_photo_index = home_first_image_index.get("/assets/photos/work/work-003-md.webp")
@@ -1372,8 +1372,19 @@ def main() -> int:
             errors.append(f"{rel_html}: adjacent split <svg> elements should be merged into one SVG icon")
         if rel_html != "dispatch.html":
             if not rel_html.startswith("drafts/"):
-                for m_css in re.finditer(r'<link\b[^>]*rel="stylesheet"[^>]*href="(/assets/style\.css[^"]*)"', raw_html):
-                    stylesheet_hrefs.add(m_css.group(1))
+                page_stylesheets = re.findall(
+                    r'<link\b[^>]*rel="stylesheet"[^>]*href="(/assets/style\.css[^"]*)"',
+                    raw_html,
+                )
+                page_style_preloads = re.findall(
+                    r'<link\b(?=[^>]*\brel="preload")(?=[^>]*\bas="style")[^>]*href="(/assets/style\.css[^"]*)"',
+                    raw_html,
+                )
+                stylesheet_hrefs.update(page_stylesheets)
+                if page_stylesheets and (
+                    len(page_stylesheets) != 1 or page_style_preloads != page_stylesheets
+                ):
+                    errors.append(f"{rel_html}: stylesheet preload URL must match the stylesheet URL")
                 for m_js in re.finditer(r'<script\b[^>]*src="(/assets/main\.js[^"]*)"', raw_html):
                     script_srcs.add(m_js.group(1))
             if '<nav class="footer-legal">' in raw_html:
