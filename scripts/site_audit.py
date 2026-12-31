@@ -9,6 +9,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 from urllib.robotparser import RobotFileParser
 import html as _html
+import itertools
 import json
 import re
 import sys
@@ -294,6 +295,29 @@ def add_local_reference_errors(
             audits[target] = target_audit
         if fragment not in set(target_audit.ids):
             errors.append(f"{page.relative_to(ROOT)}: missing fragment #{fragment} in {target.relative_to(ROOT)}")
+
+
+def print_anti_slop_report(indexable_pages, word_counts):
+    """Human-readable anti-slop report: worst near-duplicate pairs and thinnest pages.
+
+    Informational only — exit codes are controlled by the audit gates, not this
+    report. Run with: python3 scripts/site_audit.py --report
+    """
+    print("\nAnti-slop report (informational):")
+    if not indexable_pages:
+        print("  no indexable pages to measure")
+        return
+    pairs = []
+    for (name_a, shingles_a), (name_b, shingles_b) in itertools.combinations(sorted(indexable_pages), 2):
+        pairs.append((len(shingles_a & shingles_b) / min(len(shingles_a), len(shingles_b)), name_a, name_b))
+    pairs.sort(reverse=True)
+    print(f"  indexable pages measured: {len(indexable_pages)}")
+    print("  worst 8-gram containment pairs (gate: 0.60 fails):")
+    for containment, name_a, name_b in pairs[:10]:
+        print(f"    {containment:5.0%}  {name_a}  <->  {name_b}")
+    print("  thinnest indexable pages (gate: <120 words fails):")
+    for name, count in sorted(word_counts.items(), key=lambda item: item[1])[:5]:
+        print(f"    {count:5d} words  {name}")
 
 
 def main() -> int:
@@ -1487,11 +1511,15 @@ def main() -> int:
     # Anti-AI-slop guards. This is a real business live on GitHub Pages:
     # no fabricated, templated, placeholder, or generic-filler content.
     # ------------------------------------------------------------------
-    import itertools
 
     def _visible_text(raw):
-        text = re.sub(r"<!--.*?-->", " ", raw, flags=re.S)
-        text = re.sub(r"<(script|style)\b[^>]*>.*?</\1>", " ", text, flags=re.S | re.I)
+        # Regions between bhd:*:start/end markers are generated from shared
+        # partial files by scripts/build_components.cjs — byte-identical chrome
+        # on every page, not page copy. Excluding them (like the header/footer)
+        # makes the near-duplicate gate compare hand-written copy only.
+        text = re.sub(r"<!--\s*bhd:[a-z0-9-]+:start\s*-->.*?<!--\s*bhd:[a-z0-9-]+:end\s*-->", " ", raw, flags=re.S | re.I)
+        text = re.sub(r"<!--.*?-->", " ", text, flags=re.S)
+        text = re.sub(r"<(script|style|title)\b[^>]*>.*?</\1>", " ", text, flags=re.S | re.I)
         # Shared page chrome is excluded so near-duplicate checks compare real copy.
         text = re.sub(r"<header\b.*?</header>", " ", text, flags=re.S | re.I)
         text = re.sub(r"<footer\b.*?</footer>", " ", text, flags=re.S | re.I)
@@ -1525,6 +1553,42 @@ def main() -> int:
         r"elevate your",
         r"unleash(ed|ing)?\b",
         r"revolutioniz\w*",
+        # Expanded 2026-12-31: every pattern below measured zero occurrences
+        # across the shipped corpus before being added as a hard gate.
+        r"\bmoreover\b",
+        r"\bfurthermore\b",
+        r"when it comes to\b",
+        r"look no further\b",
+        r"it('| i)s important to note\b",
+        r"it is worth noting\b",
+        r"in conclusion\b",
+        r"at the end of the day\b",
+        r"second to none\b",
+        r"\bunmatched\b",
+        r"\bunparalleled\b",
+        r"best[- ]in[- ]class\b",
+        r"industry[- ]leading\b",
+        r"market[- ]leading\b",
+        r"top[- ]notch\b",
+        r"peace of mind\b",
+        r"hassle[- ]free\b",
+        r"worry[- ]free\b",
+        r"stress[- ]free\b",
+        r"supercharge\w*\b",
+        r"\bholistic\b",
+        r"\bparadigm\b",
+        r"\bsynerg\w*\b",
+        r"one[- ]stop (shop|solution)\b",
+        r"turnkey solution\b",
+        r"as an ai\b",
+        r"as a language model\b",
+        r"as an artificial intelligence\b",
+        r"we'?ve got you covered\b",
+        r"rest assured\b",
+        r"say goodbye to\b",
+        r"\bempower\w*\b",
+        r"\bstreamline\w*\b",
+        r"\btransform(ing|ative|ed)\b",
     ]
     for page in html_files:
         raw_html = page.read_text(encoding="utf-8", errors="replace")
@@ -1549,6 +1613,7 @@ def main() -> int:
         return {tuple(tokens[i:i + n]) for i in range(len(tokens) - n + 1)}
 
     indexable_pages = []
+    indexable_word_counts = {}
     for page in html_files:
         rel_slop = page.relative_to(ROOT).as_posix()
         page_audit = audits.get(page.resolve())
@@ -1557,6 +1622,13 @@ def main() -> int:
         if any("noindex" in re.split(r"[\s,]+", directive.lower()) for directive in page_audit.robots):
             continue  # noindex aliases and utility pages are not doorway risks
         tokens = _visible_text(page_audit.raw_html).split()
+        indexable_word_counts[rel_slop] = len(tokens)
+        if len(tokens) < 120:
+            errors.append(
+                f"thin indexable page: {rel_slop} has only {len(tokens)} visible words — "
+                "doorway risk; add genuinely useful, owner-approved content or noindex it"
+            )
+            continue
         shingles = _shingles(" ".join(tokens))
         if shingles:
             indexable_pages.append((rel_slop, shingles))
@@ -1568,6 +1640,9 @@ def main() -> int:
                 "this looks like a templated doorway page; merge, differentiate, or get owner approval"
             )
 
+    if "--report" in sys.argv:
+        print_anti_slop_report(indexable_pages, indexable_word_counts)
+
     print(
         f"Audited {len(html_files)} HTML pages, {json_ld_count} JSON-LD blocks, "
         f"{len(sitemap_urls)} sitemap URLs, and {len(responsive_assets)} responsive images."
@@ -1578,7 +1653,7 @@ def main() -> int:
             print(f"  - {error}")
         return 1
 
-    print("PASS: GitHub Pages static marker, core page/content and navigation guards, required homepage photos, WebP signatures and loading priorities, direct local page/asset paths, internal links/ARIA/forms, gallery labels, CSS URLs/fragments, image attributes, palette, title/description and social metadata, JSON-LD, complete canonical sitemap coverage, no-JS fallbacks, coverage guardrails, and no legacy reveal classes.")
+    print("PASS: GitHub Pages static marker, core page/content and navigation guards, required homepage photos, WebP signatures and loading priorities, direct local page/asset paths, internal links/ARIA/forms, gallery labels, CSS URLs/fragments, image attributes, palette, title/description and social metadata, JSON-LD, complete canonical sitemap coverage, no-JS fallbacks, coverage guardrails, anti-AI-slop gates (filler vocabulary, near-duplicate 8-gram detector, thin-indexable-page floor), and no legacy reveal classes.")
     return 0
 
 

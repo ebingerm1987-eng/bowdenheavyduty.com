@@ -1,6 +1,6 @@
 # Bowden Heavy Duty — Follow-up queue
 
-**Last reviewed:** 2026-12-30
+**Last reviewed:** 2026-12-31
 
 This is the current actionable list. Completed history remains in `AI-AGENT-ROADMAP.md`; `APPROVAL-HOLD.md` remains controlling for business claims and owner decisions.
 
@@ -514,3 +514,78 @@ Owner go-ahead received in-session: "Yes, build Holmes County now." The flag fro
 **Validation (all local):** audit PASS (73 pages / 55 JSON-LD / 50 sitemap URLs); qa_check PASS (4,044 targets / 577 fragments / llms.txt 49 paths); components --check 73/73 after one normalizing build; Node suites 29/29; `git diff --check` clean.
 
 **Not done / not verified:** PR #75 still UNMERGED — no merge authorization (unchanged). Post-merge: GSC/Bing re-crawl + IndexNow for all three new URLs; live CWV/Lighthouse; owner local-content sign-off; estimator ZIPs 32438/32456; DPF scope unchanged.
+
+## Mobile and GBP-accuracy pass — 2026-12-31 (branch arena/e3a547a2-bowdenheavyduty-com)
+
+**GBP verification snapshot (2026-12-31, public share.google/g.page/Yelp views — no owner dashboard access):**
+
+- Matches the site exactly: name "Bowden Heavy Duty"; 748 Greyhound Ln, Youngstown, FL 32466; (850) 740-8081; bowdenheavyduty@outlook.com; Open 24 hours, Mon–Sun (GBP notes hours might differ on holidays — see below); "Identifies as women-owned" (site: woman-owned; consistent); ~100-mile radius and the six-county core (Bay, Gulf, Washington, Holmes, Jackson, Walton); Pensacola→Tallahassee I-10 + US 231 corridor; MVAC-certified; mobile-only dispatch model. The GBP review link (`g.page/r/CVWGVFjChJe6EBM/review`) and GBP share link (`share.google/kUio5qlikarwmNVI3`) are already linked sitewide (footer social, reviews page, schema `sameAs`/`hasMap`). GBP owner post dated 2026-10-22 covers suspension-safety — topic matches the site's suspension-problems article.
+- Contact consistency sweep: phone (850) 740-8081 appears 961 times (0 drift), address 748 Greyhound 81 times, email 29 times; 24/7 language consistent with the GBP hours field everywhere it appears.
+- **Hours representation (closed question, do not revisit):** GBP's "Open 24 hours" is represented on the site ONLY as the dispatch `ContactPoint` `hoursAvailable` 00:00–23:59 every day inside the six AutoRepair JSON-LD blocks (index, about, contact, services, repairs, service-area). Entity-level `openingHours(Specification)` is deliberately rejected by `scripts/site_audit.py` ("24/7 hours apply to dispatch, not the shop") — the business has no staffed shop lobby, so publishing shop-level 24/7 hours would be wrong. Do not add them.
+- **GBP holiday hours:** not publicly specified. The site publishes no holiday hours. Owner may want to set special hours on the GBP dashboard.
+- **Rating / review-count conflicts (owner decision, unchanged):** GBP shows 4.8 rating / 28 reviews; Yelp shows 5.0 / 1 review (John O., Sep 2025); thebeachsideresident directory shows 4.6 ("Truck repair shop · Auto repair shop · Logistics service" categories). The site publishes no aggregate rating anywhere (policy + audit guardrail against AggregateRating/Review schema without verified approval) — that remains correct. Surfacing GBP's 4.8/28 as visible copy is an owner content decision, not a code change.
+- **Founding-year conflict (owner decision, unchanged):** site `about.html` ("Bowden Heavy Duty Is Founded", 2025, after 2019–2025 Terra Firma) vs Yelp "Established in 2019". GBP establishment year not visible from the public view. No page was edited; needs an owner call and, if changed, both directions (site copy vs Yelp/GBP dashboard edits) must move together.
+- **"Logistics service" directory category:** no logistics claim exists on the site or should be added. No change.
+
+**Mobile / quality pass (`assets/style.css`; all 53 referencing pages re-tokened `20261230m → 20261231a`):**
+
+- `color-scheme: dark` on `:root` — native form controls, the date-picker indicator, and scrollbars render dark, consistent with `theme-color` #0b0f17 and the site's dark UI.
+- `touch-action: manipulation` on links/buttons/summary/hamburger — removes the double-tap-zoom delay on tap.
+- Small-viewport heights now use `svh` with `vh` fallbacks: `body`, `.hero`, `.ty-container`, and the mobile hero frame (`max(700px, ...)`) — iOS Safari's address bar no longer clips hero/thanks-page layout.
+- Hamburger dropdown capped at `calc(100svh - var(--header-h) - env(safe-area-inset-bottom))` with `overflow-y:auto`, `overscroll-behavior:contain`, `-webkit-overflow-scrolling:touch` (all three open-menu rules) — the full 10-item menu stays reachable on short/landscape phones instead of running off-screen.
+- `.reviews-track`: `overscroll-behavior-x: contain` — swiping the review carousel no longer chains into page scroll.
+- `.coverage-form input`: `min-height: 48px` (native target size matches the rest of the form controls; 16px font unchanged, so no iOS auto-zoom).
+- `.dispatch-bar a`: `min-height: 44px` + centered — the fixed bottom call bar meets the 44px tap target.
+- Verified already-good and left alone: viewport-fit=cover, safe-area insets (dispatch bar + footer), 16px inputs, 44–48px controls, global reduced-motion, `overflow-x:hidden`, no fixed-attachment backgrounds, footer tap targets (44px at ≤767px), input/select dark rendering after `color-scheme: dark`.
+
+**Validation (all local, 2026-12-31):** `site_audit.py` PASS (73 pages / 55 JSON-LD / 50 sitemap URLs / 47 responsive images); `qa_check.py` PASS (4,044 targets / 577 fragments / llms.txt 49 paths); `build_components.cjs --check` PASS 73/73; `node --test` 29/29; `git diff --check` clean; CSS brace/paren balance verified (1473/1473, 2278/2278). Note: an intermediate attempt to add entity-level `openingHoursSpecification` to the six AutoRepair blocks was reverted because `site_audit.py` correctly rejects it (see hours decision above) — the committed diff contains no schema change.
+
+**Not done / not verified:** real-device QA (iOS Safari / Android Chrome) remains P0 above; no live CWV/Lighthouse measurement (static rules only); PR NOT merged — no merge authorization. Owner decisions pending (unchanged): founding year, review-count display, GBP holiday hours, estimator ZIPs 32438/32456, DPF scope, Marianna exit 136/142 verification before any number is published.
+
+## Anti-AI-slop tooling pass — 2026-12-31 (branch arena/e3a547a2-bowdenheavyduty-com)
+
+**Corpus state (measured 2026-12-31, `--report` mode):** all 50 indexable pages clear the gates — worst 8-gram containment pair = I-10 DeFuniak Springs ↔ Marianna corridor guides at **0.45** (both carry unique exit/operator/direction content; consistent with the standing corridor-guide decision), county-page cluster 0.33–0.40, Chipley↔Panama City 0.35. Thinnest indexable page = careers.html (273 words); gate floor for indexable pages is 120 words. Full-corpus filler-vocabulary scan: every shipped instance of "tailored"/"utilization"/"wiring harness"/"unlock dashboard" is legitimate trade or UI vocabulary — no AI-filler present.
+
+**Tooling changes (`scripts/site_audit.py`):**
+- Filler-vocabulary gate expanded with 34 patterns that measured **zero** occurrences corpus-wide before being added ("moreover", "furthermore", "when it comes to", "look no further", "it's/it is important to note", "it is worth noting", "in conclusion", "at the end of the day", "second to none", "unmatched", "unparalleled", "best-in-class", "industry-leading", "market-leading", "top-notch", "peace of mind", "hassle-free", "worry-free", "stress-free", "supercharge", "holistic", "paradigm", "synergy", "one-stop shop/solution", "turnkey solution", "as an AI", "as a language model", "as an artificial intelligence", "we've got you covered", "rest assured", "say goodbye to", "empower", "streamline", "transforming/transformative/transformed").
+- New **thin-indexable-page gate**: an indexable page with <120 visible words fails (doorway risk). Noindex aliases/redirect stubs are exempt (unchanged). Careers.html at 273 words remains comfortably indexable.
+- New `--report` flag: prints worst 10 near-duplicate pairs (8-gram, gate 0.60) and the 5 thinnest indexable pages; exit code still controlled by the gates. `audits.get(...)` robots handling unchanged.
+- Module-level `itertools` import (report shares the audit's shingle logic; no logic duplication).
+- PASS summary line now names the anti-AI-slop gates.
+
+**Gate verification (seeded violations, then removed):** a seeded clone page tripped "near-duplicate pages ... share 100% of 8-gram content" vs terms.html; a seeded thin page with 47 visible words tripped both the thin-page floor and nine of the new vocabulary patterns (industry-leading, synergy, as an AI, we've got you covered, rest assured, look no further, second to none, peace of mind, stress-free, when it comes to). Both seed files were deleted; the audit returned to PASS.
+
+**Not done / not verified:** no content rewrites — corridor guides and county pages were measured, not edited (they pass the gate; rewriting approved business copy without owner input is out of scope). Gates remain mechanical: judgement on "wrong-but-plausible" facts stays with PR review and APPROVAL-HOLD.md. Validation after this round: audit PASS (with new gates active); qa_check PASS; components --check 73/73; node tests 29/29; `git diff --check` clean.
+
+## Anti-AI-slop content pass — 2026-12-31 (branch arena/e3a547a2-bowdenheavyduty-com)
+
+**What this was:** copy-level dedup of hand-written corridor-guide content, plus audit fixes so the near-duplicate gate measures hand-written copy instead of build chrome. No fact on any page was added, removed or changed; every rewrite is same-meaning, and FAQ visible text stays verbatim-identical to its FAQPage JSON-LD answer (audit-enforced).
+
+**Audit measurement fixes (`scripts/site_audit.py`):**
+- `<!-- bhd:NAME:start -->…:end -->` regions are now excluded from `_visible_text`. These are generated by `scripts/build_components.cjs` from `partials/` (verified: Marianna dispatch-steps block matches `partials/dispatch-steps-i10.partial` after token substitution; parity enforced by `build_components.cjs --check`) — byte-identical shared chrome, like the already-excluded header/footer/dispatch-bar. Excluding them is the documented "compare real copy" intent.
+- `<title>` is now stripped from measured text (metadata, not copy; it was leaking "skip to main content home / services …" crumbs into every measurement).
+
+**Containment rebaseline (gate 0.60):** before → after — DeFuniak↔Marianna 0.45 → 0.34 (partial exclusion) → **0.12** (Marianna rewrite); county-page cluster 0.33–0.40 → 0.23–0.28; express-lube↔oil-fluid no longer in top 15; worst pair sitewide is now Chipley↔Jackson County at **0.28**. Careers.html thinnest at 264 words (gate 120). No pair is anywhere near 0.60.
+
+**Marianna guide content pass (`services/i-10-truck-repair-marianna.html`, DeFuniak left byte-identical):** Short Answer lead, Jackson County lead paragraph, Exit 142 listings paragraph, truck stop vs. highway breakdown bullets, stop-services disclaimer, Call-or-Request card, unsafe-rig sentence, summer-overheating bullet (anchor text changed to "how semis overheat on I-10"), and four FAQ answers (Marianna coverage, Exit 142 breakdown checklist, stops-are-separate, overnight dispatch) — each rewritten to distinct wording with identical facts (Exit 142 FL-71, ~12 exit-miles east of Cottondale/US 231, TA #178 2112 SH 71 South, One9 2091 Highway 71, Jackson County six-county core, 24/7 dispatch, dispatch-confirms-ETA framing). FAQ JSON-LD answers updated to match verbatim.
+
+**Left alone deliberately (shared structural copy, 4–47 pages):** "Dispatch is always open" assurance, "Need help with something else?" related-services intro (27 pages), "More Services & Route Areas" (4 pages), related-grid route cards, the "24/7 Dispatch" CTA labels — chrome parallelism is intentional; splitting it would add no information and add maintenance risk.
+
+**Not done / not verified:** county pages were measured, not rewritten (0.23–0.28 is low for sibling county pages; further churn on approved pages is not free value). No live rendering check — sandbox has no browser automation; the FAQ parity is machine-verified by the audit. Validation after this round: audit PASS (new exclusions active, --report included); qa_check PASS (4,044 targets / 577 fragments); components --check 73/73; node tests 29/29; `git diff --check` clean.
+
+## Anti-AI-slop county-page differentiation — 2026-12-31 (branch arena/e3a547a2-bowdenheavyduty-com)
+
+**What this was:** follow-on copy pass on the five sibling local-dispatch pages, after the previous "county pages measured, not rewritten" call was superseded by the owner re-invoking the anti-slop content pass. Same-meaning rewrites only; no fact, ZIP, exit, link, phone number or coverage claim was added, removed or changed. FAQ visible text and FAQPage JSON-LD untouched (verbatim parity intact).
+
+**Pages touched (scaffold copy only):**
+- `services/mobile-diesel-repair-chipley.html` — H2 ("Chipley dispatch — yard, job site or shoulder"), Short Answer lead, diagnostics→PM paragraph, ZIP-estimator paragraph, dead-truck safety line, "Dispatch confirms current availability … exact spot" line, Call-or-Request card.
+- `services/mobile-diesel-repair-jackson-county.html` — H2 ("From Marianna out to the Georgia and Alabama lines"; keeps the existing Florida-borders-Georgia-and-Alabama fact already on the page), Short Answer lead, diagnostics→PM paragraph, ZIP-estimator paragraph, dead-truck safety line, "exact spot" line, Call-or-Request card.
+- `services/mobile-diesel-repair-holmes-county.html` — Short Answer lead, diagnostics→PM fragment (Bonifay/Esto 32425 intro kept), ZIP-estimator paragraph (Bonifay/Esto shared-ZIP note kept), dead-truck safety line, "exact spot" line, Call-or-Request card.
+- `services/mobile-diesel-repair-walton-county.html` — Short Answer lead, diagnostics→PM paragraph, ZIP-estimator paragraph, dead-truck safety line, "exact spot" line, Call-or-Request card.
+- `services/mobile-diesel-repair-panama-city.html` — "exact spot" line and Call-or-Request card only (page was already differentiated elsewhere; minimal touch).
+
+**Post-pass measurement (`site_audit.py --report`):** Chipley↔Jackson 0.28 → **0.12**; Jackson↔Walton 0.27 → **0.13**; Chipley↔Holmes and Washington↔Holmes pairs dropped off the top-10 list; chipley↔panama-city now shows at 0.21; county cluster no longer in the report's upper half. Sitewide worst pair is `index.html` ↔ `service-area.html` at 0.22. No pair anywhere near the 0.60 gate.
+
+**Left alone deliberately:** shared chrome/partials (coverage card, dispatch-steps, "Dispatch is always open", related-services intro), the per-page "What to share when you call" bullet frames (already county-flavored; rewriting them would be churn), all FAQs/JSON-LD, all corridor guides, all facts/ZIPs/exits. The five pages remain intentionally parallel in structure — that is the local-SEO pattern, not slop; the pass only removed byte-identical scaffold sentences.
+
+**Not verified:** no live rendering (no browser in sandbox); verification is audit/qa_check/components/tests + diff review. Validation after this round: audit PASS (`--report` included); qa_check PASS; components --check 73/73; node tests pass; `git diff --check` clean.
