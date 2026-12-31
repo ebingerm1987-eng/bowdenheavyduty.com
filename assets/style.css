@@ -4701,6 +4701,7 @@ main > .section:nth-of-type(even) {
 }
 
 @media (min-width: 769px) and (max-width: 1023px) {
+  .page-hero-bg[data-scene="rv-bay"] { --page-hero-photo: url("/assets/photos/roadside/responsive/roadside-team-800.webp"); }
   .page-hero-bg[data-scene="bay-county"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-031-800.webp"); }
   .page-hero-bg[data-scene="chipley-bay"] { --page-hero-photo: url("/assets/photos/roadside/responsive/mobile-truck-roadside-800.webp"); }
   .page-hero-bg[data-scene="jackson-county"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-034-800.webp"); }
