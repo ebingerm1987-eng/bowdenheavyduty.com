@@ -624,3 +624,22 @@ Owner go-ahead received in-session: "Yes, build Holmes County now." The flag fro
 - No GSC/GBP access from this sandbox; the 92-click baseline cannot be re-measured here. After merge, owner should: request re-indexing in GSC for the changed URLs (or wait for the IndexNow workflow on main push), check Pages/Request-indexing status and the GSC Coverage report for the stale-title pages, and keep GBP hours/categories consistent.
 - Expect weeks, not days: position ~27 with a clean snippet history needs re-crawl + local prominence (reviews, GBP, citations) to move. No legitimate change can promise top-3 placement or a click count; CTR-weighted rewrites are the lever we control.
 - Owner items unchanged: founding-year/review-count GBP alignment, holiday hours, Marianna Exit 136/142, DPF scope, estimator ZIPs, real-device QA, analytics decision.
+
+## Content expansion — three new articles — 2026-12-31 (branch arena/c601e567-bowdenheavyduty-com, pre-merge)
+
+**Trigger:** owner asked to "work on expanding and quality additions and landing pages — unique and high quality only." Scope set by the agent from verified GSC headroom and existing-page coverage gaps; three articles chosen that do not cannibalize existing served topics and reinforce the corridor/diesel niche:
+
+1. `/articles/heavy-diesel-fuel-quality-on-the-i-10-corridor.html` — diesel fuel quality on the I-10 Panhandle (water-in-fuel SPN 97, paraffin/filter waxing in cold snaps, pump red flags, field checks, when it becomes a diagnostics job). ~1,570 words.
+2. `/articles/egr-valve-problems-on-diesel-engines.html` — EGR valve faults on diesels: symptoms (rough idle, power loss, reduced-power mode), why carbon wins, the codes to expect, and what mobile EGR diagnostics can and cannot fix roadside. ~1,400 words. Replaces the originally planned “aftertreatment/regen” article, which had to be dropped: `scripts/site_audit.py` hard-forbids the words DPF / particulate filter / regen anywhere in shipped pages and llms.txt (owner scope decision), so that angle cannot be published in any form until the owner revisits the scope.
+3. `/articles/how-to-winterize-a-diesel-truck-in-north-florida.html` — freeze-night prep: batteries/load-testing, coolant reserve (not just freeze point), fuel/air dryers, DEF behavior, five-minute walk-around checklist, fleet PM note. ~1,410 words.
+
+**Why articles, not new landing pages:** the five 2026-12-30 landing pages (bus repair, mobile truck repair, tire repair, RV repair, roadside) plus city/county route guides already own the head-intent queries; no search evidence justified another near-duplicate service page. Articles extend topical depth and internal-link equity to existing service/repair pages without doorway-page risk.
+
+**New assets:** `assets/photos/og/og-article-fuel-quality.jpg`, `og-article-aftertreatment-regen.jpg`, `og-article-winterize-diesel.jpg` (1200×630 center-crops of field photos, no text overlay — same pattern as existing OGs). New hero scenes `fuel-bay`, `egr-inspect`, `winterize-bay` added to `assets/style.css` (desktop + ≤768px) using unused field photos with 600w responsive siblings; style.css cache-bust `?v=20261231a`.
+
+**Also updated:** `articles/index.html` (3 cards + 3 ItemList entries, positions 11–13), `feed.xml` (3 items, 13 total; lastBuildDate → 2026-12-31), `sitemap.xml` (+3 URLs; articles/ index lastmod → 2026-12-31), `image-sitemap.xml` (+3 captioned entries), `llms.txt` (last-updated header, listing count 13, per-article lines, 2026-12-31 log entries), this file.
+
+**Honest scope notes for the owner:**
+- The EGR article stays strictly inside the owner-approved scope (EGR diagnostics and repair). An “aftertreatment/DPF” article was deliberately **not** published: audit gates forbid the wording; EGR content covers the adjacent diagnostic value without implying unoffered capability.
+- No credential, price, ETA, coverage or review claims were invented anywhere in the three articles. Prices remain deliberately absent (owner decision); CTAs point to dispatch and the service form.
+- Youngstown dispatch framing kept; no new counties or exits were claimed.
