@@ -306,6 +306,25 @@ def add_local_reference_errors(
             errors.append(f"{page.relative_to(ROOT)}: missing fragment #{fragment} in {target.relative_to(ROOT)}")
 
 
+def hero_mobile_css(css_text: str) -> str:
+    """Return the balanced small-screen block containing page hero rules."""
+    for match in re.finditer(r'@media\s*\(max-width:\s*768px\)\s*\{', css_text):
+        opening = css_text.find("{", match.start())
+        depth = 0
+        for index in range(opening, len(css_text)):
+            char = css_text[index]
+            if char == "{":
+                depth += 1
+            elif char == "}":
+                depth -= 1
+                if depth == 0:
+                    body = css_text[opening + 1:index]
+                    if ".page-hero-bg" in body:
+                        return body
+                    break
+    return ""
+
+
 def print_anti_slop_report(indexable_pages, word_counts):
     """Human-readable anti-slop report: worst near-duplicate pairs and thinnest pages.
 
@@ -1000,6 +1019,19 @@ def main() -> int:
     for scene in sorted(page_hero_scenes):
         if f'.page-hero-bg[data-scene="{scene}"]' not in style_css and scene != "truck":
             errors.append(f"assets/style.css: page hero photo scene has no background mapping ({scene})")
+    mobile_hero_scenes = {
+        scene
+        for scene, _ in re.findall(
+            r'\.page-hero-bg\[data-scene="([^"]+)"\]\s*\{[^}]*--page-hero-photo:\s*url\("([^"]+)"\)',
+            hero_mobile_css(style_css),
+        )
+    }
+    missing_mobile_hero_scenes = sorted(page_hero_scenes - mobile_hero_scenes)
+    if missing_mobile_hero_scenes:
+        errors.append(
+            "assets/style.css: page hero scene(s) missing small-screen photo mapping: "
+            + ", ".join(missing_mobile_hero_scenes)
+        )
     route_chip_rule = re.search(r"\.hero-route-stamp\s*\{([^}]*)\}", style_css, flags=re.S)
     if not route_chip_rule or not re.search(r"position\s*:\s*relative\b", route_chip_rule.group(1)):
         errors.append("assets/style.css: service-area route chip must remain in the hero text flow, not pinned to the viewport edge")
