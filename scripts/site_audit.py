@@ -1188,6 +1188,55 @@ def main() -> int:
         if discount_wording.search(content):
             errors.append(f"{relative_path}: unapproved discount eligibility claim; see docs/APPROVAL-HOLD.md")
 
+    # Hero preloads must not drift from the CSS hero they warm up. The truck-scene
+    # pages switched to work-013-md.webp (desktop) / work-013-600w (mobile) in the
+    # 2026-12-31 CSS pass, but their <head> preloads still pointed at work-002-md —
+    # the browser fetched a ~34 KB photo at high priority that was painted nowhere,
+    # then discovered the real hero after CSS. Require the preloaded file to be
+    # either the scene's CSS background (any variant) or a content <img> referenced
+    # elsewhere in the page (the article/county lead-photo pattern).
+    hero_scene_rules = re.findall(
+        r'\[data-scene="([^"]+)"\]\s*\{[^}]*--page-hero-photo:\s*url\("([^"]+)"\)',
+        (ROOT / "assets/style.css").read_text(encoding="utf-8", errors="replace"),
+    )
+    hero_scene_urls: dict[str, list[str]] = {}
+    for scene_name, scene_url in hero_scene_rules:
+        hero_scene_urls.setdefault(scene_name, []).append(scene_url)
+
+    def _hero_stem(url: str) -> str:
+        base = url.rsplit("/", 1)[-1]
+        for variant in ("-600", "-800", "-400"):
+            if base.lower().endswith(f"{variant}.webp"):
+                return base[: -len(f"{variant}.webp")].lower()
+        return base.rsplit(".", 1)[0].lower()
+
+    for page in html_files:
+        content = page.read_text(encoding="utf-8", errors="replace")
+        scene = re.search(r'data-scene="([^"]+)"', content)
+        preload_link = next(
+            (tag
+             for tag in re.findall(r"<link\b[^>]*>", content)
+             if 'rel="preload"' in tag and 'as="image"' in tag),
+            None,
+        )
+        if not scene or not preload_link or scene.group(1) not in hero_scene_urls:
+            continue
+        preload_match = re.search(r'href="([^"]+)"', preload_link)
+        if not preload_match:
+            continue
+        preload_path = preload_match.group(1)
+        scene_stems = {_hero_stem(url) for url in hero_scene_urls[scene.group(1)]}
+        if _hero_stem(preload_path) in scene_stems:
+            continue
+        if content.count(preload_path) > 1 or re.search(r"<img\b[^>]*" + re.escape(preload_path), content):
+            continue  # preloaded file is the page's content (LCP) image
+        relative_path = str(page.relative_to(ROOT))
+        scene_list = ", ".join(sorted(hero_scene_urls[scene.group(1)]))
+        errors.append(
+            f'{relative_path}: hero preload "{preload_path}" matches neither the CSS "{scene.group(1)}" '
+            f"scene background ({scene_list}) nor a content image; update the preload or the scene"
+        )
+
     if "Florida Panhandle Service Area" not in (ROOT / "index.html").read_text(encoding="utf-8", errors="replace"):
         errors.append("index.html: hero service-area badge must name the Florida Panhandle without implying an I-10-only route")
     home_title = home_audit.titles[0] if home_audit and home_audit.titles else ""
