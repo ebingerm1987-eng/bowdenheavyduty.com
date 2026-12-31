@@ -330,7 +330,10 @@ const changed = [];
 for (const file of files) {
   const original = fs.readFileSync(file.absolute, 'utf8');
   const updated = transformPage(original, file.relativePath);
-  if (updated === original) continue;
+  const sameContent = checkOnly
+    ? updated.replace(/\r\n/g, '\n') === original.replace(/\r\n/g, '\n')
+    : updated === original;
+  if (sameContent) continue;
   changed.push(file.relativePath);
   if (!checkOnly) fs.writeFileSync(file.absolute, updated);
 }

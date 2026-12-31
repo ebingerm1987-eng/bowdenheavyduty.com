@@ -1270,7 +1270,7 @@ def main() -> int:
 
     skip_dispatch_bar = {"dispatch.html", "company/about.html", "company/careers.html", "company/privacy-policy.html"}
     for page in html_files:
-        rel = str(page.relative_to(ROOT))
+        rel = page.relative_to(ROOT).as_posix()
         if rel in skip_dispatch_bar or rel in static_redirects:
             continue
         if 'class="dispatch-bar"' not in audits[page.resolve()].raw_html:
@@ -1281,7 +1281,7 @@ def main() -> int:
         if kind == "href"
     }
     for subpage in sorted((ROOT / "services").glob("*.html")):
-        rel = str(subpage.relative_to(ROOT))
+        rel = subpage.relative_to(ROOT).as_posix()
         url_path = "/" + rel.removesuffix(".html")
         sub_audit = audits.get(subpage.resolve())
         if not sub_audit:
