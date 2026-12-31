@@ -4658,6 +4658,7 @@ main > .section:nth-of-type(even) {
 .page-hero-bg[data-scene="egr-inspect"] { --page-hero-photo: url("/assets/photos/field/shop-engine-inspection.webp"); }
 .page-hero-bg[data-scene="winterize-bay"] { --page-hero-photo: url("/assets/photos/field/coolant-service.webp"); }
 .page-hero-bg[data-scene="tire-roadside"] { --page-hero-photo: url("/assets/photos/roadside/tire-repair-action.webp"); }
+.page-hero-bg[data-scene="truck"] { --page-hero-photo: url("/assets/photos/work/work-013-md.webp"); }
 
 @media (max-width: 768px) {
   .page-hero-bg { --page-hero-photo: url("/assets/photos/work/responsive/work-002-600.webp"); }
@@ -4694,6 +4695,7 @@ main > .section:nth-of-type(even) {
   .page-hero-bg[data-scene="egr-inspect"] { --page-hero-photo: url("/assets/photos/field/responsive/shop-engine-inspection-600.webp"); }
   .page-hero-bg[data-scene="winterize-bay"] { --page-hero-photo: url("/assets/photos/field/responsive/coolant-service-600.webp"); }
   .page-hero-bg[data-scene="tire-roadside"] { --page-hero-photo: url("/assets/photos/roadside/responsive/tire-repair-action-600.webp"); }
+  .page-hero-bg[data-scene="truck"]   { --page-hero-photo: url("/assets/photos/work/responsive/work-013-600.webp"); }
 }
 
 /* Hero photo focal-point variants — cycle so landing pages differ in how the
