@@ -11,3 +11,31 @@
 
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Performance pass 2026-12-31: cache-busted assets and feeds
+# style.css / main.js carry a ?v= release stamp in every page reference, so a
+# stable URL only ever serves one release — 30-day browser cache is safe.
+/assets/style.css
+  Cache-Control: public, max-age=2592000
+
+/assets/main.js
+  Cache-Control: public, max-age=2592000
+
+# Feeds and sitemaps: fresh enough for crawlers on every fetch cycle,
+# cached briefly for browsers. HTML stays on Pages default max-age=0 must-revalidate.
+/feed.xml
+  Cache-Control: public, max-age=3600
+
+/sitemap.xml
+  Cache-Control: public, max-age=3600
+
+/image-sitemap.xml
+  Cache-Control: public, max-age=3600
+
+# Early Hints (103): font files have stable names, safe to hint from _headers
+# (Pages auto-hints <link> preload elements without extra attributes; the font
+# <link> tags carry crossorigin, so they are deliberately skipped by the auto-
+# hint generator — this Link header closes that gap).
+/*
+  Link: </assets/fonts/inter-v5.3.1-latin-wght-normal.woff2>; rel=preload; as=font; crossorigin
+  Link: </assets/fonts/archivo-black-v5.3.1-latin-400-normal.woff2>; rel=preload; as=font; crossorigin

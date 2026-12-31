@@ -1,4 +1,4 @@
-<div class="subpage-steps" aria-labelledby="dispatch-steps-heading">
+<div class="subpage-steps" role="region" aria-labelledby="dispatch-steps-heading">
   <h3 class="subpage-steps-heading" id="dispatch-steps-heading">How to Get Started</h3>
   <div class="steps-grid--3">
     <div class="subpage-step-card"><span class="subpage-step-num" aria-hidden="true">1</span><h4>Call or request service</h4><p>Call <a href="{{phone_href}}">{{phone_display}}</a> (24/7 dispatch) or use the service request form. Share your location, vehicle, and symptoms.</p></div>

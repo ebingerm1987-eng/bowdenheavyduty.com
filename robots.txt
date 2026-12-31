@@ -39,3 +39,7 @@ Allow: /
 
 Sitemap: https://bowdenheavyduty.com/sitemap.xml
 Sitemap: https://bowdenheavyduty.com/image-sitemap.xml
+
+# Bing
+User-agent: Bingbot
+Allow: /

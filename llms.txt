@@ -1,6 +1,6 @@
 # Bowden Heavy Duty — llms.txt
 # Site guide for AI/LLM crawlers — Mobile Heavy-Duty Truck Repair
-# Last updated: 2026-12-31 (13 articles; Bay County + Chipley landing pages; sameAs entity links expanded)
+# Last updated: 2026-12-31 (22 articles; near-me repair guides for tires, buses, RVs, the diesel no-start guide, the mobile-vs-tow decision guide, the spring truck prep seasonal guide, the I-10 lockout guide, the I-10 trailer repair guide, and the jobsite skid steer guide; sitewide ampersand footer fix)
 
 ## SITE INFORMATION
 - Name: Bowden Heavy Duty
@@ -123,7 +123,7 @@ Pages:
 - /careers.html — Careers inquiry page (email or call with experience)
 - /fleet.html — Fleet account inquiry (submitted via Web3Forms), preventive maintenance program tiers, service recordkeeping support, and commercial billing review
 - /contact.html — Contact page with service request form (submitted via Web3Forms)
-- /articles/ — Articles & tips (blog listing, 13 articles)
+- /articles/ — Articles & tips (blog listing, 22 articles)
   RSS feed for the articles: /feed.xml
   - /articles/what-to-do-when-your-semi-breaks-down-on-i-10.html (Emergency breakdown checklist for I-10)
   - /articles/dot-inspection-requirements-every-fleet-manager-should-know.html (DOT inspection guide for fleet managers, §396.13/§396.17)
@@ -138,11 +138,24 @@ Pages:
   - /articles/heavy-diesel-fuel-quality-on-the-i-10-corridor.html (Water in fuel, paraffin waxing/filter plugging in cold snaps, red flags at the pump, and what to check before calling for I-10 corridor fuel system faults)
   - /articles/egr-valve-problems-on-diesel-engines.html (EGR valve faults on diesels — rough idle, flat power, reduced-power mode, the codes behind them, and what mobile EGR diagnostics can fix on site)
   - /articles/how-to-winterize-a-diesel-truck-in-north-florida.html (Panhandle freeze-night prep — batteries, coolant reserve, fuel/air dryers, DEF freezing, five-minute walk-around checklist)
+  - /articles/mobile-tire-repair-semi-trucks.html (What a mobile tire call on I-10 covers — position, size, toll of a blowout, shoulder fixes vs shop work, and what to tell dispatch first)
+  - /articles/mobile-bus-repair-near-me.html (Passengers-first bus-down sequence, what mobile bus repair covers on site, how to report a school/shuttle/transit bus fault)
+  - /articles/mobile-rv-repair-near-me.html (Motorhome loses power/AC/slide-out — the safe checklist before calling, what mobile RV repair covers on site, Florida freeze and summer heat angles)
+  - /articles/diesel-truck-wont-start.html (No-crank vs cranks-but-wont-fire: ordered roadside checks, what kills batteries and fuel delivery at 2 a.m., what dispatch needs staged first)
+  - /articles/mobile-diesel-repair-vs-tow-shop.html (The three questions that settle mobile-vs-tow on the shoulder — roadside scope vs shop-only scope, honest decision framework before dispatch rolls)
+  - /articles/spring-truck-prep-florida-panhandle.html (Post-winter checklist for the Panhandle — batteries, coolant strength, belts, hoses, tires, grounds, pollen-season wipers — before summer heat returns)
+  - /articles/locked-out-of-your-truck-on-i-10.html (Locked out of your truck or trailer on I-10 — first five minutes, what never to force, what a lockout call actually involves, and when to call 911 first)
+  - /articles/trailer-down-on-i-10.html (Trailer down on I-10 — air brakes, ABS, wheel-end bearings/seals, lighting, doors and liftgates; what roadside trailer repair covers and what needs a shop)
+  - /articles/skid-steer-down-at-the-jobsite.html (Skid steer or tracked diesel down on the jobsite — hydraulics, fault codes, cooling, charging and tracks; what field diagnostics covers and what stays shop-side)
 - /thanks.html — Thank you confirmation page
 - /privacy.html — Privacy Policy
 - /terms.html — Terms of Service
 
 ## RECENT UPDATES
+- 2026-12-31: New article published — Mobile Tire Repair Near Me: Semi Truck Blowouts.
+- 2026-12-31: New article published — Mobile Bus Repair Near Me: School & Shuttle Buses.
+- 2026-12-31: New article published — RV Repair Near Me: Before the Tech Arrives.
+- 2026-12-31: Sitewide rendering fix — double-escaped ampersands in the shared footer I-10 Guides column (55 pages).
 - 2026-12-31: New article published — How to Winterize a Diesel Truck in North Florida.
 - 2026-12-31: New article published — EGR Valve Problems on Diesel Engines.
 - 2026-12-31: New article published — Diesel Fuel Quality on the I-10 Corridor.
