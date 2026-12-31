@@ -665,3 +665,13 @@ Owner go-ahead received in-session: "Yes, build Holmes County now." The flag fro
 - Bing: owner reported BWT verified and both sitemaps submitted (Dec 31). IndexNow fires only on main pushes; merging this branch will trigger the workflow for changed pages. Do not manually resubmit unchanged URLs.
 - Cut candidates, if the owner wants them, must be decided with GSC page-level impressions/clicks: the 9 local landing pages (4 I-10 route guides + 5 county pages) and the legal pages are the thin/overlapping ones on paper but none trip any gate; do not delete without that data and an explicit owner decision.
 - Production verification, real-device QA, and measurement of CTR/position after re-crawl remain P0/owner items. No ranking movement is claimed.
+
+## Freshness metadata + local-page duplication review — 2026-12-31 (branch arena/bd7979e3-bowdenheavyduty-com, pre-merge)
+
+**Lastmod accuracy:** `sitemap.xml` lastmod bumped to 2026-12-31 for all 56 URLs and `image-sitemap.xml` for all 49 entries — every sitemapped page changed in this PR (sitewide footer fix), so the uniform bump reflects real content changes, it is not massaging the freshness signal.
+
+**Local-page duplication review (the one structural "doorway" risk):** pairwise 8-gram containment measured across the nine local/corridor pages with chrome included — worst pair chipley<->panama-city (~40%), cottondale-grand-ridge<->defuniak-springs (~38%). The shared text is intentional canonical chrome (coverage summary, dispatch-steps row, CTA rows, related-services rows) which the CI gate excludes; the audit reports 14–22%. The differentiating local content (exit numbers, towns, truck stops, county-specific coverage) is genuinely unique per page. No fabricated facts were introduced and no pages were cut.
+
+**Cut/consolidation path (owner decision, not done):** pulling 28-day GSC page-level impressions/clicks and removing or consolidating pages with zero impressions after the CTR rewrite re-crawl. That requires the owner to export GSC and approve deletions of owner-approved pages — not done unilaterally.
+
+**Re-checks after the lastmod bump:** `site_audit.py` PASS (79 pages / 61 JSON-LD blocks / 56 URLs) · `qa_check.py` PASS (4,629 targets, 659 fragments) · sitemap/image-sitemap/feed XML parse · `git diff --check` clean.
