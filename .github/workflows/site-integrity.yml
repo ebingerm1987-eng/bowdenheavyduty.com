@@ -52,5 +52,7 @@ jobs:
         run: node --test scripts/test_fleet_form.cjs
       - name: Test progressive review search
         run: node --test scripts/test_review_search.cjs
+      - name: Test responsive review carousel
+        run: node --test scripts/test_reviews_slider.cjs
       - name: Check legacy bookings backend module syntax
         run: node --input-type=module --check < functions/api/bookings.js
