@@ -35,6 +35,11 @@ This is the current actionable list. Completed history remains in `AI-AGENT-ROAD
 - [ ] Obtain a Search Console query/page export and verify selected canonicals and indexing. Do not infer rankings or query volume from the aggregate snapshot.
 - [ ] Decide whether analytics is wanted; complete privacy/consent review before adding a provider.
 
+## P3 — Standalone projects (owner decision required before work starts)
+
+- [ ] **Project: dispatch backend & internal console** (opened 2026-12-31 audit). `dispatch.html` (noindex internal dashboard) fetches `/api/bookings`, which exists only as the dormant Netlify/Cloudflare Function `functions/api/bookings.js` (D1-backed, `DISPATCH_PIN`-protected). On GitHub Pages that endpoint returns 404, so the console cannot load bookings in production. The customer-facing booking wizard is unaffected — it posts to Web3Forms directly. Options, in order of effort: (a) keep Web3Forms-email-only operations and retire `dispatch.html` (remove, or leave as a noindex “decommissioned” note — owner decision); (b) stand up Cloudflare Pages + Functions + D1 for this repo and re-point `dispatch.html`, which also makes `_redirects`/`_headers`/`netlify.toml` live again — larger infrastructure decision with a second host to maintain; (c) leave dormant but documented (status quo, not recommended long-term). Fold the fate of the legacy hosting files (`_redirects`, `_headers`, `netlify.toml`, `functions/`) into the same decision so the repo stops implying two production hosts. Do not register new infrastructure without written owner approval. Track here; promote to P0 once the owner picks an option.
+- [ ] **Project: photo/asset pipeline** (flagged in the 2026-12-31 performance audit; still open). Nine owner photos exceed 250 KB (worst: `assets/photos/roadside/*` set, `field/motorhome-engine-service.webp` 273 KB, `field/roadside-vehicle-assessment.webp` 264 KB, `logo/bowden-heavy-duty-real-logo.webp` 263 KB). Re-encode to WebP q≈78–82, cap ≈1600 px, generate 600/800 responsive siblings mirroring `assets/photos/field/responsive/`. Optional: minified/hashed asset pipeline (`assets/style.css` is a single ~172 KB stylesheet — GitHub Pages serves gzip, so expected gains are modest; note `style.css` carries three top-level `:root` blocks with a shadowed first palette, safe to dedupe only with visual QA). Requires owner sign-off on re-encoding owner photography; do it as one isolated commit with before/after visual checks.
+
 ## Parked by approval hold
 
 Interactive ETA/price/GPS triage, discounts, unsupported location pages, and other held features remain parked. See `APPROVAL-HOLD.md` before revisiting them. DPF services are not offered and are not a parked option.
@@ -873,3 +878,35 @@ Owner asked: make sure landing pages are high quality and that every page that i
 - County pages don't surface for county queries yet — expected (merged 2026-12-31); IndexNow submitted at merge; re-check in Bing WMT/GSC in 1–3 weeks.
 
 **Gates:** audit PASS (85/69/62), qa PASS (5,558 targets / 725 fragments / 132 image-sitemap entries), partials 85/85, node 29/29, IndexNow 7/7, git diff --check clean.
+
+## Business & technical audit — 2026-12-31 (branch arena/ec276820-bowdenheavyduty-com)
+
+Owner asked for a full audit of the real business site, notes, prioritized fixes, and project-scale findings parked in this file. Findings verified against the repository tree; production behavior is explicitly NOT verified from this sandbox (see owner actions).
+
+**Fixed in this pass (gates re-run PASS after):**
+1. `articles/what-to-do-when-your-semi-breaks-down-on-i-10.html` (indexable) was missing the skip link every other content page carries — added (plus `<main id="main-content">` already present).
+2. `dispatch.html` — added skip link and `<main id="main-content" tabindex="-1">` (was a bare `<main>`). Internal noindex page, but keyboard users need the same path.
+3. **Approval-hold violations removed:** the unapproved claim "Owner-operator discount available" survived on `contact.html` (pricing callout) and `services.html` (services-body note) — both removed per `docs/APPROVAL-HOLD.md` (discount eligibility claims remain unapproved; they were supposed to be gone sitewide). Added a CI guardrail in `scripts/site_audit.py`: military/first-responder/owner-operator discount-eligibility claims anywhere in HTML/llms.txt now fail the build (self-tested: fires on the offending string, passes the fixed tree).
+4. **Privacy policy** (`privacy.html`) — section 3 implied form data went only to technicians/dispatch; it now names Web3Forms as the third-party form-delivery provider used to transmit submissions to the dispatch inbox. Factually required for a real business; no new claims introduced. ("Last updated: January 2025" label left untouched — date confirmation is already a P1 owner item.)
+
+**Verified healthy (no change) — audit evidence:**
+- Structure: all 85 HTML files tag-balanced under a strict parser (0 structural errors); one H1 per page; required landmarks present.
+- Secrets: no credentials/keys/tokens anywhere in the repo. The Web3Forms access key in `assets/main.js` is a public browser-side form identifier by design, not a secret.
+- NAP consistency: 454 phone refs / 73 email refs / 100 address refs — 100% (850) 740-8081 / bowdenheavyduty@outlook.com / 748 Greyhound Ln Youngstown FL 32466; no other numbers/addresses found.
+- Mixed content: no `http://` references (schema.org/w3.org identifiers aside). Zero `href="#"`; zero `target="_blank"` without `noopener`; zero empty alts; all 271 `<img>` carry `loading` + dimensions; `fetchpriority="high"` ≤2 per page (hero preload pattern); 158 lazy images; fonts preloaded with `font-display:swap` + size-adjust fallbacks.
+- WCAG 2.1 AA contrast on the **effective** cascade palette (three top-level `:root` blocks exist; the last wins): muted 7.5:1, text-dim 11.7:1, red 6.0:1 on `#090e15`; body text 17.9:1; white button text on `--red-dark` 5.7:1 — all pass AA. No contrast defects. (First `:root` palette block is dead CSS for colors; kept — dedupe belongs to the asset-pipeline project, not a drive-by change.)
+- Interactive components: focus-visible styles sitewide; `prefers-reduced-motion` honored; lightbox `role="dialog" aria-modal` with focus trap + Escape + restore-focus-on-close; booking-wizard inactive panels are `display:none` (no focus leaks); wizard error path offers call/SMS/email fallbacks; form `role="status" aria-live` announcements; `autocomplete`/`inputmode` correct on contact fields.
+- Feeds/manifests/SEO plumbing: RSS valid (22 items, autodiscovery on all 62 indexable pages); both XML sitemaps parse; all og:images exist; `.nojekyll`, `CNAME`, `.well-known/security.txt` (Expires 2027-12-31, RFC 9116-compliant), `humans.txt`, `site.webmanifest` icons all present and consistent; no indexable page links to any noindex "Page Moved" stub; no stubs in the sitemap; JSON-LD 69/69 parse with no `AggregateRating`/`Review` schema anywhere; hours only via dispatch `ContactPoint` (no `openingHours`).
+- Anti-slop: worst 8-gram containment pair ~14% (gate 0.60); thinnest indexable page 298 words (floor 120).
+- Claims scan for prices/ratings/discounts/ETA guarantees/review counts: clean (two discount survivors found and fixed — see above).
+- Print CSS present; `dispatch.js` PIN gate and header note are consistent with the internal-tool status of the page.
+
+**Owner-side / not verifiable from this sandbox (unchanged, re-flagged):**
+- **URGENT:** www host reportedly serves pre-cleanup content (see 2026-12-31 indexability log) — `curl -sI https://www.bowdenheavyduty.com`; re-point or 301 → apex.
+- Web3Forms → outlook.com inbox delivery is still unverified; send marked production tests (P0). The dispatch console cannot work on GitHub Pages regardless (P3 project above).
+- GSC/Bing re-crawl of county pages (1–3 weeks); extensionless-variant removals; Bing WMT 20-URL inspection list; www→apex; GBP/Yelp/NeoTires/TheTruckSavers alignment — all owner-side.
+- Real-device QA (iOS/Android), field Core Web Vitals, analytics decision (privacy/consent review) — all owner/production-side.
+
+**Reviews policy note:** the candid $448-cost owner-supplied excerpt remains visible on `reviews.html` only (homepage carousel unaffected). Curation is an owner P1 decision; nothing was edited.
+
+**Gates after this commit:** `site_audit.py` PASS (85/69/62) · `qa_check.py` PASS (5,558 targets / 725 fragments / 132 image-sitemap entries) · `build_components.cjs --check` PASS (85/85) · node tests 29/29 · `git diff --check` clean.

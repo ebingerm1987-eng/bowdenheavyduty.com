@@ -1163,6 +1163,19 @@ def main() -> int:
         content = (ROOT / relative_path).read_text(encoding="utf-8", errors="replace")
         if dpf_wording.search(content):
             errors.append(f"{relative_path}: remove DPF and regeneration wording; retain EGR-only diagnostics and repair")
+    # APPROVAL-HOLD.md: military / first-responder / owner-operator discount
+    # eligibility claims were removed sitewide and remain unapproved. They
+    # leaked back into contact/services copy once (2026-12-31 audit) — keep
+    # them out until the owner approves written offer terms.
+    discount_wording = re.compile(
+        r"(?:owner[\s-]operator|military|first[\s-]responder)[^.\n]{0,60}discount"
+        r"|discount[^.\n]{0,60}(?:owner[\s-]operator|military|first[\s-]responder)",
+        flags=re.I,
+    )
+    for relative_path in [*(str(page.relative_to(ROOT)) for page in html_files), "llms.txt"]:
+        content = (ROOT / relative_path).read_text(encoding="utf-8", errors="replace")
+        if discount_wording.search(content):
+            errors.append(f"{relative_path}: unapproved discount eligibility claim; see docs/APPROVAL-HOLD.md")
 
     if "Florida Panhandle Service Area" not in (ROOT / "index.html").read_text(encoding="utf-8", errors="replace"):
         errors.append("index.html: hero service-area badge must name the Florida Panhandle without implying an I-10-only route")
