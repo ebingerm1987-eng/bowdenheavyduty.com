@@ -1,6 +1,6 @@
 # Bowden Heavy Duty — llms.txt
 # Site guide for AI/LLM crawlers — Mobile Heavy-Duty Truck Repair
-# Last updated: 2026-12-31 (19 articles; near-me repair guides for tires, buses, RVs, the diesel no-start guide, the mobile-vs-tow decision guide, and the spring truck prep seasonal guide; sitewide ampersand footer fix)
+# Last updated: 2026-12-31 (20 articles; near-me repair guides for tires, buses, RVs, the diesel no-start guide, the mobile-vs-tow decision guide, the spring truck prep seasonal guide, and the I-10 lockout guide; sitewide ampersand footer fix)
 
 ## SITE INFORMATION
 - Name: Bowden Heavy Duty
@@ -123,7 +123,7 @@ Pages:
 - /careers.html — Careers inquiry page (email or call with experience)
 - /fleet.html — Fleet account inquiry (submitted via Web3Forms), preventive maintenance program tiers, service recordkeeping support, and commercial billing review
 - /contact.html — Contact page with service request form (submitted via Web3Forms)
-- /articles/ — Articles & tips (blog listing, 19 articles)
+- /articles/ — Articles & tips (blog listing, 20 articles)
   RSS feed for the articles: /feed.xml
   - /articles/what-to-do-when-your-semi-breaks-down-on-i-10.html (Emergency breakdown checklist for I-10)
   - /articles/dot-inspection-requirements-every-fleet-manager-should-know.html (DOT inspection guide for fleet managers, §396.13/§396.17)
