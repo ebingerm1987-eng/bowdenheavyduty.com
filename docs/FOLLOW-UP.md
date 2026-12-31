@@ -1,6 +1,6 @@
 # Bowden Heavy Duty — Follow-up queue
 
-**Last reviewed:** 2026-12-30
+**Last reviewed:** 2026-12-31
 
 This is the current actionable list. Completed history remains in `AI-AGENT-ROADMAP.md`; `APPROVAL-HOLD.md` remains controlling for business claims and owner decisions.
 
@@ -514,3 +514,30 @@ Owner go-ahead received in-session: "Yes, build Holmes County now." The flag fro
 **Validation (all local):** audit PASS (73 pages / 55 JSON-LD / 50 sitemap URLs); qa_check PASS (4,044 targets / 577 fragments / llms.txt 49 paths); components --check 73/73 after one normalizing build; Node suites 29/29; `git diff --check` clean.
 
 **Not done / not verified:** PR #75 still UNMERGED — no merge authorization (unchanged). Post-merge: GSC/Bing re-crawl + IndexNow for all three new URLs; live CWV/Lighthouse; owner local-content sign-off; estimator ZIPs 32438/32456; DPF scope unchanged.
+
+## Mobile and GBP-accuracy pass — 2026-12-31 (branch arena/e3a547a2-bowdenheavyduty-com)
+
+**GBP verification snapshot (2026-12-31, public share.google/g.page/Yelp views — no owner dashboard access):**
+
+- Matches the site exactly: name "Bowden Heavy Duty"; 748 Greyhound Ln, Youngstown, FL 32466; (850) 740-8081; bowdenheavyduty@outlook.com; Open 24 hours, Mon–Sun (GBP notes hours might differ on holidays — see below); "Identifies as women-owned" (site: woman-owned; consistent); ~100-mile radius and the six-county core (Bay, Gulf, Washington, Holmes, Jackson, Walton); Pensacola→Tallahassee I-10 + US 231 corridor; MVAC-certified; mobile-only dispatch model. The GBP review link (`g.page/r/CVWGVFjChJe6EBM/review`) and GBP share link (`share.google/kUio5qlikarwmNVI3`) are already linked sitewide (footer social, reviews page, schema `sameAs`/`hasMap`). GBP owner post dated 2026-10-22 covers suspension-safety — topic matches the site's suspension-problems article.
+- Contact consistency sweep: phone (850) 740-8081 appears 961 times (0 drift), address 748 Greyhound 81 times, email 29 times; 24/7 language consistent with the GBP hours field everywhere it appears.
+- **Hours representation (closed question, do not revisit):** GBP's "Open 24 hours" is represented on the site ONLY as the dispatch `ContactPoint` `hoursAvailable` 00:00–23:59 every day inside the six AutoRepair JSON-LD blocks (index, about, contact, services, repairs, service-area). Entity-level `openingHours(Specification)` is deliberately rejected by `scripts/site_audit.py` ("24/7 hours apply to dispatch, not the shop") — the business has no staffed shop lobby, so publishing shop-level 24/7 hours would be wrong. Do not add them.
+- **GBP holiday hours:** not publicly specified. The site publishes no holiday hours. Owner may want to set special hours on the GBP dashboard.
+- **Rating / review-count conflicts (owner decision, unchanged):** GBP shows 4.8 rating / 28 reviews; Yelp shows 5.0 / 1 review (John O., Sep 2025); thebeachsideresident directory shows 4.6 ("Truck repair shop · Auto repair shop · Logistics service" categories). The site publishes no aggregate rating anywhere (policy + audit guardrail against AggregateRating/Review schema without verified approval) — that remains correct. Surfacing GBP's 4.8/28 as visible copy is an owner content decision, not a code change.
+- **Founding-year conflict (owner decision, unchanged):** site `about.html` ("Bowden Heavy Duty Is Founded", 2025, after 2019–2025 Terra Firma) vs Yelp "Established in 2019". GBP establishment year not visible from the public view. No page was edited; needs an owner call and, if changed, both directions (site copy vs Yelp/GBP dashboard edits) must move together.
+- **"Logistics service" directory category:** no logistics claim exists on the site or should be added. No change.
+
+**Mobile / quality pass (`assets/style.css`; all 53 referencing pages re-tokened `20261230m → 20261231a`):**
+
+- `color-scheme: dark` on `:root` — native form controls, the date-picker indicator, and scrollbars render dark, consistent with `theme-color` #0b0f17 and the site's dark UI.
+- `touch-action: manipulation` on links/buttons/summary/hamburger — removes the double-tap-zoom delay on tap.
+- Small-viewport heights now use `svh` with `vh` fallbacks: `body`, `.hero`, `.ty-container`, and the mobile hero frame (`max(700px, ...)`) — iOS Safari's address bar no longer clips hero/thanks-page layout.
+- Hamburger dropdown capped at `calc(100svh - var(--header-h) - env(safe-area-inset-bottom))` with `overflow-y:auto`, `overscroll-behavior:contain`, `-webkit-overflow-scrolling:touch` (all three open-menu rules) — the full 10-item menu stays reachable on short/landscape phones instead of running off-screen.
+- `.reviews-track`: `overscroll-behavior-x: contain` — swiping the review carousel no longer chains into page scroll.
+- `.coverage-form input`: `min-height: 48px` (native target size matches the rest of the form controls; 16px font unchanged, so no iOS auto-zoom).
+- `.dispatch-bar a`: `min-height: 44px` + centered — the fixed bottom call bar meets the 44px tap target.
+- Verified already-good and left alone: viewport-fit=cover, safe-area insets (dispatch bar + footer), 16px inputs, 44–48px controls, global reduced-motion, `overflow-x:hidden`, no fixed-attachment backgrounds, footer tap targets (44px at ≤767px), input/select dark rendering after `color-scheme: dark`.
+
+**Validation (all local, 2026-12-31):** `site_audit.py` PASS (73 pages / 55 JSON-LD / 50 sitemap URLs / 47 responsive images); `qa_check.py` PASS (4,044 targets / 577 fragments / llms.txt 49 paths); `build_components.cjs --check` PASS 73/73; `node --test` 29/29; `git diff --check` clean; CSS brace/paren balance verified (1473/1473, 2278/2278). Note: an intermediate attempt to add entity-level `openingHoursSpecification` to the six AutoRepair blocks was reverted because `site_audit.py` correctly rejects it (see hours decision above) — the committed diff contains no schema change.
+
+**Not done / not verified:** real-device QA (iOS Safari / Android Chrome) remains P0 above; no live CWV/Lighthouse measurement (static rules only); PR NOT merged — no merge authorization. Owner decisions pending (unchanged): founding year, review-count display, GBP holiday hours, estimator ZIPs 32438/32456, DPF scope, Marianna exit 136/142 verification before any number is published.
