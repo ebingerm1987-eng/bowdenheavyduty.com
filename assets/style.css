@@ -6115,7 +6115,7 @@ main > .section:nth-of-type(even) {
 }
 /* Long URLs/tokens must not force horizontal scroll on narrow screens */
 p, li, .faq-q, figcaption { overflow-wrap: break-word; }
-/* Fragment-jump feedback for bookmarked headings (e.g. /repairs.html#tires-wheels) */
+/* Fragment-jump feedback for bookmarked headings (e.g. /repairs#tires-wheels) */
 h2:target, h3:target { outline: 2px solid var(--yellow); outline-offset: 3px; border-radius: 2px; }
 
 /* TYPOGRAPHY BALANCE — 2026-12-31 */

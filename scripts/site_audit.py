@@ -56,6 +56,8 @@ EXPECTED_DISPATCH_CONTACT = {
         "closes": "23:59",
     },
 }
+# www is tolerated only so legacy absolute URLs still parse; the canonical-origin
+# gates (sitemap + per-page canonical) enforce the apex host everywhere it matters.
 SAME_SITE_HOSTS = {"bowdenheavyduty.com", "www.bowdenheavyduty.com"}
 VOID_ELEMENTS = {
     "area", "base", "br", "col", "embed", "hr", "img", "input",
@@ -234,8 +236,15 @@ def local_target(page: Path, raw_url: str) -> tuple[Path, str] | None:
     else:
         target = page
 
-    if path_text.endswith("/") or target.is_dir():
+    if path_text.endswith("/"):
         target /= "index.html"
+    elif not target.is_file():
+        # Canonical URLs are extensionless (.html files serve at /name):
+        candidate = target.with_name(target.name + ".html")
+        if candidate.is_file():
+            target = candidate
+        elif target.is_dir():
+            target /= "index.html"
 
     target = target.resolve()
     try:
@@ -334,26 +343,26 @@ def main() -> int:
     # GitHub Pages serves them (with a trailing-slash redirect) before any
     # third-party or cached link can 404.
     static_redirects = {
-        "repairs/egr-dpf-repair.html": "/repairs/egr-repair.html",
-        "services/welding-fabrication.html": "/services.html",
-        "repairs/brake-repair.html": "/repairs.html#drivetrain-chassis",
-        "repairs/diesel-engine-repair.html": "/repairs.html#engine-emissions",
-        "repairs/exhaust-system-repair.html": "/repairs.html#engine-emissions",
-        "repairs/hvac-ac-repair.html": "/services/mobile-truck-repair.html",
-        "repairs/suspension-repair.html": "/repairs.html#drivetrain-chassis",
-        "repairs/transmission-clutch-repair.html": "/repairs.html#drivetrain-chassis",
-        "repairs/performance-ecm-tuning.html": "/repairs/diagnostics-electrical-repair.html",
-        "company/about.html": "/about.html",
-        "company/careers.html": "/careers.html",
-        "company/privacy-policy.html": "/privacy.html",
-        "service/index.html": "/services.html",
-        "company/about/index.html": "/about.html",
-        "company/careers/index.html": "/careers.html",
-        "company/privacy-policy/index.html": "/privacy.html",
-        "services/specific-truck-modifications/index.html": "/services.html#services-body",
-        "repairs/suspension-repair/index.html": "/repairs.html#drivetrain-chassis",
-        "repairs/engine-repair-overhaul/index.html": "/repairs.html#engine-emissions",
-        "repairs/transmission-clutch-repair/index.html": "/repairs.html#drivetrain-chassis",
+        "repairs/egr-dpf-repair.html": "/repairs/egr-repair",
+        "services/welding-fabrication.html": "/services",
+        "repairs/brake-repair.html": "/repairs#drivetrain-chassis",
+        "repairs/diesel-engine-repair.html": "/repairs#engine-emissions",
+        "repairs/exhaust-system-repair.html": "/repairs#engine-emissions",
+        "repairs/hvac-ac-repair.html": "/services/mobile-truck-repair",
+        "repairs/suspension-repair.html": "/repairs#drivetrain-chassis",
+        "repairs/transmission-clutch-repair.html": "/repairs#drivetrain-chassis",
+        "repairs/performance-ecm-tuning.html": "/repairs/diagnostics-electrical-repair",
+        "company/about.html": "/about",
+        "company/careers.html": "/careers",
+        "company/privacy-policy.html": "/privacy",
+        "service/index.html": "/services",
+        "company/about/index.html": "/about",
+        "company/careers/index.html": "/careers",
+        "company/privacy-policy/index.html": "/privacy",
+        "services/specific-truck-modifications/index.html": "/services#services-body",
+        "repairs/suspension-repair/index.html": "/repairs#drivetrain-chassis",
+        "repairs/engine-repair-overhaul/index.html": "/repairs#engine-emissions",
+        "repairs/transmission-clutch-repair/index.html": "/repairs#drivetrain-chassis",
     }
     audits: dict[Path, PageAudit] = {}
     json_ld_count = 0
@@ -616,7 +625,7 @@ def main() -> int:
     home_audit = audits.get((ROOT / "index.html").resolve())
     if home_audit:
         home_hrefs = {value for kind, value in home_audit.refs if kind == "href"}
-        for required_route in ("/services.html", "/repairs.html", "/about.html", "/careers.html", "/fleet.html", "/contact.html", "/contact.html#service-form"):
+        for required_route in ("/services", "/repairs", "/about", "/careers", "/fleet", "/contact", "/contact#service-form"):
             if required_route not in home_hrefs:
                 errors.append(f"index.html: must link to {required_route}")
         for moved_id in ("about", "booking-wizard", "booking-form"):
@@ -764,6 +773,8 @@ def main() -> int:
             expected_path = "/" + relative.as_posix()
             if relative.name == "index.html":
                 expected_path = expected_path.removesuffix("index.html")
+            else:
+                expected_path = expected_path.removesuffix(".html")  # canonical URLs are extensionless
             if parsed_canonical.path != expected_path:
                 errors.append(f"{relative}: canonical must use the exact static route {expected_path}")
             if canonical in unique_canonicals:
@@ -898,7 +909,7 @@ def main() -> int:
     thanks_audit = audits.get((ROOT / "thanks.html").resolve())
     if not thanks_audit or not any("noindex" in re.split(r"[\s,]+", content) for content in thanks_audit.robots):
         errors.append("thanks.html: expected a robots/googlebot noindex meta tag")
-    if any(urlsplit(url).path.rstrip("/").endswith("/thanks.html") for url in sitemap_urls):
+    if any(urlsplit(url).path.rstrip("/").endswith("/thanks") for url in sitemap_urls):
         errors.append("sitemap.xml: thanks.html must remain excluded (noindex)")
 
     # GitHub Pages ignores Cloudflare/Netlify `_redirects` and `_headers` files.
@@ -1035,16 +1046,16 @@ def main() -> int:
             errors.append(f"assets/main.js: obsolete GPS/triage code found ({obsolete})")
 
     article_cta_targets = {
-        "articles/dot-inspection-requirements-every-fleet-manager-should-know.html": ("tel:+18507408081", "/contact.html?service=dot-inspection#service-form"),
-        "articles/signs-your-automobile-has-an-engine-performance-issue.html": ("tel:+18507408081", "/contact.html?service=diesel-repair#service-form"),
-        "articles/whats-causing-weak-airflow-in-your-semi-trucks-hvac-system.html": ("tel:+18507408081", "/contact.html?service=diesel-repair#service-form"),
-        "articles/when-should-you-call-roadside-services-for-suspension-problems.html": ("tel:+18507408081", "/contact.html?service=emergency-roadside#service-form"),
-        "articles/mobile-diesel-mechanic-roadside-call.html": ("tel:+18507408081", "/contact.html?service=diesel-repair#service-form"),
-        "articles/mobile-diesel-repair-cost-factors.html": ("tel:+18507408081", "/contact.html?service=diesel-repair#service-form"),
-        "articles/diesel-fault-codes-explained.html": ("tel:+18507408081", "/contact.html?service=diesel-repair#service-form"),
-        "articles/semi-truck-overheating-on-i-10.html": ("tel:+18507408081", "/repairs/coolant-system-repair.html"),
-        "articles/fleet-preventive-maintenance-vs-breakdown-repair.html": ("tel:+18507408081", "/fleet.html"),
-        "articles/what-to-do-when-your-semi-breaks-down-on-i-10.html": ("tel:+18507408081", "/contact.html?service=emergency-roadside#service-form"),
+        "articles/dot-inspection-requirements-every-fleet-manager-should-know.html": ("tel:+18507408081", "/contact?service=dot-inspection#service-form"),
+        "articles/signs-your-automobile-has-an-engine-performance-issue.html": ("tel:+18507408081", "/contact?service=diesel-repair#service-form"),
+        "articles/whats-causing-weak-airflow-in-your-semi-trucks-hvac-system.html": ("tel:+18507408081", "/contact?service=diesel-repair#service-form"),
+        "articles/when-should-you-call-roadside-services-for-suspension-problems.html": ("tel:+18507408081", "/contact?service=emergency-roadside#service-form"),
+        "articles/mobile-diesel-mechanic-roadside-call.html": ("tel:+18507408081", "/contact?service=diesel-repair#service-form"),
+        "articles/mobile-diesel-repair-cost-factors.html": ("tel:+18507408081", "/contact?service=diesel-repair#service-form"),
+        "articles/diesel-fault-codes-explained.html": ("tel:+18507408081", "/contact?service=diesel-repair#service-form"),
+        "articles/semi-truck-overheating-on-i-10.html": ("tel:+18507408081", "/repairs/coolant-system-repair"),
+        "articles/fleet-preventive-maintenance-vs-breakdown-repair.html": ("tel:+18507408081", "/fleet"),
+        "articles/what-to-do-when-your-semi-breaks-down-on-i-10.html": ("tel:+18507408081", "/contact?service=emergency-roadside#service-form"),
     }
     article_cta_pattern = re.compile(r'<a\s+href="([^"]+)"\s+class="btn btn-(?:primary|outline) btn-lg">')
     for relative_path, expected_targets in article_cta_targets.items():
@@ -1079,7 +1090,7 @@ def main() -> int:
         hrefs = {value for kind, value in page_audit.refs if kind == "href"} if page_audit else set()
         if "tel:+18507408081" not in hrefs:
             errors.append(f"{relative_path}: {label} page must provide a direct dispatch call link")
-        if "/contact.html#service-form" not in hrefs:
+        if "/contact#service-form" not in hrefs:
             errors.append(f"{relative_path}: {label} page must link to the service request form")
 
     wizard_source = (ROOT / "contact.html").read_text(encoding="utf-8", errors="replace")
@@ -1125,13 +1136,13 @@ def main() -> int:
         lockout_hrefs = {value for kind, value in lockout_audit.refs if kind == "href"} if lockout_audit else set()
         if "lockout assistance" not in lockout_text.lower() or "truck lockout questions" not in lockout_text.lower():
             errors.append("services/truck-lockout-assistance.html: dedicated lockout page must include clear service copy and matching FAQ")
-        for target in ("tel:+18507408081", "/contact.html?service=truck-trailer-lockout#service-form", "/services/roadside-assistance.html"):
+        for target in ("tel:+18507408081", "/contact?service=truck-trailer-lockout#service-form", "/services/roadside-assistance"):
             if target not in lockout_hrefs:
                 errors.append(f"services/truck-lockout-assistance.html: must link to {target}")
-        if "/services/truck-lockout-assistance.html" not in {value for kind, value in (roadside_audit.refs if roadside_audit else [])}:
+        if "/services/truck-lockout-assistance" not in {value for kind, value in (roadside_audit.refs if roadside_audit else [])}:
             errors.append("services/roadside-assistance.html: must link to the dedicated truck lockout page")
         services_index = audits.get((ROOT / "services.html").resolve())
-        if "/services/truck-lockout-assistance.html" not in {value for kind, value in (services_index.refs if services_index else [])}:
+        if "/services/truck-lockout-assistance" not in {value for kind, value in (services_index.refs if services_index else [])}:
             errors.append("services.html: must link to the dedicated truck lockout page")
     roadside_schema = []
     if roadside_audit:
@@ -1193,7 +1204,7 @@ def main() -> int:
             errors.append("index.html: the hero copy must identify semis on I-10 as a specialty")
         if not hero_tags or "Semis" not in hero_tags.group(1) or "Heavy-duty trucks" not in hero_tags.group(1):
             errors.append("index.html: the hero service types must prioritize semis and heavy-duty trucks")
-        for secondary_service in ("/services/rv-repair.html", "/services/auto-repair.html"):
+        for secondary_service in ("/services/rv-repair", "/services/auto-repair"):
             if secondary_service not in {value for kind, value in home_audit.refs if kind == "href"}:
                 errors.append(f"index.html: retain the secondary service link {secondary_service}")
 
@@ -1222,7 +1233,7 @@ def main() -> int:
     }
     for subpage in sorted((ROOT / "services").glob("*.html")):
         rel = str(subpage.relative_to(ROOT))
-        url_path = "/" + rel
+        url_path = "/" + rel.removesuffix(".html")
         sub_audit = audits.get(subpage.resolve())
         if not sub_audit:
             continue
@@ -1231,8 +1242,8 @@ def main() -> int:
         if url_path not in services_hub_hrefs:
             errors.append(f"services.html: missing link to dedicated service page {url_path}")
         bc_match = re.search(r'<nav class="breadcrumb"[^>]*>(.*?)</nav>', sub_audit.raw_html, flags=re.S)
-        if not bc_match or "/services.html" not in bc_match.group(1):
-            errors.append(f"{rel}: visible breadcrumb must link back to /services.html")
+        if not bc_match or "/services" not in bc_match.group(1):
+            errors.append(f"{rel}: visible breadcrumb must link back to /services")
         sub_hrefs = {value for kind, value in sub_audit.refs if kind == "href"}
         if "tel:+18507408081" not in sub_hrefs:
             errors.append(f"{rel}: service page must include a direct dispatch call link")
@@ -1291,7 +1302,7 @@ def main() -> int:
                 if next_h > prev_h + 1:
                     errors.append(f"{rel_html}: heading level skips from <h{prev_h}> to <h{next_h}>")
                     break
-            for m_svc in re.finditer(r'href="/contact\.html\?service=([^"#]+)', raw_html):
+            for m_svc in re.finditer(r'href="/contact\?service=([^"#]+)', raw_html):
                 if m_svc.group(1) not in allowed_service_values:
                     errors.append(f"{rel_html}: unknown ?service={m_svc.group(1)} preselection parameter")
             for m_svg in re.finditer(r"<svg\b([^>]*)>", raw_html):
@@ -1304,8 +1315,8 @@ def main() -> int:
                 if 'viewBox="0 0 24 24"' in svg_attrs and (int(mw.group(1)) > 48 or int(mh.group(1)) > 48):
                     errors.append(f"{rel_html}: 24x24 UI <svg> icon exceeds 48px ({mw.group(1)}x{mh.group(1)})")
                     break
-        if rel_html == "404.html" and "/dispatch.html" in raw_html:
-            errors.append("404.html: public error page should not link to internal /dispatch.html")
+        if rel_html == "404.html" and "/dispatch" in raw_html:
+            errors.append("404.html: public error page should not link to internal /dispatch")
         if rel_html == "thanks.html":
             main_m = re.search(r"<main\b[^>]*>(.*?)</main>", raw_html, flags=re.I | re.S)
             if main_m and "dispatch-bar" in main_m.group(1):
@@ -1328,13 +1339,13 @@ def main() -> int:
     # Subpage consistency, hub linking, gallery, and unique non-placeholder feature photos
     if home_audit:
         for core_svc in (
-            "/services/roadside-assistance.html",
-            "/services/mobile-truck-repair.html",
-            "/services/preventive-maintenance.html",
-            "/services/dot-inspection.html",
-            "/services/rv-repair.html",
-            "/services/auto-repair.html",
-            "/gallery.html",
+            "/services/roadside-assistance",
+            "/services/mobile-truck-repair",
+            "/services/preventive-maintenance",
+            "/services/dot-inspection",
+            "/services/rv-repair",
+            "/services/auto-repair",
+            "/gallery",
         ):
             if core_svc not in home_hrefs:
                 errors.append(f"index.html: must link directly to {core_svc}")
@@ -1347,7 +1358,7 @@ def main() -> int:
     for repair_path in sorted((ROOT / "repairs").glob("*.html")):
         if repair_path.relative_to(ROOT).as_posix() in static_redirects:
             continue
-        route = f"/repairs/{repair_path.name}"
+        route = f"/repairs/{repair_path.name.removesuffix('.html')}"
         if route not in repairs_hub_hrefs:
             errors.append(f"repairs.html: must link to existing subpage {route}")
 
@@ -1379,8 +1390,8 @@ def main() -> int:
             errors.append("gallery.html: full-size photo paths must be unique; remove duplicate gallery images")
         if "lightbox" not in gallery_audit.ids:
             errors.append("gallery.html: must include #lightbox dialog")
-    if "/gallery.html" not in about_text:
-        errors.append("about.html: must link to /gallery.html")
+    if "/gallery" not in about_text:
+        errors.append("about.html: must link to /gallery")
     if "View All 18 Shop &amp; Truck Photos" in about_text or "View All 18 Shop &amp; Truck Photos" in home_audit.raw_html:
         errors.append("about.html/index.html: replace the stale 18-photo gallery CTA with a count-free gallery link")
 
@@ -1411,7 +1422,7 @@ def main() -> int:
                 ('class="subpage-related"', ".subpage-related navigation block"),
                 ('class="steps-grid--3"', "3-column .steps-grid--3 block"),
                 ('class="nav-parent-active"', "active parent navigation marker"),
-                ('/contact.html?service=', "preselected ?service= contact CTA"),
+                ('/contact?service=', "preselected ?service= contact CTA"),
             ):
                 if marker not in sub_text:
                     errors.append(f"{rel_sub}: missing consistent {desc}")
@@ -1440,10 +1451,10 @@ def main() -> int:
         rep_text = repair_path.read_text(encoding="utf-8", errors="replace")
         rep_hrefs = {v for k, v in rep_audit.refs if k == "href"} if rep_audit else set()
         rep_bc = re.search(r'<nav class="breadcrumb"[^>]*>(.*?)</nav>', rep_text, flags=re.S)
-        if not rep_bc or "/repairs.html" not in rep_bc.group(1):
-            errors.append(f"{rel_rep}: visible breadcrumb must link back to /repairs.html")
-        if "/service-area.html" not in rep_hrefs:
-            errors.append(f"{rel_rep}: must link to /service-area.html")
+        if not rep_bc or "/repairs" not in rep_bc.group(1):
+            errors.append(f"{rel_rep}: visible breadcrumb must link back to /repairs")
+        if "/service-area" not in rep_hrefs:
+            errors.append(f"{rel_rep}: must link to /service-area")
         rep_areas: set[str] = set()
         for block in (rep_audit.json_ld if rep_audit else []):
             try:

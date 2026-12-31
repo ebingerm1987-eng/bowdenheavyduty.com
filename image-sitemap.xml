@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://bowdenheavyduty.com/about.html</loc>
+    <loc>https://bowdenheavyduty.com/about</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/shop/shop-005.webp</image:loc>
@@ -37,7 +37,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/articles/dot-inspection-requirements-every-fleet-manager-should-know.html</loc>
+    <loc>https://bowdenheavyduty.com/articles/dot-inspection-requirements-every-fleet-manager-should-know</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/shop-engine-inspection.webp</image:loc>
@@ -77,7 +77,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/articles/signs-your-automobile-has-an-engine-performance-issue.html</loc>
+    <loc>https://bowdenheavyduty.com/articles/signs-your-automobile-has-an-engine-performance-issue</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/engine-scan-diagnostics.webp</image:loc>
@@ -85,7 +85,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/articles/what-to-do-when-your-semi-breaks-down-on-i-10.html</loc>
+    <loc>https://bowdenheavyduty.com/articles/what-to-do-when-your-semi-breaks-down-on-i-10</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/roadside/roadside-team.webp</image:loc>
@@ -93,7 +93,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/articles/whats-causing-weak-airflow-in-your-semi-trucks-hvac-system.html</loc>
+    <loc>https://bowdenheavyduty.com/articles/whats-causing-weak-airflow-in-your-semi-trucks-hvac-system</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/ac-pressure-diagnostics.webp</image:loc>
@@ -101,7 +101,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/articles/when-should-you-call-roadside-services-for-suspension-problems.html</loc>
+    <loc>https://bowdenheavyduty.com/articles/when-should-you-call-roadside-services-for-suspension-problems</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/undercarriage-repair.webp</image:loc>
@@ -109,7 +109,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/gallery.html</loc>
+    <loc>https://bowdenheavyduty.com/gallery</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/responsive/engine-bay-battery-check-600.webp</image:loc>
@@ -329,7 +329,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/repairs/axle-repair.html</loc>
+    <loc>https://bowdenheavyduty.com/repairs/axle-repair</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/wheel-bearing-inspection.webp</image:loc>
@@ -337,7 +337,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/repairs/coolant-system-repair.html</loc>
+    <loc>https://bowdenheavyduty.com/repairs/coolant-system-repair</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/shop/shop-007.webp</image:loc>
@@ -345,7 +345,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/repairs/diagnostics-electrical-repair.html</loc>
+    <loc>https://bowdenheavyduty.com/repairs/diagnostics-electrical-repair</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/team/employee-1.webp</image:loc>
@@ -353,7 +353,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/repairs/egr-repair.html</loc>
+    <loc>https://bowdenheavyduty.com/repairs/egr-repair</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/work/work-008-md.webp</image:loc>
@@ -361,7 +361,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/repairs/express-lube.html</loc>
+    <loc>https://bowdenheavyduty.com/repairs/express-lube</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/coolant-service.webp</image:loc>
@@ -369,7 +369,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/repairs/hydraulics-repair.html</loc>
+    <loc>https://bowdenheavyduty.com/repairs/hydraulics-repair</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/skid-steer-engine-service.webp</image:loc>
@@ -377,7 +377,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/repairs/oil-fluid.html</loc>
+    <loc>https://bowdenheavyduty.com/repairs/oil-fluid</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/shop/shop-005.webp</image:loc>
@@ -385,7 +385,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/repairs/tire-repair.html</loc>
+    <loc>https://bowdenheavyduty.com/repairs/tire-repair</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/roadside/tire-repair-action.webp</image:loc>
@@ -393,7 +393,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/service-area.html</loc>
+    <loc>https://bowdenheavyduty.com/service-area</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/roadside-pickup-tire-service.webp</image:loc>
@@ -401,7 +401,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/services.html</loc>
+    <loc>https://bowdenheavyduty.com/services</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/roadside/responsive/roadside-team-600.webp</image:loc>
@@ -433,7 +433,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/services/auto-repair.html</loc>
+    <loc>https://bowdenheavyduty.com/services/auto-repair</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/shop-engine-inspection.webp</image:loc>
@@ -441,7 +441,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/services/bus-repair.html</loc>
+    <loc>https://bowdenheavyduty.com/services/bus-repair</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/roadside/bus-repair.webp</image:loc>
@@ -449,7 +449,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/services/dot-inspection.html</loc>
+    <loc>https://bowdenheavyduty.com/services/dot-inspection</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/shop/shop-009.webp</image:loc>
@@ -457,7 +457,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/services/i-10-truck-repair-cottondale-grand-ridge.html</loc>
+    <loc>https://bowdenheavyduty.com/services/i-10-truck-repair-cottondale-grand-ridge</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/engine-scan-diagnostics.webp</image:loc>
@@ -465,7 +465,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/services/i-10-truck-repair-ponce-de-leon-tallahassee.html</loc>
+    <loc>https://bowdenheavyduty.com/services/i-10-truck-repair-ponce-de-leon-tallahassee</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/engine-bay-battery-check.webp</image:loc>
@@ -473,7 +473,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/services/mobile-truck-repair.html</loc>
+    <loc>https://bowdenheavyduty.com/services/mobile-truck-repair</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/roadside/mobile-truck-roadside.webp</image:loc>
@@ -481,7 +481,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/services/preventive-maintenance.html</loc>
+    <loc>https://bowdenheavyduty.com/services/preventive-maintenance</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/undercarriage-repair.webp</image:loc>
@@ -489,7 +489,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/services/roadside-assistance.html</loc>
+    <loc>https://bowdenheavyduty.com/services/roadside-assistance</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/roadside-customer-assist.webp</image:loc>
@@ -497,7 +497,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/services/trailer-repair.html</loc>
+    <loc>https://bowdenheavyduty.com/services/trailer-repair</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/wheel-bearing-inspection.webp</image:loc>
@@ -505,7 +505,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/services/heavy-equipment-repair.html</loc>
+    <loc>https://bowdenheavyduty.com/services/heavy-equipment-repair</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/skid-steer-engine-repair.webp</image:loc>
@@ -513,7 +513,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/articles/mobile-diesel-mechanic-roadside-call.html</loc>
+    <loc>https://bowdenheavyduty.com/articles/mobile-diesel-mechanic-roadside-call</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/engine-scan-diagnostics.webp</image:loc>
@@ -521,7 +521,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/services/mobile-diesel-repair-chipley.html</loc>
+    <loc>https://bowdenheavyduty.com/services/mobile-diesel-repair-chipley</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/team/dispatch-desk.webp</image:loc>
@@ -529,7 +529,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/services/mobile-diesel-repair-jackson-county.html</loc>
+    <loc>https://bowdenheavyduty.com/services/mobile-diesel-repair-jackson-county</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/equipment/truck.webp</image:loc>
@@ -537,7 +537,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/services/mobile-diesel-repair-holmes-county.html</loc>
+    <loc>https://bowdenheavyduty.com/services/mobile-diesel-repair-holmes-county</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/shop/shop-032.webp</image:loc>
@@ -545,7 +545,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/services/mobile-diesel-repair-walton-county.html</loc>
+    <loc>https://bowdenheavyduty.com/services/mobile-diesel-repair-walton-county</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/shop/shop-033.webp</image:loc>
@@ -553,7 +553,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/services/mobile-diesel-repair-panama-city.html</loc>
+    <loc>https://bowdenheavyduty.com/services/mobile-diesel-repair-panama-city</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/roadside/mobile-repair-action.webp</image:loc>
@@ -561,7 +561,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/articles/diesel-fault-codes-explained.html</loc>
+    <loc>https://bowdenheavyduty.com/articles/diesel-fault-codes-explained</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/engine-scan-diagnostics.webp</image:loc>
@@ -569,7 +569,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/articles/mobile-diesel-repair-cost-factors.html</loc>
+    <loc>https://bowdenheavyduty.com/articles/mobile-diesel-repair-cost-factors</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/roadside-vehicle-assessment.webp</image:loc>
@@ -577,7 +577,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/services/i-10-truck-repair-defuniak-springs.html</loc>
+    <loc>https://bowdenheavyduty.com/services/i-10-truck-repair-defuniak-springs</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/roadside/mobile-team.webp</image:loc>
@@ -585,7 +585,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/services/i-10-truck-repair-marianna.html</loc>
+    <loc>https://bowdenheavyduty.com/services/i-10-truck-repair-marianna</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/shop/shop-030.webp</image:loc>
@@ -593,7 +593,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/services/rv-repair.html</loc>
+    <loc>https://bowdenheavyduty.com/services/rv-repair</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/motorhome-undercarriage-service.webp</image:loc>
@@ -601,7 +601,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/services/truck-lockout-assistance.html</loc>
+    <loc>https://bowdenheavyduty.com/services/truck-lockout-assistance</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/roadside-vehicle-assessment.webp</image:loc>
@@ -609,7 +609,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/articles/fleet-preventive-maintenance-vs-breakdown-repair.html</loc>
+    <loc>https://bowdenheavyduty.com/articles/fleet-preventive-maintenance-vs-breakdown-repair</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/shop/shop-005.webp</image:loc>
@@ -617,7 +617,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/articles/semi-truck-overheating-on-i-10.html</loc>
+    <loc>https://bowdenheavyduty.com/articles/semi-truck-overheating-on-i-10</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/coolant-service.webp</image:loc>
@@ -625,7 +625,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/articles/heavy-diesel-fuel-quality-on-the-i-10-corridor.html</loc>
+    <loc>https://bowdenheavyduty.com/articles/heavy-diesel-fuel-quality-on-the-i-10-corridor</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/engine-scan-diagnostics.webp</image:loc>
@@ -633,7 +633,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/articles/egr-valve-problems-on-diesel-engines.html</loc>
+    <loc>https://bowdenheavyduty.com/articles/egr-valve-problems-on-diesel-engines</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/shop-engine-inspection.webp</image:loc>
@@ -641,7 +641,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/articles/how-to-winterize-a-diesel-truck-in-north-florida.html</loc>
+    <loc>https://bowdenheavyduty.com/articles/how-to-winterize-a-diesel-truck-in-north-florida</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/engine-bay-battery-check.webp</image:loc>
@@ -649,7 +649,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/articles/mobile-tire-repair-semi-trucks.html</loc>
+    <loc>https://bowdenheavyduty.com/articles/mobile-tire-repair-semi-trucks</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/roadside-pickup-tire-service.webp</image:loc>
@@ -657,7 +657,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/articles/mobile-bus-repair-near-me.html</loc>
+    <loc>https://bowdenheavyduty.com/articles/mobile-bus-repair-near-me</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/roadside/bus-repair.webp</image:loc>
@@ -665,7 +665,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/articles/mobile-rv-repair-near-me.html</loc>
+    <loc>https://bowdenheavyduty.com/articles/mobile-rv-repair-near-me</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/motorhome-undercarriage-service.webp</image:loc>
@@ -673,7 +673,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/articles/diesel-truck-wont-start.html</loc>
+    <loc>https://bowdenheavyduty.com/articles/diesel-truck-wont-start</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/engine-bay-battery-check.webp</image:loc>
@@ -681,7 +681,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/articles/mobile-diesel-repair-vs-tow-shop.html</loc>
+    <loc>https://bowdenheavyduty.com/articles/mobile-diesel-repair-vs-tow-shop</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/roadside-customer-assist.webp</image:loc>
@@ -689,7 +689,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/articles/spring-truck-prep-florida-panhandle.html</loc>
+    <loc>https://bowdenheavyduty.com/articles/spring-truck-prep-florida-panhandle</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/shop-engine-inspection.webp</image:loc>
@@ -697,7 +697,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/articles/locked-out-of-your-truck-on-i-10.html</loc>
+    <loc>https://bowdenheavyduty.com/articles/locked-out-of-your-truck-on-i-10</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/roadside-vehicle-assessment.webp</image:loc>
@@ -705,7 +705,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/articles/trailer-down-on-i-10.html</loc>
+    <loc>https://bowdenheavyduty.com/articles/trailer-down-on-i-10</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/wheel-bearing-inspection.webp</image:loc>
@@ -713,7 +713,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/articles/skid-steer-down-at-the-jobsite.html</loc>
+    <loc>https://bowdenheavyduty.com/articles/skid-steer-down-at-the-jobsite</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/skid-steer-engine-service.webp</image:loc>
@@ -721,7 +721,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/repairs.html</loc>
+    <loc>https://bowdenheavyduty.com/repairs</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/shop/shop-033.webp</image:loc>
@@ -729,7 +729,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/careers.html</loc>
+    <loc>https://bowdenheavyduty.com/careers</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/shop/shop-017.webp</image:loc>
@@ -737,7 +737,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/contact.html</loc>
+    <loc>https://bowdenheavyduty.com/contact</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/work/work-002-md.webp</image:loc>
@@ -745,7 +745,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/fleet.html</loc>
+    <loc>https://bowdenheavyduty.com/fleet</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/work/work-013-md.webp</image:loc>
@@ -753,7 +753,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/reviews.html</loc>
+    <loc>https://bowdenheavyduty.com/reviews</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/work/work-013-md.webp</image:loc>
@@ -761,7 +761,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/privacy.html</loc>
+    <loc>https://bowdenheavyduty.com/privacy</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/shop/shop-033.webp</image:loc>
@@ -769,7 +769,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://bowdenheavyduty.com/terms.html</loc>
+    <loc>https://bowdenheavyduty.com/terms</loc>
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/shop/shop-033.webp</image:loc>

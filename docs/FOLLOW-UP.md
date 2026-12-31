@@ -910,3 +910,27 @@ Owner asked for a full audit of the real business site, notes, prioritized fixes
 **Reviews policy note:** the candid $448-cost owner-supplied excerpt remains visible on `reviews.html` only (homepage carousel unaffected). Curation is an owner P1 decision; nothing was edited.
 
 **Gates after this commit:** `site_audit.py` PASS (85/69/62) · `qa_check.py` PASS (5,558 targets / 725 fragments / 132 image-sitemap entries) · `build_components.cjs --check` PASS (85/85) · node tests 29/29 · `git diff --check` clean.
+
+## 2026-12-31 — Canonical-format sweep: extensionless URLs repo-wide (GSC "Page with redirect" follow-up)
+
+**Trigger:** GSC page-indexing report ("Page with redirect", 27 URLs, validation failed 2026-12-21) for the `https://www.bowdenheavyduty.com/` property, follow-up to the PR #80 indexability sweep.
+
+**Root causes confirmed by live probes (fetch tool resolves redirects):**
+- `https://www.bowdenheavyduty.com/*` → 301 → apex (owner-side host setting; still serves pre-cleanup content — owner action outstanding).
+- Apex served HTTP 200 at **both** `/services` and `/services.html` (and peers) — two URL formats, one site. `/articles` → 301 → `/articles/` (directory index); `/` canonical.
+- Internal markup, feeds, sitemaps, canonicals, JSON-LD `@id`s and og:urls linked `.html` URLs, reinforcing the non-canonical format.
+
+**End-state decided (single canonical set):** apex host; extensionless file pages (`/services`); trailing slash only for real directory indexes (`/articles/`, `/company/about/` is a stub, not linked); `/` for home. `.nojekyll` stays; file-wins resolution keeps `/services` → `services.html`.
+
+**What was rewritten (95 files):** every internal `<a href>`, `<link>`, `<meta http-equiv=refresh>`, canonical, og:url, JSON-LD URL/`@id`/`itemid`, `sitemap.xml` (62 `<loc>`), `image-sitemap.xml` (page URLs), `feed.xml` (channel/item/self links + GUIDs), `llms.txt`, `.well-known/security.txt` (Policy), `netlify.toml` (legacy targets), the two `partials/*.partial`, plus JS string URLs (`functions/api/bookings.js`: www→apex, `/thanks` extensionless). Directory-index pages keep `/dir/`; `/index.html` → `/`.
+
+**Host-routing audit (item 5 of the request):** `_redirects` full rewrite — legacy shortcuts (`/service`, `/company/*`, `/articles`) and all 20 noindex static-alias stubs map **directly** to canonical destinations, and every content page carries a `/x.html` → `/x` rule (directory indexes map to trailing slash; `/index.html` → `/`). No self-redirects, no chains (guard now enforced by qa_check). `netlify.toml` legacy block updated to extensionless targets. `_headers` carries no redirect directives. GitHub Pages ignores both files (inert); alt-host deploys would now consolidate instead of looping.
+
+**Gates updated for the new policy:** `qa_check.py` (loc→file with extensionless fallback + file-wins order, llms.txt extensionless parsing, `_redirects` existence/fragment checks + new self-redirect and chain guards), `site_audit.py` (`local_target()` extensionless fallback + file-wins order; per-page canonical expectation now extensionless; robots/thanks exclusion updated), `indexnow.py` (`page_file()` extensionless→`.html`), `test_indexnow.py` (+1 extensionless regression case), `test_booking_wizard.cjs` (expected homepage link needle), `AGENTS.md` (regression-contract wording).
+
+**Evidence (offline, this checkout):** all 62 indexable canonicals == apex + expected extensionless/trailing-slash form (verifier script clean); `qa_check` PASS (5,560 targets / 727 fragments / 62 llms paths / 62 sitemap locs); `site_audit` PASS (85 pages / 69 JSON-LD / 62 sitemap URLs); `test_indexnow` 8/8; node tests 29/29; `build_components --check` 85/85. Live probes confirm apex 200 on extensionless paths (`/services`, `/repairs`, `/contact`, `/services/mobile-truck-repair`), 301 `/articles` → `/articles/`, `.html` duplicates still 200 (now non-canonical), www 301 → apex.
+
+**Owner-side / not verifiable here (unchanged, re-flagged):**
+- The www property flag **cannot be cleared from this repo**: www still serves the pre-cleanup build. Owner must 301 www→apex at the host (DNS/GitHub Pages/Cloudflare) or re-point the custom domain, then request "Validate Fix" in GSC on **both** properties (27 URLs). Re-verify the apex property coverage afterwards.
+- GitHub Pages publishes `main:/`; this branch does not change the live site until PR #80 merges.
+- GSC removals for extensionless pre-cleanup snippets; county-page re-crawl timing (1–3 weeks); Web3Forms→Outlook delivery (P0); analytics decision — all owner-side.
