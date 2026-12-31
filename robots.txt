@@ -39,6 +39,8 @@ Allow: /
 
 Sitemap: https://bowdenheavyduty.com/sitemap.xml
 Sitemap: https://bowdenheavyduty.com/image-sitemap.xml
+# Recent-article RSS feed; a supplementary discovery sitemap for Google and Bing.
+Sitemap: https://bowdenheavyduty.com/feed.xml
 
 # Bing
 User-agent: Bingbot
