@@ -1513,8 +1513,13 @@ def main() -> int:
     # ------------------------------------------------------------------
 
     def _visible_text(raw):
-        text = re.sub(r"<!--.*?-->", " ", raw, flags=re.S)
-        text = re.sub(r"<(script|style)\b[^>]*>.*?</\1>", " ", text, flags=re.S | re.I)
+        # Regions between bhd:*:start/end markers are generated from shared
+        # partial files by scripts/build_components.cjs — byte-identical chrome
+        # on every page, not page copy. Excluding them (like the header/footer)
+        # makes the near-duplicate gate compare hand-written copy only.
+        text = re.sub(r"<!--\s*bhd:[a-z0-9-]+:start\s*-->.*?<!--\s*bhd:[a-z0-9-]+:end\s*-->", " ", raw, flags=re.S | re.I)
+        text = re.sub(r"<!--.*?-->", " ", text, flags=re.S)
+        text = re.sub(r"<(script|style|title)\b[^>]*>.*?</\1>", " ", text, flags=re.S | re.I)
         # Shared page chrome is excluded so near-duplicate checks compare real copy.
         text = re.sub(r"<header\b.*?</header>", " ", text, flags=re.S | re.I)
         text = re.sub(r"<footer\b.*?</footer>", " ", text, flags=re.S | re.I)
