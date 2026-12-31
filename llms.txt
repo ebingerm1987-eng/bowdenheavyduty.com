@@ -118,6 +118,7 @@ Pages:
   - /repairs/tire-repair
 - /service-area — Service area overview (Pensacola to Tallahassee, route schematic, approximate ZIP distance estimator, and what to share when calling)
 - /about — About us (story, team, milestones, certifications, and preview link to the shop gallery)
+- /why-choose-us — How a call works from start to finish: dispatch, what to tell dispatch, on-site diagnosis, estimate before work, who answers the phone, service area, and plain-terms commitments
 - /gallery — Shop & field photo gallery (46 photos of the mobile service truck, workshop, tools, office/dispatch workstation, and repair work with lightbox viewer)
 - /reviews — Customer reviews (29 Google review excerpts supplied by the owner)
 - /careers — Careers inquiry page (email or call with experience)

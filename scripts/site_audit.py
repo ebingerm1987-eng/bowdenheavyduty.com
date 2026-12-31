@@ -1220,6 +1220,27 @@ def main() -> int:
         if discount_wording.search(content):
             errors.append(f"{relative_path}: unapproved discount eligibility claim; see docs/APPROVAL-HOLD.md")
 
+    # Third-party embeds and scripts: every external script/iframe host must be
+    # on this allowlist, and each allowed embed must be disclosed in privacy.html
+    # (a Google Maps embed was undisclosed until the 2026-12-31 company audit).
+    # Adding a vendor (analytics, chat, booking widget) requires a privacy
+    # review first — update this allowlist and privacy.html together.
+    third_party_allowlist = {"maps.google.com": "Google Maps"}
+    embed_pattern = re.compile(
+        r'<(script|iframe)\b[^>]*?\bsrc="(https?://[^"/]+)[^"]*"',
+        flags=re.I,
+    )
+    privacy_text = (ROOT / "privacy.html").read_text(encoding="utf-8", errors="replace")
+    for page in html_files:
+        relative_path = str(page.relative_to(ROOT))
+        content = page.read_text(encoding="utf-8", errors="replace")
+        for tag, host in embed_pattern.findall(content):
+            host_key = host.lower().split("://", 1)[1]
+            if host_key not in third_party_allowlist:
+                errors.append(f"{relative_path}: external <{tag}> from {host_key} is not on the third-party allowlist; privacy review required")
+            elif third_party_allowlist[host_key] not in privacy_text:
+                errors.append(f"{relative_path}: embed from {host_key} is not disclosed in privacy.html")
+
     # Hero preloads must not drift from the CSS hero they warm up. The truck-scene
     # pages switched to work-013-md.webp (desktop) / work-013-600w (mobile) in the
     # 2026-12-31 CSS pass, but their <head> preloads still pointed at work-002-md —
