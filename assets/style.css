@@ -4726,6 +4726,53 @@ main > .section:nth-of-type(even) {
 .page-hero-bg[data-focus="low"]   { background-position: center, center, center 82%; }
 .page-hero-bg[data-focus="right"] { background-position: center, center, 74% 54%; }
 
+/* Branded landing-page background: each page keeps its own owner job photo, while
+   a subtle technical overlay and the real BHD lockup give the series a custom,
+   consistent visual identity. Decorative only (hero background is aria-hidden). */
+.page-hero-bg.bhd-branded::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(118deg, transparent 0 52px, rgba(237, 189, 104, .045) 52px 53px),
+    radial-gradient(ellipse 42% 60% at 88% 58%, rgba(182, 48, 43, .14), transparent 72%);
+  pointer-events: none;
+}
+
+.page-hero-bg.bhd-branded::after {
+  content: "";
+  position: absolute;
+  right: clamp(1.25rem, 4vw, 3.5rem);
+  bottom: clamp(1.25rem, 3vw, 2.5rem);
+  width: clamp(190px, 26vw, 320px);
+  aspect-ratio: 360 / 84;
+  border: 1px solid rgba(237, 189, 104, .2);
+  border-radius: 10px;
+  background:
+    url("/assets/logo-lockup.svg") center / 88% auto no-repeat,
+    linear-gradient(135deg, rgba(10, 16, 25, .82), rgba(16, 25, 37, .66));
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .38), inset 0 1px rgba(255, 255, 255, .06);
+  opacity: .62;
+  pointer-events: none;
+}
+
+@media (max-width: 1023px) {
+  .page-hero-bg.bhd-branded::after {
+    right: 1rem;
+    bottom: 1rem;
+    width: 168px;
+    border: 0;
+    border-radius: 0;
+    background: url("/assets/logo-lockup.svg") center / contain no-repeat;
+    box-shadow: none;
+    opacity: .2;
+  }
+}
+
+@media (max-width: 700px) {
+  .page-hero-bg.bhd-branded::after { display: none; }
+}
+
 .page-hero-grid { z-index: 1; opacity: .34; }
 
 @media (max-width: 700px) {
