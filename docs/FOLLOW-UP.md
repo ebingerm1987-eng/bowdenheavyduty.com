@@ -707,3 +707,10 @@ New indexable article: /articles/mobile-diesel-repair-vs-tow-shop.html — "Mobi
 Wiring: articles/index.html (card + ItemList position 18), feed.xml (18 items; lastBuildDate weekday fixed to Thu, matching 2026-12-31), sitemap.xml (58 URLs), image-sitemap.xml (51 entries), llms.txt (18 articles), inbound links from services/mobile-truck-repair.html and services/roadside-assistance.html related-reading blocks (4 inbound hrefs total incl. listing card).
 Validation: site_audit PASS (81 pages / 63 JSON-LD / 58 URLs), qa_check PASS, components 81/81, node tests 29/29, XML parse OK, FAQ parity exact 4/4, anti-slop near-duplicate 8-gram detector clean on the new page, git diff --check clean.
 Also this pass: generic-anchor audit (0 generic "click here/read more" anchors sitewide), bare http:// sweep (0; all external links https), tel: consistency audit (all 412 tel: links use +18507408081).
+
+## Careers page expansion + duplicate-stub audit — 2026-12-31
+
+Expanded careers.html (thinnest indexable page, ~436 raw words) with an honest "What the work actually looks like" section (field/yard mix, dispatch expectations, no fabricated pay/benefits/schedules) and 4-question FAQ (entry-level reality, schedule on dispatch, certifications that matter, honest hiring process). FAQPage JSON-LD added with exact visible<->schema 4/4 parity. Word count now ~811.
+Legacy directory-style pages verified as proper noindex + canonical "Page Moved" redirect stubs (company/about/index.html, company/careers*, company/privacy-policy.html, repairs/suspension-repair/index.html, repairs/engine-repair-overhaul/index.html, repairs/transmission-clutch-repair/index.html, services/specific-truck-modifications/index.html, service/index.html) — not duplicate content, no deletion required.
+Inverse FAQ audit (visible FAQ with no schema, both markup styles): 0 mismatches site-wide.
+Validation: site_audit PASS (81 pages / 64 JSON-LD), qa_check PASS, components 81/81, node tests 29/29, git diff --check clean.
