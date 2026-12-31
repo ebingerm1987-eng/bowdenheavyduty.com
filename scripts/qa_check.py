@@ -17,7 +17,7 @@ with structural checks that audit does not enforce:
     indexable, and every indexable page is listed
   * image-sitemap.xml: every referenced image file exists
   * feed.xml: parses, GUIDs unique
-  * llms.txt: every listed .html path exists
+  * llms.txt: every listed page path exists
   * site.webmanifest: every icon file exists
   * _redirects: every file target exists and any #fragment resolves
   * og:image: referenced local files exist and are 1200x630-or-declared
@@ -143,8 +143,12 @@ for f in html_files:
             else:
                 target = f.parent / path
             target = Path(unquote(str(target)))
-            if target.is_dir():
-                target = target / 'index.html'
+            if not target.is_file():
+                alt = Path(str(target) + '.html')
+                if alt.is_file():           # Pages file-wins rule: /x -> x.html
+                    target = alt
+                elif target.is_dir():       # directory index
+                    target = target / 'index.html'
             link_targets += 1
             if not target.exists():
                 errors.append(f"{rel}: broken target: {p0}")
@@ -177,8 +181,12 @@ if len(locs) != len(set(locs)):
     errors.append('sitemap.xml: duplicate <loc> entries')
 for loc in locs:
     p = ROOT / (urlparse(loc).path.lstrip('/') or 'index.html')
-    if p.is_dir():
-        p = p / 'index.html'
+    if not p.is_file():
+        alt = Path(str(p) + '.html')
+        if alt.is_file():
+            p = alt
+        elif p.is_dir():
+            p = p / 'index.html'
     if not p.is_file():
         errors.append(f"sitemap.xml: missing file for {loc}")
         continue
@@ -190,11 +198,12 @@ for f in html_files:
     if is_noindex(src):
         continue
     rel = str(f).replace('\\', '/')
-    if rel.endswith('/index.html'):
-        rel = rel[:-len('index.html')]
-    elif rel == 'index.html':
-        rel = ''
-    loc_path = '/' + rel if rel else '/'
+    if rel == 'index.html':
+        loc_path = '/'
+    elif rel.endswith('/index.html'):
+        loc_path = '/' + rel[:-len('index.html')]  # directory index keeps the trailing slash
+    else:
+        loc_path = '/' + rel[:-len('.html')]     # canonical URLs are extensionless
     if loc_path not in sitemap_paths:
         errors.append(f"indexable page missing from sitemap.xml: {loc_path}")
 print(f"Sitemap URLs: {len(locs)}")
@@ -217,12 +226,22 @@ print(f"Feed items: {len(guids)}")
 # ---------- 10. llms.txt listed .html paths exist
 llms = Path('llms.txt').read_text(encoding='utf-8')
 listed = set()
-for m in re.finditer(r'`(/[A-Za-z0-9_./-]+\.html)`', llms):
+for m in re.finditer(r'`(/[^`\s]+)`', llms):
     listed.add(m.group(1))
-for m in re.finditer(r'^\s*-\s+(/[^\s()]+\.html)', llms, re.M):
+for m in re.finditer(r'^\s*-\s+(/[^\s()]+)', llms, re.M):
     listed.add(m.group(1))
-for rel in sorted(listed):
-    if not (ROOT / rel.lstrip('/')).is_file():
+for raw in sorted(listed):
+    rel = raw.split('#', 1)[0].split('?', 1)[0].rstrip('.,;:')
+    if not rel.startswith('/'):
+        continue
+    tgt = ROOT / rel.lstrip('/')
+    if not tgt.is_file():
+        alt = Path(str(tgt) + '.html')
+        if alt.is_file():
+            tgt = alt
+        elif tgt.is_dir():
+            tgt = tgt / 'index.html'
+    if not tgt.is_file():
         errors.append(f"llms.txt: listed path missing: {rel}")
 print(f"llms.txt paths checked: {len(listed)}")
 
@@ -236,6 +255,8 @@ for icon in wm.get('icons', []):
 # ---------- 12. _redirects file targets exist and fragments resolve
 red = Path('_redirects')
 if red.is_file():
+    froms = set()
+    rows = []
     for line in red.read_text(encoding='utf-8').splitlines():
         line = line.strip()
         if not line or line.startswith('#'):
@@ -243,11 +264,22 @@ if red.is_file():
         parts = line.split()
         if len(parts) < 2 or not parts[1].startswith('/'):
             continue
-        target_url = parts[1]
+        rows.append((parts[0], parts[1]))
+        froms.add(parts[0])
+    for src_url, target_url in rows:
+        if src_url == target_url.partition('#')[0].partition('?')[0]:
+            errors.append(f"_redirects: self-redirect loop: {src_url} -> {target_url}")
+        target_path = target_url.partition('#')[0].partition('?')[0]
+        if target_path in froms:
+            errors.append(f"_redirects: redirect chain ({src_url} -> {target_url} -> ...)")
         file_part, _, frag_part = target_url.partition('#')
         p = ROOT / (file_part.lstrip('/') or 'index.html')
-        if p.is_dir():
-            p = p / 'index.html'
+        if not p.is_file():
+            alt = Path(str(p) + '.html')
+            if alt.is_file():
+                p = alt
+            elif p.is_dir():
+                p = p / 'index.html'
         if not p.exists():
             errors.append(f"_redirects: target missing: {target_url}")
             continue

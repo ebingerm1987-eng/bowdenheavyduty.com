@@ -145,7 +145,7 @@ async function forwardToWeb3Forms(payload, env) {
     const formData = new URLSearchParams();
     formData.append('access_key', accessKey);
     formData.append('subject', 'New 24/7 Service Request - Bowden Heavy Duty');
-    formData.append('redirect', 'https://www.bowdenheavyduty.com/thanks.html');
+    formData.append('redirect', 'https://bowdenheavyduty.com/thanks');
     for (const [key, value] of Object.entries(payload)) {
       if (value == null || value === '') continue;
       formData.append(key, String(value));
@@ -173,8 +173,7 @@ export default async function handler(request, ctx) {
   // Same-origin API in production; restrict cross-origin access to our own
   // origins instead of wildcarding the world.
   const ALLOWED_ORIGINS = new Set([
-    'https://bowdenheavyduty.com',
-    'https://www.bowdenheavyduty.com',
+    'https://bowdenheavyduty.com', // apex is the only origin; www 301-redirects here
   ]);
   const origin = request.headers.get('Origin') || '';
   const allowOrigin = ALLOWED_ORIGINS.has(origin) ? origin : 'https://bowdenheavyduty.com';

@@ -134,5 +134,13 @@ class IndexNowTest(unittest.TestCase):
             self.run_main("--all")
 
 
+    def test_extensionless_sitemap_urls_map_to_html_files(self):
+        # Canonical URLs are extensionless; /x must resolve to /x.html on disk.
+        self.write("sitemap.xml", sitemap("/", "/a", "/articles/"))
+        self.commit()
+        self.assertEqual(self.run_main("--all"), 0)
+        self.assertEqual(self.payloads[0]["urlList"], [f"{SITE}/", f"{SITE}/a", f"{SITE}/articles/"])
+
+
 if __name__ == "__main__":
     unittest.main()

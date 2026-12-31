@@ -3,6 +3,6 @@
   <div>
     <h3>Coverage &amp; priority dispatch</h3>
     {{coverage_summary}}
-    <a class="coverage-card-link" href="/service-area.html">View full service area &amp; ZIP estimator</a>
+    <a class="coverage-card-link" href="/service-area">View full service area &amp; ZIP estimator</a>
   </div>
 </div>

@@ -77,7 +77,7 @@ test('contact page hosts the wizard and shared Web3Forms config; homepage links 
   const indexHtml = fs.readFileSync('index.html', 'utf8');
   assert.doesNotMatch(indexHtml, /id="booking-form"/);
   assert.doesNotMatch(indexHtml, /id="booking-wizard"/);
-  assert.match(indexHtml, /href="\/contact\.html#service-form"/);
+  assert.match(indexHtml, /href="\/contact#service-form"/);
 });
 
 test('reveals the wizard only after its enhancement initializes', () => {

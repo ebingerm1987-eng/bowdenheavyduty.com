@@ -8,42 +8,42 @@
 # The legacy public URL hierarchy maps to the rebuilt destination pages.
 [[redirects]]
   from = "/service"
-  to = "/services.html"
+  to = "/services"
   status = 301
 
 [[redirects]]
   from = "/company/about"
-  to = "/about.html"
+  to = "/about"
   status = 301
 
 [[redirects]]
   from = "/company/careers"
-  to = "/careers.html"
+  to = "/careers"
   status = 301
 
 [[redirects]]
   from = "/company/privacy-policy"
-  to = "/privacy.html"
+  to = "/privacy"
   status = 301
 
 [[redirects]]
   from = "/services/specific-truck-modifications"
-  to = "/services.html#services-body"
+  to = "/services#services-body"
   status = 301
 
 [[redirects]]
   from = "/repairs/suspension-repair"
-  to = "/repairs.html#drivetrain-chassis"
+  to = "/repairs#drivetrain-chassis"
   status = 301
 
 [[redirects]]
   from = "/repairs/engine-repair-overhaul"
-  to = "/repairs.html#engine-emissions"
+  to = "/repairs#engine-emissions"
   status = 301
 
 [[redirects]]
   from = "/repairs/transmission-clutch-repair"
-  to = "/repairs.html#drivetrain-chassis"
+  to = "/repairs#drivetrain-chassis"
   status = 301
 
 [[redirects]]

@@ -28,38 +28,38 @@ The ZIP tool uses approximate straight-line distance to an estimated ZIP-code lo
 Primary specialty: heavy-duty vehicle repair, especially semi-trucks and commercial trucks broken down on I-10. We also service fleets, trailers, buses, heavy equipment (skid steers, etc.), RVs/motorhomes, tow rigs, and light-duty autos.
 
 ## SERVICES (dedicated page links)
-- 24/7 Emergency Roadside Assistance — /services/roadside-assistance.html
+- 24/7 Emergency Roadside Assistance — /services/roadside-assistance
   24/7 dispatch line; on-site response depends on location, technician availability, and current dispatch volume. Call to confirm availability.
-- Mobile Heavy-Duty Truck & Fleet Repair — /services/mobile-truck-repair.html
+- Mobile Heavy-Duty Truck & Fleet Repair — /services/mobile-truck-repair
   Mobile semi-truck repair and I-10 breakdown diagnostics; engine, transmission, clutch, brakes, electrical, cooling/HVAC, hydraulics
-- Fleet Preventive Maintenance & Express Lube — /services/preventive-maintenance.html
+- Fleet Preventive Maintenance & Express Lube — /services/preventive-maintenance
   Scheduled PM, oil/fluid changes, grease service, fleet lube Express
-- Federal DOT Inspections — /services/dot-inspection.html
+- Federal DOT Inspections — /services/dot-inspection
   Annual DOT and pre-trip inspections for interstate fleets and owner-operators
-- RV & Motorhome Diagnostics & Repair — /services/rv-repair.html
+- RV & Motorhome Diagnostics & Repair — /services/rv-repair
   Electrical, plumbing, appliances, HVAC, slide-outs, general RV service
-- Mobile Auto Repair (Light-Duty) — /services/auto-repair.html
+- Mobile Auto Repair (Light-Duty) — /services/auto-repair
   Brakes, suspension, steering, batteries, alternators, light-duty diagnostics
 
 ## REPAIRS (category pages and dedicated detail links)
-- Engine & Emissions — /repairs.html#engine-emissions
+- Engine & Emissions — /repairs#engine-emissions
   Diesel engine repair/overhaul, exhaust systems, EGR diagnostics and repair, cooling/HVAC.
-  - EGR Repair & Diagnostics — /repairs/egr-repair.html
-  - Cooling System Repair — /repairs/coolant-system-repair.html
-- Electrical & Diagnostics — /repairs/diagnostics-electrical-repair.html
+  - EGR Repair & Diagnostics — /repairs/egr-repair
+  - Cooling System Repair — /repairs/coolant-system-repair
+- Electrical & Diagnostics — /repairs/diagnostics-electrical-repair
   Mobile diesel diagnostics and electrical repair for I-10 breakdowns; computer diagnostics (OBD/computers), electrical system repair, sensor/gauge repair, alternator/starter/battery
-- Drivetrain & Chassis — /repairs.html#drivetrain-chassis
+- Drivetrain & Chassis — /repairs#drivetrain-chassis
   Transmission & clutch work, driveline/axle repair, brake systems (air & hydraulic), suspension repair (air ride, springs, shocks)
-  - Axle & Driveline Repair — /repairs/axle-repair.html
-- Hydraulics — /repairs/hydraulics-repair.html
+  - Axle & Driveline Repair — /repairs/axle-repair
+- Hydraulics — /repairs/hydraulics-repair
   Hydraulic hose repair, cylinder service, pump diagnosis, heavy equipment hydraulics
-- Tires & Wheels — /repairs/tire-repair.html
+- Tires & Wheels — /repairs/tire-repair
   Mobile tire repair/replacement (commercial truck, trailer, RV), lug nut service, wheel bearing service
-- Oil & Fluid Changes — /repairs.html#oil-fluid-changes
+- Oil & Fluid Changes — /repairs#oil-fluid-changes
   Oil changes (diesel & gas), transmission fluid, coolant flush, power steering fluid, DEF fill, grease/lubing
-  - Oil & Fluid Service — /repairs/oil-fluid.html
-  - Express Lube — /repairs/express-lube.html
-- Commercial Fleet Accounts — /fleet.html
+  - Oil & Fluid Service — /repairs/oil-fluid
+  - Express Lube — /repairs/express-lube
+- Commercial Fleet Accounts — /fleet
   PM program tiers for owner-operators, regional fleets, and enterprise fleets; maintenance recordkeeping support; consolidated billing by agreement and Net-30 terms subject to account review and written approval
 
 ## TEAM
@@ -86,70 +86,70 @@ Primary specialty: heavy-duty vehicle repair, especially semi-trucks and commerc
 
 ## WEBSITE STRUCTURE
 Pages:
-- / — Home (service overview, field work band, featured reviews, direct contact info, shared priority-zone and approximate ZIP estimator components; story lives on /about.html and the service request form lives on /contact.html)
-- /services.html — All services (core service cards and I-10 route guides linking to dedicated subpages under /services/)
-  - /services/roadside-assistance.html
-  - /services/truck-lockout-assistance.html
-  - /services/mobile-truck-repair.html
-  - /services/preventive-maintenance.html
-  - /services/dot-inspection.html
-  - /services/rv-repair.html
-  - /services/auto-repair.html
-  - /services/bus-repair.html
-  - /services/trailer-repair.html (Mobile trailer repair: air brakes, ABS, wheel-end bearings/seals, lighting, doors and liftgates)
-  - /services/heavy-equipment-repair.html (Heavy equipment field diagnostics and breakdown repair: skid steers and compact diesel equipment)
-  - /services/i-10-truck-repair-cottondale-grand-ridge.html
-  - /services/i-10-truck-repair-defuniak-springs.html (I-10 DeFuniak Springs corridor guide: Exit 70 / FL-285 and Exit 85 / US 331)
-  - /services/i-10-truck-repair-ponce-de-leon-tallahassee.html
-  - /services/i-10-truck-repair-marianna.html (I-10 Marianna corridor guide: Exit 142 / FL-71)
-  - /services/mobile-diesel-repair-panama-city.html (Mobile diesel & truck repair in Panama City and Bay County — towns, ZIPs, what to share when calling)
-  - /services/mobile-diesel-repair-chipley.html (Mobile diesel & truck repair in Chipley and Washington County — I-10 Exit 120 (SR 77), towns, ZIPs, county-seat coverage)
-  - /services/mobile-diesel-repair-jackson-county.html (Mobile diesel & truck repair across Jackson County — Marianna county seat, towns and ZIPs from Alford to Sneads, yard/job site/I-10 shoulder coverage)
-  - /services/mobile-diesel-repair-holmes-county.html (Mobile diesel & truck repair across Holmes County — Bonifay county seat, I-10 Exit 96 (SR 81) and Exit 112 (SR 79), Ponce de Leon, Westville, Noma, Esto coverage)
-  - /services/mobile-diesel-repair-walton-county.html (Mobile diesel & truck repair across Walton County — DeFuniak Springs county seat, Freeport and the I-10 corridor, yard/job site/shoulder coverage)
-- /repairs.html — Detailed repair capabilities (6 repair categories linking to 8 dedicated subpages under /repairs/)
-  - /repairs/axle-repair.html
-  - /repairs/coolant-system-repair.html
-  - /repairs/diagnostics-electrical-repair.html
-  - /repairs/egr-repair.html
-  - /repairs/express-lube.html
-  - /repairs/hydraulics-repair.html
-  - /repairs/oil-fluid.html
-  - /repairs/tire-repair.html
-- /service-area.html — Service area overview (Pensacola to Tallahassee, route schematic, approximate ZIP distance estimator, and what to share when calling)
-- /about.html — About us (story, team, milestones, certifications, and preview link to the shop gallery)
-- /gallery.html — Shop & field photo gallery (46 photos of the mobile service truck, workshop, tools, office/dispatch workstation, and repair work with lightbox viewer)
-- /reviews.html — Customer reviews (29 Google review excerpts supplied by the owner)
-- /careers.html — Careers inquiry page (email or call with experience)
-- /fleet.html — Fleet account inquiry (submitted via Web3Forms), preventive maintenance program tiers, service recordkeeping support, and commercial billing review
-- /contact.html — Contact page with service request form (submitted via Web3Forms)
+- / — Home (service overview, field work band, featured reviews, direct contact info, shared priority-zone and approximate ZIP estimator components; story lives on /about and the service request form lives on /contact)
+- /services — All services (core service cards and I-10 route guides linking to dedicated subpages under /services/)
+  - /services/roadside-assistance
+  - /services/truck-lockout-assistance
+  - /services/mobile-truck-repair
+  - /services/preventive-maintenance
+  - /services/dot-inspection
+  - /services/rv-repair
+  - /services/auto-repair
+  - /services/bus-repair
+  - /services/trailer-repair (Mobile trailer repair: air brakes, ABS, wheel-end bearings/seals, lighting, doors and liftgates)
+  - /services/heavy-equipment-repair (Heavy equipment field diagnostics and breakdown repair: skid steers and compact diesel equipment)
+  - /services/i-10-truck-repair-cottondale-grand-ridge
+  - /services/i-10-truck-repair-defuniak-springs (I-10 DeFuniak Springs corridor guide: Exit 70 / FL-285 and Exit 85 / US 331)
+  - /services/i-10-truck-repair-ponce-de-leon-tallahassee
+  - /services/i-10-truck-repair-marianna (I-10 Marianna corridor guide: Exit 142 / FL-71)
+  - /services/mobile-diesel-repair-panama-city (Mobile diesel & truck repair in Panama City and Bay County — towns, ZIPs, what to share when calling)
+  - /services/mobile-diesel-repair-chipley (Mobile diesel & truck repair in Chipley and Washington County — I-10 Exit 120 (SR 77), towns, ZIPs, county-seat coverage)
+  - /services/mobile-diesel-repair-jackson-county (Mobile diesel & truck repair across Jackson County — Marianna county seat, towns and ZIPs from Alford to Sneads, yard/job site/I-10 shoulder coverage)
+  - /services/mobile-diesel-repair-holmes-county (Mobile diesel & truck repair across Holmes County — Bonifay county seat, I-10 Exit 96 (SR 81) and Exit 112 (SR 79), Ponce de Leon, Westville, Noma, Esto coverage)
+  - /services/mobile-diesel-repair-walton-county (Mobile diesel & truck repair across Walton County — DeFuniak Springs county seat, Freeport and the I-10 corridor, yard/job site/shoulder coverage)
+- /repairs — Detailed repair capabilities (6 repair categories linking to 8 dedicated subpages under /repairs/)
+  - /repairs/axle-repair
+  - /repairs/coolant-system-repair
+  - /repairs/diagnostics-electrical-repair
+  - /repairs/egr-repair
+  - /repairs/express-lube
+  - /repairs/hydraulics-repair
+  - /repairs/oil-fluid
+  - /repairs/tire-repair
+- /service-area — Service area overview (Pensacola to Tallahassee, route schematic, approximate ZIP distance estimator, and what to share when calling)
+- /about — About us (story, team, milestones, certifications, and preview link to the shop gallery)
+- /gallery — Shop & field photo gallery (46 photos of the mobile service truck, workshop, tools, office/dispatch workstation, and repair work with lightbox viewer)
+- /reviews — Customer reviews (29 Google review excerpts supplied by the owner)
+- /careers — Careers inquiry page (email or call with experience)
+- /fleet — Fleet account inquiry (submitted via Web3Forms), preventive maintenance program tiers, service recordkeeping support, and commercial billing review
+- /contact — Contact page with service request form (submitted via Web3Forms)
 - /articles/ — Articles & tips (blog listing, 22 articles)
   RSS feed for the articles: /feed.xml
-  - /articles/what-to-do-when-your-semi-breaks-down-on-i-10.html (Emergency breakdown checklist for I-10)
-  - /articles/dot-inspection-requirements-every-fleet-manager-should-know.html (DOT inspection guide for fleet managers, §396.13/§396.17)
-  - /articles/signs-your-automobile-has-an-engine-performance-issue.html (Engine performance warning signs on light-duty vehicles)
-  - /articles/whats-causing-weak-airflow-in-your-semi-trucks-hvac-system.html (Weak HVAC airflow in semi trucks — airflow vs refrigerant triage)
-  - /articles/when-should-you-call-roadside-services-for-suspension-problems.html (When a suspension fault means calling roadside service)
-  - /articles/fleet-preventive-maintenance-vs-breakdown-repair.html (Fleet PM cadence vs. the real cost of waiting for a breakdown)
-  - /articles/semi-truck-overheating-on-i-10.html (Warning signs, shoulder steps, and mobile coolant repair for overheating semis on I-10)
-  - /articles/mobile-diesel-mechanic-roadside-call.html (What a mobile diesel mechanic does on site — fault-code diagnostics, on-truck repairs, shop-only limits, and what to have ready)
-  - /articles/mobile-diesel-repair-cost-factors.html (What moves a mobile diesel repair quote — dispatch, diagnosis, distance, parts and scope; questions to ask before authorizing; no rate card)
-  - /articles/diesel-fault-codes-explained.html (J1939 SPN/FMI vs OBD-II P-codes in plain English — what to capture before clearing a lamp, common heavy-duty codes, when to call mobile diagnostics)
-  - /articles/heavy-diesel-fuel-quality-on-the-i-10-corridor.html (Water in fuel, paraffin waxing/filter plugging in cold snaps, red flags at the pump, and what to check before calling for I-10 corridor fuel system faults)
-  - /articles/egr-valve-problems-on-diesel-engines.html (EGR valve faults on diesels — rough idle, flat power, reduced-power mode, the codes behind them, and what mobile EGR diagnostics can fix on site)
-  - /articles/how-to-winterize-a-diesel-truck-in-north-florida.html (Panhandle freeze-night prep — batteries, coolant reserve, fuel/air dryers, DEF freezing, five-minute walk-around checklist)
-  - /articles/mobile-tire-repair-semi-trucks.html (What a mobile tire call on I-10 covers — position, size, toll of a blowout, shoulder fixes vs shop work, and what to tell dispatch first)
-  - /articles/mobile-bus-repair-near-me.html (Passengers-first bus-down sequence, what mobile bus repair covers on site, how to report a school/shuttle/transit bus fault)
-  - /articles/mobile-rv-repair-near-me.html (Motorhome loses power/AC/slide-out — the safe checklist before calling, what mobile RV repair covers on site, Florida freeze and summer heat angles)
-  - /articles/diesel-truck-wont-start.html (No-crank vs cranks-but-wont-fire: ordered roadside checks, what kills batteries and fuel delivery at 2 a.m., what dispatch needs staged first)
-  - /articles/mobile-diesel-repair-vs-tow-shop.html (The three questions that settle mobile-vs-tow on the shoulder — roadside scope vs shop-only scope, honest decision framework before dispatch rolls)
-  - /articles/spring-truck-prep-florida-panhandle.html (Post-winter checklist for the Panhandle — batteries, coolant strength, belts, hoses, tires, grounds, pollen-season wipers — before summer heat returns)
-  - /articles/locked-out-of-your-truck-on-i-10.html (Locked out of your truck or trailer on I-10 — first five minutes, what never to force, what a lockout call actually involves, and when to call 911 first)
-  - /articles/trailer-down-on-i-10.html (Trailer down on I-10 — air brakes, ABS, wheel-end bearings/seals, lighting, doors and liftgates; what roadside trailer repair covers and what needs a shop)
-  - /articles/skid-steer-down-at-the-jobsite.html (Skid steer or tracked diesel down on the jobsite — hydraulics, fault codes, cooling, charging and tracks; what field diagnostics covers and what stays shop-side)
-- /thanks.html — Thank you confirmation page
-- /privacy.html — Privacy Policy
-- /terms.html — Terms of Service
+  - /articles/what-to-do-when-your-semi-breaks-down-on-i-10 (Emergency breakdown checklist for I-10)
+  - /articles/dot-inspection-requirements-every-fleet-manager-should-know (DOT inspection guide for fleet managers, §396.13/§396.17)
+  - /articles/signs-your-automobile-has-an-engine-performance-issue (Engine performance warning signs on light-duty vehicles)
+  - /articles/whats-causing-weak-airflow-in-your-semi-trucks-hvac-system (Weak HVAC airflow in semi trucks — airflow vs refrigerant triage)
+  - /articles/when-should-you-call-roadside-services-for-suspension-problems (When a suspension fault means calling roadside service)
+  - /articles/fleet-preventive-maintenance-vs-breakdown-repair (Fleet PM cadence vs. the real cost of waiting for a breakdown)
+  - /articles/semi-truck-overheating-on-i-10 (Warning signs, shoulder steps, and mobile coolant repair for overheating semis on I-10)
+  - /articles/mobile-diesel-mechanic-roadside-call (What a mobile diesel mechanic does on site — fault-code diagnostics, on-truck repairs, shop-only limits, and what to have ready)
+  - /articles/mobile-diesel-repair-cost-factors (What moves a mobile diesel repair quote — dispatch, diagnosis, distance, parts and scope; questions to ask before authorizing; no rate card)
+  - /articles/diesel-fault-codes-explained (J1939 SPN/FMI vs OBD-II P-codes in plain English — what to capture before clearing a lamp, common heavy-duty codes, when to call mobile diagnostics)
+  - /articles/heavy-diesel-fuel-quality-on-the-i-10-corridor (Water in fuel, paraffin waxing/filter plugging in cold snaps, red flags at the pump, and what to check before calling for I-10 corridor fuel system faults)
+  - /articles/egr-valve-problems-on-diesel-engines (EGR valve faults on diesels — rough idle, flat power, reduced-power mode, the codes behind them, and what mobile EGR diagnostics can fix on site)
+  - /articles/how-to-winterize-a-diesel-truck-in-north-florida (Panhandle freeze-night prep — batteries, coolant reserve, fuel/air dryers, DEF freezing, five-minute walk-around checklist)
+  - /articles/mobile-tire-repair-semi-trucks (What a mobile tire call on I-10 covers — position, size, toll of a blowout, shoulder fixes vs shop work, and what to tell dispatch first)
+  - /articles/mobile-bus-repair-near-me (Passengers-first bus-down sequence, what mobile bus repair covers on site, how to report a school/shuttle/transit bus fault)
+  - /articles/mobile-rv-repair-near-me (Motorhome loses power/AC/slide-out — the safe checklist before calling, what mobile RV repair covers on site, Florida freeze and summer heat angles)
+  - /articles/diesel-truck-wont-start (No-crank vs cranks-but-wont-fire: ordered roadside checks, what kills batteries and fuel delivery at 2 a.m., what dispatch needs staged first)
+  - /articles/mobile-diesel-repair-vs-tow-shop (The three questions that settle mobile-vs-tow on the shoulder — roadside scope vs shop-only scope, honest decision framework before dispatch rolls)
+  - /articles/spring-truck-prep-florida-panhandle (Post-winter checklist for the Panhandle — batteries, coolant strength, belts, hoses, tires, grounds, pollen-season wipers — before summer heat returns)
+  - /articles/locked-out-of-your-truck-on-i-10 (Locked out of your truck or trailer on I-10 — first five minutes, what never to force, what a lockout call actually involves, and when to call 911 first)
+  - /articles/trailer-down-on-i-10 (Trailer down on I-10 — air brakes, ABS, wheel-end bearings/seals, lighting, doors and liftgates; what roadside trailer repair covers and what needs a shop)
+  - /articles/skid-steer-down-at-the-jobsite (Skid steer or tracked diesel down on the jobsite — hydraulics, fault codes, cooling, charging and tracks; what field diagnostics covers and what stays shop-side)
+- /thanks — Thank you confirmation page
+- /privacy — Privacy Policy
+- /terms — Terms of Service
 
 ## RECENT UPDATES
 - 2026-12-31: New article published — Mobile Tire Repair Near Me: Semi Truck Blowouts.

@@ -53,7 +53,11 @@ def sitemap_urls(xml: bytes) -> list[str]:
 
 def page_file(url: str) -> str:
     path = unquote(urlsplit(url).path).lstrip("/")
-    return path + "index.html" if path == "" or path.endswith("/") else path
+    if path == "" or path.endswith("/"):
+        return path + "index.html"
+    if not Path(path).suffix and (ROOT / (path + ".html")).is_file():
+        return path + ".html"
+    return path
 
 
 def local_bytes(name: str) -> bytes | None:

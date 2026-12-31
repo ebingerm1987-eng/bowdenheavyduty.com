@@ -1,93 +1,119 @@
-# Legacy redirects for Netlify/Cloudflare Pages only; GitHub Pages ignores this file.
-# GitHub Pages production links must use real static paths (for example, /services.html).
-# On GitHub Pages, the same legacy paths are served by noindex directory-index aliases
-# (for example, service/index.html, company/about/index.html) that meta-refresh to the
-# destinations below and carry a canonical link to the destination.
-/service /services.html 301
-/company/about /about.html 301
-/company/careers /careers.html 301
-/company/privacy-policy /privacy.html 301
-/services/specific-truck-modifications /services.html#services-body 301
-/repairs/suspension-repair /repairs.html#drivetrain-chassis 301
-/repairs/engine-repair-overhaul /repairs.html#engine-emissions 301
-/repairs/transmission-clutch-repair /repairs.html#drivetrain-chassis 301
+# Alternate-host redirect rules (Netlify / Cloudflare Pages only). GitHub Pages
+# ignores this file: it serves .html files at /x and /x.html (HTTP 200, no
+# redirect) and serves directory indexes at /dir/ (with /dir -> /dir/ 301).
+# On GitHub Pages, legacy paths are served by noindex directory-index aliases
+# in this repository that meta-refresh to the destinations below.
+#
+# Canonical URLs are extensionless (see sitemap.xml). This file folds the .html
+# variants and legacy shortcuts onto the canonical set. Every target here is
+# final — no chains, no loops. Targets must exist on disk. Keep in sync with
+# scripts/site_audit.py (static_redirects) when pages move.
+
+# Legacy shortcuts -> canonical destinations
+/service /services 301
+/company/about /about 301
+/company/careers /careers 301
+/company/privacy-policy /privacy 301
+/services/specific-truck-modifications /services#services-body 301
+/repairs/suspension-repair /repairs#drivetrain-chassis 301
+/repairs/engine-repair-overhaul /repairs#engine-emissions 301
+/repairs/transmission-clutch-repair /repairs#drivetrain-chassis 301
 /articles /articles/ 301
 
-# Extensionless URL consolidation (2026-12-31): Cloudflare Pages serves .html
-# files at extensionless pretty URLs, which split signals with the canonical
-# .html URLs and kept pre-cleanup snippets visible in Search. Explicit 301s
-# fold every extensionless variant into its canonical .html target.
-/about /about.html 301
-/articles/diesel-fault-codes-explained /articles/diesel-fault-codes-explained.html 301
-/articles/diesel-truck-wont-start /articles/diesel-truck-wont-start.html 301
-/articles/dot-inspection-requirements-every-fleet-manager-should-know /articles/dot-inspection-requirements-every-fleet-manager-should-know.html 301
-/articles/egr-valve-problems-on-diesel-engines /articles/egr-valve-problems-on-diesel-engines.html 301
-/articles/fleet-preventive-maintenance-vs-breakdown-repair /articles/fleet-preventive-maintenance-vs-breakdown-repair.html 301
-/articles/heavy-diesel-fuel-quality-on-the-i-10-corridor /articles/heavy-diesel-fuel-quality-on-the-i-10-corridor.html 301
-/articles/how-to-winterize-a-diesel-truck-in-north-florida /articles/how-to-winterize-a-diesel-truck-in-north-florida.html 301
-/articles/locked-out-of-your-truck-on-i-10 /articles/locked-out-of-your-truck-on-i-10.html 301
-/articles/mobile-bus-repair-near-me /articles/mobile-bus-repair-near-me.html 301
-/articles/mobile-diesel-mechanic-roadside-call /articles/mobile-diesel-mechanic-roadside-call.html 301
-/articles/mobile-diesel-repair-cost-factors /articles/mobile-diesel-repair-cost-factors.html 301
-/articles/mobile-diesel-repair-vs-tow-shop /articles/mobile-diesel-repair-vs-tow-shop.html 301
-/articles/mobile-rv-repair-near-me /articles/mobile-rv-repair-near-me.html 301
-/articles/mobile-tire-repair-semi-trucks /articles/mobile-tire-repair-semi-trucks.html 301
-/articles/semi-truck-overheating-on-i-10 /articles/semi-truck-overheating-on-i-10.html 301
-/articles/signs-your-automobile-has-an-engine-performance-issue /articles/signs-your-automobile-has-an-engine-performance-issue.html 301
-/articles/skid-steer-down-at-the-jobsite /articles/skid-steer-down-at-the-jobsite.html 301
-/articles/spring-truck-prep-florida-panhandle /articles/spring-truck-prep-florida-panhandle.html 301
-/articles/trailer-down-on-i-10 /articles/trailer-down-on-i-10.html 301
-/articles/what-to-do-when-your-semi-breaks-down-on-i-10 /articles/what-to-do-when-your-semi-breaks-down-on-i-10.html 301
-/articles/whats-causing-weak-airflow-in-your-semi-trucks-hvac-system /articles/whats-causing-weak-airflow-in-your-semi-trucks-hvac-system.html 301
-/articles/when-should-you-call-roadside-services-for-suspension-problems /articles/when-should-you-call-roadside-services-for-suspension-problems.html 301
-/careers /careers.html 301
-/company/about /company/about.html 301
-/company/careers /company/careers.html 301
-/company/privacy-policy /company/privacy-policy.html 301
-/contact /contact.html 301
-/dispatch /dispatch.html 301
-/fleet /fleet.html 301
-/gallery /gallery.html 301
-/privacy /privacy.html 301
-/repairs /repairs.html 301
-/repairs/axle-repair /repairs/axle-repair.html 301
-/repairs/brake-repair /repairs/brake-repair.html 301
-/repairs/coolant-system-repair /repairs/coolant-system-repair.html 301
-/repairs/diagnostics-electrical-repair /repairs/diagnostics-electrical-repair.html 301
-/repairs/diesel-engine-repair /repairs/diesel-engine-repair.html 301
-/repairs/egr-dpf-repair /repairs/egr-dpf-repair.html 301
-/repairs/egr-repair /repairs/egr-repair.html 301
-/repairs/exhaust-system-repair /repairs/exhaust-system-repair.html 301
-/repairs/express-lube /repairs/express-lube.html 301
-/repairs/hvac-ac-repair /repairs/hvac-ac-repair.html 301
-/repairs/hydraulics-repair /repairs/hydraulics-repair.html 301
-/repairs/oil-fluid /repairs/oil-fluid.html 301
-/repairs/performance-ecm-tuning /repairs/performance-ecm-tuning.html 301
-/repairs/suspension-repair /repairs/suspension-repair.html 301
-/repairs/tire-repair /repairs/tire-repair.html 301
-/repairs/transmission-clutch-repair /repairs/transmission-clutch-repair.html 301
-/reviews /reviews.html 301
-/service-area /service-area.html 301
-/services /services.html 301
-/services/auto-repair /services/auto-repair.html 301
-/services/bus-repair /services/bus-repair.html 301
-/services/dot-inspection /services/dot-inspection.html 301
-/services/heavy-equipment-repair /services/heavy-equipment-repair.html 301
-/services/i-10-truck-repair-cottondale-grand-ridge /services/i-10-truck-repair-cottondale-grand-ridge.html 301
-/services/i-10-truck-repair-defuniak-springs /services/i-10-truck-repair-defuniak-springs.html 301
-/services/i-10-truck-repair-marianna /services/i-10-truck-repair-marianna.html 301
-/services/i-10-truck-repair-ponce-de-leon-tallahassee /services/i-10-truck-repair-ponce-de-leon-tallahassee.html 301
-/services/mobile-diesel-repair-chipley /services/mobile-diesel-repair-chipley.html 301
-/services/mobile-diesel-repair-holmes-county /services/mobile-diesel-repair-holmes-county.html 301
-/services/mobile-diesel-repair-jackson-county /services/mobile-diesel-repair-jackson-county.html 301
-/services/mobile-diesel-repair-panama-city /services/mobile-diesel-repair-panama-city.html 301
-/services/mobile-diesel-repair-walton-county /services/mobile-diesel-repair-walton-county.html 301
-/services/mobile-truck-repair /services/mobile-truck-repair.html 301
-/services/preventive-maintenance /services/preventive-maintenance.html 301
-/services/roadside-assistance /services/roadside-assistance.html 301
-/services/rv-repair /services/rv-repair.html 301
-/services/trailer-repair /services/trailer-repair.html 301
-/services/truck-lockout-assistance /services/truck-lockout-assistance.html 301
-/services/welding-fabrication /services/welding-fabrication.html 301
-/terms /terms.html 301
-/thanks /thanks.html 301
+# Legacy noindex static aliases (stubs in this repo) -> canonical destinations
+/company/about.html /about 301
+/company/about/index.html /about 301
+/company/careers.html /careers 301
+/company/careers/index.html /careers 301
+/company/privacy-policy.html /privacy 301
+/company/privacy-policy/index.html /privacy 301
+/repairs/brake-repair.html /repairs#drivetrain-chassis 301
+/repairs/diesel-engine-repair.html /repairs#engine-emissions 301
+/repairs/egr-dpf-repair.html /repairs/egr-repair 301
+/repairs/engine-repair-overhaul/index.html /repairs#engine-emissions 301
+/repairs/exhaust-system-repair.html /repairs#engine-emissions 301
+/repairs/hvac-ac-repair.html /services/mobile-truck-repair 301
+/repairs/performance-ecm-tuning.html /repairs/diagnostics-electrical-repair 301
+/repairs/suspension-repair.html /repairs#drivetrain-chassis 301
+/repairs/suspension-repair/index.html /repairs#drivetrain-chassis 301
+/repairs/transmission-clutch-repair.html /repairs#drivetrain-chassis 301
+/repairs/transmission-clutch-repair/index.html /repairs#drivetrain-chassis 301
+/service/index.html /services 301
+/services/specific-truck-modifications/index.html /services#services-body 301
+/services/welding-fabrication.html /services 301
+
+# .html variants of content pages -> canonical extensionless URLs
+# (directory indexes keep their trailing slash; /index.html folds to /)
+/index.html / 301
+/about.html /about 301
+/articles/diesel-fault-codes-explained.html /articles/diesel-fault-codes-explained 301
+/articles/diesel-truck-wont-start.html /articles/diesel-truck-wont-start 301
+/articles/dot-inspection-requirements-every-fleet-manager-should-know.html /articles/dot-inspection-requirements-every-fleet-manager-should-know 301
+/articles/egr-valve-problems-on-diesel-engines.html /articles/egr-valve-problems-on-diesel-engines 301
+/articles/fleet-preventive-maintenance-vs-breakdown-repair.html /articles/fleet-preventive-maintenance-vs-breakdown-repair 301
+/articles/heavy-diesel-fuel-quality-on-the-i-10-corridor.html /articles/heavy-diesel-fuel-quality-on-the-i-10-corridor 301
+/articles/how-to-winterize-a-diesel-truck-in-north-florida.html /articles/how-to-winterize-a-diesel-truck-in-north-florida 301
+/articles/index.html /articles/ 301
+/articles/locked-out-of-your-truck-on-i-10.html /articles/locked-out-of-your-truck-on-i-10 301
+/articles/mobile-bus-repair-near-me.html /articles/mobile-bus-repair-near-me 301
+/articles/mobile-diesel-mechanic-roadside-call.html /articles/mobile-diesel-mechanic-roadside-call 301
+/articles/mobile-diesel-repair-cost-factors.html /articles/mobile-diesel-repair-cost-factors 301
+/articles/mobile-diesel-repair-vs-tow-shop.html /articles/mobile-diesel-repair-vs-tow-shop 301
+/articles/mobile-rv-repair-near-me.html /articles/mobile-rv-repair-near-me 301
+/articles/mobile-tire-repair-semi-trucks.html /articles/mobile-tire-repair-semi-trucks 301
+/articles/semi-truck-overheating-on-i-10.html /articles/semi-truck-overheating-on-i-10 301
+/articles/signs-your-automobile-has-an-engine-performance-issue.html /articles/signs-your-automobile-has-an-engine-performance-issue 301
+/articles/skid-steer-down-at-the-jobsite.html /articles/skid-steer-down-at-the-jobsite 301
+/articles/spring-truck-prep-florida-panhandle.html /articles/spring-truck-prep-florida-panhandle 301
+/articles/trailer-down-on-i-10.html /articles/trailer-down-on-i-10 301
+/articles/what-to-do-when-your-semi-breaks-down-on-i-10.html /articles/what-to-do-when-your-semi-breaks-down-on-i-10 301
+/articles/whats-causing-weak-airflow-in-your-semi-trucks-hvac-system.html /articles/whats-causing-weak-airflow-in-your-semi-trucks-hvac-system 301
+/articles/when-should-you-call-roadside-services-for-suspension-problems.html /articles/when-should-you-call-roadside-services-for-suspension-problems 301
+/careers.html /careers 301
+/contact.html /contact 301
+/dispatch.html /dispatch 301
+/fleet.html /fleet 301
+/gallery.html /gallery 301
+/privacy.html /privacy 301
+/repairs/axle-repair.html /repairs/axle-repair 301
+/repairs/coolant-system-repair.html /repairs/coolant-system-repair 301
+/repairs/diagnostics-electrical-repair.html /repairs/diagnostics-electrical-repair 301
+/repairs/egr-repair.html /repairs/egr-repair 301
+/repairs/express-lube.html /repairs/express-lube 301
+/repairs/hydraulics-repair.html /repairs/hydraulics-repair 301
+/repairs/oil-fluid.html /repairs/oil-fluid 301
+/repairs/tire-repair.html /repairs/tire-repair 301
+/repairs.html /repairs 301
+/reviews.html /reviews 301
+/service-area.html /service-area 301
+/services/auto-repair.html /services/auto-repair 301
+/services/bus-repair.html /services/bus-repair 301
+/services/dot-inspection.html /services/dot-inspection 301
+/services/heavy-equipment-repair.html /services/heavy-equipment-repair 301
+/services/i-10-truck-repair-cottondale-grand-ridge.html /services/i-10-truck-repair-cottondale-grand-ridge 301
+/services/i-10-truck-repair-defuniak-springs.html /services/i-10-truck-repair-defuniak-springs 301
+/services/i-10-truck-repair-marianna.html /services/i-10-truck-repair-marianna 301
+/services/i-10-truck-repair-ponce-de-leon-tallahassee.html /services/i-10-truck-repair-ponce-de-leon-tallahassee 301
+/services/mobile-diesel-repair-chipley.html /services/mobile-diesel-repair-chipley 301
+/services/mobile-diesel-repair-holmes-county.html /services/mobile-diesel-repair-holmes-county 301
+/services/mobile-diesel-repair-jackson-county.html /services/mobile-diesel-repair-jackson-county 301
+/services/mobile-diesel-repair-panama-city.html /services/mobile-diesel-repair-panama-city 301
+/services/mobile-diesel-repair-walton-county.html /services/mobile-diesel-repair-walton-county 301
+/services/mobile-truck-repair.html /services/mobile-truck-repair 301
+/services/preventive-maintenance.html /services/preventive-maintenance 301
+/services/roadside-assistance.html /services/roadside-assistance 301
+/services/rv-repair.html /services/rv-repair 301
+/services/trailer-repair.html /services/trailer-repair 301
+/services/truck-lockout-assistance.html /services/truck-lockout-assistance 301
+/services.html /services 301
+/terms.html /terms 301
+/thanks.html /thanks 301
+# Directory aliases' trailing-slash paths -> canonical destinations
+/service/ /services 301
+/company/about/ /about 301
+/company/careers/ /careers 301
+/company/privacy-policy/ /privacy 301
+/services/specific-truck-modifications/ /services#services-body 301
+/repairs/suspension-repair/ /repairs#drivetrain-chassis 301
+/repairs/engine-repair-overhaul/ /repairs#engine-emissions 301
+/repairs/transmission-clutch-repair/ /repairs#drivetrain-chassis 301

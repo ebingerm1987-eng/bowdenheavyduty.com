@@ -4,13 +4,22 @@
 
 This is the current actionable list. Completed history remains in `AI-AGENT-ROADMAP.md`; `APPROVAL-HOLD.md` remains controlling for business claims and owner decisions.
 
+## Current status — 2026-12-31 (end of day, post PR #80 sweep)
+
+- **PR #80 (`arena/ec276820-bowdenheavyduty-com`) now carries the canonical extensionless URL sweep** (`2f5a499`) merged with current `main` (`3a577f8`, resolving conflicts in the two noindex stubs by keeping main's `noindex, follow`). Internal links, canonicals, `sitemap.xml` (62 locs), `image-sitemap.xml`, `feed.xml`, `llms.txt`, JSON-LD, og:urls, `_redirects` (no redirects/loops/chains; `/x.html` → `/x` consolidation, apex unchanged) all match the single canonical set: apex + extensionless, trailing slash only for directory indexes, `/` home. All gates green post-merge (qa_check 5,560 targets / 727 fragments; site_audit PASS; node 29/29; indexnow 8/8; partials 85/85).
+- **Owner authorized merge of PR #80 on 2026-12-31.** After merge, GitHub Pages publishes `main:/`; live verification of the new markup is owner-verifiable only. The www property still serves pre-cleanup content until the owner re-points/301s www → apex and requests GSC validation on both properties; the www-property flag cannot be cleared from this repo.
+- **IndexNow:** the merge push auto-triggers `.github/workflows/indexnow.yml` (paths `**.html`, `sitemap.xml`, `*.txt`), which submits URLs changed since the pre-merge `main` tip once the live site serves them (cache-busted GET, ≤10 min wait). Bing WMT URL Inspection still recommended for indexnow key + county pages (steps below, unchanged).
+- **SEO/CTR baseline (www property, 28 days):** 35 clicks / 4.2K impressions / 0.8% CTR / avg position 21.8. Actionable plan with paste-ready drafts: `docs/SEO-CTR-PLAN-2026-12-31.md`. GSC export no longer missing (see P2). No rankings promised anywhere; DPF impressions are addressed with an honest gap strategy, not new service claims.
+- **County-page sitemap confirmation:** `sitemap.xml` lists `/services/mobile-diesel-repair-jackson-county`, `-holmes-county`, `-walton-county` in canonical extensionless form (verified both pre-sweep on `main` and post-sweep on this branch).
+- **Repo hygiene audit (2026-12-31):** no untracked files, no scratch scripts or temp artifacts committed; content duplicates are intentional (stub aliases, twin partials used by the build, shared favicon/logo artwork); `drafts/` holds only its owner-approved README; gates all pass. Keep/Delete/Owner-check table in the PR/branch notes.
+
 ## P0 — Production and operations (blocked pending authorization)
 
 - [ ] Authorize deployment, then verify live GitHub Pages rendering, assets, DNS, apex/`www` redirects, statuses, and cache headers. Repository checks do not prove production delivery.
 - [ ] Send marked production tests through the contact and fleet Web3Forms forms and confirm delivery to the intended inbox.
 - [ ] Identify or approve a dispatch backend. GitHub Pages cannot run `functions/api/bookings.js`; test authentication and work orders only after a backend is confirmed.
 - [ ] Complete real-device QA on iOS Safari and Android Chrome, including keyboard focus, mobile navigation, forms, and no-JavaScript phone fallbacks.
-- [x] Repository-side PR validation is complete for the current branch. Keep the exact committed head green and rerun checks after any subsequent commit; this does not authorize merge or deployment.
+- [x] Repository-side PR validation is complete for the current branch. Keep the exact committed head green and rerun checks after any subsequent commit. Merge to `main` authorized by the owner on 2026-12-31; production verification (live rendering, DNS, apex/`www`, cache headers) remains owner-verifiable.
 
 ## Pre-merge audit — 2026-12-30
 
@@ -32,8 +41,13 @@ This is the current actionable list. Completed history remains in `AI-AGENT-ROAD
 - [ ] If more city-specific landing pages are wanted, obtain owner-approved, genuinely useful local content first; do not create thin doorway pages.
 - [ ] Evaluate responsive candidates for the CSS page-hero backgrounds; some still reference original photo files.
 - [ ] Measure Lighthouse and Core Web Vitals after an authorized deployment; no production performance gain is assumed yet.
-- [ ] Obtain a Search Console query/page export and verify selected canonicals and indexing. Do not infer rankings or query volume from the aggregate snapshot.
+- [x] Obtain a Search Console query/page export and verify selected canonicals and indexing. Done 2026-12-31 — www property snapshot: 35 clicks / 4.2K impressions / 0.8% CTR / avg position 21.8 (top queries tabulated in `docs/SEO-CTR-PLAN-2026-12-31.md`, incl. page-to-query mapping and paste-ready title/description drafts). Do not infer rankings from the aggregate snapshot; re-measure on the apex property after re-crawl.
 - [ ] Decide whether analytics is wanted; complete privacy/consent review before adding a provider.
+
+## P3 — Standalone projects (owner decision required before work starts)
+
+- [ ] **Project: dispatch backend & internal console** (opened 2026-12-31 audit). `dispatch.html` (noindex internal dashboard) fetches `/api/bookings`, which exists only as the dormant Netlify/Cloudflare Function `functions/api/bookings.js` (D1-backed, `DISPATCH_PIN`-protected). On GitHub Pages that endpoint returns 404, so the console cannot load bookings in production. The customer-facing booking wizard is unaffected — it posts to Web3Forms directly. Options, in order of effort: (a) keep Web3Forms-email-only operations and retire `dispatch.html` (remove, or leave as a noindex “decommissioned” note — owner decision); (b) stand up Cloudflare Pages + Functions + D1 for this repo and re-point `dispatch.html`, which also makes `_redirects`/`_headers`/`netlify.toml` live again — larger infrastructure decision with a second host to maintain; (c) leave dormant but documented (status quo, not recommended long-term). Fold the fate of the legacy hosting files (`_redirects`, `_headers`, `netlify.toml`, `functions/`) into the same decision so the repo stops implying two production hosts. Do not register new infrastructure without written owner approval. Track here; promote to P0 once the owner picks an option.
+- [ ] **Project: photo/asset pipeline** (flagged in the 2026-12-31 performance audit; still open). Nine owner photos exceed 250 KB (worst: `assets/photos/roadside/*` set, `field/motorhome-engine-service.webp` 273 KB, `field/roadside-vehicle-assessment.webp` 264 KB, `logo/bowden-heavy-duty-real-logo.webp` 263 KB). Re-encode to WebP q≈78–82, cap ≈1600 px, generate 600/800 responsive siblings mirroring `assets/photos/field/responsive/`. Optional: minified/hashed asset pipeline (`assets/style.css` is a single ~172 KB stylesheet — GitHub Pages serves gzip, so expected gains are modest; note `style.css` carries three top-level `:root` blocks with a shadowed first palette, safe to dedupe only with visual QA). Requires owner sign-off on re-encoding owner photography; do it as one isolated commit with before/after visual checks.
 
 ## Parked by approval hold
 
@@ -854,3 +868,78 @@ Owner explicitly authorized: "Lets do a full audit and polish then merge to main
 Final pre-merge verification (HEAD 63afbd9 + this docs commit): site_audit.py PASS (85 pages / 69 JSON-LD / 62 URLs), qa_check.py PASS (5,558 targets / 725 fragments / 125 image-sitemap entries / 22 feed items), build_components --check PASS (85/85), node --test 29/29, test_indexnow.py 7/7, sitemap/image-sitemap/feed/manifest parse clean, git diff --check clean, working tree clean. Cache-buster census uniform (style.css 20261231f ×130 refs; main.js 20261230e ×65). PR #78 checks green at 319d45a and 63afbd9 (Cloudflare Pages PASS; Static site audit PASS).
 
 Merge: `gh pr merge 78 --merge` (standard merge commit, matching PR #77 convention). Post-merge expectations: the IndexNow workflow on main auto-triggers (push touching **.html) and submits the ~62 changed sitemap URLs once the live Pages site serves the merged bytes (waits ≤10 min with cache-busted GET); site-integrity workflow re-runs on main; Pages build runs. Owner post-merge actions (unchanged): Bing WMT URL Inspection for the 20-URL list logged above (9 new articles + 9 re-edited discovery pages + homepage + /services.html); GSC re-indexing batch + removals incl. extensionless variants; GBP/Bing Places hours-categories-posts-Q&A; Yelp/NeoTires/TheTruckSavers/incorporation alignment; www→apex redirect; estimator ZIPs 32438/32456 confirmation; photo re-encode + hashed-asset pipeline decisions; HSTS/CSP decision. Repository checks are not production proof — live rendering, re-crawl and citation outcomes are owner-verifiable only.
+
+## Shipped: indexability & landing-page quality sweep — 2026-12-31 (branch arena/ec276820-bowdenheavyduty-com)
+
+Owner asked: make sure landing pages are high quality and that every page that is/should be on Google or Bing has no fixable problems. All 85 pages audited for indexability; 69 JSON-LD blocks; 8-gram ceiling re-verified (worst 22%).
+
+**Verified healthy (no changes needed):** 62 indexable pages ↔ 62 sitemap URLs, exact bijection; every canonical self-referencing + matching og:url; the 23 noindex stubs correctly excluded (none in sitemap); 404 promoted nothing (noindex, no canonical, by design); exactly one H1 per page; JSON-LD on all 62; og:image (+dimensions), twitter card, RSS autodiscovery on ALL 62; descriptive alts; no orphans (weakest articles 3–4 inbound + hub, adequate; highest-traffic pages 61–399 inbound); sitemap/image-sitemap/llms.txt/feed.xml consistent; lastmod 2026-12-31 accurate everywhere; dead-class sweep found only intentional inline/JS hooks (article-byline, related-reading, short-answer, coverage-section, .dm-*) — not bugs.
+
+**Fixed this pass:**
+1. **CSS bug:** `.page-hero-bg[data-scene="truck"]` matched NO rule — 6 pages (404, articles hub, articles/what-to-do-when-your-semi-breaks-down-on-i-10, fleet.html, reviews.html, services.html) silently rendered the default roadside photo. Added the rule (desktop + mobile) → work-013-md.webp (24/7 door lettering close-up; owner photo, previously unused as a hero) with responsive 600w sibling.
+2. **image-sitemap.xml:** 7 indexable pages had no entries (repairs, careers, contact, fleet, reviews, privacy, terms). Added with page-accurate captions reusing the exact photos those pages display as heroes. 125 → 132 entries; XML validates; qa PASS. (Privacy/terms included — their workshop hero photo is genuinely on those pages.)
+3. **Cache-buster bump** 20261231f → 20261231g (130 refs, 65 pages): style.css changed AND the perf pass set style.css to a 30-day browser max-age — without the bump, returning visitors would never receive the scene fix.
+4. RSS autodiscovery re-verified on 62/62; county image entries re-verified (5/5).
+
+**Public-index findings via site: search (2026-12-31) — owner actions, not repo-fixable:**
+- www.bowdenheavyduty.com is indexed SEPARATELY from apex and its snippet shows the pre-cleanup build ("Mobile Heavy-Duty Truck Repair in Panama City, FL | Bowden HD", "5.0 · 11 Reviews", DPF/welding/Dothan copy). This looks like the www host serving LEGACY content — OWNER TO CHECK URGENTLY: `curl -sI https://www.bowdenheavyduty.com`. If it serves the old site, www must be re-pointed or 301→apex (DNS/Cloudflare/GitHub Pages settings) — until then it drags domain reputation.
+- Extensionless pretty-URL variants remain indexed with stale snippets (/services/auto-repair, /services/mobile-truck-repair, /contact, /company/about). GSC removals + (for the Cloudflare path) the 301s already in _redirects are the fix; GitHub Pages serves only the noindex stubs.
+- County pages don't surface for county queries yet — expected (merged 2026-12-31); IndexNow submitted at merge; re-check in Bing WMT/GSC in 1–3 weeks.
+
+**Gates:** audit PASS (85/69/62), qa PASS (5,558 targets / 725 fragments / 132 image-sitemap entries), partials 85/85, node 29/29, IndexNow 7/7, git diff --check clean.
+
+## Business & technical audit — 2026-12-31 (branch arena/ec276820-bowdenheavyduty-com)
+
+Owner asked for a full audit of the real business site, notes, prioritized fixes, and project-scale findings parked in this file. Findings verified against the repository tree; production behavior is explicitly NOT verified from this sandbox (see owner actions).
+
+**Fixed in this pass (gates re-run PASS after):**
+1. `articles/what-to-do-when-your-semi-breaks-down-on-i-10.html` (indexable) was missing the skip link every other content page carries — added (plus `<main id="main-content">` already present).
+2. `dispatch.html` — added skip link and `<main id="main-content" tabindex="-1">` (was a bare `<main>`). Internal noindex page, but keyboard users need the same path.
+3. **Approval-hold violations removed:** the unapproved claim "Owner-operator discount available" survived on `contact.html` (pricing callout) and `services.html` (services-body note) — both removed per `docs/APPROVAL-HOLD.md` (discount eligibility claims remain unapproved; they were supposed to be gone sitewide). Added a CI guardrail in `scripts/site_audit.py`: military/first-responder/owner-operator discount-eligibility claims anywhere in HTML/llms.txt now fail the build (self-tested: fires on the offending string, passes the fixed tree).
+4. **Privacy policy** (`privacy.html`) — section 3 implied form data went only to technicians/dispatch; it now names Web3Forms as the third-party form-delivery provider used to transmit submissions to the dispatch inbox. Factually required for a real business; no new claims introduced. ("Last updated: January 2025" label left untouched — date confirmation is already a P1 owner item.)
+
+**Verified healthy (no change) — audit evidence:**
+- Structure: all 85 HTML files tag-balanced under a strict parser (0 structural errors); one H1 per page; required landmarks present.
+- Secrets: no credentials/keys/tokens anywhere in the repo. The Web3Forms access key in `assets/main.js` is a public browser-side form identifier by design, not a secret.
+- NAP consistency: 454 phone refs / 73 email refs / 100 address refs — 100% (850) 740-8081 / bowdenheavyduty@outlook.com / 748 Greyhound Ln Youngstown FL 32466; no other numbers/addresses found.
+- Mixed content: no `http://` references (schema.org/w3.org identifiers aside). Zero `href="#"`; zero `target="_blank"` without `noopener`; zero empty alts; all 271 `<img>` carry `loading` + dimensions; `fetchpriority="high"` ≤2 per page (hero preload pattern); 158 lazy images; fonts preloaded with `font-display:swap` + size-adjust fallbacks.
+- WCAG 2.1 AA contrast on the **effective** cascade palette (three top-level `:root` blocks exist; the last wins): muted 7.5:1, text-dim 11.7:1, red 6.0:1 on `#090e15`; body text 17.9:1; white button text on `--red-dark` 5.7:1 — all pass AA. No contrast defects. (First `:root` palette block is dead CSS for colors; kept — dedupe belongs to the asset-pipeline project, not a drive-by change.)
+- Interactive components: focus-visible styles sitewide; `prefers-reduced-motion` honored; lightbox `role="dialog" aria-modal` with focus trap + Escape + restore-focus-on-close; booking-wizard inactive panels are `display:none` (no focus leaks); wizard error path offers call/SMS/email fallbacks; form `role="status" aria-live` announcements; `autocomplete`/`inputmode` correct on contact fields.
+- Feeds/manifests/SEO plumbing: RSS valid (22 items, autodiscovery on all 62 indexable pages); both XML sitemaps parse; all og:images exist; `.nojekyll`, `CNAME`, `.well-known/security.txt` (Expires 2027-12-31, RFC 9116-compliant), `humans.txt`, `site.webmanifest` icons all present and consistent; no indexable page links to any noindex "Page Moved" stub; no stubs in the sitemap; JSON-LD 69/69 parse with no `AggregateRating`/`Review` schema anywhere; hours only via dispatch `ContactPoint` (no `openingHours`).
+- Anti-slop: worst 8-gram containment pair ~14% (gate 0.60); thinnest indexable page 298 words (floor 120).
+- Claims scan for prices/ratings/discounts/ETA guarantees/review counts: clean (two discount survivors found and fixed — see above).
+- Print CSS present; `dispatch.js` PIN gate and header note are consistent with the internal-tool status of the page.
+
+**Owner-side / not verifiable from this sandbox (unchanged, re-flagged):**
+- **URGENT:** www host reportedly serves pre-cleanup content (see 2026-12-31 indexability log) — `curl -sI https://www.bowdenheavyduty.com`; re-point or 301 → apex.
+- Web3Forms → outlook.com inbox delivery is still unverified; send marked production tests (P0). The dispatch console cannot work on GitHub Pages regardless (P3 project above).
+- GSC/Bing re-crawl of county pages (1–3 weeks); extensionless-variant removals; Bing WMT 20-URL inspection list; www→apex; GBP/Yelp/NeoTires/TheTruckSavers alignment — all owner-side.
+- Real-device QA (iOS/Android), field Core Web Vitals, analytics decision (privacy/consent review) — all owner/production-side.
+
+**Reviews policy note:** the candid $448-cost owner-supplied excerpt remains visible on `reviews.html` only (homepage carousel unaffected). Curation is an owner P1 decision; nothing was edited.
+
+**Gates after this commit:** `site_audit.py` PASS (85/69/62) · `qa_check.py` PASS (5,558 targets / 725 fragments / 132 image-sitemap entries) · `build_components.cjs --check` PASS (85/85) · node tests 29/29 · `git diff --check` clean.
+
+## 2026-12-31 — Canonical-format sweep: extensionless URLs repo-wide (GSC "Page with redirect" follow-up)
+
+**Trigger:** GSC page-indexing report ("Page with redirect", 27 URLs, validation failed 2026-12-21) for the `https://www.bowdenheavyduty.com/` property, follow-up to the PR #80 indexability sweep.
+
+**Root causes confirmed by live probes (fetch tool resolves redirects):**
+- `https://www.bowdenheavyduty.com/*` → 301 → apex (owner-side host setting; still serves pre-cleanup content — owner action outstanding).
+- Apex served HTTP 200 at **both** `/services` and `/services.html` (and peers) — two URL formats, one site. `/articles` → 301 → `/articles/` (directory index); `/` canonical.
+- Internal markup, feeds, sitemaps, canonicals, JSON-LD `@id`s and og:urls linked `.html` URLs, reinforcing the non-canonical format.
+
+**End-state decided (single canonical set):** apex host; extensionless file pages (`/services`); trailing slash only for real directory indexes (`/articles/`, `/company/about/` is a stub, not linked); `/` for home. `.nojekyll` stays; file-wins resolution keeps `/services` → `services.html`.
+
+**What was rewritten (95 files):** every internal `<a href>`, `<link>`, `<meta http-equiv=refresh>`, canonical, og:url, JSON-LD URL/`@id`/`itemid`, `sitemap.xml` (62 `<loc>`), `image-sitemap.xml` (page URLs), `feed.xml` (channel/item/self links + GUIDs), `llms.txt`, `.well-known/security.txt` (Policy), `netlify.toml` (legacy targets), the two `partials/*.partial`, plus JS string URLs (`functions/api/bookings.js`: www→apex, `/thanks` extensionless). Directory-index pages keep `/dir/`; `/index.html` → `/`.
+
+**Host-routing audit (item 5 of the request):** `_redirects` full rewrite — legacy shortcuts (`/service`, `/company/*`, `/articles`) and all 20 noindex static-alias stubs map **directly** to canonical destinations, and every content page carries a `/x.html` → `/x` rule (directory indexes map to trailing slash; `/index.html` → `/`). No self-redirects, no chains (guard now enforced by qa_check). `netlify.toml` legacy block updated to extensionless targets. `_headers` carries no redirect directives. GitHub Pages ignores both files (inert); alt-host deploys would now consolidate instead of looping.
+
+**Gates updated for the new policy:** `qa_check.py` (loc→file with extensionless fallback + file-wins order, llms.txt extensionless parsing, `_redirects` existence/fragment checks + new self-redirect and chain guards), `site_audit.py` (`local_target()` extensionless fallback + file-wins order; per-page canonical expectation now extensionless; robots/thanks exclusion updated), `indexnow.py` (`page_file()` extensionless→`.html`), `test_indexnow.py` (+1 extensionless regression case), `test_booking_wizard.cjs` (expected homepage link needle), `AGENTS.md` (regression-contract wording).
+
+**Evidence (offline, this checkout):** all 62 indexable canonicals == apex + expected extensionless/trailing-slash form (verifier script clean); `qa_check` PASS (5,560 targets / 727 fragments / 62 llms paths / 62 sitemap locs); `site_audit` PASS (85 pages / 69 JSON-LD / 62 sitemap URLs); `test_indexnow` 8/8; node tests 29/29; `build_components --check` 85/85. Live probes confirm apex 200 on extensionless paths (`/services`, `/repairs`, `/contact`, `/services/mobile-truck-repair`), 301 `/articles` → `/articles/`, `.html` duplicates still 200 (now non-canonical), www 301 → apex.
+
+**Owner-side / not verifiable here (unchanged, re-flagged):**
+- The www property flag **cannot be cleared from this repo**: www still serves the pre-cleanup build. Owner must 301 www→apex at the host (DNS/GitHub Pages/Cloudflare) or re-point the custom domain, then request "Validate Fix" in GSC on **both** properties (27 URLs). Re-verify the apex property coverage afterwards.
+- GitHub Pages publishes `main:/`; this branch does not change the live site until PR #80 merges.
+- GSC removals for extensionless pre-cleanup snippets; county-page re-crawl timing (1–3 weeks); Web3Forms→Outlook delivery (P0); analytics decision — all owner-side.

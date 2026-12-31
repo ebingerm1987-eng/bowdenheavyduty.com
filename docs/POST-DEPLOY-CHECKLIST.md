@@ -99,15 +99,17 @@ No automated browser-rendering check was run in this review environment. Owner-s
 
 ## Search Console follow-up: roadside, EGR and mobile maintenance
 
+> **Updated 2026-12-31:** Tables and steps in this section reflect the pre-2026-12-31 build; the canonical URL set is now **apex host + extensionless** (trailing slash only for `/articles/`). `Services/` paths shown without extension are the canonical targets (the `.html` form now 301s only via host rules — GitHub Pages serves both). Current 28-day GSC snapshot (www property) and the CTR/page-to-query plan live in `docs/SEO-CTR-PLAN-2026-12-31.md`.
+
 **Baseline supplied by the site owner/agency:** Nov 28–Dec 25, 2026; 42 clicks, 5.5K impressions, 0.8% CTR, 22.9 average position. This is a query snapshot, not a query-by-page export. The targets below are intended landing pages, not confirmed Google rankings or selected canonicals.
 
 | Intent to check | Intended canonical path |
 | --- | --- |
 | Bowden Heavy Duty; broad semi-truck repair | `/` |
-| Roadside truck repair near me; emergency roadside truck repair | `/services/roadside-assistance.html` |
-| Mobile semi-truck repair near me; mobile truck repair | `/services/mobile-truck-repair.html` |
-| EGR diagnostics; EGR repair near me | `/repairs/egr-repair.html` |
-| Mobile truck maintenance | `/services/preventive-maintenance.html` |
+| Roadside truck repair near me; emergency roadside truck repair | `/services/roadside-assistance` |
+| Mobile semi-truck repair near me; mobile truck repair | `/services/mobile-truck-repair` |
+| EGR diagnostics; EGR repair near me | `/repairs/egr-repair` |
+| Mobile truck maintenance | `/services/preventive-maintenance` |
 
 DPF services are not offered. Do not add DPF service targets or reintroduce DPF, regeneration, cleaning, replacement, or filter wording. The current detail page covers EGR diagnostics and repair only.
 
