@@ -299,10 +299,24 @@ document.addEventListener('DOMContentLoaded', () => {
     return Math.max(1, Math.ceil(slides.length / perView()));
   }
 
-  function stepWidth() {
-    const style = window.getComputedStyle(track);
-    const gap = parseFloat(style.columnGap || style.gap || '0') || 0;
-    return slides[0].getBoundingClientRect().width + gap;
+  function pageScrollLeft(index) {
+    const firstSlide = Math.min(index * perView(), slides.length - 1);
+    const target = slides[firstSlide];
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    return Math.max(0, Math.min(target.offsetLeft - track.offsetLeft, maxScroll));
+  }
+
+  function nearestPage() {
+    let nearest = 0;
+    let distance = Infinity;
+    for (let i = 0; i < pageCount(); i += 1) {
+      const candidate = Math.abs(track.scrollLeft - pageScrollLeft(i));
+      if (candidate < distance) {
+        nearest = i;
+        distance = candidate;
+      }
+    }
+    return nearest;
   }
 
   function buildDots() {
@@ -318,7 +332,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function syncDots() {
-    const index = Math.min(pageCount() - 1, Math.round(track.scrollLeft / (stepWidth() * perView())));
+    const index = nearestPage();
     current = index;
     Array.from(dotsWrap.children).forEach((dot, i) => {
       dot.classList.toggle('active', i === index);
@@ -331,14 +345,11 @@ document.addEventListener('DOMContentLoaded', () => {
   function goToPage(index) {
     const pages = pageCount();
     const wrapped = (index + pages) % pages; // loop instead of dead-ending
-    const firstSlide = wrapped * perView();
-    const target = slides[Math.min(firstSlide, slides.length - 1)];
-    if (!target) return;
-    track.scrollTo({ left: target.offsetLeft - track.offsetLeft, behavior: prefersReduced.matches ? 'auto' : 'smooth' });
+    track.scrollTo({ left: pageScrollLeft(wrapped), behavior: prefersReduced.matches ? 'auto' : 'smooth' });
   }
 
   function currentPage() {
-    return Math.min(pageCount() - 1, Math.round(track.scrollLeft / (stepWidth() * perView())));
+    return nearestPage();
   }
 
   if (prev) prev.addEventListener('click', () => goToPage(currentPage() - 1));
