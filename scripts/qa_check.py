@@ -16,7 +16,7 @@ with structural checks that audit does not enforce:
   * sitemap.xml: parses, no duplicate <loc>, every target file exists and is
     indexable, and every indexable page is listed
   * image-sitemap.xml: every referenced image file exists
-  * feed.xml: parses, GUIDs unique
+  * feed.xml: parses, GUIDs unique, items are canonical sitemap URLs, and robots.txt advertises the feed
   * llms.txt: every listed page path exists
   * site.webmanifest: every icon file exists
   * _redirects: every file target exists and any #fragment resolves
@@ -217,10 +217,24 @@ for loc in img_locs:
         errors.append(f"image-sitemap.xml: missing image {loc}")
 print(f"Image sitemap entries: {len(img_locs)}")
 
-# ---------- 9. feed.xml parses, GUIDs unique
-guids = [e.text for e in ET.parse('feed.xml').getroot().iter('guid')]
+# ---------- 9. feed.xml parses, GUIDs unique, canonical items and robots discovery
+feed_root = ET.parse('feed.xml').getroot()
+guids = [e.text for e in feed_root.iter('guid')]
 if len(guids) != len(set(guids)):
     errors.append('feed.xml: duplicate GUIDs')
+feed_links = [item.findtext('link') for item in feed_root.findall('./channel/item')]
+for link in feed_links:
+    if not link:
+        errors.append('feed.xml: item missing a link')
+    elif link not in locs:
+        errors.append(f'feed.xml: item is not a canonical sitemap URL: {link}')
+robots_sitemaps = {
+    line.split(':', 1)[1].strip()
+    for line in Path('robots.txt').read_text(encoding='utf-8', errors='replace').splitlines()
+    if line.strip().lower().startswith('sitemap:')
+}
+if 'https://bowdenheavyduty.com/feed.xml' not in robots_sitemaps:
+    errors.append('robots.txt: missing canonical HTTPS RSS Sitemap URL ending in /feed.xml')
 print(f"Feed items: {len(guids)}")
 
 # ---------- 10. llms.txt listed .html paths exist
