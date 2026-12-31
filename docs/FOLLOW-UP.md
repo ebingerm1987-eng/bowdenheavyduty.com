@@ -572,3 +572,20 @@ Owner go-ahead received in-session: "Yes, build Holmes County now." The flag fro
 **Left alone deliberately (shared structural copy, 4–47 pages):** "Dispatch is always open" assurance, "Need help with something else?" related-services intro (27 pages), "More Services & Route Areas" (4 pages), related-grid route cards, the "24/7 Dispatch" CTA labels — chrome parallelism is intentional; splitting it would add no information and add maintenance risk.
 
 **Not done / not verified:** county pages were measured, not rewritten (0.23–0.28 is low for sibling county pages; further churn on approved pages is not free value). No live rendering check — sandbox has no browser automation; the FAQ parity is machine-verified by the audit. Validation after this round: audit PASS (new exclusions active, --report included); qa_check PASS (4,044 targets / 577 fragments); components --check 73/73; node tests 29/29; `git diff --check` clean.
+
+## Anti-AI-slop county-page differentiation — 2026-12-31 (branch arena/e3a547a2-bowdenheavyduty-com)
+
+**What this was:** follow-on copy pass on the five sibling local-dispatch pages, after the previous "county pages measured, not rewritten" call was superseded by the owner re-invoking the anti-slop content pass. Same-meaning rewrites only; no fact, ZIP, exit, link, phone number or coverage claim was added, removed or changed. FAQ visible text and FAQPage JSON-LD untouched (verbatim parity intact).
+
+**Pages touched (scaffold copy only):**
+- `services/mobile-diesel-repair-chipley.html` — H2 ("Chipley dispatch — yard, job site or shoulder"), Short Answer lead, diagnostics→PM paragraph, ZIP-estimator paragraph, dead-truck safety line, "Dispatch confirms current availability … exact spot" line, Call-or-Request card.
+- `services/mobile-diesel-repair-jackson-county.html` — H2 ("From Marianna out to the Georgia and Alabama lines"; keeps the existing Florida-borders-Georgia-and-Alabama fact already on the page), Short Answer lead, diagnostics→PM paragraph, ZIP-estimator paragraph, dead-truck safety line, "exact spot" line, Call-or-Request card.
+- `services/mobile-diesel-repair-holmes-county.html` — Short Answer lead, diagnostics→PM fragment (Bonifay/Esto 32425 intro kept), ZIP-estimator paragraph (Bonifay/Esto shared-ZIP note kept), dead-truck safety line, "exact spot" line, Call-or-Request card.
+- `services/mobile-diesel-repair-walton-county.html` — Short Answer lead, diagnostics→PM paragraph, ZIP-estimator paragraph, dead-truck safety line, "exact spot" line, Call-or-Request card.
+- `services/mobile-diesel-repair-panama-city.html` — "exact spot" line and Call-or-Request card only (page was already differentiated elsewhere; minimal touch).
+
+**Post-pass measurement (`site_audit.py --report`):** Chipley↔Jackson 0.28 → **0.12**; Jackson↔Walton 0.27 → **0.13**; Chipley↔Holmes and Washington↔Holmes pairs dropped off the top-10 list; chipley↔panama-city now shows at 0.21; county cluster no longer in the report's upper half. Sitewide worst pair is `index.html` ↔ `service-area.html` at 0.22. No pair anywhere near the 0.60 gate.
+
+**Left alone deliberately:** shared chrome/partials (coverage card, dispatch-steps, "Dispatch is always open", related-services intro), the per-page "What to share when you call" bullet frames (already county-flavored; rewriting them would be churn), all FAQs/JSON-LD, all corridor guides, all facts/ZIPs/exits. The five pages remain intentionally parallel in structure — that is the local-SEO pattern, not slop; the pass only removed byte-identical scaffold sentences.
+
+**Not verified:** no live rendering (no browser in sandbox); verification is audit/qa_check/components/tests + diff review. Validation after this round: audit PASS (`--report` included); qa_check PASS; components --check 73/73; node tests pass; `git diff --check` clean.
