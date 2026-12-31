@@ -685,3 +685,11 @@ Owner go-ahead received in-session: "Yes, build Holmes County now." The flag fro
 **Orphan check (all indexable URLs):** every sitemap URL has ≥3 inbound HTML links; zero orphans.
 
 **Validation:** `site_audit.py` PASS (79/61/56) · `qa_check.py` PASS (4,629 targets, 659 fragments) · components --check 79/79 · `git diff --check` clean · node tests 29/29.
+
+## SERP snippet fit + FAQ parity — 2026-12-31
+
+**Titles >62 chars (SERP truncation):** 16 found, all trimmed to ≤60 while keeping the primary keyword + locality; brand retained where it fits. og:title/twitter:title updated to match on all 16 pages. index.html title re-audited against the static guard (must contain "Florida Panhandle"); final: "Bowden Heavy Duty | 24/7 Semi-Truck Repair Florida Panhandle" (60 chars).
+**Meta descriptions >160 chars:** 6 found, all trimmed to ≤160; og:description/twitter:description updated to match.
+**Post-fix re-measure:** 0 titles >62, 0 descriptions >160, 0 duplicate titles, 0 duplicate descriptions (indexable set, n=56).
+**FAQPage parity audit (visible vs JSON-LD mainEntity across all 79 pages):** 1 mismatch fixed — articles/diesel-fault-codes-explained.html schema question wording aligned to the visible on-page question ("What's the difference between an active, pending and stored code?"). Full re-audit after fix: 0 mismatches site-wide (both FAQ markup patterns checked: details.faq-item faq-q span, article h3 grid).
+No pages cut, no new pages, no content claims changed. Validation: site_audit PASS, qa_check PASS, components 79/79, node tests 29/29, XML parse OK, git diff --check clean.
