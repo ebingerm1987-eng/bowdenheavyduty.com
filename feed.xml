@@ -6,7 +6,31 @@
     <atom:link href="https://bowdenheavyduty.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Shop-floor repair guides, tips and field notes from Bowden Heavy Duty — mobile heavy-duty repair across the Florida Panhandle.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 30 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Diesel Fuel Quality on the I-10 Corridor: Water, Wax and Bad Batches</title>
+      <link>https://bowdenheavyduty.com/articles/heavy-diesel-fuel-quality-on-the-i-10-corridor.html</link>
+      <guid isPermaLink="true">https://bowdenheavyduty.com/articles/heavy-diesel-fuel-quality-on-the-i-10-corridor.html</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Water in the tank, paraffin waxing in a cold snap, and the red flags at the pump — what actually causes fuel-related no-starts on the I-10 corridor.</description>
+      <author>bowdenheavyduty@outlook.com (Kevin Bowden)</author>
+    </item>
+    <item>
+      <title>EGR Valve Problems on Diesel Engines: Symptoms, Causes and Fixes</title>
+      <link>https://bowdenheavyduty.com/articles/egr-valve-problems-on-diesel-engines.html</link>
+      <guid isPermaLink="true">https://bowdenheavyduty.com/articles/egr-valve-problems-on-diesel-engines.html</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Rough idle, flat power and reduced-power mode — why EGR valves fail on diesels, the codes behind them, and what mobile diagnostics can fix on site.</description>
+      <author>bowdenheavyduty@outlook.com (Kevin Bowden)</author>
+    </item>
+    <item>
+      <title>How to Winterize a Diesel Truck in North Florida</title>
+      <link>https://bowdenheavyduty.com/articles/how-to-winterize-a-diesel-truck-in-north-florida.html</link>
+      <guid isPermaLink="true">https://bowdenheavyduty.com/articles/how-to-winterize-a-diesel-truck-in-north-florida.html</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Battery, coolant, antifreeze, belts, air dryers, fuel and DEF — a practical five-minute winterization checklist for Panhandle freeze nights.</description>
+      <author>bowdenheavyduty@outlook.com (Kevin Bowden)</author>
+    </item>
     <item>
       <title>How to Read Diesel Fault Codes — and What to Do With Them</title>
       <link>https://bowdenheavyduty.com/articles/diesel-fault-codes-explained.html</link>
