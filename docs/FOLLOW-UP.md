@@ -719,3 +719,21 @@ Validation: site_audit PASS (81 pages / 64 JSON-LD), qa_check PASS, components 8
 
 about.html (~858 raw words) gained an honest FAQ section: 5 Q&As (family-owned status, mobile-first/no waiting bay, who answers the phone, six-county core coverage, price-before-work). FAQPage JSON-LD added with exact visible<->schema parity — note the audit compares answers verbatim after entity unescape, so visible and schema apostrophes must match character-for-character. Word count now ~1,098.
 Validation: site_audit PASS (81 pages / 65 JSON-LD), qa_check PASS, components 81/81, node tests 29/29, git diff --check clean.
+
+## Mobile & performance polish — 2026-12-31
+
+Honest findings from a full mobile audit (no headless browser available; reviewed CSS/markup statically against the audit gates):
+- Base already strong: svh units, safe-area insets, 44px+ tap targets, preloaded fonts w/ display:swap fallbacks, overflow-x hidden, reduced-motion, iOS-safe 16px inputs, autocomplete/inputmode set, print stylesheet present.
+- FIXED (real defects): (1) fixed dispatch bar displays below 768px but the footer bottom padding reserving clearance only applied below 600px — 600–768px viewports had legal links hidden behind the bar; moved rule to max-width 768px (5rem). (2) Open mobile nav links now guaranteed ≥48px tap targets (.nav-links.open a, .nav-phone, .nav-cta .btn).
+- FIXED (quality): long unbreakable tokens (URLs in copy/FAQs) can no longer force horizontal scroll on narrow screens (p/li/.faq-q/figcaption overflow-wrap:break-word). h2/h3:target gets a subtle yellow outline for fragment-jump feedback.
+- Cache-buster assets/style.css?v=20261231c on all 61 referencing pages (styled changed; one-time re-download).
+- No layout traps found: 0 fixed pixel widths >340px; grids collapse at documented breakpoints; 0 terms of 100vw misuse.
+Validation: site_audit PASS (81 pages), qa_check PASS, components 81/81, node tests 29/29, CSS brace/comment balance OK, git diff --check clean.
+
+## Spring truck prep guide article — 2026-12-31
+
+New indexable article: /articles/spring-truck-prep-florida-panhandle.html — "After the Cold: Spring Truck Prep for the Panhandle" (~1,100 words; post-winter checklist: batteries under load, coolant boil point, belts/hoses, grounds/connectors, tire reset, pollen-season wipers, PM tie-in). FAQPage schema matches the 4 visible questions verbatim (parity verified, including answer-verbatim check used by the static gate — 4/4). og:image: assets/photos/og/og-article-spring-prep.jpg (generated, resized to 1200x630). Lead photo: /assets/photos/field/shop-engine-inspection.webp (+responsive variants).
+Wiring: articles/index.html (card + ItemList position 19), feed.xml (19 items), sitemap.xml (59 URLs), image-sitemap.xml (52 entries), llms.txt (19 articles), inbound link from services/preventive-maintenance.html related-reading block (3 inbound hrefs total incl. listing).
+Validation: site_audit PASS (82 pages / 66 JSON-LD / 59 URLs), qa_check PASS, components 82/82, node tests 29/29, XML parse OK, anti-slop near-duplicate 8-gram detector clean, FAQ parity exact 4/4, git diff --check clean. robots.txt reviewed: AI crawlers welcome, both sitemaps declared.
+Note: .well-known/security.txt already existed (Contact/Expires 2027-12-31T23:59:59Z/Policy privacy.html) — left untouched; an earlier accidental overwrite was reverted before commit.
+Schema honesty check: AutoRepair blocks verified compliant with owner stance (no openingHours on the business node; 24/7 exists only in the dispatch ContactPoint, as enforced by the static gate); geo 30.37,-85.54 present.
