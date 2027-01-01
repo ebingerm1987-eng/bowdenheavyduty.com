@@ -49,7 +49,7 @@ const coverageText = {
   summary: `24/7 mobile breakdown dispatch from ${coverage.base_city}, ${coverage.base_state}, with an approximate ${coverage.radius_miles}-mile straight-line radius and service from ${coverage.corridor}, including ${routeCommunities}.`,
   priority_zones: priorityZones,
   counties: `${countyList} counties.`,
-  disclaimer: 'Dispatch confirms current availability and ETA for each call. The radius and ZIP estimates use straight-line distance to an estimated ZIP-code location—not road mileage, a service-eligibility decision, or a guaranteed arrival time.',
+  disclaimer: 'Approximate straight-line distance to an estimated ZIP-code location—not road mileage or a guaranteed arrival time; dispatch confirms availability and ETA on every call.',
   footer_summary: `24/7 mobile breakdown dispatch from ${coverage.base_city}, ${coverage.base_state}: approximate ${coverage.radius_miles}-mile straight-line radius; ${coverage.corridor} (${routeCommunities}); priority I-10 and US 231 / Highway 231; six-county core ${countyList}. Dispatch confirms availability and ETA.`
 };
 
@@ -99,7 +99,9 @@ function renderPartial(name, heroClass = 'page-hero-lead') {
   const file = path.join(PARTIAL_DIR, `${partialName}.partial`);
   let content = fs.readFileSync(file, 'utf8').trim();
   const tokens = { ...baseTokens(), hero_class: heroClass };
-  if (name === 'coverage-card' || name === 'coverage-intro' || name === 'coverage-overview') {
+  if (name === 'coverage-intro') {
+    tokens.coverage_summary = renderPartial('coverage-summary-intro');
+  } else if (name === 'coverage-card' || name === 'coverage-overview') {
     tokens.coverage_summary = renderPartial('coverage-summary');
   }
   if (name === 'coverage-zones' || name === 'community-chips') {

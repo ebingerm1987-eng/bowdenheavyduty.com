@@ -4648,7 +4648,7 @@ main > .section:nth-of-type(even) {
 .page-hero-bg[data-scene="ponce-route"]  { --page-hero-photo: url("/assets/photos/work/work-011-md.webp"); }
 .page-hero-bg[data-scene="mobile-bay"]   { --page-hero-photo: url("/assets/photos/work/work-013-md.webp"); }
 .page-hero-bg[data-scene="pm-bay"]       { --page-hero-photo: url("/assets/photos/shop/shop-030.webp"); }
-.page-hero-bg[data-scene="roadside-aid"] { --page-hero-photo: url("/assets/photos/roadside/mobile-repair-action.webp"); }
+.page-hero-bg[data-scene="roadside-aid"] { --page-hero-photo: url("/assets/photos/field/roadside-trailer-service.webp"); }
 .page-hero-bg[data-scene="rv-bay"] { --page-hero-photo: url("/assets/photos/field/motorhome-undercarriage-service.webp"); }
 .page-hero-bg[data-scene="lockout-bay"]  { --page-hero-photo: url("/assets/photos/shop/shop-004.webp"); }
 .page-hero-bg[data-scene="bay-county"] { --page-hero-photo: url("/assets/photos/shop/shop-034.webp"); }
@@ -4711,7 +4711,7 @@ main > .section:nth-of-type(even) {
   .page-hero-bg[data-scene="ponce-route"]  { --page-hero-photo: url("/assets/photos/work/responsive/work-011-600.webp"); }
   .page-hero-bg[data-scene="mobile-bay"]   { --page-hero-photo: url("/assets/photos/work/responsive/work-013-600.webp"); }
   .page-hero-bg[data-scene="pm-bay"]       { --page-hero-photo: url("/assets/photos/shop/responsive/shop-030-600.webp"); }
-  .page-hero-bg[data-scene="roadside-aid"] { --page-hero-photo: url("/assets/photos/roadside/responsive/mobile-repair-action-600.webp"); }
+  .page-hero-bg[data-scene="roadside-aid"] { --page-hero-photo: url("/assets/photos/field/responsive/roadside-trailer-service-600.webp"); }
   .page-hero-bg[data-scene="rv-bay"] { --page-hero-photo: url("/assets/photos/field/responsive/motorhome-undercarriage-service-600.webp"); }
   .page-hero-bg[data-scene="lockout-bay"]  { --page-hero-photo: url("/assets/photos/shop/responsive/shop-004-600.webp"); }
   .page-hero-bg[data-scene="bay-county"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-034-600.webp"); }
@@ -4769,7 +4769,7 @@ main > .section:nth-of-type(even) {
   .page-hero-bg[data-scene="hydraulics-bay"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-008-800.webp"); }
   .page-hero-bg[data-scene="tire-bay"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-014-800.webp"); }
   .page-hero-bg[data-scene="auto-bay"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-035-800.webp"); }
-  .page-hero-bg[data-scene="roadside-aid"] { --page-hero-photo: url("/assets/photos/roadside/responsive/mobile-repair-action-800.webp"); }
+  .page-hero-bg[data-scene="roadside-aid"] { --page-hero-photo: url("/assets/photos/field/responsive/roadside-trailer-service-800.webp"); }
   .page-hero-bg[data-scene="lockout-bay"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-004-800.webp"); }
   .page-hero-bg[data-scene="fluid-bay"] { --page-hero-photo: url("/assets/photos/field/responsive/engine-bay-battery-check-800.webp"); }
   .page-hero-bg[data-scene="lube-bay"] { --page-hero-photo: url("/assets/photos/field/responsive/shop-engine-inspection-800.webp"); }
@@ -6491,4 +6491,31 @@ html:not(.js-enabled) .nav-item:focus-within .nav-dropdown {
     justify-content: space-between;
   }
   html:not(.js-enabled) .nav-caret { display: none; }
+}
+
+/* Hero secondary-text link: demotes non-primary CTAs behind the call button. */
+.hero-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--text);
+  font-weight: 600;
+  font-size: var(--fs-base);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  padding: var(--sp-2) 0;
+  transition: color .2s ease, border-color .2s ease;
+}
+.hero-text-link:hover,
+.hero-text-link:focus-visible {
+  color: var(--yellow);
+  border-bottom-color: var(--yellow);
+}
+
+/* Merged single hero badge: route stamp and dispatch dot read as one pill. */
+.hero-route-stamp .hero-badge {
+  margin: .1rem 0 0;
+  padding: .28rem .7rem;
+  font-size: .66rem;
+  width: fit-content;
 }
