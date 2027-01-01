@@ -2,6 +2,8 @@
 
 **Source:** query metrics supplied in the current request. They have not been independently fetched or verified against Search Console. Impressions and clicks below are therefore planning inputs, not production performance claims.
 
+**Recovery addendum (2027-01-01):** a later owner-supplied screenshot set uses the separate `www` property and a 3-month window ending 2026-12-30 (90 clicks / 21.2K impressions / 0.4% CTR / position 27). Its evidence and recovery procedure are in [`GSC-RECOVERY-RUNBOOK-2027-01-01.md`](GSC-RECOVERY-RUNBOOK-2027-01-01.md). Compare it with this mapping before repeating page edits; the alias recovery pass did not change canonical page copy.
+
 ## Priority query-to-URL map
 
 | Query or cluster | Supplied metrics | Destination | Action in this pass |

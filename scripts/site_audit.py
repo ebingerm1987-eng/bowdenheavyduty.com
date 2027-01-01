@@ -507,8 +507,8 @@ def main() -> int:
                         f"{page.relative_to(ROOT)}: review/rating JSON-LD needs explicit verified approval"
                     )
 
-        # FAQPage JSON-LD answers must mirror the visible FAQ text verbatim,
-        # so structured data can never silently drift from on-page content.
+        # FAQPage JSON-LD questions and answers must mirror the visible FAQ text
+        # verbatim, so structured data can never silently drift from on-page content.
         visible_source = re.sub(r"<!--.*?-->", " ", parser.raw_html, flags=re.S)
         visible_source = re.sub(r"<(script|style)\b[^>]*>.*?</\1>", " ", visible_source, flags=re.S | re.I)
         visible_text = re.sub(r"<[^>]+>", " ", visible_source)
@@ -525,13 +525,38 @@ def main() -> int:
                 type_list = node_type if isinstance(node_type, list) else [node_type]
                 if "FAQPage" not in type_list:
                     continue
-                for qa in entity.get("mainEntity", []) or []:
+                main_entity = entity.get("mainEntity", []) or []
+                if not isinstance(main_entity, list) or not main_entity:
+                    errors.append(
+                        f"{page.relative_to(ROOT)}: FAQPage must list questions and answers"
+                    )
+                    continue
+                for qa in main_entity:
                     if not isinstance(qa, dict):
+                        errors.append(
+                            f"{page.relative_to(ROOT)}: FAQPage questions must be objects"
+                        )
                         continue
-                    answer = (qa.get("acceptedAnswer") or {})
+                    answer = qa.get("acceptedAnswer") or {}
                     answer_text = answer.get("text", "") if isinstance(answer, dict) else ""
-                    normalized = re.sub(r"\s+", " ", _html.unescape(str(answer_text))).strip()
-                    if normalized and normalized not in visible_text:
+                    question_text = qa.get("name") or ""
+                    answer_text = answer_text or ""
+                    normalized_question = re.sub(
+                        r"\s+", " ", _html.unescape(str(question_text))
+                    ).strip()
+                    normalized_answer = re.sub(
+                        r"\s+", " ", _html.unescape(str(answer_text))
+                    ).strip()
+                    if not normalized_question or not normalized_answer:
+                        errors.append(
+                            f"{page.relative_to(ROOT)}: FAQPage questions and answers must include text"
+                        )
+                        continue
+                    if normalized_question not in visible_text:
+                        errors.append(
+                            f"{page.relative_to(ROOT)}: FAQPage question must match the visible FAQ text verbatim"
+                        )
+                    if normalized_answer not in visible_text:
                         errors.append(
                             f"{page.relative_to(ROOT)}: FAQPage answer must match the visible FAQ text verbatim"
                         )
@@ -838,6 +863,14 @@ def main() -> int:
             errors.append(f"{alias}: static redirect must refresh to {target}")
         if f'href="{target}"' not in alias_text:
             errors.append(f"{alias}: static redirect needs a fallback link to {target}")
+        alias_hrefs = {
+            value for kind, value in (alias_audit.refs if alias_audit else [])
+            if kind == "href"
+        }
+        if "tel:+18507408081" not in alias_hrefs or "(850) 740-8081" not in alias_text:
+            errors.append(
+                f"{alias}: static redirect alias needs a visible dispatch phone fallback"
+            )
         old_url = f"https://bowdenheavyduty.com/{alias}"
         if old_url in sitemap_urls:
             errors.append(f"sitemap.xml: redirect alias must be excluded: {old_url}")
