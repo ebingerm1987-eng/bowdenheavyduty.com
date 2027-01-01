@@ -10,6 +10,8 @@
 # scripts/site_audit.py (static_redirects) when pages move.
 
 # Legacy shortcuts -> canonical destinations
+https://www.bowdenheavyduty.com/*  https://bowdenheavyduty.com/:splat  301!
+http://www.bowdenheavyduty.com/*   https://bowdenheavyduty.com/:splat  301!
 /service /services 301
 /company/about /about 301
 /company/careers /careers 301
