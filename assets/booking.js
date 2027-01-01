@@ -27,6 +27,8 @@
     'emergency-roadside': '24/7 Emergency Roadside Assistance',
     'truck-trailer-lockout': 'Truck & Trailer Lockout Assistance',
     'diesel-repair': 'Mobile Diesel & Auto Repair',
+    'tire-repair': 'Mobile Tire Repair (Trucks, Trailers & RVs)',
+    'bus-repair': 'Mobile Bus & Shuttle Repair',
     'fleet-maintenance': 'Preventive Maintenance / Fleet Lube',
     'dot-inspection': 'DOT Inspection',
     'rv-repair': 'RV / Motorhome Repair',

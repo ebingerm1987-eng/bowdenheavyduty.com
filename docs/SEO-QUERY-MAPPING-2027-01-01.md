@@ -24,6 +24,19 @@
 | mobile tire repair near me | 48 impressions / 3 clicks | `/repairs/tire-repair` | Preserved the existing click-producing destination while improving its metadata and conversion path. |
 | bowden heavy duty | 87 impressions / 4 clicks | `/` | Homepage left intact; brand listing/GBP consistency remains an owner-side action rather than a new page. |
 
+## Article conversion pass — 2027-01-01
+
+| Existing article | Query supported | Action |
+|---|---|---|
+| `/articles/mobile-tire-repair-semi-trucks` | mobile tire repair near me; semi truck tire repair near me | Added brand/query/phone metadata, moved the tire-service request button into the hero, and added matching tire preselection. |
+| `/articles/mobile-bus-repair-near-me` | bus repair near me | Added local/phone metadata, moved the bus-repair request button into the hero, and added matching bus preselection. |
+| `/articles/mobile-rv-repair-near-me` | rv repair near me | Added motorhome/towable and phone metadata and moved the existing RV request button into the hero. |
+| `/articles/mobile-diesel-mechanic-roadside-call` | mobile diesel mechanic near me | Added exact-match title/metadata and a Panama City service link; moved the existing diesel request button into the hero. |
+| `/articles/egr-valve-problems-on-diesel-engines` | truck EGR service near me | Added EGR/local/phone metadata and moved the existing repair request button into the hero. |
+| `/articles/what-to-do-when-your-semi-breaks-down-on-i-10` | emergency roadside truck repair | Added emergency/mobile-repair/phone metadata and moved the existing breakdown request button into the hero. |
+
+The article `datePublished` values were not changed. Only `dateModified`, `article:modified_time`, and the visible “Updated” labels were advanced to 2027-01-01 to reflect these edits. Existing secondary dispatch cards were retained where present; the I-10 guide moved its former closing CTA into the hero. The contact form now has explicit tire and bus options, and the matching article and landing-page request links preselect the correct service. The contact page’s sitemap lastmod was also advanced to 2027-01-01.
+
 ## Scope decisions
 
 - Improved existing canonical URLs instead of creating look-alike city or service doorway pages.

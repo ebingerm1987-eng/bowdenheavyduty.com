@@ -26,6 +26,8 @@ function setup(fetch, search = '') {
     { value: 'emergency-roadside' },
     { value: 'truck-trailer-lockout' },
     { value: 'diesel-repair' },
+    { value: 'tire-repair' },
+    { value: 'bus-repair' },
     { value: 'other' },
   ];
   const date = field('2027-01-02');
@@ -93,6 +95,22 @@ test('lockout page preselects only the requested service in the inquiry wizard',
 
   const unknown = setup(async () => { throw new Error('request should not be sent'); }, '?service=unrecognized');
   assert.equal(unknown.service.value, 'diesel-repair');
+});
+
+test('tire and bus article and landing-page requests preselect their matching service', () => {
+  const pages = {
+    'articles/mobile-tire-repair-semi-trucks.html': 'tire-repair',
+    'repairs/tire-repair.html': 'tire-repair',
+    'articles/mobile-bus-repair-near-me.html': 'bus-repair',
+    'services/bus-repair.html': 'bus-repair',
+  };
+  for (const [filename, service] of Object.entries(pages)) {
+    const app = setup(async () => { throw new Error('request should not be sent'); }, `?service=${service}`);
+    assert.equal(app.service.value, service);
+    const html = fs.readFileSync(filename, 'utf8');
+    assert.ok(html.includes(`/contact?service=${service}#service-form`), filename);
+    assert.doesNotMatch(html, /\/contact\?service=diesel-repair#service-form/, filename);
+  }
 });
 
 test('validates steps, submits all fields, and handles success', async () => {
