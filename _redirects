@@ -29,6 +29,8 @@
 /company/privacy-policy/index.html /privacy 301
 /repairs/diesel-engine-repair.html /repairs#engine-emissions 301
 /repairs/egr-dpf-repair.html /repairs/egr-repair 301
+/articles/what-causes-dpf-failure-in-heavy-duty-trucks /repairs/egr-repair 301
+/articles/what-causes-dpf-failure-in-heavy-duty-trucks.html /repairs/egr-repair 301
 /repairs/engine-repair-overhaul/index.html /repairs#engine-emissions 301
 /repairs/exhaust-system-repair.html /repairs#engine-emissions 301
 /repairs/hvac-ac-repair.html /services/mobile-truck-repair 301
@@ -95,6 +97,7 @@
 /services/i-10-truck-repair-ponce-de-leon-tallahassee.html /services/i-10-truck-repair-ponce-de-leon-tallahassee 301
 /services/mobile-diesel-repair-chipley.html /services/mobile-diesel-repair-chipley 301
 /services/mobile-diesel-repair-holmes-county.html /services/mobile-diesel-repair-holmes-county 301
+/services/mobile-diesel-repair-gulf-county.html /services/mobile-diesel-repair-gulf-county 301
 /services/mobile-diesel-repair-jackson-county.html /services/mobile-diesel-repair-jackson-county 301
 /services/mobile-diesel-repair-panama-city.html /services/mobile-diesel-repair-panama-city 301
 /services/mobile-diesel-repair-walton-county.html /services/mobile-diesel-repair-walton-county 301

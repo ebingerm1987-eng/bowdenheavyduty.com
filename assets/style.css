@@ -4665,6 +4665,7 @@ main > .section:nth-of-type(even) {
 .page-hero-bg[data-scene="panhandle-crew"] { --page-hero-photo: url("/assets/photos/roadside/mobile-team.webp"); }
 .page-hero-bg[data-scene="equipment-shop"] { --page-hero-photo: url("/assets/photos/shop/shop-015.webp"); }
 .page-hero-bg[data-scene="holmes-county"] { --page-hero-photo: url("/assets/photos/roadside/roadside-team.webp"); }
+.page-hero-bg[data-scene="gulf-county"] { --page-hero-photo: url("/assets/photos/shop/shop-007.webp"); }
 .page-hero-bg[data-scene="fuel-bay"] { --page-hero-photo: url("/assets/photos/field/engine-scan-diagnostics.webp"); }
 .page-hero-bg[data-scene="egr-inspect"] { --page-hero-photo: url("/assets/photos/field/shop-engine-inspection.webp"); }
 .page-hero-bg[data-scene="winterize-bay"] { --page-hero-photo: url("/assets/photos/field/coolant-service.webp"); }
@@ -4717,6 +4718,7 @@ main > .section:nth-of-type(even) {
   .page-hero-bg[data-scene="panhandle-crew"] { --page-hero-photo: url("/assets/photos/roadside/responsive/mobile-team-600.webp"); }
   .page-hero-bg[data-scene="equipment-shop"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-015-600.webp"); }
   .page-hero-bg[data-scene="holmes-county"] { --page-hero-photo: url("/assets/photos/roadside/responsive/roadside-team-600.webp"); }
+  .page-hero-bg[data-scene="gulf-county"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-007-600.webp"); }
   .page-hero-bg[data-scene="fuel-bay"] { --page-hero-photo: url("/assets/photos/field/responsive/engine-scan-diagnostics-600.webp"); }
   .page-hero-bg[data-scene="egr-inspect"] { --page-hero-photo: url("/assets/photos/field/responsive/shop-engine-inspection-600.webp"); }
   .page-hero-bg[data-scene="winterize-bay"] { --page-hero-photo: url("/assets/photos/field/responsive/coolant-service-600.webp"); }
@@ -4756,6 +4758,7 @@ main > .section:nth-of-type(even) {
   .page-hero-bg[data-scene="cottondale-route"] { --page-hero-photo: url("/assets/photos/field/responsive/roadside-customer-assist-800.webp"); }
   .page-hero-bg[data-scene="equipment-shop"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-015-800.webp"); }
   .page-hero-bg[data-scene="holmes-county"] { --page-hero-photo: url("/assets/photos/roadside/responsive/roadside-team-800.webp"); }
+  .page-hero-bg[data-scene="gulf-county"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-007-800.webp"); }
   .page-hero-bg[data-scene="rv-article-bay"] { --page-hero-photo: url("/assets/photos/roadside/responsive/mobile-team-800.webp"); }
   .page-hero-bg[data-scene="winterize-bay"] { --page-hero-photo: url("/assets/photos/field/responsive/coolant-service-800.webp"); }
   .page-hero-bg[data-scene="tire-roadside"] { --page-hero-photo: url("/assets/photos/roadside/responsive/tire-repair-action-800.webp"); }

@@ -1,0 +1,175 @@
+# Bowden Heavy Duty — Agent Monitoring & Continuous Improvement Playbook
+
+**Created:** 2027-01-01. **Owner:** site agents working daily on bowdenheavyduty.com.
+**Purpose:** one standing document so every agent knows (1) the performance baselines with dates, (2) what to check and how often, (3) the improvement backlog in priority order, (4) the hard guardrails, and (5) how to log work so the next agent picks up cleanly.
+
+**Entry point:** `AGENTS.md` (repo root) carries a condensed, self-contained version of this playbook in its "Continuous-improvement brief" section — agents read AGENTS.md automatically, so a bare "just work on things" prompt is enough to start. This playbook remains the detailed companion (full tables, methods, decision queue, session log). Keep the two in sync: when baselines, queue priorities, or methods change, update AGENTS.md's brief the same day.
+
+**Source-of-truth hierarchy (highest first):** `AGENTS.md` (repo rules) → `docs/APPROVAL-HOLD.md` (owner-approved vs held claims) → `docs/FOLLOW-UP.md` (current queue + history) → this playbook (baselines, cadence, backlog) → Google Doc mirror (below). If anything conflicts, the higher document wins.
+
+**Mirror:** Google Doc "Bowden Heavy Duty - Search Visibility Plan (Dec 31, 2026)" — ID `1iLHEHMgjVUREREe9FlhuHseyjbErcxgUkbaHXyL4HrM`. Append a numbered progress log after every meaningful pass. Never rewrite earlier logs.
+
+---
+
+## 1. Canonical facts — never change without the owner
+
+- NAP (byte-identical everywhere): `(850) 740-8081` · `bowdenheavyduty@outlook.com` · `748 Greyhound Ln, Youngstown, FL 32466`
+- Coverage: 24/7 mobile breakdown dispatch from Youngstown; ~100-mile straight-line radius; six-county core **Bay, Gulf, Washington, Holmes, Jackson, Walton**; Pensacola→Tallahassee; priority I-10 + US 231. Dispatch confirms availability/ETA on every call — never promise an ETA, price, or eligibility.
+- Canonical URLs are extensionless (`/services/mobile-truck-repair`, not `.html`).
+- GitHub Pages publishes from **`main` only**. A branch commit or open PR changes nothing live. **Never merge without explicit owner authorization in the conversation.**
+
+## 2. Performance baselines (re-measure against these)
+
+### Google Search Console — supplied 2027-01-01 (27 URLs ≈ 907 imp / 17 clicks, 1.87% CTR)
+
+| Page | Clicks | Imp | Note |
+|---|---|---|---|
+| HVAC article (`whats-causing-weak-airflow…`) | 5 | 278 | snippet rewritten 2027-01-01 (PR #93, unmerged) |
+| Homepage `/` | 4 | 234 | snippet already strong; left unchanged |
+| `/contact` | 2 | 20 | healthy |
+| `/company/about` (legacy) | 2 | 19 | noindex stub; GSC removal (owner) |
+| `/repairs/performance-ecm-tuning` (legacy) | 1 | 38 | noindex stub; GSC removal (owner) |
+| DPF-failure article (dead URL) | 1 | 32 | now noindex alias → `/repairs/egr-repair` (PR #93) |
+| `/services/dot-inspection` | 1 | 9 | healthy |
+| `/services/bus-repair` | 1 | 6 | healthy |
+| `/services/mobile-truck-repair` | 0 | 46 | exact-match snippet live since PR #83; position/re-crawl lever |
+| `/repairs/tire-repair` | 0 | 36 | snippet already local+phone; position lever |
+| Engine-performance article | 0 | 35 | rewritten 2027-01-01 (PR #93) |
+| `/services/welding-fabrication` (legacy) | 0 | 23 | stub; removal (owner) |
+| `/service` (legacy) | 0 | 20 | stub; removal (owner) |
+| Suspension article | 0 | 17 | rewritten 2027-01-01 (PR #93) |
+| `/repairs/egr-dpf-repair` (legacy) | 0 | 13 | stub; removal (owner) |
+| `/services/auto-repair` | 0 | 13 | phone added to snippet 2027-01-01 |
+| `/repairs/axle-repair` | 0 | 11 | phone added 2027-01-01 |
+| `/repairs/hydraulics-repair` | 0 | 11 | phone added 2027-01-01 |
+| `/services/roadside-assistance` | 0 | 11 | rewritten Dec 31 (PR #83, live) |
+| `/services/rv-repair` | 0 | 10 | snippet already local+phone |
+| `/repairs/diagnostics-electrical-repair` | 0 | 7 | snippet already has phone |
+| `/repairs/oil-fluid` | 0 | 7 | phone added 2027-01-01 |
+| `/repairs/coolant-system-repair` | 0 | 5 | phone added 2027-01-01 |
+| DOT-requirements article | 0 | 3 | watch |
+| `/company/privacy-policy`, `/contact.html`, `/services/preventive-maintenance` | 0 | 1 ea | negligible |
+
+### Bing Webmaster — supplied 2027-01-01 (≈88 imp / 2 clicks; positions mostly 1–10)
+
+Top queries (imp/clicks/avg pos): `bowden heavy duty` 6/0/1.67 · `what issues will an engine with a performance problem potentially have` 5/0/5.60 · `bowden heavy duty, panama city` 4/0/1.50 · `mobile diesel refueling panama city, fl` 3/0/2.00 · `welding panama city fl` 3/0/5.67 · `rv roof repair in panama city florida` 3/0/7.00 · `mobile diagnostics and electrical repair panama city` **2/1/1.00** · `diesel equipment services and inspections` 2/0/2.50 · `diesel equipment services` 2/0/2.00 · `ford chassis rv drive train repair in the panama city beach area panama city` **2/1/3.00** · `bowden mechanical` 2/0/2.50 · `what causes deformation of a dpf` 2/0/10.00 · plus ~50 one-impression queries (tire near-me variants, `dot truck inspection in panama city fl on hwy 77` @3.0, `farm equipment repair florida panhandle` @5.0, `hydraulic repair near youngstown florida` @3.0, `bulk lube services in panama city florida` @2.0, `diesel mechanic near me` @4.0, several DPF queries to ignore).
+
+**Reading:** Bing constraint is clicks, not rank. Branded queries sit at pos 1.5–2.5 with 0 clicks — snippet/brand work (and the owner-side GBP/Bing Places claim) matters more than new pages for those.
+
+### Site inventory (2027-01-01): 88 HTML pages · 71 JSON-LD blocks · 64 sitemap URLs · 22 articles · 133 image-sitemap entries.
+
+## 3. Monitoring cadence
+
+**Every session (daily agents)**
+1. `git status` + read the top of `docs/FOLLOW-UP.md` and the owner-decision queue (§6). Note PR state (`gh pr view <n>`) — know what is merged vs pending.
+2. If the owner supplied fresh GSC/BWT data, triage it the same day (method in §7).
+3. After ANY edit: run all gates (§8). No exceptions.
+4. Log the session in `docs/FOLLOW-UP.md` (top entry) and append a numbered log to the Google Doc after meaningful passes.
+
+**Weekly**
+- Snippet CTR sweep: any indexable page with ≥20 impressions and 0 clicks and a generic or phone-less snippet → rewrite candidate (§7).
+- Weak-anchor sweep: `<a>` text in {click here, here, learn more, more, details, read more, this page} must stay at **0** (verified 0 on 2027-01-01).
+- Inbound-link check: every indexable page ≥3 inbound internal links; new pages get footer + contextual links on day one.
+- Schema spot-check: `#business` AutoRepair entity (sameAs, ContactPoint, OpeningHoursSpecification) verified complete 2027-01-01 — re-verify after any schema edit.
+
+**Every 28 days after a merge**
+- Re-measure GSC + Bing vs §2 baselines (apex properties, not legacy/`www`).
+- Record: impressions, clicks, CTR, top movers, zero-click pages. Update §2 with a dated addendum (never overwrite the original baseline — add "Re-measure YYYY-MM-DD" lines).
+- Decide next snippet/content pass from the data, not hunches.
+
+## 4. Improvement backlog (dated, priority order)
+
+**P0 — unblock when owner merges PR #93**
+- Request indexing (GSC apex + Bing apex): `/services/mobile-diesel-repair-gulf-county`, the 3 rewritten articles (HVAC, engine-performance, suspension), and the 6 phone-sweep pages (§2 flags). Owner-side, but agents must track and remind.
+- Verify live: DPF-failure alias resolves to `/repairs/egr-repair`; Gulf page 200 with correct title; footer Gulf link sitewide.
+- GSC removals for legacy URLs + `www.` variants (list in FOLLOW-UP); confirm www→apex 301 at host (owner).
+
+**P1 — blocked on owner service confirmation (ask once, then track; do not build without it)**
+- Welding page — Bing: `welding panama city fl` 3 imp @5.67 + `welding shops in panama city florida` 1 @10. Note: legacy `/services/welding-fabrication` stub exists; a real page needs approved welding copy first.
+- RV roof repair / RV paint — Bing 3 imp @7.0 and 1 imp @5.0. RV page covers motorhome systems, not roofs/paint.
+- Mobile diesel refueling — Bing 3 imp @2.0 (already ranking #2 with no dedicated copy — likely the truck-signage/Bing Places signal; a page needs approved copy).
+- Farm equipment — Bing 1 imp @5.0. Heavy-equipment page covers skid steers/compact tracked diesels; "farm" is not in approved copy.
+- DEF service confirmation (oil-fluid snippet/page mention DEF; flagged since 2026-12-31).
+
+**P2 — doable now, data-driven**
+- Repeat snippet sweeps on each fresh GSC/BWT export (§7). Standing rule: desc must carry local intent + `(850) 740-8081`; title 30–70 chars; desc 120–170; unique sitewide; og/twitter lockstep.
+- Article FAQ mining: question-style Bing/Google queries that existing articles already answer in body copy may earn FAQ rich results — add FAQ items ONLY when the answer is already true in the page body (example checked 2027-01-01: engine-performance article already covers poor fuel economy ×2 — no edit needed).
+- New pages ONLY from demonstrated query clusters + approved copy + genuinely unique content (county-template method §9). One-impression queries do not justify pages.
+- Internal-link discipline: descriptive keyword anchors; cross-link sibling services/repairs/counties.
+
+**P3 — owner-side (agents track, cannot fix in repo)**
+- Claim/correct Google Business Profile + Bing Places; align Yelp (still "Established 2019", welding/fabrication specialty) and other citations (TruckSavers/MapQuest stale wording).
+- MVAC credential confirmation (shared copy on many pages).
+- Article `datePublished` values are page-creation dates (2026-12-29…31) — owner to confirm/correct.
+
+## 5. Hard guardrails (from AGENTS.md — violations fail CI or owner trust)
+
+- **Never invent:** prices, discounts, ETAs, radius boundaries, certifications, ratings/review counts, years, staffing, customer details. If it is not in `site-config.json`, approved repo copy, or APPROVAL-HOLD-approved material, it does not go on the site.
+- **No DPF anything** (owner-confirmed not offered; audit regex bans it sitewide). EGR-only.
+- **No doorway/template pages:** CI fails >60% 8-gram containment vs existing pages and <120 visible words on indexable pages. County pages pass because their copy is genuinely rewritten per county.
+- **No AI/stock imagery.** Photos must be owner photos already in the repo; view every photo before writing its alt text; never caption a photo as taken somewhere it wasn't.
+- **No Review/AggregateRating schema** without verified owner approval.
+- **No placeholder/filler or banned AI phrases.**
+- Keep: extensionless canonicals, `.nojekyll`, eager homepage hero + first 2 cards, og:url = canonical on every indexable page.
+- **Never merge a PR without explicit owner authorization.** GitHub Pages serves `main` only.
+
+## 6. Owner-decision queue (open as of 2027-01-01 — update dates here)
+
+| # | Question | Why it matters | Asked |
+|---|---|---|---|
+| 1 | Merge PR #93? (GSC pass + Gulf page + phone sweep) | Nothing in it is live until merged | 2027-01-01 |
+| 2 | Are welding, RV roof/paint, diesel refueling, farm equipment offered services? | Real Bing demand exists; pages need approved copy | 2027-01-01 |
+| 3 | Is DEF service offered? (site copy mentions it) | Remove mentions or confirm | 2026-12-31 |
+| 4 | MVAC-certified claim accurate + in scope? | Shared copy sitewide | 2026-12-31 |
+| 5 | www→apex 301 at host complete? | Legacy impressions persist until then | ongoing |
+| 6 | GBP + Bing Places claimed? Yelp/citations corrected? | Branded Bing queries rank #2 with 0 clicks | ongoing |
+
+## 7. Snippet-pass method (proven: PR #83 Dec 31; GSC pass + phone sweep Jan 1)
+
+1. Get the export (owner-supplied GSC Top pages / BWT queries). Record date + totals as the new baseline addendum.
+2. Rank pages by impressions with low/zero clicks. Pull each candidate's title, description, H1, canonical, tel count.
+3. Rewrite only where the snippet is generic, non-local, phone-less, or mismatched to the page's actual intent. **Do not churn** snippets that already carry exact-match local intent + phone (e.g., tire-repair, homepage — verified Jan 1; their lever is position/re-crawl).
+4. New title 30–70 chars, desc 120–170, globally unique; desc ends with local intent + `(850) 740-8081`. Apply in lockstep: `<title>`, meta description, og:title/desc, twitter:title/desc. (County/service subpage JSON-LD Service descriptions usually differ by design — check parity per page type before editing schema.)
+5. Add one local tap-to-call sentence to the hero lead where missing (tel links are a tracked CTR asset).
+6. Sync hub cards (`/articles/`, `/services/`) excerpts if they mirror the snippet; bump sitemap `lastmod` for changed pages only.
+7. Gates (§8) → preview smoke → FOLLOW-UP entry → Google Doc log → commit to the session branch → push (updates the open PR; **no merge**) → owner requests indexing → 28-day re-measure vs baseline.
+
+## 8. Gate commands (run after every edit — all must pass)
+
+```bash
+python3 scripts/site_audit.py
+python3 scripts/qa_check.py
+node scripts/build_components.cjs --check   # after edits: node scripts/build_components.cjs first
+node --check assets/main.js
+for t in scripts/test_*.cjs; do node "$t"; done   # 32 tests
+python3 scripts/test_indexnow.py            # 8 tests
+git diff --check
+```
+Preview: extensionless URLs need the custom server (plain `python3 -m http.server` 404s). Smoke-check changed URLs, new assets, and tel counts before pushing.
+
+## 9. Adding a page (method used for the Gulf County page, 2027-01-01)
+
+1. Copy the closest template (county pages: `services/mobile-diesel-repair-holmes-county.html`).
+2. Rewrite ALL county-specific copy by hand from verified facts (county seat, ZIPs, corridors). Verify geography via web sources; never list a town from the wrong county (e.g., Mexico Beach 32410 is Bay County, not Gulf).
+3. Photos: pick existing **unused** owner photos; view them; write alt from what's actually in the frame. Hero = CSS `data-scene` rule (desktop + 600px + 800px tablet variants must exist — audit enforces). Feature photo = unique `subpage-photo` with responsive srcset + matching `<link rel="preload">`.
+4. OG image: 1200×630 crop of the hero photo into `assets/photos/og/`.
+5. Schema: Service (same areaServed list as sibling pages) + BreadcrumbList + FAQPage matching visible FAQs exactly.
+6. Wiring checklist: footer partial link → `node scripts/build_components.cjs` · `services.html` + `service-area.html` county sentences · sibling related-grids · `sitemap.xml` · `image-sitemap.xml` · `llms.txt` · `_redirects` `.html` 301 · stylesheet cache-key bump sitewide · FOLLOW-UP + this playbook §4/§10.
+7. Gates + preview smoke + commit/push (no merge).
+
+## 10. Session log (append dated entries; newest last)
+
+- **2026-12-31 — PR #83 (merged, live):** exact-match snippets for `/services/mobile-truck-repair`, `/services/roadside-assistance`, `/repairs`. Verified live this cycle.
+- **2027-01-01 — GSC top-pages pass (PR #93, unmerged):** local lockstep snippets + hero tap-to-call sentences for HVAC / engine-performance / suspension articles; dead DPF-failure URL recovered as noindex alias → `/repairs/egr-repair`.
+- **2027-01-01 — Bing pass + Gulf County page (PR #93, unmerged):** new `/services/mobile-diesel-repair-gulf-county` (completes six-county coverage; footer slot existed as plain text); Highway 77 sentences on DOT + Panama City pages; welding/RV-roof/refueling/farm pages deliberately not built (no approved copy) → §6 Q2.
+- **2027-01-01 — Phone-in-snippet sweep (PR #93, unmerged):** `(850) 740-8081` appended to descriptions on auto-repair, axle-repair, hydraulics-repair, oil-fluid, coolant-system-repair, fleet (all 0-click pages lacking phone; titles unchanged; JSON-LD descriptions differ by design, untouched). Verified same pass: tire-repair/RV/diagnostics/PM/trailer/heavy-equipment snippets already carry phone (no churn); weak anchors = 0 sitewide; homepage `#business` schema complete (sameAs ×5, ContactPoint, OpeningHoursSpecification); engine-performance article already covers poor fuel economy.
+- **2027-01-01 — Playbook created** (this document) + Google Doc 17th log. Baselines §2 frozen for 28-day re-measure.
+- **2027-01-01 — Brief folded into `AGENTS.md`** (owner request): condensed mission, baselines, routine, priority queue, methods, and gate set now live in AGENTS.md's "Continuous-improvement brief" so any agent told to "just work on things" self-directs without specific instructions; this playbook remains the detailed companion (keep them in sync). Google Doc 18th log appended.
+- **Next scheduled:** 28 days post-merge re-measure (GSC vs 907/17; Bing vs ~88/2). Until merge, weekly snippet/anchor sweeps on any fresh owner-supplied data.
+
+## 11. Data sources & access
+
+- Google Search Console: **apex property** `bowdenheavyduty.com` (ignore `www`/legacy-property numbers — they lag the cleanup). Owner supplies exports; agents cannot pull GSC/BWT directly.
+- Bing Webmaster Tools: owner-supplied query/page exports.
+- Repo truth: `site-config.json` (NAP/coverage), `docs/FOLLOW-UP.md` (queue/history), `docs/SEO-CTR-PLAN-2026-12-31.md` (prior CTR plan), `docs/BING-VISIBILITY-RESEARCH-2026-12-31.md` (Bing research + owner checklist).
+- Google Doc mirror ID: `1iLHEHMgjVUREREe9FlhuHseyjbErcxgUkbaHXyL4HrM` (append numbered progress logs; 16 logs through 2027-01-01).
