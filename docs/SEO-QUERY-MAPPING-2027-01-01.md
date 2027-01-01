@@ -66,6 +66,15 @@ The contact form and booking service map now include these options alongside the
 
 Ten titles and nine descriptions were refined across sixteen existing pages, with matching Open Graph and Twitter metadata. Affected article modification dates and visible Updated labels use 2027-01-01; published dates were not changed. Sitemap lastmod values were synchronized where needed. All 63 indexable pages have unique titles and descriptions, and every description is 120–155 characters. The only titles over 60 characters are on the six owner-approved county/corridor pages, which remain unchanged. Existing certification-related text was not changed.
 
+## High-impression phrase alignment — 2027-01-01
+
+| Existing destination | Action |
+|---|---|
+| `/repairs/egr-repair` | Made “Truck EGR Service Near Me” explicit in the title, H1, short answer, social metadata, and Service schema name. |
+| `/repairs/tire-repair` | Made “Semi Truck Tire Repair Near Me” the title/H1 lead and added “Truck Tire Service Near Me” to the description and short answer; updated matching social metadata and Service schema. |
+
+Both pages retain their existing canonical URLs and service scope. The tire service title remains distinct from the semi-tire article title. Sitemap lastmod values were synchronized; county/corridor pages, the homepage, certification language, and approval holds were not changed.
+
 ## Trust-sensitive claim cleanup — 2027-01-01
 
 Removed the unsupported “number-one free fix” wording from `/articles/whats-causing-weak-airflow-in-your-semi-trucks-hvac-system`. On `/repairs/oil-fluid` and `/repairs/express-lube`, replaced frequency claims with a neutral list of covered fluid services, replaced an absolute “far cheaper than a breakdown” claim with a qualified maintenance benefit, and made the dispatch wording explicitly conditional on confirming availability, timing, and pricing. No service scope or owner-approved certification, fleet, county/corridor, or approval-hold copy was changed.
