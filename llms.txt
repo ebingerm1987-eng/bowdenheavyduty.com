@@ -1,6 +1,6 @@
 # Bowden Heavy Duty — llms.txt
 # Site guide for AI/LLM crawlers — Mobile Heavy-Duty Truck Repair
-# Last updated: 2026-12-31 (22 articles; near-me repair guides for tires, buses, RVs, the diesel no-start guide, the mobile-vs-tow decision guide, the spring truck prep seasonal guide, the I-10 lockout guide, the I-10 trailer repair guide, and the jobsite skid steer guide; sitewide ampersand footer fix)
+# Last updated: 2027-01-01 (22 articles; near-me repair guides for tires, buses, RVs, the diesel no-start guide, the mobile-vs-tow decision guide, the spring truck prep seasonal guide, the I-10 lockout guide, the I-10 trailer repair guide, and the jobsite skid steer guide; the Gulf County coverage guide; sitewide ampersand footer fix)
 
 ## SITE INFORMATION
 - Name: Bowden Heavy Duty
@@ -106,6 +106,7 @@ Pages:
   - /services/mobile-diesel-repair-chipley (Mobile diesel & truck repair in Chipley and Washington County — I-10 Exit 120 (SR 77), towns, ZIPs, county-seat coverage)
   - /services/mobile-diesel-repair-jackson-county (Mobile diesel & truck repair across Jackson County — Marianna county seat, towns and ZIPs from Alford to Sneads, yard/job site/I-10 shoulder coverage)
   - /services/mobile-diesel-repair-holmes-county (Mobile diesel & truck repair across Holmes County — Bonifay county seat, I-10 Exit 96 (SR 81) and Exit 112 (SR 79), Ponce de Leon, Westville, Noma, Esto coverage)
+  - /services/mobile-diesel-repair-gulf-county (Mobile diesel & truck repair across Gulf County — Port St. Joe county seat, Wewahitchka, US 98 and SR 71 coverage, Cape San Blas road)
   - /services/mobile-diesel-repair-walton-county (Mobile diesel & truck repair across Walton County — DeFuniak Springs county seat, Freeport and the I-10 corridor, yard/job site/shoulder coverage)
 - /repairs — Detailed repair capabilities (6 repair categories linking to 8 dedicated subpages under /repairs/)
   - /repairs/axle-repair
