@@ -49,7 +49,8 @@
   --border-2:  #52657b;
   --red:       #e86660;
   --red-dark:  #b83a34;
-  --red-glow:  #ee655d;
+  /* #dc2626 = white-text-safe red (4.83:1); previous #ee655d was 3.16:1 — below WCAG AA for the 14–16px white labels it backs */
+  --red-glow:  #dc2626;
   --yellow:    #edbd68;
   --yellow-dim:#d19c49;
   --text:      #f4f6f8;

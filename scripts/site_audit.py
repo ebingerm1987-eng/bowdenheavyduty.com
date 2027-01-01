@@ -1076,9 +1076,9 @@ def main() -> int:
             add_local_reference_errors(page, "inline CSS url", match.group(2), audits, errors)
     css_colors = {
         name: re.findall(rf"--{re.escape(name)}\s*:\s*(#[0-9a-fA-F]{{6}})\b", style_css)
-        for name in ("red", "red-dark", "bg", "surface", "surface-2", "white")
+        for name in ("red", "red-dark", "red-glow", "bg", "surface", "surface-2", "white")
     }
-    contrast_pairs = (("red", "bg"), ("red", "surface"), ("red", "surface-2"), ("red-dark", "white"))
+    contrast_pairs = (("red", "bg"), ("red", "surface"), ("red", "surface-2"), ("red-dark", "white"), ("red-glow", "white"))
     for foreground_name, background_name in contrast_pairs:
         foreground_values = css_colors[foreground_name]
         background_values = css_colors[background_name]
