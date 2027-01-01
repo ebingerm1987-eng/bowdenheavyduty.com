@@ -40,20 +40,22 @@
 
 :root {
   color-scheme: dark;
-  /* Palette */
-  --bg:        #0b0f17;
-  --surface:   #141a25;
-  --surface-2: #1c2533;
-  --border:    #2a3548;
-  --border-2:  #3d4f6a;
-  --red:       #dc2626;
-  --red-dark:  #991b1b;
-  --red-glow:  #ef4444;
-  --yellow:    #fbbf24;
-  --yellow-dim:#d9960a;
-  --text:      #f0f6fc;
-  --text-dim:  #94a3b8;
-  --muted:     #64748b;
+  /* Palette (single source — 2027-01-01 consolidation of the two later
+     duplicate :root overrides; values below are the effective cascade) */
+  --bg:        #090e15;
+  --surface:   #111a25;
+  --surface-2: #192635;
+  --border:    rgba(177, 196, 218, .16);
+  --border-2:  #52657b;
+  --red:       #e86660;
+  --red-dark:  #b83a34;
+  /* #dc2626 = white-text-safe red (4.83:1); previous #ee655d was 3.16:1 — below WCAG AA for the 14–16px white labels it backs */
+  --red-glow:  #dc2626;
+  --yellow:    #edbd68;
+  --yellow-dim:#d19c49;
+  --text:      #f4f6f8;
+  --text-dim:  #becbd8;
+  --muted:     #93a3b6;
   --white:     #ffffff;
   --green:     #22c55e;
   --blue:      #3b82f6;
@@ -2202,11 +2204,6 @@ small   { font-size: var(--fs-xs); color: var(--muted); }
   .hero-photo-card img { transition: none; }
 }
 
-:root {
-  --text-dim: #b3c0d0;
-  --muted: #9aabc0;
-}
-
 .site-header { box-shadow: 0 8px 28px rgba(0,0,0,.18); }
 .site-logo-tagline { color: #aab8c8; letter-spacing: .12em; }
 .nav-links a { letter-spacing: .01em; }
@@ -3252,22 +3249,6 @@ button:disabled,
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #9fb1c6;
-}
-
-:root {
-  --bg: #090e15;
-  --surface: #111a25;
-  --surface-2: #192635;
-  --border: rgba(177, 196, 218, .16);
-  --border-2: #52657b;
-  --red: #e86660;
-  --red-dark: #b83a34;
-  --red-glow: #ee655d;
-  --yellow: #edbd68;
-  --yellow-dim: #d19c49;
-  --text: #f4f6f8;
-  --text-dim: #becbd8;
-  --muted: #93a3b6;
 }
 
 body { background-color: var(--bg); }

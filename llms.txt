@@ -1,6 +1,6 @@
 # Bowden Heavy Duty — llms.txt
 # Site guide for AI/LLM crawlers — Mobile Heavy-Duty Truck Repair
-# Last updated: 2027-01-01 (22 articles; near-me repair guides for tires, buses, RVs, the diesel no-start guide, the mobile-vs-tow decision guide, the spring truck prep seasonal guide, the I-10 lockout guide, the I-10 trailer repair guide, and the jobsite skid steer guide; the Gulf County coverage guide; sitewide ampersand footer fix)
+# Last updated: 2027-01-01 (22 articles; near-me repair guides for tires, buses, RVs, the diesel no-start guide, the mobile-vs-tow decision guide, the spring truck prep seasonal guide, the I-10 lockout guide, the I-10 trailer repair guide, and the jobsite skid steer guide; the Gulf County coverage guide; sitewide ampersand footer fix; brand palette line corrected to the effective :root cascade)
 
 ## SITE INFORMATION
 - Name: Bowden Heavy Duty
@@ -176,6 +176,6 @@ Pages:
 - 2026-12-30: Articles carry full BlogPosting schema with dates and author (Kevin Bowden, Owner & Lead Technician).
 
 ## DESIGN / BRANDING
-- Color palette: Dark navy/black background (#0b0f17), industrial red (#dc2626), yellow accent (#fbbf24)
+- Color palette: Dark navy/near-black background (#090e15), soft red accent (#e86660), muted yellow accent (#edbd68); effective cascade values in assets/style.css :root (single source since 2027-01-01)
 - Fonts: Archivo Black (headings), Inter (body)
 - Style: Industrial, professional, high-contrast, mobile-first responsive

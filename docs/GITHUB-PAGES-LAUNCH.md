@@ -4,6 +4,8 @@
 
 A feature-branch commit or local preview does **not** go live. Production changes go live only after an authorized merge to `main` triggers the GitHub Pages build.
 
+**Host decision (owner, 2027-01-01):** GitHub Pages is the only production host. GoDaddy remains registrar/DNS only. `_redirects`, `_headers`, `netlify.toml`, and `functions/` are inert static content and stay in the repo as-is — **do not delete or describe them as active** until the owner gives a separate explicit OK to prune. GitHub Pages cannot 301 `www`→apex; that redirect remains an owner-side DNS/host action.
+
 ## Before merge
 
 - [ ] Commit and push every intended change to the current branch. Include new/renamed HTML, the public IndexNow key, referenced partials/assets, and intended documentation. Exclude `.arena/`, scratch files, and unapproved drafts.
