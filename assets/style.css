@@ -4631,29 +4631,39 @@ main > .section:nth-of-type(even) {
 .page-hero-bg[data-scene="diagnostics"] { --page-hero-photo: url("/assets/photos/team/employee-1.webp"); }
 
 /* Landing pages — one unique background each (non-office photos only). */
-.page-hero-bg[data-scene="axle-bay"]      { --page-hero-photo: url("/assets/photos/work/work-003-md.webp"); }
+.page-hero-bg[data-scene="trailer-truck"] { --page-hero-photo: url("/assets/photos/shop/shop-002.webp"); }
+.page-hero-bg[data-scene="brake-wheel"] { --page-hero-photo: url("/assets/photos/roadside/tire-repair-action.webp"); }
 .page-hero-bg[data-scene="cooling-bay"]   { --page-hero-photo: url("/assets/photos/field/coolant-radiator-service.webp"); }
 .page-hero-bg[data-scene="diagnostics-bay"] { --page-hero-photo: url("/assets/photos/field/ac-pressure-diagnostics.webp"); }
 .page-hero-bg[data-scene="egr-bay"]      { --page-hero-photo: url("/assets/photos/field/motorhome-engine-repair.webp"); }
-.page-hero-bg[data-scene="lube-bay"]     { --page-hero-photo: url("/assets/photos/shop/shop-003.webp"); }
+.page-hero-bg[data-scene="lube-bay"] { --page-hero-photo: url("/assets/photos/field/shop-engine-inspection.webp"); }
 .page-hero-bg[data-scene="hydraulics-bay"] { --page-hero-photo: url("/assets/photos/shop/shop-008.webp"); }
-.page-hero-bg[data-scene="fluid-bay"]    { --page-hero-photo: url("/assets/photos/work/work-005-md.webp"); }
+.page-hero-bg[data-scene="fluid-bay"] { --page-hero-photo: url("/assets/photos/field/engine-bay-battery-check.webp"); }
 .page-hero-bg[data-scene="tire-bay"]     { --page-hero-photo: url("/assets/photos/shop/shop-014.webp"); }
 .page-hero-bg[data-scene="panhandle-map"] { --page-hero-photo: url("/assets/photos/work/work-030-md.webp"); }
 .page-hero-bg[data-scene="auto-bay"]     { --page-hero-photo: url("/assets/photos/shop/shop-035.webp"); }
 .page-hero-bg[data-scene="bus-bay"]      { --page-hero-photo: url("/assets/photos/shop/shop-002.webp"); }
 .page-hero-bg[data-scene="inspection-bay"] { --page-hero-photo: url("/assets/photos/shop/shop-001.webp"); }
-.page-hero-bg[data-scene="cottondale-route"] { --page-hero-photo: url("/assets/photos/shop/shop-034.webp"); }
+.page-hero-bg[data-scene="cottondale-route"] { --page-hero-photo: url("/assets/photos/field/roadside-customer-assist.webp"); }
 .page-hero-bg[data-scene="ponce-route"]  { --page-hero-photo: url("/assets/photos/work/work-011-md.webp"); }
 .page-hero-bg[data-scene="mobile-bay"]   { --page-hero-photo: url("/assets/photos/work/work-013-md.webp"); }
 .page-hero-bg[data-scene="pm-bay"]       { --page-hero-photo: url("/assets/photos/shop/shop-030.webp"); }
-.page-hero-bg[data-scene="roadside-aid"] { --page-hero-photo: url("/assets/photos/work/work-015-md.webp"); }
-.page-hero-bg[data-scene="rv-bay"]       { --page-hero-photo: url("/assets/photos/roadside/roadside-team.webp"); }
+.page-hero-bg[data-scene="roadside-aid"] { --page-hero-photo: url("/assets/photos/roadside/mobile-repair-action.webp"); }
+.page-hero-bg[data-scene="rv-bay"] { --page-hero-photo: url("/assets/photos/field/motorhome-undercarriage-service.webp"); }
 .page-hero-bg[data-scene="lockout-bay"]  { --page-hero-photo: url("/assets/photos/shop/shop-004.webp"); }
-.page-hero-bg[data-scene="bay-county"] { --page-hero-photo: url("/assets/photos/shop/shop-031.webp"); }
+.page-hero-bg[data-scene="bay-county"] { --page-hero-photo: url("/assets/photos/shop/shop-034.webp"); }
 .page-hero-bg[data-scene="chipley-bay"] { --page-hero-photo: url("/assets/photos/roadside/mobile-truck-roadside.webp"); }
-.page-hero-bg[data-scene="jackson-county"] { --page-hero-photo: url("/assets/photos/shop/shop-034.webp"); }
+.page-hero-bg[data-scene="jackson-county"] { --page-hero-photo: url("/assets/photos/field/roadside-pickup-tire-service.webp"); }
 .page-hero-bg[data-scene="walton-county"] { --page-hero-photo: url("/assets/photos/roadside/vehicle-roadside-service.webp"); }
+.page-hero-bg[data-scene="bus-depot"] { --page-hero-photo: url("/assets/photos/roadside/bus-repair.webp"); }
+.page-hero-bg[data-scene="wheel-end-check"] { --page-hero-photo: url("/assets/photos/field/wheel-bearing-inspection.webp"); }
+.page-hero-bg[data-scene="defuniak-route"] { --page-hero-photo: url("/assets/photos/field/roadside-vehicle-assessment.webp"); }
+.page-hero-bg[data-scene="marianna-route"] { --page-hero-photo: url("/assets/photos/equipment/truck.webp"); }
+.page-hero-bg[data-scene="mobile-diesel"] { --page-hero-photo: url("/assets/photos/field/motorhome-engine-service.webp"); }
+.page-hero-bg[data-scene="pm-service"] { --page-hero-photo: url("/assets/photos/field/coolant-service.webp"); }
+.page-hero-bg[data-scene="axle-under"] { --page-hero-photo: url("/assets/photos/field/undercarriage-repair.webp"); }
+.page-hero-bg[data-scene="panhandle-crew"] { --page-hero-photo: url("/assets/photos/roadside/mobile-team.webp"); }
+.page-hero-bg[data-scene="equipment-shop"] { --page-hero-photo: url("/assets/photos/shop/shop-015.webp"); }
 .page-hero-bg[data-scene="holmes-county"] { --page-hero-photo: url("/assets/photos/roadside/roadside-team.webp"); }
 .page-hero-bg[data-scene="gulf-county"] { --page-hero-photo: url("/assets/photos/shop/shop-007.webp"); }
 .page-hero-bg[data-scene="fuel-bay"] { --page-hero-photo: url("/assets/photos/field/engine-scan-diagnostics.webp"); }
@@ -4674,29 +4684,39 @@ main > .section:nth-of-type(even) {
   .page-hero-bg[data-scene="workshop"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-033-600.webp"); }
   .page-hero-bg[data-scene="tires"] { --page-hero-photo: url("/assets/photos/work/responsive/work-015-600.webp"); }
   .page-hero-bg[data-scene="equipment"] { --page-hero-photo: url("/assets/photos/work/responsive/work-008-600.webp"); }
-  .page-hero-bg[data-scene="axle-bay"]      { --page-hero-photo: url("/assets/photos/work/responsive/work-003-600.webp"); }
+  .page-hero-bg[data-scene="trailer-truck"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-002-600.webp"); }
+  .page-hero-bg[data-scene="brake-wheel"] { --page-hero-photo: url("/assets/photos/roadside/responsive/tire-repair-action-600.webp"); }
   .page-hero-bg[data-scene="cooling-bay"]   { --page-hero-photo: url("/assets/photos/field/responsive/coolant-radiator-service-600.webp"); }
   .page-hero-bg[data-scene="diagnostics-bay"] { --page-hero-photo: url("/assets/photos/field/responsive/ac-pressure-diagnostics-600.webp"); }
   .page-hero-bg[data-scene="egr-bay"]      { --page-hero-photo: url("/assets/photos/field/responsive/motorhome-engine-repair-600.webp"); }
-  .page-hero-bg[data-scene="lube-bay"]     { --page-hero-photo: url("/assets/photos/shop/responsive/shop-003-600.webp"); }
+  .page-hero-bg[data-scene="lube-bay"] { --page-hero-photo: url("/assets/photos/field/responsive/shop-engine-inspection-600.webp"); }
   .page-hero-bg[data-scene="hydraulics-bay"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-008-600.webp"); }
-  .page-hero-bg[data-scene="fluid-bay"]    { --page-hero-photo: url("/assets/photos/work/responsive/work-005-600.webp"); }
+  .page-hero-bg[data-scene="fluid-bay"] { --page-hero-photo: url("/assets/photos/field/responsive/engine-bay-battery-check-600.webp"); }
   .page-hero-bg[data-scene="tire-bay"]     { --page-hero-photo: url("/assets/photos/shop/responsive/shop-014-600.webp"); }
   .page-hero-bg[data-scene="panhandle-map"] { --page-hero-photo: url("/assets/photos/work/responsive/work-030-600.webp"); }
   .page-hero-bg[data-scene="auto-bay"]     { --page-hero-photo: url("/assets/photos/shop/responsive/shop-035-600.webp"); }
   .page-hero-bg[data-scene="bus-bay"]      { --page-hero-photo: url("/assets/photos/shop/responsive/shop-002-600.webp"); }
   .page-hero-bg[data-scene="inspection-bay"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-001-600.webp"); }
-  .page-hero-bg[data-scene="cottondale-route"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-034-600.webp"); }
+  .page-hero-bg[data-scene="cottondale-route"] { --page-hero-photo: url("/assets/photos/field/responsive/roadside-customer-assist-600.webp"); }
   .page-hero-bg[data-scene="ponce-route"]  { --page-hero-photo: url("/assets/photos/work/responsive/work-011-600.webp"); }
   .page-hero-bg[data-scene="mobile-bay"]   { --page-hero-photo: url("/assets/photos/work/responsive/work-013-600.webp"); }
   .page-hero-bg[data-scene="pm-bay"]       { --page-hero-photo: url("/assets/photos/shop/responsive/shop-030-600.webp"); }
-  .page-hero-bg[data-scene="roadside-aid"] { --page-hero-photo: url("/assets/photos/work/responsive/work-015-600.webp"); }
-  .page-hero-bg[data-scene="rv-bay"] { --page-hero-photo: url("/assets/photos/roadside/responsive/roadside-team-600.webp"); }
+  .page-hero-bg[data-scene="roadside-aid"] { --page-hero-photo: url("/assets/photos/roadside/responsive/mobile-repair-action-600.webp"); }
+  .page-hero-bg[data-scene="rv-bay"] { --page-hero-photo: url("/assets/photos/field/responsive/motorhome-undercarriage-service-600.webp"); }
   .page-hero-bg[data-scene="lockout-bay"]  { --page-hero-photo: url("/assets/photos/shop/responsive/shop-004-600.webp"); }
-  .page-hero-bg[data-scene="bay-county"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-031-600.webp"); }
+  .page-hero-bg[data-scene="bay-county"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-034-600.webp"); }
   .page-hero-bg[data-scene="chipley-bay"] { --page-hero-photo: url("/assets/photos/roadside/responsive/mobile-truck-roadside-600.webp"); }
-  .page-hero-bg[data-scene="jackson-county"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-034-600.webp"); }
+  .page-hero-bg[data-scene="jackson-county"] { --page-hero-photo: url("/assets/photos/field/responsive/roadside-pickup-tire-service-600.webp"); }
   .page-hero-bg[data-scene="walton-county"] { --page-hero-photo: url("/assets/photos/roadside/responsive/vehicle-roadside-service-600.webp"); }
+  .page-hero-bg[data-scene="bus-depot"] { --page-hero-photo: url("/assets/photos/roadside/responsive/bus-repair-600.webp"); }
+  .page-hero-bg[data-scene="wheel-end-check"] { --page-hero-photo: url("/assets/photos/field/responsive/wheel-bearing-inspection-600.webp"); }
+  .page-hero-bg[data-scene="defuniak-route"] { --page-hero-photo: url("/assets/photos/field/responsive/roadside-vehicle-assessment-600.webp"); }
+  .page-hero-bg[data-scene="marianna-route"] { --page-hero-photo: url("/assets/photos/equipment/truck-600.webp"); }
+  .page-hero-bg[data-scene="mobile-diesel"] { --page-hero-photo: url("/assets/photos/field/responsive/motorhome-engine-service-600.webp"); }
+  .page-hero-bg[data-scene="pm-service"] { --page-hero-photo: url("/assets/photos/field/responsive/coolant-service-600.webp"); }
+  .page-hero-bg[data-scene="axle-under"] { --page-hero-photo: url("/assets/photos/field/responsive/undercarriage-repair-600.webp"); }
+  .page-hero-bg[data-scene="panhandle-crew"] { --page-hero-photo: url("/assets/photos/roadside/responsive/mobile-team-600.webp"); }
+  .page-hero-bg[data-scene="equipment-shop"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-015-600.webp"); }
   .page-hero-bg[data-scene="holmes-county"] { --page-hero-photo: url("/assets/photos/roadside/responsive/roadside-team-600.webp"); }
   .page-hero-bg[data-scene="gulf-county"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-007-600.webp"); }
   .page-hero-bg[data-scene="fuel-bay"] { --page-hero-photo: url("/assets/photos/field/responsive/engine-scan-diagnostics-600.webp"); }
@@ -4710,12 +4730,35 @@ main > .section:nth-of-type(even) {
 }
 
 @media (min-width: 769px) and (max-width: 1023px) {
-  .page-hero-bg[data-scene="rv-bay"] { --page-hero-photo: url("/assets/photos/roadside/responsive/roadside-team-800.webp"); }
-  .page-hero-bg[data-scene="bay-county"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-031-800.webp"); }
+  .page-hero-bg[data-scene="rv-bay"] { --page-hero-photo: url("/assets/photos/field/responsive/motorhome-undercarriage-service-800.webp"); }
+  .page-hero-bg[data-scene="bay-county"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-034-800.webp"); }
   .page-hero-bg[data-scene="chipley-bay"] { --page-hero-photo: url("/assets/photos/roadside/responsive/mobile-truck-roadside-800.webp"); }
-  .page-hero-bg[data-scene="jackson-county"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-034-800.webp"); }
+  .page-hero-bg[data-scene="jackson-county"] { --page-hero-photo: url("/assets/photos/field/responsive/roadside-pickup-tire-service-800.webp"); }
   .page-hero-bg[data-scene="walton-county"] { --page-hero-photo: url("/assets/photos/roadside/responsive/vehicle-roadside-service-800.webp"); }
+  .page-hero-bg[data-scene="bus-depot"] { --page-hero-photo: url("/assets/photos/roadside/responsive/bus-repair-800.webp"); }
+  .page-hero-bg[data-scene="wheel-end-check"] { --page-hero-photo: url("/assets/photos/field/responsive/wheel-bearing-inspection-800.webp"); }
+  .page-hero-bg[data-scene="defuniak-route"] { --page-hero-photo: url("/assets/photos/field/responsive/roadside-vehicle-assessment-800.webp"); }
+  .page-hero-bg[data-scene="marianna-route"] { --page-hero-photo: url("/assets/photos/equipment/truck-800.webp"); }
+  .page-hero-bg[data-scene="mobile-diesel"] { --page-hero-photo: url("/assets/photos/field/responsive/motorhome-engine-service-800.webp"); }
+  .page-hero-bg[data-scene="pm-service"] { --page-hero-photo: url("/assets/photos/field/responsive/coolant-service-800.webp"); }
+  .page-hero-bg[data-scene="axle-under"] { --page-hero-photo: url("/assets/photos/field/responsive/undercarriage-repair-800.webp"); }
+  .page-hero-bg[data-scene="panhandle-crew"] { --page-hero-photo: url("/assets/photos/roadside/responsive/mobile-team-800.webp"); }
+  .page-hero-bg[data-scene="cooling-bay"] { --page-hero-photo: url("/assets/photos/field/responsive/coolant-radiator-service-800.webp"); }
+  .page-hero-bg[data-scene="diagnostics-bay"] { --page-hero-photo: url("/assets/photos/field/responsive/ac-pressure-diagnostics-800.webp"); }
+  .page-hero-bg[data-scene="egr-bay"] { --page-hero-photo: url("/assets/photos/field/responsive/motorhome-engine-repair-800.webp"); }
+  .page-hero-bg[data-scene="hydraulics-bay"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-008-800.webp"); }
+  .page-hero-bg[data-scene="tire-bay"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-014-800.webp"); }
+  .page-hero-bg[data-scene="auto-bay"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-035-800.webp"); }
+  .page-hero-bg[data-scene="roadside-aid"] { --page-hero-photo: url("/assets/photos/roadside/responsive/mobile-repair-action-800.webp"); }
+  .page-hero-bg[data-scene="lockout-bay"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-004-800.webp"); }
+  .page-hero-bg[data-scene="fluid-bay"] { --page-hero-photo: url("/assets/photos/field/responsive/engine-bay-battery-check-800.webp"); }
+  .page-hero-bg[data-scene="lube-bay"] { --page-hero-photo: url("/assets/photos/field/responsive/shop-engine-inspection-800.webp"); }
+  .page-hero-bg[data-scene="trailer-truck"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-002-800.webp"); }
+  .page-hero-bg[data-scene="brake-wheel"] { --page-hero-photo: url("/assets/photos/roadside/responsive/tire-repair-action-800.webp"); }
+  .page-hero-bg[data-scene="cottondale-route"] { --page-hero-photo: url("/assets/photos/field/responsive/roadside-customer-assist-800.webp"); }
+  .page-hero-bg[data-scene="equipment-shop"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-015-800.webp"); }
   .page-hero-bg[data-scene="holmes-county"] { --page-hero-photo: url("/assets/photos/roadside/responsive/roadside-team-800.webp"); }
+  .page-hero-bg[data-scene="gulf-county"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-007-800.webp"); }
   .page-hero-bg[data-scene="rv-article-bay"] { --page-hero-photo: url("/assets/photos/roadside/responsive/mobile-team-800.webp"); }
   .page-hero-bg[data-scene="winterize-bay"] { --page-hero-photo: url("/assets/photos/field/responsive/coolant-service-800.webp"); }
   .page-hero-bg[data-scene="tire-roadside"] { --page-hero-photo: url("/assets/photos/roadside/responsive/tire-repair-action-800.webp"); }
@@ -4727,6 +4770,82 @@ main > .section:nth-of-type(even) {
 .page-hero-bg[data-focus="top"]   { background-position: center, center, center 20%; }
 .page-hero-bg[data-focus="low"]   { background-position: center, center, center 82%; }
 .page-hero-bg[data-focus="right"] { background-position: center, center, 74% 54%; }
+
+/* Branded landing-page background: each page keeps its own owner job photo, with a
+   subtle technical overlay and a slogan plate ("We're already on the way.") set in
+   the site display font. The header directly above already carries the real logo,
+   the business name, and the tagline, so the plate deliberately repeats none of
+   them. Decorative only: the hero background is aria-hidden and the slogan is
+   live text on the homepage hero. */
+.page-hero-bg.bhd-branded::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(118deg, transparent 0 52px, rgba(237, 189, 104, .045) 52px 53px),
+    radial-gradient(ellipse 42% 60% at 88% 58%, rgba(182, 48, 43, .14), transparent 72%);
+  pointer-events: none;
+}
+
+.page-hero-bg.bhd-branded::after {
+  content: "We\2019re already on the way.";
+  position: absolute;
+  z-index: 2;
+  right: clamp(1.25rem, 4vw, 3.5rem);
+  bottom: clamp(1.25rem, 3vw, 2.5rem);
+  box-sizing: content-box;
+  width: max-content;
+  max-width: 12ch; /* breaks after "already": two balanced lines in Archivo Black */
+  padding: 1rem 1.5rem 1.5rem 1.4rem;
+  border: 1px solid rgba(237, 189, 104, .22);
+  border-radius: 12px;
+  background:
+    linear-gradient(var(--red), var(--red)) 1.4rem calc(100% - .85rem) / 2.25rem 3px no-repeat,
+    linear-gradient(135deg, rgba(10, 16, 25, .9), rgba(16, 25, 37, .78));
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .38), inset 0 1px rgba(255, 255, 255, .06);
+  color: rgba(255, 255, 255, .94);
+  font-family: "Archivo Black", "Archivo Black Fallback", "Arial Black", Impact, sans-serif;
+  font-size: clamp(1.25rem, 1.9vw, 1.75rem);
+  line-height: 1.12;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+  pointer-events: none;
+}
+
+@media (max-width: 1023px) {
+  /* Below the desktop breakpoint the hero copy spans the full width, so the floating
+     plate would sit on top of text. Browsers with :has() reserve room and show the
+     slogan as a full-width ribbon at the foot of the hero; older browsers hide it. */
+  .page-hero-bg.bhd-branded::after { display: none; }
+
+  @supports selector(.page-hero:has(.bhd-branded)) {
+    .page-hero:has(> .page-hero-bg.bhd-branded) { padding-bottom: calc(clamp(2.5rem, 4vw, 4rem) + 3.6rem); }
+    .page-hero-bg.bhd-branded::after {
+      display: block;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      box-sizing: border-box;
+      width: auto;
+      max-width: none;
+      padding: .9rem 1.25rem 1rem;
+      border: 0;
+      border-top: 1px solid rgba(237, 189, 104, .22);
+      border-radius: 0;
+      background: rgba(8, 13, 20, .76);
+      box-shadow: none;
+      font-size: clamp(1.05rem, 3.4vw, 1.3rem);
+      text-align: center;
+      text-wrap: wrap;
+    }
+  }
+}
+
+@media (max-width: 599px) {
+  @supports selector(.page-hero:has(.bhd-branded)) {
+    .page-hero:has(> .page-hero-bg.bhd-branded) { padding-bottom: calc(2rem + 3.4rem); }
+  }
+}
 
 .page-hero-grid { z-index: 1; opacity: .34; }
 

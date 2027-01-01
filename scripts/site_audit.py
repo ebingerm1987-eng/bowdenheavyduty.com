@@ -365,7 +365,6 @@ def main() -> int:
         "repairs/egr-dpf-repair.html": "/repairs/egr-repair",
         "articles/what-causes-dpf-failure-in-heavy-duty-trucks.html": "/repairs/egr-repair",
         "services/welding-fabrication.html": "/services",
-        "repairs/brake-repair.html": "/repairs#drivetrain-chassis",
         "repairs/diesel-engine-repair.html": "/repairs#engine-emissions",
         "repairs/exhaust-system-repair.html": "/repairs#engine-emissions",
         "repairs/hvac-ac-repair.html": "/services/mobile-truck-repair",
