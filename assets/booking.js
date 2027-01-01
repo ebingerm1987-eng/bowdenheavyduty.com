@@ -15,14 +15,6 @@
   const form = wizard.querySelector('#booking-form');
   const serviceField = wizard.querySelector('[name="service_type"]');
 
-  // Lockout-page requests arrive with a safe, allow-listed service preselection.
-  // Leave urgency, vehicle, location, and contact details for the customer to choose.
-  if (serviceField && window.location && window.location.search) {
-    const requestedService = new URLSearchParams(window.location.search).get('service');
-    const isKnownService = Array.from(serviceField.options || []).some((option) => option.value === requestedService);
-    if (requestedService && isKnownService) serviceField.value = requestedService;
-  }
-
   const SERVICES = {
     'emergency-roadside': '24/7 Emergency Roadside Assistance',
     'truck-trailer-lockout': 'Truck & Trailer Lockout Assistance',
@@ -38,10 +30,23 @@
     'fleet-maintenance': 'Preventive Maintenance / Fleet Lube',
     'dot-inspection': 'DOT Inspection',
     'rv-repair': 'RV / Motorhome Repair',
+    'trailer-repair': 'Trailer Repair (Air Brakes, ABS, Wheel-Ends, Doors & Liftgates)',
+    'heavy-equipment-repair': 'Heavy Equipment Repair (Field Diagnostics & Breakdowns)',
     'other': 'Other / General Inquiry'
   };
 
+  // Deep links can preselect only a service that exists in both the map and
+  // the actual form. Leave all other fields for the customer to complete.
+  if (serviceField && window.location && window.location.search) {
+    const requestedService = new URLSearchParams(window.location.search).get('service');
+    const isKnownService = Object.prototype.hasOwnProperty.call(SERVICES, requestedService)
+      && Array.from(serviceField.options || []).some((option) => option.value === requestedService);
+    if (requestedService && isKnownService) serviceField.value = requestedService;
+  }
+
   let current = 0;
+  let sending = false;
+  let requestSent = false;
 
   function showStep(index) {
     current = Math.max(0, Math.min(index, steps.length - 1));
@@ -95,8 +100,13 @@
     statusEl.style.display = message ? 'block' : 'none';
   }
 
-  // Treat all wizard inputs as wizard changes
+  // A confirmed request stays disabled until the customer intentionally edits
+  // it. This prevents accidental duplicate emails without blocking retries
+  // after a failed submission or a new request after an edit.
   wizard.addEventListener('change', () => {
+    if (sending) return;
+    requestSent = false;
+    if (btnSubmit) btnSubmit.disabled = false;
     setStatus('', '');
     const successMessage = wizard.querySelector('.wizard-success');
     if (successMessage) successMessage.hidden = true;
@@ -149,6 +159,8 @@
       return;
     }
     const submitBtn = btnSubmit;
+    sending = true;
+    requestSent = false;
     submitBtn.disabled = true;
     submitBtn.setAttribute('aria-busy', 'true');
     const successMessage = wizard.querySelector('.wizard-success');
@@ -170,12 +182,14 @@
         throw new Error('Web3Forms rejected the request');
       }
 
+      requestSent = true;
       setStatus('Your request was sent successfully. Dispatch will review it and follow up. For an emergency, call (850) 740-8081 now.', 'success');
       if (successMessage) successMessage.hidden = false;
     } catch (err) {
       setStatus('We could not confirm your request was sent. Call dispatch at (850) 740-8081, or use the prefilled Text or Email options above to request service and confirm availability.', 'error');
     } finally {
-      submitBtn.disabled = false;
+      sending = false;
+      submitBtn.disabled = requestSent;
       submitBtn.removeAttribute('aria-busy');
     }
   });
