@@ -21,10 +21,10 @@ Added after the full audit of 2027-01-01 (company + website + repository). Work 
 ### P1 — repo-side fixes (unblocked, small)
 
 - [x] Trim the 15 indexable titles >60 chars (Google truncates near 55–60; gate remains 30–70). Done 2027-01-01 in `7476aad`; `og:`/`twitter:` parity kept; query phrases and uniqueness preserved.
-- [ ] Bump the `fleet.html` `fleet.js` cache-buster (`?v=20261230e` → current key) — `assets/fleet.js` changed in `cb6850d` but the stamp did not; one-line fix, then re-run gates.
+- [x] Bump the `fleet.html` `fleet.js` cache-buster — done 2027-01-01 (`fleet.js` now `?v=20270101a`); `dispatch.js`/`dispatch.css` on the internal-only `/dispatch.html` pulled forward to the same stamp (their content last moved at the 2027-01-01 merge boundary and the `20261230c` stamp predated it). All other stamped assets verified consistent with their last content change.
 - [ ] Post-merge browser verification (none of the following is browser-verified): homepage hero (merged pill, CALL primary, demoted secondary links), `/fleet` tier names, `/services/roadside-assistance` hero scene, contact wizard → `/thanks`, mobile layout (the drivers’ channel).
-- [ ] (Optional CTR polish) Lengthen the two indexable sub-150-char descriptions that still pass the gate: `contact.html` (126), `terms.html` (127).
-- [ ] Fix the two logged `og:image:alt` mismatches (DeFuniak Springs corridor page; fleet preventive-maintenance article) to match visible content — metadata-only.
+- [x] Lengthened the two indexable sub-130-char descriptions — done 2027-01-01: `contact.html` 126→150c, `terms.html` 127→154c (meta + og: + twitter: each, parity kept).
+- [x] `og:image:alt` “mismatches” (DeFuniak Springs corridor page; fleet preventive-maintenance article) — verified 2027-01-01 and closed as already-correct: both values were fixed in baseline `0c07e6d` (“Kevin and Melony Bowden beside the Bowden Heavy Duty roadside service truck” / “…at the shop”) and match the actual share images. No edit made.
 
 ### P2 — repo hygiene (owner OK where destructive)
 
