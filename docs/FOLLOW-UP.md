@@ -10,7 +10,8 @@ Added after the full audit of 2027-01-01 (company + website + repository). Work 
 
 ### P0 — merge & live pipeline (owner authorization / owner-side accounts)
 
-- [ ] Open the PR for branch `arena/39332d3a-bowdenheavyduty-com` (commits `cb6850d` refactor, `7476aad` title trims) and merge on owner approval; production publishes from `main` via GitHub Pages.
+- [x] Open the PR — done 2027-01-01 as [#100](https://github.com/ebingerm1987-eng/bowdenheavyduty.com/pull/100) (commits `cb6850d` refactor, `7476aad` title trims, `9732a0a` cache-bust/description fixes).
+- [ ] Merge PR #100 on owner approval; production publishes from `main` via GitHub Pages.
 - [ ] After merge, in GSC **apex** property: confirm `/` is canonical (not www/extensionless dups); request indexing in priority order (mobile-truck-repair, roadside-assistance, tire-repair, rv-repair, bus-repair, services, repairs, fleet, contact, about → rest of rewritten set → the three new articles → `/articles/`); file removal requests for legacy/stale URLs (www variants, extensionless `/services/auto-repair`, `/services/mobile-truck-repair`, `/contact`, `company/*`, pre-cleanup DPF/tuning URLs); confirm `sitemap.xml` (65 URLs), `image-sitemap.xml`, and `feed.xml` are read with 0 errors.
 - [ ] www → apex decision and execution (GitHub Pages cannot 301 by itself — needs GoDaddy/DNS/Cloudflare or a redirect service; owner action). First `curl -sI https://www.bowdenheavyduty.com` to confirm it serves pre-cleanup content; it is currently indexed separately and drags domain reputation. This cannot be cleared from the repo.
 - [ ] Send one marked test lead through the contact-page wizard and the fleet form; confirm delivery to `bowdenheavyduty@outlook.com` (Web3Forms path unverified since build).
