@@ -32,7 +32,7 @@ Added after the full audit of 2027-01-01 (company + website + repository). Work 
 - [x] Remove 8 unreferenced photos — done 2027-01-01 (owner approved). Re-verified zero references outside this checklist at deletion time; full-size siblings unchanged.
 - [x] Decide on `docs/previews/` — owner decision 2027-01-01: keep as history (no move, ~2.1 MB accepted).
 - [x] Resolve the two-host ambiguity — owner decision 2027-01-01: **GitHub Pages is the only production host.** `_redirects`, `_headers`, `netlify.toml`, `functions/api/bookings.js`, `service/` are accepted as inert static content; **no deletions without a separate explicit owner OK** (prune/archive deferred). www→apex 301 remains an owner-side DNS/host action (see action pack §C). **Note 2027-01-01:** PR #103 checks include a `Cloudflare Pages` pass (0s) — if a Cloudflare Pages project is wired to this repo it may be building previews (dash link in the check); owner should verify/disable it if Pages-only stands. Unverified either way; GitHub Pages remains the confirmed production host.
-- [ ] Keep `feed.xml` / `llms.txt` “last updated” lines in sync manually (both are hand-maintained).
+- [x] Keep `feed.xml` / `llms.txt` “last updated” lines in sync manually (both are hand-maintained). — verified in sync 2027-01-01: feed `<lastBuildDate>` = 2027-01-01, 22 items, valid XML; llms.txt references all 65 indexable URLs; 65/65 sitemap `lastmod` = 2027-01-01; qa_check keeps feed/llms/manifest/sitemap coverage green on every run.
 - [x] Decide on analytics — owner decision 2027-01-01: **GSC/BWT/GBP-only measurement; no analytics provider installed and no privacy/consent review needed.** 28-day apex re-measure is the measurement step.
 
 ### P3 — business confirmation & prominence (owner facts required)
@@ -193,7 +193,7 @@ Notes: repo gates were green at audit time (site_audit, qa_check, 88/88 componen
 - [ ] Continue evaluating responsive candidates for the CSS page-hero backgrounds; nine tablet scenes now use existing 800px variants. Any further change must account for each page's critical image preload and confirm the actual browser fetches.
 - [ ] Measure Lighthouse and Core Web Vitals after an authorized deployment; no production performance gain is assumed yet.
 - [x] Obtain a Search Console query/page export and verify selected canonicals and indexing. Done 2026-12-31 — www property snapshot: 35 clicks / 4.2K impressions / 0.8% CTR / avg position 21.8 (top queries tabulated in `docs/SEO-CTR-PLAN-2026-12-31.md`, incl. page-to-query mapping and paste-ready title/description drafts). Do not infer rankings from the aggregate snapshot; re-measure on the apex property after re-crawl.
-- [ ] Decide whether analytics is wanted; complete privacy/consent review before adding a provider.
+- [x] Decide whether analytics is wanted; complete privacy/consent review before adding a provider. — duplicate of the 2027-01-01 owner decision in entry above (§: “Decide on analytics — owner decision 2027-01-01: GSC/BWT/GBP-only measurement; no analytics provider installed”): **no analytics provider, no privacy/consent review required.** Kept for provenance only.
 
 ## P3 — Standalone projects (owner decision required before work starts)
 
