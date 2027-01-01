@@ -91,6 +91,10 @@ Added nine contextual links within existing service-page content: RV guides from
 
 Added one contextual guide link from each of `/services/truck-lockout-assistance`, `/services/preventive-maintenance`, and `/services/trailer-repair` to its existing lockout, spring-preparation, or trailer-breakdown guide. On those pages, replaced unsupported frequency, comparative, safety, and one-visit wording with neutral or qualified language. Service scope and protected county/corridor, homepage, certification, fleet, DPF, and approval-hold copy were not changed. Affected sitemap lastmod values were synchronized.
 
+## Distributed guide cross-linking — 2027-01-01
+
+Added three additional contextual links from different relevant source pages: the services hub to the lockout checklist, the fleet-PM article to spring preparation, and the I-10 breakdown guide to the trailer-down guide. These complement the earlier service-page links and give each supporting guide a distinct additional source. No canonical URLs or protected copy changed; affected sitemap lastmod values were synchronized.
+
 ## Scope decisions
 
 - Improved existing canonical URLs instead of creating look-alike city or service doorway pages.
