@@ -685,10 +685,10 @@ def main() -> int:
                 home_first_image_index.setdefault(image_src, image_index)
         service_card_images = (
             "/assets/photos/work/work-011-md.webp",
-            "/assets/photos/work/work-008-md.webp",
+            "/assets/photos/field/trailer-wheel-end-service.webp",
             "/assets/photos/shop/shop-009.webp",
-            "/assets/photos/work/work-005-md.webp",
-            "/assets/photos/roadside/mobile-team.webp",
+            "/assets/photos/shop/shop-001.webp",
+            "/assets/photos/field/motorhome-engine-repair.webp",
             "/assets/photos/field/engine-bay-battery-check.webp",
         )
         work_band_photo_index = home_first_image_index.get("/assets/photos/work/work-003-md.webp")
@@ -706,7 +706,7 @@ def main() -> int:
         priority_images = (
             "/assets/photos/shop/shop-002.webp",
             "/assets/photos/work/work-011-md.webp",
-            "/assets/photos/work/work-008-md.webp",
+            "/assets/photos/field/trailer-wheel-end-service.webp",
         )
         for image_src in priority_images:
             occurrences = home_images.get(image_src, [])

@@ -10,8 +10,8 @@
   const tierCards = Array.from(document.querySelectorAll('[data-fleet-tier-card]'));
   const tierNames = {
     owner: 'Single-Truck Owner-Operator',
-    regional: 'Regional Fleet (2–10 Rigs)',
-    enterprise: 'Commercial Enterprise (10+ Rigs)'
+    regional: 'Regional Fleet',
+    enterprise: 'Commercial Enterprise'
   };
   function selectedTier() {
     const count = Math.max(1, Number.parseInt(unitCountInput.value, 10) || 1);
