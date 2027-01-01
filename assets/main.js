@@ -41,6 +41,56 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Header dropdown menus (Services / About). Open on toggle click/tap, on
+  // hover for devices that support it, close on outside click, Escape, and
+  // when focus leaves the item. Without this script the panels still open on
+  // hover/focus via CSS (see style.css) and every link stays reachable.
+  const dropdownItems = document.querySelectorAll('.nav-item.has-dropdown');
+  const supportsHover = window.matchMedia('(hover: hover)');
+  const setDropdownOpen = (item, open) => {
+    item.classList.toggle('open', open);
+    const toggle = item.querySelector('.nav-dropdown-toggle');
+    if (toggle) toggle.setAttribute('aria-expanded', String(open));
+  };
+  const closeDropdowns = (except) => {
+    dropdownItems.forEach((item) => {
+      if (item !== except) setDropdownOpen(item, false);
+    });
+  };
+  dropdownItems.forEach((item) => {
+    const toggle = item.querySelector('.nav-dropdown-toggle');
+    if (!toggle) return;
+    toggle.addEventListener('click', () => {
+      const opening = toggle.getAttribute('aria-expanded') !== 'true';
+      closeDropdowns(item);
+      setDropdownOpen(item, opening);
+    });
+    item.addEventListener('mouseenter', () => {
+      if (!supportsHover.matches) return;
+      closeDropdowns(item);
+      setDropdownOpen(item, true);
+    });
+    item.addEventListener('mouseleave', () => {
+      if (!supportsHover.matches) return;
+      setDropdownOpen(item, false);
+    });
+    item.addEventListener('focusout', (event) => {
+      if (!item.contains(event.relatedTarget)) setDropdownOpen(item, false);
+    });
+    item.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        setDropdownOpen(item, false);
+        toggle.focus();
+      }
+    });
+    item.querySelectorAll('.nav-dropdown a').forEach((link) => {
+      link.addEventListener('click', () => setDropdownOpen(item, false));
+    });
+  });
+  document.addEventListener('click', (event) => {
+    if (!event.target.closest('.nav-item.has-dropdown')) closeDropdowns();
+  });
+
   // Mark the visible homepage section in the in-page navigation.
   const sections = document.querySelectorAll('section[id]');
   const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');

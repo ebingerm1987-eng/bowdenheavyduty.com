@@ -127,8 +127,8 @@
   <link rel="preload" href="/assets/fonts/archivo-black-v5.3.1-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="/assets/photos/field/roadside-customer-assist.webp" imagesrcset="/assets/photos/field/responsive/roadside-customer-assist-600.webp 600w, /assets/photos/field/responsive/roadside-customer-assist-800.webp 800w, /assets/photos/field/roadside-customer-assist.webp 1200w" imagesizes="(max-width: 800px) calc(100vw - 2rem), 760px" fetchpriority="high">
   <link rel="alternate" type="application/rss+xml" title="Bowden Heavy Duty Articles &amp; Tips" href="/feed.xml">
-  <link rel="preload" href="/assets/style.css?v=20270101b" as="style">
-  <link rel="stylesheet" href="/assets/style.css?v=20270101b">
+  <link rel="preload" href="/assets/style.css?v=20270101c" as="style">
+  <link rel="stylesheet" href="/assets/style.css?v=20270101c">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -138,13 +138,30 @@
       <span class="logo-mark" aria-hidden="true"><img class="logo-img" src="/assets/photos/logo/logo-128.webp" alt="Bowden Heavy Duty logo" width="116" height="116" loading="eager" decoding="async"></span><span class="site-logo-text">Bowden Heavy Duty<span class="site-logo-tagline">Mobile Heavy-Duty Repair</span></span>
     </a>
     <nav class="nav-links" id="nav" aria-label="Primary navigation">
-      <a href="/">Home</a>
-      <a href="/services">Services</a>
-      <a href="/repairs">Repairs</a>
-      <a href="/about">About</a>
-      <a href="/reviews">Reviews</a>
-      <a href="/careers">Careers</a>
-      <a href="/fleet">Fleet Accounts</a><a href="/contact">Contact</a><a href="/services#route-guides">I-10 Guides</a>
+      <div class="nav-item has-dropdown">
+        <button type="button" class="nav-dropdown-toggle" id="nav-toggle-services" aria-haspopup="true" aria-expanded="false" aria-controls="nav-menu-services">Services <svg class="nav-caret" width="14" height="14" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="nav-dropdown" id="nav-menu-services" role="group" aria-label="Services">
+          <a href="/services">All Services</a>
+          <a href="/services/roadside-assistance">Emergency Roadside</a>
+          <a href="/services/mobile-truck-repair">Mobile Repair</a>
+          <a href="/services/preventive-maintenance">Maintenance</a>
+          <a href="/services/dot-inspection">DOT Inspections</a>
+          <a href="/services/rv-repair">RV Repair</a>
+          <a href="/services/auto-repair">Light-Duty Repair</a>
+          <a href="/repairs">Repairs</a>
+        </div>
+      </div>
+      <div class="nav-item"><a href="/fleet">Fleet Accounts</a></div>
+      <div class="nav-item"><a href="/services#route-guides">I-10 Guides</a></div>
+      <div class="nav-item has-dropdown">
+        <button type="button" class="nav-dropdown-toggle" id="nav-toggle-about" aria-haspopup="true" aria-expanded="false" aria-controls="nav-menu-about">About <svg class="nav-caret" width="14" height="14" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="nav-dropdown" id="nav-menu-about" role="group" aria-label="About">
+          <a href="/about">Our Story</a>
+          <a href="/reviews">Reviews</a>
+          <a href="/careers">Careers</a>
+          <a href="/contact">Contact</a>
+        </div>
+      </div>
 
     <div class="nav-cta">
       <a href="tel:+18507408081" class="nav-phone" aria-label="Call dispatch (850) 740-8081">
@@ -267,7 +284,7 @@
 
         </div>
       </div>
-      <div class="footer-col"><h2>Services</h2><ul><li><a href="/services/roadside-assistance">Roadside Assistance</a></li><li><a href="/services/mobile-truck-repair">Mobile Truck Repair</a></li><li><a href="/services/trailer-repair">Trailer Repair</a></li><li><a href="/services/heavy-equipment-repair">Heavy Equipment Repair</a></li><li><a href="/services/preventive-maintenance">Preventive Maintenance</a></li><li><a href="/services/dot-inspection">DOT Inspections</a></li><li><a href="/services/rv-repair">RV &amp; Motorhome Repair</a></li><li><a href="/services">All Services</a></li></ul></div><div class="footer-col"><h2>Repairs</h2><ul><li><a href="/repairs#engine-emissions">Engine &amp; Emissions</a></li><li><a href="/repairs#electrical-diagnostics">Electrical &amp; Diagnostics</a></li><li><a href="/repairs#drivetrain-chassis">Drivetrain &amp; Chassis</a></li><li><a href="/repairs#tires-wheels">Tires &amp; Wheels</a></li><li><a href="/repairs#oil-fluid-changes">Oil &amp; Fluid Changes</a></li></ul></div><div class="footer-col"><h2>I-10 Guides</h2><ul><li><a href="/services/i-10-truck-repair-cottondale-grand-ridge">Cottondale &amp; Grand Ridge</a></li><li><a href="/services/i-10-truck-repair-defuniak-springs">DeFuniak Springs</a></li><li><a href="/services/i-10-truck-repair-ponce-de-leon-tallahassee">Ponce de Leon &amp; Tallahassee</a></li><li><a href="/services/i-10-truck-repair-marianna">Marianna</a></li><li><a href="/services/mobile-diesel-repair-panama-city">Panama City &amp; Bay County</a></li><li><a href="/services/mobile-diesel-repair-chipley">Chipley &amp; Washington County</a></li><li><a href="/services#route-guides">All Route Guides</a></li></ul></div><div class="footer-col"><h2>Company</h2><ul><li><a href="/about">About Us</a></li><li><a href="/gallery">Shop Photos</a></li><li><a href="/service-area">Service Area</a></li><li><a href="/reviews">Reviews</a></li><li><a href="/careers">Careers</a></li><li><a href="/fleet">Fleet Accounts</a></li><li><a href="/contact">Contact</a></li><li><a href="/articles/">Articles &amp; Tips</a></li></ul></div>
+      <div class="footer-col"><h2>Services</h2><ul><li><a href="/services/roadside-assistance">Roadside Assistance</a></li><li><a href="/services/mobile-truck-repair">Mobile Truck Repair</a></li><li><a href="/services/trailer-repair">Trailer Repair</a></li><li><a href="/services/heavy-equipment-repair">Heavy Equipment Repair</a></li><li><a href="/services/preventive-maintenance">Preventive Maintenance</a></li><li><a href="/services/dot-inspection">DOT Inspections</a></li><li><a href="/services/rv-repair">RV &amp; Motorhome Repair</a></li><li><a href="/services">All Services</a></li></ul></div><div class="footer-col"><h2>Repairs</h2><ul><li><a href="/repairs">All Repairs</a></li><li><a href="/repairs#engine-emissions">Engine &amp; Emissions</a></li><li><a href="/repairs#electrical-diagnostics">Electrical &amp; Diagnostics</a></li><li><a href="/repairs#drivetrain-chassis">Drivetrain &amp; Chassis</a></li><li><a href="/repairs#tires-wheels">Tires &amp; Wheels</a></li><li><a href="/repairs#oil-fluid-changes">Oil &amp; Fluid Changes</a></li></ul></div><div class="footer-col"><h2>I-10 Guides</h2><ul><li><a href="/services/i-10-truck-repair-cottondale-grand-ridge">Cottondale &amp; Grand Ridge</a></li><li><a href="/services/i-10-truck-repair-defuniak-springs">DeFuniak Springs</a></li><li><a href="/services/i-10-truck-repair-ponce-de-leon-tallahassee">Ponce de Leon &amp; Tallahassee</a></li><li><a href="/services/i-10-truck-repair-marianna">Marianna</a></li><li><a href="/services/mobile-diesel-repair-panama-city">Panama City &amp; Bay County</a></li><li><a href="/services/mobile-diesel-repair-chipley">Chipley &amp; Washington County</a></li><li><a href="/services#route-guides">All Route Guides</a></li></ul></div><div class="footer-col"><h2>Company</h2><ul><li><a href="/about">About Us</a></li><li><a href="/gallery">Shop Photos</a></li><li><a href="/service-area">Service Area</a></li><li><a href="/reviews">Reviews</a></li><li><a href="/careers">Careers</a></li><li><a href="/fleet">Fleet Accounts</a></li><li><a href="/contact">Contact</a></li><li><a href="/articles/">Articles &amp; Tips</a></li></ul></div>
     </div>
     <div class="footer-bottom">
       <p>&copy; 2026 Bowden Heavy Duty. All rights reserved. | 748 Greyhound Ln, Youngstown, FL 32466</p>
@@ -281,6 +298,6 @@
 <section class="dispatch-bar" aria-label="24/7 Emergency Dispatch">
   <a href="tel:+18507408081" class="bar-text"><svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>24/7 Dispatch: (850) 740-8081</a>
 </section>
-<script src="/assets/main.js?v=20261231i" defer></script>
+<script src="/assets/main.js?v=20270101a" defer></script>
 </body>
 </html>
