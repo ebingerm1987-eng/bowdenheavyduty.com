@@ -4653,7 +4653,7 @@ main > .section:nth-of-type(even) {
 .page-hero-bg[data-scene="lockout-bay"]  { --page-hero-photo: url("/assets/photos/shop/shop-004.webp"); }
 .page-hero-bg[data-scene="bay-county"] { --page-hero-photo: url("/assets/photos/shop/shop-034.webp"); }
 .page-hero-bg[data-scene="chipley-bay"] { --page-hero-photo: url("/assets/photos/roadside/mobile-truck-roadside.webp"); }
-.page-hero-bg[data-scene="jackson-county"] { --page-hero-photo: url("/assets/photos/field/roadside-pickup-tire-service.webp"); }
+.page-hero-bg[data-scene="jackson-county"] { --page-hero-photo: url("/assets/photos/casual/orange-tractor-diesel-repair.webp"); }
 .page-hero-bg[data-scene="walton-county"] { --page-hero-photo: url("/assets/photos/roadside/vehicle-roadside-service.webp"); }
 .page-hero-bg[data-scene="bus-depot"] { --page-hero-photo: url("/assets/photos/roadside/bus-repair.webp"); }
 .page-hero-bg[data-scene="wheel-end-check"] { --page-hero-photo: url("/assets/photos/field/wheel-bearing-inspection.webp"); }
@@ -4681,6 +4681,9 @@ main > .section:nth-of-type(even) {
 .page-hero-bg[data-scene="gallery-hub"] { --page-hero-photo: url("/assets/photos/team/mechanic-1.webp"); }
 .page-hero-bg[data-scene="repairs-hub"] { --page-hero-photo: url("/assets/photos/shop/workshop-interior.webp"); }
 .page-hero-bg[data-scene="careers-desk"] { --page-hero-photo: url("/assets/photos/team/dispatch-desk.webp"); }
+.page-hero-bg[data-scene="field-grader"] { --page-hero-photo: url("/assets/photos/casual/service-truck-beside-motor-grader.webp"); }
+.page-hero-bg[data-scene="casual-diagnostics"] { --page-hero-photo: url("/assets/photos/casual/engine-diagnostics-launch-tablet.webp"); }
+.page-hero-bg[data-scene="casual-excavator"] { --page-hero-photo: url("/assets/photos/casual/sunbelt-excavator-engine-service.webp"); }
 
 @media (max-width: 768px) {
   .page-hero-bg { --page-hero-photo: url("/assets/photos/work/responsive/work-002-600.webp"); }
@@ -4713,7 +4716,6 @@ main > .section:nth-of-type(even) {
   .page-hero-bg[data-scene="lockout-bay"]  { --page-hero-photo: url("/assets/photos/shop/responsive/shop-004-600.webp"); }
   .page-hero-bg[data-scene="bay-county"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-034-600.webp"); }
   .page-hero-bg[data-scene="chipley-bay"] { --page-hero-photo: url("/assets/photos/roadside/responsive/mobile-truck-roadside-600.webp"); }
-  .page-hero-bg[data-scene="jackson-county"] { --page-hero-photo: url("/assets/photos/field/responsive/roadside-pickup-tire-service-600.webp"); }
   .page-hero-bg[data-scene="walton-county"] { --page-hero-photo: url("/assets/photos/roadside/responsive/vehicle-roadside-service-600.webp"); }
   .page-hero-bg[data-scene="bus-depot"] { --page-hero-photo: url("/assets/photos/roadside/responsive/bus-repair-600.webp"); }
   .page-hero-bg[data-scene="wheel-end-check"] { --page-hero-photo: url("/assets/photos/field/responsive/wheel-bearing-inspection-600.webp"); }
@@ -4741,13 +4743,17 @@ main > .section:nth-of-type(even) {
   .page-hero-bg[data-scene="gallery-hub"] { --page-hero-photo: url("/assets/photos/team/responsive/mechanic-1-400.webp"); }
   .page-hero-bg[data-scene="repairs-hub"] { --page-hero-photo: url("/assets/photos/shop/responsive/workshop-interior-600.webp"); }
   .page-hero-bg[data-scene="careers-desk"] { --page-hero-photo: url("/assets/photos/team/responsive/dispatch-desk-600.webp"); }
+  .page-hero-bg[data-scene="field-grader"] { --page-hero-photo: url("/assets/photos/casual/responsive/service-truck-beside-motor-grader-600.webp"); }
+  .page-hero-bg[data-scene="casual-diagnostics"] { --page-hero-photo: url("/assets/photos/casual/responsive/engine-diagnostics-launch-tablet-600.webp"); }
+  .page-hero-bg[data-scene="casual-excavator"] { --page-hero-photo: url("/assets/photos/casual/responsive/sunbelt-excavator-engine-service-600.webp"); }
+  .page-hero-bg[data-scene="jackson-county"] { --page-hero-photo: url("/assets/photos/casual/responsive/orange-tractor-diesel-repair-400.webp"); }
 }
 
 @media (min-width: 769px) and (max-width: 1023px) {
   .page-hero-bg[data-scene="rv-bay"] { --page-hero-photo: url("/assets/photos/field/responsive/motorhome-undercarriage-service-800.webp"); }
   .page-hero-bg[data-scene="bay-county"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-034-800.webp"); }
   .page-hero-bg[data-scene="chipley-bay"] { --page-hero-photo: url("/assets/photos/roadside/responsive/mobile-truck-roadside-800.webp"); }
-  .page-hero-bg[data-scene="jackson-county"] { --page-hero-photo: url("/assets/photos/field/responsive/roadside-pickup-tire-service-800.webp"); }
+  .page-hero-bg[data-scene="jackson-county"] { --page-hero-photo: url("/assets/photos/casual/orange-tractor-diesel-repair.webp"); }
   .page-hero-bg[data-scene="walton-county"] { --page-hero-photo: url("/assets/photos/roadside/responsive/vehicle-roadside-service-800.webp"); }
   .page-hero-bg[data-scene="bus-depot"] { --page-hero-photo: url("/assets/photos/roadside/responsive/bus-repair-800.webp"); }
   .page-hero-bg[data-scene="wheel-end-check"] { --page-hero-photo: url("/assets/photos/field/responsive/wheel-bearing-inspection-800.webp"); }
@@ -4777,6 +4783,8 @@ main > .section:nth-of-type(even) {
   .page-hero-bg[data-scene="articles-desk"] { --page-hero-photo: url("/assets/photos/team/responsive/dispatch-ledger-800.webp"); }
   .page-hero-bg[data-scene="repairs-hub"] { --page-hero-photo: url("/assets/photos/shop/responsive/workshop-interior-800.webp"); }
   .page-hero-bg[data-scene="careers-desk"] { --page-hero-photo: url("/assets/photos/team/responsive/dispatch-desk-800.webp"); }
+  .page-hero-bg[data-scene="field-grader"] { --page-hero-photo: url("/assets/photos/casual/responsive/service-truck-beside-motor-grader-800.webp"); }
+  .page-hero-bg[data-scene="casual-diagnostics"] { --page-hero-photo: url("/assets/photos/casual/responsive/engine-diagnostics-launch-tablet-800.webp"); }
   .page-hero-bg[data-scene="winterize-bay"] { --page-hero-photo: url("/assets/photos/field/responsive/coolant-service-800.webp"); }
   .page-hero-bg[data-scene="tire-roadside"] { --page-hero-photo: url("/assets/photos/field/responsive/roadside-trailer-service-800.webp"); }
 }

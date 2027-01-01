@@ -35,7 +35,11 @@
       <image:loc>https://bowdenheavyduty.com/assets/photos/shop/responsive/shop-030-600.webp</image:loc>
       <image:caption>Rear of a truck with a generator, hose reel, and work light</image:caption>
     </image:image>
-  </url>
+      <image:image>
+      <image:loc>https://bowdenheavyduty.com/assets/photos/casual/responsive/bhd-truck-christmas-parade-600.webp</image:loc>
+      <image:caption>Bowden Heavy Duty truck covered in Christmas lights at a nighttime parade</image:caption>
+    </image:image>
+</url>
   <url>
     <loc>https://bowdenheavyduty.com/articles/dot-inspection-requirements-every-fleet-manager-should-know</loc>
     <lastmod>2027-01-01</lastmod>
@@ -331,7 +335,31 @@
       <image:loc>https://bowdenheavyduty.com/assets/photos/team/responsive/dispatch-desk-600.webp</image:loc>
       <image:caption>Person at a laptop and desktop monitor</image:caption>
     </image:image>
-  </url>
+      <image:image>
+      <image:loc>https://bowdenheavyduty.com/assets/photos/casual/responsive/service-truck-beside-motor-grader-600.webp</image:loc>
+      <image:caption>Bowden Heavy Duty service truck beside a yellow motor grader at a wooded work site</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://bowdenheavyduty.com/assets/photos/casual/responsive/orange-tractor-diesel-repair-400.webp</image:loc>
+      <image:caption>Technician kneeling beside an orange tractor during a diesel repair</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://bowdenheavyduty.com/assets/photos/casual/responsive/engine-diagnostics-launch-tablet-600.webp</image:loc>
+      <image:caption>Technician and a young boy at the open hood of a light truck, LAUNCH scan tablet in view</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://bowdenheavyduty.com/assets/photos/casual/responsive/sunbelt-excavator-engine-service-600.webp</image:loc>
+      <image:caption>Green Sunbelt excavator during engine service at a jobsite by the water</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://bowdenheavyduty.com/assets/photos/casual/responsive/bhd-truck-christmas-parade-600.webp</image:loc>
+      <image:caption>Bowden Heavy Duty truck covered in Christmas lights at a nighttime parade</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://bowdenheavyduty.com/assets/photos/casual/responsive/bhd-24-7-service-flyer-600.webp</image:loc>
+      <image:caption>Printed Bowden Heavy Duty 24/7 roadside mechanic service flyer</image:caption>
+    </image:image>
+</url>
   <url>
     <loc>https://bowdenheavyduty.com/</loc>
     <lastmod>2027-01-01</lastmod>
