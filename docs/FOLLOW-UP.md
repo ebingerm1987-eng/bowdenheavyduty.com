@@ -11,7 +11,7 @@ Added after the full audit of 2027-01-01 (company + website + repository). Work 
 ### P0 — merge & live pipeline (owner authorization / owner-side accounts)
 
 - [x] Open the PR — done 2027-01-01 as [#100](https://github.com/ebingerm1987-eng/bowdenheavyduty.com/pull/100) (commits `cb6850d` refactor, `7476aad` title trims, `9732a0a` cache-bust/description fixes).
-- [ ] Merge PR #100 on owner approval; production publishes from `main` via GitHub Pages.
+- [x] Merge PR #100 — owner approved 2027-01-01; merged immediately after the pre-merge checklist commit (production publishes from `main` via GitHub Pages; IndexNow pings Bing/Yandex on the merge push).
 - [ ] After merge, in GSC **apex** property: confirm `/` is canonical (not www/extensionless dups); request indexing in priority order (mobile-truck-repair, roadside-assistance, tire-repair, rv-repair, bus-repair, services, repairs, fleet, contact, about → rest of rewritten set → the three new articles → `/articles/`); file removal requests for legacy/stale URLs (www variants, extensionless `/services/auto-repair`, `/services/mobile-truck-repair`, `/contact`, `company/*`, pre-cleanup DPF/tuning URLs); confirm `sitemap.xml` (65 URLs), `image-sitemap.xml`, and `feed.xml` are read with 0 errors.
 - [ ] www → apex decision and execution (GitHub Pages cannot 301 by itself — needs GoDaddy/DNS/Cloudflare or a redirect service; owner action). First `curl -sI https://www.bowdenheavyduty.com` to confirm it serves pre-cleanup content; it is currently indexed separately and drags domain reputation. This cannot be cleared from the repo.
 - [ ] Send one marked test lead through the contact-page wizard and the fleet form; confirm delivery to `bowdenheavyduty@outlook.com` (Web3Forms path unverified since build).
@@ -29,15 +29,15 @@ Added after the full audit of 2027-01-01 (company + website + repository). Work 
 
 ### P2 — repo hygiene (owner OK where destructive)
 
-- [ ] Remove 8 unreferenced photos (~0.2 MB): `assets/photos/logo/logo-hero.webp`, `logo-mark-white.webp`, `logo-transparent.webp`, `logo-white-v2.webp`, `logo-white.webp`, `work/responsive/work-005-400.webp`, `work-008-400.webp`, `work-012-600.webp` (full-size siblings stay). Needs owner OK.
-- [ ] Decide on `docs/previews/` (~2.1 MB mock JPGs) — keep as history or move out of the repo.
+- [x] Remove 8 unreferenced photos — done 2027-01-01 (owner approved). Re-verified zero references outside this checklist at deletion time; full-size siblings unchanged.
+- [x] Decide on `docs/previews/` — owner decision 2027-01-01: keep as history (no move, ~2.1 MB accepted).
 - [ ] Resolve the two-host ambiguity: `_redirects`, `_headers`, `netlify.toml`, `functions/api/bookings.js`, `service/` are all inert on GitHub Pages (documented). Either formally accept “GitHub Pages is the only production host” and prune/archive, or pick an option from the P3 dispatch-backend project — stop implying two production hosts.
 - [ ] Keep `feed.xml` / `llms.txt` “last updated” lines in sync manually (both are hand-maintained).
-- [ ] Decide on analytics (privacy/consent review required first) — until then GSC/BWT/GBP exports are the only measurement.
+- [x] Decide on analytics — owner decision 2027-01-01: **GSC/BWT/GBP-only measurement; no analytics provider installed and no privacy/consent review needed.** 28-day apex re-measure is the measurement step.
 
 ### P3 — business confirmation & prominence (owner facts required)
 
-- [ ] Confirm or remove the one remaining MVAC-certified claim instance and the DEF-service mention; no invented credentials or services.
+- [x] MVAC-certified claim (1 instance) and DEF-service mention — owner confirmed keep both 2027-01-01.
 - [ ] Yelp “Established 2019” → founded 2025; verify BBB/Chamber eligibility; consider Washington/Bay County Chamber membership for local prominence + PR.
 - [ ] Quarterly citation-sweep cadence (calendar it) — phone/address/hours/site drift across directories.
 - [ ] If 90-day data stalls: fleet case studies / permissioned testimonials, local press, Chamber PR — prominence work, not more pages.
