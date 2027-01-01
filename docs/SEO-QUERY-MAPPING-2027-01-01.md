@@ -48,9 +48,9 @@ The article `datePublished` values were not changed. Only `dateModified`, `artic
 | `/repairs/axle-repair` | `axle-repair` | Preselected axle and drivetrain repair instead of general diesel repair. |
 | `/repairs/hydraulics-repair` | `hydraulics-repair` | Preselected mobile hydraulic repair instead of general diesel repair. |
 | `/repairs/oil-fluid`, `/repairs/express-lube` | `oil-change` | Added one shared oil, lube, and fluid request category instead of routing both to general fleet maintenance. |
-| `/repairs#drivetrain-chassis` | `brake-repair` | Added a brake-request action beside the existing brake-details link; retained the general truck-repair request and moved-brake redirect. |
+| `/repairs/brake-repair` | `brake-repair` | Added a brake-request action beside the brake-details link; retained the general truck-repair request. The brake landing page already present on latest `main` is retained. |
 
-The contact form and booking service map now include these options alongside the existing tire and bus categories. No new landing page or unsupported service was added; each option corresponds to copy already on the site.
+The contact form and booking service map now include these options alongside the existing tire and bus categories. No additional landing page or unsupported service was added by this branch; each option corresponds to copy already on the site. During PR #94 integration, the brake landing page already present on latest `main` was retained with qualified operational wording.
 
 ## Search-snippet refinement — 2027-01-01
 
@@ -100,7 +100,7 @@ Added three additional contextual links from different relevant source pages: th
 ## Scope decisions
 
 - Improved existing canonical URLs instead of creating look-alike city or service doorway pages.
-- `repairs/brake-repair.html` remains a noindex moved-page stub redirecting to `/repairs#drivetrain-chassis`; the hub now provides the useful brake route.
+- The brake landing page from latest `main` (`/repairs/brake-repair`) is retained; the repairs hub also provides the brake-details and request routes. Earlier moved-stub notes above are historical snapshots from before this integration.
 - No DPF service claims or DPF landing pages were added. The owner hold in `docs/APPROVAL-HOLD.md` remains controlling.
 - Did not invent prices, arrival guarantees, reviews, ratings, certifications, or coverage. Existing certification-related assurance claims were left unchanged pending owner verification. Dispatch availability, ETA, scope, and pricing remain confirmed for the actual call.
 - The maintenance scheduling component lives in `partials/dispatch-steps-maintenance.partial` and is selected by `scripts/build_components.cjs`; generated pages were rebuilt through the normal component process.

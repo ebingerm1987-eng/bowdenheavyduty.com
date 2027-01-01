@@ -60,9 +60,9 @@ Top queries (imp/clicks/avg pos): `bowden heavy duty` 6/0/1.67 · `what issues w
 
 **Reading:** Bing constraint is clicks, not rank. Branded queries sit at pos 1.5–2.5 with 0 clicks — snippet/brand work (and the owner-side GBP/Bing Places claim) matters more than new pages for those.
 
-### Site inventory (2027-01-01): 88 HTML pages · 71 JSON-LD blocks · 64 sitemap URLs · 22 articles · 133 image-sitemap entries.
+### Site inventory (2027-01-01, after latest-main integration): 88 HTML pages · 72 JSON-LD blocks · 65 sitemap URLs · 22 articles · 134 image-sitemap entries.
 
-**Current PR status (2027-01-01):** PR #93 merged at `a89f575`. Earlier “unmerged” labels in this dated baseline and session log describe the snapshot when recorded. PR #94 remains open and unmerged; its branch changes are not live.
+**Current PR status (2027-01-01):** PR #93 merged at `a89f575`. PR #94 is the authorized merge target for this optimization pass; use the PR and subsequent Pages build for final merge/deployment state. Earlier “unmerged” labels in this dated baseline and session log describe the snapshot when recorded.
 
 ## 3. Monitoring cadence
 
@@ -88,7 +88,7 @@ Top queries (imp/clicks/avg pos): `bowden heavy duty` 6/0/1.67 · `what issues w
 **P0 — owner actions after PR #93 merged (`a89f575`)**
 - Request indexing (GSC apex + Bing apex): `/services/mobile-diesel-repair-gulf-county`, the 3 rewritten articles (HVAC, engine-performance, suspension), and the 6 phone-sweep pages (§2 flags). Owner-side, but agents must track and remind.
 - GSC removals for legacy URLs + `www.` variants (list in FOLLOW-UP); confirm www→apex 301 at host (owner).
-- PR #94 remains open and unmerged. No merge or deployment without explicit owner authorization.
+- PR #94 merge handoff: the owner authorized the merge on 2027-01-01; after the merge, confirm the Pages build and then request indexing for changed URLs. No other PR is authorized by this entry.
 - Use `docs/GSC-RECOVERY-RUNBOOK-2027-01-01.md` for the new `www` baseline and the repeatable production/GSC recovery procedure. Both supplied validation links required Google sign-in when fetched; their status is unknown, not passed.
 
 **P1 — blocked on owner service confirmation (ask once, then track; do not build without it)**
@@ -124,7 +124,7 @@ Top queries (imp/clicks/avg pos): `bowden heavy duty` 6/0/1.67 · `what issues w
 
 | # | Question | Why it matters | Asked |
 |---|---|---|---|
-| 1 | Merge PR #94? (integration, booking hardening, and trust-sensitive copy) | Current branch changes are not live until merged | 2027-01-01 |
+| 1 | PR #94 merge handoff (integration, booking hardening, trust-sensitive copy, and photo optimization) | Owner authorized the merge on 2027-01-01; execute only after final gates and push | 2027-01-01 |
 | 2 | Are welding, RV roof/paint, diesel refueling, farm equipment offered services? | Real Bing demand exists; pages need approved copy | 2027-01-01 |
 | 3 | Is DEF service offered? (site copy mentions it) | Remove mentions or confirm | 2026-12-31 |
 | 4 | MVAC-certified claim accurate + in scope? | Shared copy sitewide | 2026-12-31 |
@@ -179,7 +179,8 @@ Preview: extensionless URLs need the custom server (plain `python3 -m http.serve
 - **2027-01-01 — HVAC FAQ discovery pass:** added three visible FAQs to the existing high-impression weak-airflow article using answers already supported by its body copy, with matching `FAQPage` JSON-LD and a relevant mobile-truck link. This addresses the supplied Bing weak-AC query without changing the canonical URL, title, meta/social descriptions, modification dates, sitemap `lastmod`, or approved service scope. Focused visible/schema parity and the full gate set passed (site audit 88/71/64/47; deep QA 5,846 targets/762 fragments; components 88/88; Node 39/39; IndexNow 8/8). PR #92 is merged at `e182bfb`, PR #93 at `a89f575`, and PR #94 remains open and unmerged; no production or search-outcome claim is made.
 - **2027-01-01 — Tire, bus, and RV article question pass (PR #94 current branch):** added three body-supported visible FAQs and matching `FAQPage` JSON-LD to each existing canonical guide: semi-truck tires, buses, and RVs. Covered safety, dispatch intake, and shop/emergency limits without adding new URLs, metadata churn, or unsupported business claims. Exact visible/schema parity passed on 12 FAQ pairs across the four edited articles including HVAC; title/description/H1 uniqueness and substantive-paragraph checks were clean. Full gates passed (site audit 88/71/64/47; deep QA 5,846 targets/762 fragments; components 88/88; Node 39/39; IndexNow 8/8; diff check). PR #94 remains open and unmerged; no production or search-outcome claim is made.
 - **2027-01-01 — Pre-merge FAQ parity hardening:** strengthened `scripts/site_audit.py` to require non-empty FAQ entries and exact visible/schema parity for both questions and answers, not just answers. Sitewide validation passed 47 FAQPage nodes/235 pairs; a schema-only question drift negative test failed as expected and the article was restored byte-for-byte. No public page content changed in this QA-only follow-up. Full gates passed (site audit 88/71/64/47; deep QA 5,846 targets/762 fragments; components 88/88; Node 39/39; IndexNow 8/8; anti-slop report; diff check), and the corrected accessibility scan found no issues across 277 images, 130 controls, and 5,025 links. Google Doc twenty-fourth log appended and verified. No commit, push, merge, deployment, or production/search outcome is claimed.
-- **Next scheduled:** the owner is considering an interim performance review around **2027-01-03**; the regular 28-day re-measure remains around 2027-01-29 (GSC vs 907/17; Bing vs ~88/2). PR #94 remains unmerged; weekly snippet/anchor sweeps continue on any fresh owner-supplied data. Use the recovery runbook for the separate `www` baseline and owner validation checklist.
+- **2027-01-01 — PR #94 optimization prepared:** integrated latest `main` (`e182bfb`) while preserving the branch’s recovery/FAQ/alias/booking/audit work; retained the existing brake landing page with safer on-site/certification wording; optimized 48 referenced images by **2,217,369 bytes (22.76%)** with unchanged URLs/dimensions. Full per-file results: `docs/PHOTO-OPTIMIZATION-2027-01-01.md`. Image visual QA, format/dimension checks, site audit/deep QA/components/JavaScript/Node 39/IndexNow 8/diff checks, and extensionless HTTP smoke passed. No browser renderer was available for page-level visual QA. PR #94 is the sole authorized merge target at this entry; production deployment, indexing, ranking, and call outcomes remain unverified.
+- **Next scheduled:** the owner is considering an interim performance review around **2027-01-03**; the regular 28-day re-measure remains around 2027-01-29 (GSC vs 907/17; Bing vs ~88/2). Weekly snippet/anchor sweeps continue on any fresh owner-supplied data. Use the recovery runbook for the separate `www` baseline and owner validation checklist.
 
 ## 11. Data sources & access
 
