@@ -4655,6 +4655,7 @@ main > .section:nth-of-type(even) {
 .page-hero-bg[data-scene="jackson-county"] { --page-hero-photo: url("/assets/photos/shop/shop-034.webp"); }
 .page-hero-bg[data-scene="walton-county"] { --page-hero-photo: url("/assets/photos/roadside/vehicle-roadside-service.webp"); }
 .page-hero-bg[data-scene="holmes-county"] { --page-hero-photo: url("/assets/photos/roadside/roadside-team.webp"); }
+.page-hero-bg[data-scene="gulf-county"] { --page-hero-photo: url("/assets/photos/shop/shop-007.webp"); }
 .page-hero-bg[data-scene="fuel-bay"] { --page-hero-photo: url("/assets/photos/field/engine-scan-diagnostics.webp"); }
 .page-hero-bg[data-scene="egr-inspect"] { --page-hero-photo: url("/assets/photos/field/shop-engine-inspection.webp"); }
 .page-hero-bg[data-scene="winterize-bay"] { --page-hero-photo: url("/assets/photos/field/coolant-service.webp"); }
@@ -4697,6 +4698,7 @@ main > .section:nth-of-type(even) {
   .page-hero-bg[data-scene="jackson-county"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-034-600.webp"); }
   .page-hero-bg[data-scene="walton-county"] { --page-hero-photo: url("/assets/photos/roadside/responsive/vehicle-roadside-service-600.webp"); }
   .page-hero-bg[data-scene="holmes-county"] { --page-hero-photo: url("/assets/photos/roadside/responsive/roadside-team-600.webp"); }
+  .page-hero-bg[data-scene="gulf-county"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-007-600.webp"); }
   .page-hero-bg[data-scene="fuel-bay"] { --page-hero-photo: url("/assets/photos/field/responsive/engine-scan-diagnostics-600.webp"); }
   .page-hero-bg[data-scene="egr-inspect"] { --page-hero-photo: url("/assets/photos/field/responsive/shop-engine-inspection-600.webp"); }
   .page-hero-bg[data-scene="winterize-bay"] { --page-hero-photo: url("/assets/photos/field/responsive/coolant-service-600.webp"); }
