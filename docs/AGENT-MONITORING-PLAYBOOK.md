@@ -58,6 +58,8 @@ Top queries (imp/clicks/avg pos): `bowden heavy duty` 6/0/1.67 · `what issues w
 
 ### Site inventory (2027-01-01): 88 HTML pages · 71 JSON-LD blocks · 64 sitemap URLs · 22 articles · 133 image-sitemap entries.
 
+**Current PR status (2027-01-01):** PR #93 merged at `a89f575`. Earlier “unmerged” labels in this dated baseline and session log describe the snapshot when recorded. PR #94 remains open and unmerged; its branch changes are not live.
+
 ## 3. Monitoring cadence
 
 **Every session (daily agents)**
@@ -79,10 +81,10 @@ Top queries (imp/clicks/avg pos): `bowden heavy duty` 6/0/1.67 · `what issues w
 
 ## 4. Improvement backlog (dated, priority order)
 
-**P0 — unblock when owner merges PR #93**
+**P0 — owner actions after PR #93 merged (`a89f575`)**
 - Request indexing (GSC apex + Bing apex): `/services/mobile-diesel-repair-gulf-county`, the 3 rewritten articles (HVAC, engine-performance, suspension), and the 6 phone-sweep pages (§2 flags). Owner-side, but agents must track and remind.
-- Verify live: DPF-failure alias resolves to `/repairs/egr-repair`; Gulf page 200 with correct title; footer Gulf link sitewide.
 - GSC removals for legacy URLs + `www.` variants (list in FOLLOW-UP); confirm www→apex 301 at host (owner).
+- PR #94 remains open and unmerged. No merge or deployment without explicit owner authorization.
 
 **P1 — blocked on owner service confirmation (ask once, then track; do not build without it)**
 - Welding page — Bing: `welding panama city fl` 3 imp @5.67 + `welding shops in panama city florida` 1 @10. Note: legacy `/services/welding-fabrication` stub exists; a real page needs approved welding copy first.
@@ -117,7 +119,7 @@ Top queries (imp/clicks/avg pos): `bowden heavy duty` 6/0/1.67 · `what issues w
 
 | # | Question | Why it matters | Asked |
 |---|---|---|---|
-| 1 | Merge PR #93? (GSC pass + Gulf page + phone sweep) | Nothing in it is live until merged | 2027-01-01 |
+| 1 | Merge PR #94? (integration, booking hardening, and trust-sensitive copy) | Current branch changes are not live until merged | 2027-01-01 |
 | 2 | Are welding, RV roof/paint, diesel refueling, farm equipment offered services? | Real Bing demand exists; pages need approved copy | 2027-01-01 |
 | 3 | Is DEF service offered? (site copy mentions it) | Remove mentions or confirm | 2026-12-31 |
 | 4 | MVAC-certified claim accurate + in scope? | Shared copy sitewide | 2026-12-31 |
@@ -141,7 +143,7 @@ python3 scripts/site_audit.py
 python3 scripts/qa_check.py
 node scripts/build_components.cjs --check   # after edits: node scripts/build_components.cjs first
 node --check assets/main.js
-for t in scripts/test_*.cjs; do node "$t"; done   # 32 tests
+for t in scripts/test_*.cjs; do node "$t"; done   # 39 tests
 python3 scripts/test_indexnow.py            # 8 tests
 git diff --check
 ```
@@ -165,11 +167,14 @@ Preview: extensionless URLs need the custom server (plain `python3 -m http.serve
 - **2027-01-01 — Phone-in-snippet sweep (PR #93, unmerged):** `(850) 740-8081` appended to descriptions on auto-repair, axle-repair, hydraulics-repair, oil-fluid, coolant-system-repair, fleet (all 0-click pages lacking phone; titles unchanged; JSON-LD descriptions differ by design, untouched). Verified same pass: tire-repair/RV/diagnostics/PM/trailer/heavy-equipment snippets already carry phone (no churn); weak anchors = 0 sitewide; homepage `#business` schema complete (sameAs ×5, ContactPoint, OpeningHoursSpecification); engine-performance article already covers poor fuel economy.
 - **2027-01-01 — Playbook created** (this document) + Google Doc 17th log. Baselines §2 frozen for 28-day re-measure.
 - **2027-01-01 — Brief folded into `AGENTS.md`** (owner request): condensed mission, baselines, routine, priority queue, methods, and gate set now live in AGENTS.md's "Continuous-improvement brief" so any agent told to "just work on things" self-directs without specific instructions; this playbook remains the detailed companion (keep them in sync). Google Doc 18th log appended.
-- **Next scheduled:** 28 days post-merge re-measure (GSC vs 907/17; Bing vs ~88/2). Until merge, weekly snippet/anchor sweeps on any fresh owner-supplied data.
+- **2027-01-01 — PR #93 merged:** current main is `a89f575`; the Gulf page, rewritten articles, legacy-URL alias, snippets, and agent brief are no longer pending a PR #93 merge. Owner indexing, GSC removals, and www→apex checks remain separate.
+- **2027-01-01 — Trust-sensitive copy pass (PR #94 current branch):** qualified unsupported absolute claims about on-site scope, towing, timing, frequency, costs, tooling, and outcomes across 15 existing pages; synchronized visible FAQs with JSON-LD and updated only changed-page modification metadata/sitemap lastmod. Canonical URLs and protected coverage/dispatch/certification wording preserved. No new pages. Gates: audit/deep QA/components/syntax, Node 39/39, IndexNow 8/8, and focused canonical/FAQ parity checks passed. PR #94 is not merged or live.
+- **2027-01-01 — Trust-sensitive follow-up (PR #94 current branch):** expanded the claim-safety review to the branch diff’s 40 changed HTML pages, qualifying unsupported frequency, cost, tooling, timing, on-site repair/towing, and outcome claims while preserving approved coverage/dispatch/certification wording and canonical URLs. Exact visible/JSON-LD FAQ parity passed on 43 pages; modification dates changed only on changed articles, with 40 canonical sitemap and 39 existing image-sitemap lastmod updates. Final audit/deep-QA/components/syntax, Node 39/39, IndexNow 8/8, canonical/protected-copy, FAQ, containment, and diff checks passed. PR #94 remains open and unmerged; no production, ranking, indexing, or delivery outcome is claimed. Google Doc twenty-first log appended.
+- **Next scheduled:** PR #93 merged at `a89f575`; re-measure around 2027-01-29 (GSC vs 907/17; Bing vs ~88/2). PR #94 remains unmerged; weekly snippet/anchor sweeps continue on any fresh owner-supplied data.
 
 ## 11. Data sources & access
 
 - Google Search Console: **apex property** `bowdenheavyduty.com` (ignore `www`/legacy-property numbers — they lag the cleanup). Owner supplies exports; agents cannot pull GSC/BWT directly.
 - Bing Webmaster Tools: owner-supplied query/page exports.
 - Repo truth: `site-config.json` (NAP/coverage), `docs/FOLLOW-UP.md` (queue/history), `docs/SEO-CTR-PLAN-2026-12-31.md` (prior CTR plan), `docs/BING-VISIBILITY-RESEARCH-2026-12-31.md` (Bing research + owner checklist).
-- Google Doc mirror ID: `1iLHEHMgjVUREREe9FlhuHseyjbErcxgUkbaHXyL4HrM` (append numbered progress logs; 16 logs through 2027-01-01).
+- Google Doc mirror ID: `1iLHEHMgjVUREREe9FlhuHseyjbErcxgUkbaHXyL4HrM` (append numbered progress logs; twenty-first entry appended 2027-01-01).
