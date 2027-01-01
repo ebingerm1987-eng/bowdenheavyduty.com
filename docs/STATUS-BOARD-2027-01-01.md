@@ -12,6 +12,7 @@ Legend: **[DONE]** verified · **[BLOCKED]** waiting on merge/owner ·
 ## A. DONE & VERIFIED this cycle (branch arena/2b46a2f4, PR #103)
 
 | inputmode/enterkeyhint on tel inputs + sitewide fact-consistency verification | committed f38fabd; gates green |
+| Six over-155 descriptions fixed + trailer-repair title → dispatch framing (snippet hold owner-lifted) | committed this pass; gates green; see SEO-QUERY-MAPPING “Snippet hold lifted” |
 
 | Item | Evidence |
 |---|---|

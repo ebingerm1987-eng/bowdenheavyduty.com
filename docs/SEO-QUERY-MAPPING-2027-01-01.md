@@ -110,3 +110,11 @@ Added three additional contextual links from different relevant source pages: th
 The changed pages' `lastmod` values in `sitemap.xml` and `image-sitemap.xml` are set to 2027-01-01. Repository validation checks structure, metadata, links, schema, and tests; it does not prove production indexing, rankings, form delivery, or calls.
 
 After the normal authorized deployment, verify the live pages and form delivery, then monitor the apex Search Console property in 28-day windows. Submit changed URLs through the appropriate discovery workflow only when live bytes match the deployed commit. Reassess impressions, clicks, CTR, and calls without promising a ranking change.
+
+## Snippet hold lifted — targeted CTR fixes — 2027-01-01 (owner instruction)
+
+The owner (2027-01-01) stated: "If you understand what you're working with, the company, and we're not offering deals — work on the stuff that needs work… I don't know about a snippet hold." The 2027-01-29 re-measure still stands as the judgment point for any broad rewrite, but the hold no longer blocks targeted fixes. Applied this pass (seven files, og/twitter parity kept, no claims added):
+
+- Six descriptions were over the documented 120–155-char ceiling (mobile SERP truncation was eating the phone number): `/articles/signs-your-automobile-has-an-engine-performance-issue` (159→143), `/articles/when-should-you-call-roadside-services-for-suspension-problems` (159→138), `/repairs/brake-repair` (160→142), `/repairs/hydraulics-repair` (170→139), `/repairs/oil-fluid` (164→146), `/services/auto-repair` (166→142). Each keeps its query phrase, facts and dispatch phone.
+- `/services/trailer-repair` title changed `24 Hour Mobile Trailer Repair Service | Panama City FL` → `24/7 Dispatch Mobile Trailer Repair | Panama City FL` (52c): "24 Hour … Service" read as 24/7 *shop* availability, which contradicts the dispatch-only 24/7 rule; dispatch framing matches the rest of the site.
+- Full sweep confirmed: no other description exceeds 155; all titles ≤60; no #1/cheapest/guaranteed/free-estimate wording anywhere; no DPF content; six county/corridor titles untouched. Gates green; 2027-01-29 re-measure (21,400/92/0.4%/pos-27 baseline) is the judge of whether further snippet work is warranted.
