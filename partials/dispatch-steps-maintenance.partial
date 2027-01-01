@@ -1,0 +1,9 @@
+<div class="subpage-steps" role="region" aria-labelledby="dispatch-steps-heading">
+  <h3 class="subpage-steps-heading" id="dispatch-steps-heading">How to Schedule Service</h3>
+  <div class="steps-grid--3">
+    <div class="subpage-step-card"><span class="subpage-step-num" aria-hidden="true">1</span><h4>Call or request service</h4><p>Call <a href="{{phone_href}}">{{phone_display}}</a> (24/7 dispatch) or use the service request form. Share your yard or jobsite location, vehicle or unit type, and the service you need.</p></div>
+    <div class="subpage-step-card"><span class="subpage-step-num" aria-hidden="true">2</span><h4>Dispatch confirms</h4><p>Dispatch reviews the location, unit count, due services, current availability, service window, scope, and pricing before scheduling the visit.</p></div>
+    <div class="subpage-step-card"><span class="subpage-step-num" aria-hidden="true">3</span><h4>On-site service</h4><p>A technician comes to your yard, depot, or jobsite to complete the scheduled service and flag any condition that needs attention.</p></div>
+  </div>
+  <p class="subpage-ready-note"><strong>What to have ready:</strong> your location, vehicle year/make/model, number of units, due services or maintenance intervals, and a preferred service window. <strong>Truck down now?</strong> Call <a href="{{phone_href}}">{{phone_display}}</a> instead of waiting for a form reply; pull over safely first.</p>
+</div>

@@ -56,5 +56,7 @@ jobs:
         run: node --test scripts/test_review_search.cjs
       - name: Test responsive review carousel
         run: node --test scripts/test_reviews_slider.cjs
+      - name: Test bookings API fallback
+        run: node --test scripts/test_bookings_api.cjs
       - name: Check legacy bookings backend module syntax
         run: node --input-type=module --check < functions/api/bookings.js

@@ -16,6 +16,13 @@ const I10_DISPATCH_PAGES = new Set([
   'services/i-10-truck-repair-marianna.html',
   'services/i-10-truck-repair-ponce-de-leon-tallahassee.html'
 ]);
+// Scheduled oil, lube and PM pages need intake and scheduling guidance rather
+// than breakdown-only steps. Keep this in the component build, not in generated HTML.
+const MAINTENANCE_DISPATCH_PAGES = new Set([
+  'services/preventive-maintenance.html',
+  'repairs/oil-fluid.html',
+  'repairs/express-lube.html'
+]);
 const checkOnly = process.argv.includes('--check');
 const config = JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf8'));
 
@@ -229,7 +236,11 @@ function transformPage(html, relativePath) {
     // The lockout page has bespoke safety steps; do not replace them with the
     // generic repair-flow partial when its markup changes.
     if (relativePath !== 'services/truck-lockout-assistance.html') {
-      const dispatchPartial = I10_DISPATCH_PAGES.has(relativePath) ? 'dispatch-steps-i10' : 'dispatch-steps';
+      const dispatchPartial = I10_DISPATCH_PAGES.has(relativePath)
+        ? 'dispatch-steps-i10'
+        : MAINTENANCE_DISPATCH_PAGES.has(relativePath)
+          ? 'dispatch-steps-maintenance'
+          : 'dispatch-steps';
       html = applyComponent(
         html,
         'dispatch-steps',

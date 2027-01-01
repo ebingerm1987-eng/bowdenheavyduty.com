@@ -9,13 +9,15 @@ dispatch dashboard with printable work orders at `/dispatch.html`.
 
 ## Required Cloudflare bindings
 
-Two bindings must be configured in the Cloudflare Pages project
-(**Project settings → Functions → Bindings**) before the booking system
-works end to end.
+For the D1-backed dispatch path, configure these two bindings in the
+Cloudflare Pages project (**Project settings → Functions → Bindings**).
+A separately approved `WEB3FORMS_ACCESS_KEY` binding is optional for the
+server-side fallback; it is not required by the current browser-to-Web3Forms
+contact and fleet forms.
 
 ### 1. `DB` — Cloudflare D1 database
 
-The bookings API stores every submitted service request in a D1 database.
+For API-created bookings, the bookings API stores each request in a D1 database.
 
 **Setup steps:**
 
@@ -64,17 +66,28 @@ These submissions do not go to the legacy Cloudflare `/api/bookings` backend
 or appear in the dispatch dashboard. The dispatch dashboard still requires a
 separately deployed compatible backend.
 
+The dormant API also contains a server-side Web3Forms fallback for use if the
+owner later approves that separate Cloudflare backend. Web3Forms' official
+[troubleshooting guidance](https://docs.web3forms.com/getting-started/troubleshooting)
+states that server-side calls require a paid plan and server-IP allowlisting;
+a browser access key alone does not authorize this fallback. Before enabling
+it, configure `WEB3FORMS_ACCESS_KEY`, obtain the required provider approval,
+and send a marked test from the deployed Cloudflare environment. The fallback
+now sends JSON, removes the no-JavaScript redirect, and confirms success only
+when both HTTP and Web3Forms report success. No live fallback submission has
+been made. The production browser forms continue to call Web3Forms directly.
+
 ## How it works
 
 | Request | Description |
 | --- | --- |
-| `POST /api/bookings` | Public — creates a booking. Returns `{ ok, id, status }` on success. |
+| `POST /api/bookings` | Public — creates an API booking. D1 success returns `{ ok, id, status }`; an approved Web3Forms fallback returns `{ ok, fallback, message }`. |
 | `POST /api/bookings` with `{ "action": "auth", "dispatch_pin": "..." }` | Verifies the dispatch PIN (used by the dashboard login). |
-| `GET /api/bookings` with the `X-Dispatch-PIN` header | Lists bookings, newest first (PIN required; header-only — the legacy `?pin=` query is no longer accepted). Cross-origin access is restricted to the two site origins; same-origin calls are unaffected. |
+| `GET /api/bookings` with the `X-Dispatch-PIN` header | Lists bookings, newest first (PIN required; header-only — the legacy `?pin=` query is no longer accepted). Cross-origin access is permitted only for the canonical apex origin; same-origin calls are unaffected. |
 | `PATCH /api/bookings` with the `X-Dispatch-PIN` header and `{ id, status }` | Updates a booking status — `new`, `dispatched`, or `completed` (PIN required). |
 
-The Fleet Account Application and dispatch dashboard call `/api/bookings`;
-the service-request wizard submits directly to Web3Forms instead. The dispatch dashboard keeps
+The fleet account application and service-request wizard submit directly to
+Web3Forms. Only the dispatch dashboard calls `/api/bookings`. The dispatch dashboard keeps
 the entered PIN in page memory while it lists and updates bookings. The
 work-order editor calculates a customer receipt in the browser and opens the
 browser print dialog; receipt line items are not stored in D1.
@@ -83,11 +96,15 @@ browser print dialog; receipt line items are not stored in D1.
 
 Do not follow these steps for the current GitHub Pages/GoDaddy site unless the owner explicitly chooses to host a separate Cloudflare Pages backend.
 
-1. Deploy the site to Cloudflare Pages.
-2. Open the homepage and submit a test booking through the wizard.
-3. Visit `/dispatch.html`, enter the `DISPATCH_PIN`, and confirm the test
+1. Configure and test rate limiting for public booking creation and dispatch
+   PIN verification before exposing a separate backend.
+2. Deploy the site to Cloudflare Pages.
+3. Send a marked test directly to the deployed `/api/bookings` endpoint. Do
+   not use the current browser wizard for this check: it submits directly to
+   Web3Forms and therefore will not create a D1 booking.
+4. Visit `/dispatch.html`, enter the `DISPATCH_PIN`, and confirm the test
    booking appears.
-4. Update its status and confirm the change persists.
+5. Update its status and confirm the change persists.
 
 If bookings do not appear in the dashboard, check that the `DB` binding is
 attached to the Pages project and that the `DISPATCH_PIN` value matches.

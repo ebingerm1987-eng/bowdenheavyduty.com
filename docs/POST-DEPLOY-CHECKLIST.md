@@ -8,6 +8,8 @@
 
 > **Current hosting finding (updated 2026-12-18):** GitHub Pages publishes legacy `main:/` at `bowdenheavyduty.com` with HTTPS enforced. The owner confirms GoDaddy is registrar/DNS only and points the domain to GitHub Pages; Read-only DNS queries on 2026-12-18 confirmed the GitHub Pages web records; mailbox forwarding and delivery remain unverified (see `BOOKING-SETUP.md`). After PR #41 merged, the Pages API reported `status=built` for merge commit `89336f3a42b1fe179b9b7b32b34ec3a8f225c9ae`, and the owner confirmed the page/image issue is fixed. The production fix is owner-confirmed; no independent post-deploy browser/network audit was performed here. Do not change DNS or treat Cloudflare as active.
 
+> **2027-01-01 recovery addendum:** The owner-supplied 3-month screenshots use the separate `www` property (90 clicks / 21.2K impressions / 0.4% CTR / position 27). Use [`GSC-RECOVERY-RUNBOOK-2027-01-01.md`](GSC-RECOVERY-RUNBOOK-2027-01-01.md) for the exact evidence tables, live HTTP/redirect procedure, validation-link limitation, and owner checklist. GitHub Pages does not apply `_redirects`; a noindex meta-refresh alias is not a 301. Do not claim `www` consolidation, `/contact.html` canonicalization, indexing, or validation from source checks or a successful Pages build.
+
 ## Findings and safe edits
 
 ### Coverage and ZIP lookup

@@ -26,6 +26,16 @@ function setup(fetch, search = '') {
     { value: 'emergency-roadside' },
     { value: 'truck-trailer-lockout' },
     { value: 'diesel-repair' },
+    { value: 'electrical-repair' },
+    { value: 'egr-repair' },
+    { value: 'axle-repair' },
+    { value: 'brake-repair' },
+    { value: 'hydraulics-repair' },
+    { value: 'tire-repair' },
+    { value: 'bus-repair' },
+    { value: 'oil-change' },
+    { value: 'trailer-repair' },
+    { value: 'heavy-equipment-repair' },
     { value: 'other' },
   ];
   const date = field('2027-01-02');
@@ -71,6 +81,19 @@ test('contact page hosts the wizard and shared Web3Forms config; homepage links 
     assert.match(contactHtml, new RegExp(`name="${name}"`));
   }
   assert.match(contactHtml, /<option value="truck-trailer-lockout">Truck &amp; Trailer Lockout Assistance<\/option>/);
+  for (const value of ['electrical-repair', 'egr-repair', 'axle-repair', 'brake-repair', 'hydraulics-repair', 'tire-repair', 'bus-repair', 'oil-change', 'trailer-repair', 'heavy-equipment-repair']) {
+    assert.ok(contactHtml.includes(`<option value="${value}">`), `missing service option: ${value}`);
+  }
+  const serviceMap = wizardCode.match(/const SERVICES = \{([\s\S]*?)\};/);
+  assert.ok(serviceMap, 'booking service map must exist');
+  const serviceSelect = contactHtml.match(/<select id="w_service"[\s\S]*?<\/select>/);
+  assert.ok(serviceSelect, 'service select must exist');
+  for (const match of serviceSelect[0].matchAll(/<option value="([^"]+)"/g)) {
+    if (match[1]) assert.ok(serviceMap[1].includes(`'${match[1]}':`), `missing service label: ${match[1]}`);
+  }
+  for (const match of serviceMap[1].matchAll(/^\s*'([^']+)':/gm)) {
+    assert.ok(serviceSelect[0].includes(`<option value="${match[1]}">`), `missing service option: ${match[1]}`);
+  }
   assert.match(source, /const WEB3FORMS_ENDPOINT = 'https:\/\/api\.web3forms\.com\/submit'/);
   assert.match(source, /const WEB3FORMS_ACCESS_KEY = '[0-9a-f-]+'/);
 
@@ -93,6 +116,35 @@ test('lockout page preselects only the requested service in the inquiry wizard',
 
   const unknown = setup(async () => { throw new Error('request should not be sent'); }, '?service=unrecognized');
   assert.equal(unknown.service.value, 'diesel-repair');
+});
+
+test('priority article and landing-page requests preselect their matching service', () => {
+  const pages = {
+    'articles/mobile-tire-repair-semi-trucks.html': { service: 'tire-repair', previous: 'diesel-repair' },
+    'repairs/tire-repair.html': { service: 'tire-repair', previous: 'diesel-repair' },
+    'articles/mobile-bus-repair-near-me.html': { service: 'bus-repair', previous: 'diesel-repair' },
+    'services/bus-repair.html': { service: 'bus-repair', previous: 'diesel-repair' },
+    'repairs/diagnostics-electrical-repair.html': { service: 'electrical-repair', previous: 'diesel-repair' },
+    'repairs/egr-repair.html': { service: 'egr-repair', previous: 'diesel-repair' },
+    'repairs/axle-repair.html': { service: 'axle-repair', previous: 'diesel-repair' },
+    'repairs/hydraulics-repair.html': { service: 'hydraulics-repair', previous: 'diesel-repair' },
+    'repairs/oil-fluid.html': { service: 'oil-change', previous: 'fleet-maintenance' },
+    'repairs/express-lube.html': { service: 'oil-change', previous: 'fleet-maintenance' },
+    'services/trailer-repair.html': { service: 'trailer-repair' },
+    'services/heavy-equipment-repair.html': { service: 'heavy-equipment-repair' },
+    'articles/trailer-down-on-i-10.html': { service: 'trailer-repair' },
+    'articles/skid-steer-down-at-the-jobsite.html': { service: 'heavy-equipment-repair' },
+    // The repairs hub retains its general diesel request alongside the brake-specific action.
+    'repairs.html': { service: 'brake-repair' },
+  };
+  for (const [filename, { service, previous }] of Object.entries(pages)) {
+    const app = setup(async () => { throw new Error('request should not be sent'); }, `?service=${service}`);
+    assert.equal(app.service.value, service);
+    const html = fs.readFileSync(filename, 'utf8');
+    assert.ok(html.includes(`/contact?service=${service}#service-form`), filename);
+    if (previous) assert.ok(!html.includes(`/contact?service=${previous}#service-form`), filename);
+  }
+  assert.ok(fs.readFileSync('repairs.html', 'utf8').includes('/contact?service=diesel-repair#service-form'));
 });
 
 test('validates steps, submits all fields, and handles success', async () => {
@@ -162,7 +214,7 @@ test('API failures, invalid responses, and network errors show dispatch fallback
   }
 });
 
-test('blocks duplicate submissions while a request is in flight', async () => {
+test('blocks duplicate submissions in flight and after success until the request is edited', async () => {
   let calls = 0, resolve;
   const app = setup(() => { calls++; return new Promise(r => { resolve = r; }); });
   advance(app);
@@ -172,7 +224,12 @@ test('blocks duplicate submissions while a request is in flight', async () => {
   assert.equal(app.submit.disabled, true);
   resolve({ ok: true, json: async () => ({ success: true }) });
   await request;
+  assert.equal(app.submit.disabled, true);
+  await app.submit.listeners.click();
+  assert.equal(calls, 1);
+  app.wizard.listeners.change();
   assert.equal(app.submit.disabled, false);
+  assert.equal(app.success.hidden, true);
   let prevented = false;
   app.form.listeners.submit({ preventDefault() { prevented = true; } });
   assert.equal(prevented, true);

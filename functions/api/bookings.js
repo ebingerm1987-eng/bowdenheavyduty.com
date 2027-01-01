@@ -5,9 +5,11 @@
  * Bindings required (see BOOKING-SETUP.md):
  *   - DB   : a Cloudflare D1 database binding (created in the Pages project)
  *   - DISPATCH_PIN : env var used to protect the dispatch dashboard
+ *   - WEB3FORMS_ACCESS_KEY : optional server-side fallback key; Web3Forms
+ *     requires provider approval, a paid plan, and server-IP allowlisting.
  *
- * If the D1 binding is not configured, new bookings are gracefully forwarded
- * to Web3Forms so the site keeps collecting requests without any downtime.
+ * If D1 is unavailable, bookings can be forwarded to Web3Forms only when
+ * that separately approved fallback is configured.
  *
  * Note: this function is dormant on GitHub Pages (Pages does not run
  * Functions); it is retained for a separate Cloudflare Pages deployment.
@@ -34,10 +36,11 @@ function pinMatches(a, b) {
   return diff === 0;
 }
 
-/** Parse a JSON request body, returning {} on failure. */
+/** Parse a JSON object, returning {} for malformed or non-object bodies. */
 async function readJson(request) {
   try {
-    return await request.json();
+    const body = await request.json();
+    return body && typeof body === 'object' && !Array.isArray(body) ? body : {};
   } catch {
     return {};
   }
@@ -142,16 +145,23 @@ async function forwardToWeb3Forms(payload, env) {
     return { ok: false, fallback: false, message: 'No D1 binding and no Web3Forms access key configured.' };
   }
   try {
-    const formData = new URLSearchParams();
-    formData.append('access_key', accessKey);
-    formData.append('subject', 'New 24/7 Service Request - Bowden Heavy Duty');
-    formData.append('redirect', 'https://bowdenheavyduty.com/thanks');
+    const submission = {
+      access_key: accessKey,
+      subject: 'New 24/7 Service Request - Bowden Heavy Duty',
+    };
     for (const [key, value] of Object.entries(payload)) {
       if (value == null || value === '') continue;
-      formData.append(key, String(value));
+      submission[key] = String(value);
     }
-    const res = await fetch(WEB3FORMS_URL, { method: 'POST', body: formData });
-    if (res.ok) {
+    const res = await fetch(WEB3FORMS_URL, {
+      method: 'POST',
+      headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify(submission),
+    });
+    const result = await res.json().catch(() => null);
+    // Web3Forms can return HTTP 200 with success: false. Only an explicit
+    // successful response may be reported as a confirmed booking.
+    if (res.ok && result && result.success === true) {
       return { ok: true, fallback: true, message: 'Booking received via Web3Forms fallback.' };
     }
     return { ok: false, fallback: true, message: 'Web3Forms fallback submission failed.' };
@@ -170,8 +180,8 @@ export default async function handler(request, ctx) {
   const db = env.DB;
   const method = (request.method || 'GET').toUpperCase();
 
-  // Same-origin API in production; restrict cross-origin access to our own
-  // origins instead of wildcarding the world.
+  // Same-origin API in production; permit cross-origin reads only from the
+  // canonical site origin instead of wildcarding the world.
   const ALLOWED_ORIGINS = new Set([
     'https://bowdenheavyduty.com', // apex is the only origin; www 301-redirects here
   ]);
@@ -312,11 +322,15 @@ export default async function handler(request, ctx) {
         JSON.stringify({ ok: true, id: booking.id, status: booking.status }),
         { status: 201, headers: { 'Content-Type': 'application/json', ...corsHeaders } }
       );
-    } catch (err) {
-      // If D1 is misconfigured at query time, fall back gracefully.
+    } catch {
+      // If D1 is misconfigured at query time, fall back gracefully without
+      // exposing storage details or returning contradictory status fields.
       const fallback = await forwardToWeb3Forms(booking, env);
+      const result = fallback.ok
+        ? fallback
+        : { ok: false, fallback: fallback.fallback, error: 'Booking could not be confirmed.' };
       return new Response(
-        JSON.stringify({ ok: false, error: 'Could not store booking locally.', detail: String(err.message || err), ...fallback }),
+        JSON.stringify(result),
         { status: fallback.ok ? 200 : 503, headers: { 'Content-Type': 'application/json', ...corsHeaders } }
       );
     }

@@ -50,13 +50,19 @@
 | DOT-requirements article | 0 | 3 | watch |
 | `/company/privacy-policy`, `/contact.html`, `/services/preventive-maintenance` | 0 | 1 ea | negligible |
 
+### Rebuild recovery addendum — owner-supplied `www` property, 2027-01-01
+
+**3 months ending 2026-12-30, Web (text): 90 clicks / 21.2K impressions / 0.4% CTR / average position 27.** This is a separate `www`-property baseline; do not compare it directly with the earlier apex snapshots without matching property, dates, and filters. The supplied Pages view includes legacy `/repairs/performance-ecm-tuning` (11 clicks/927 impressions) and `/repairs/egr-dpf-repair` (3/1,323), so recovery must address host redirects, GSC removals/validation, and canonical indexing rather than creating DPF or ECM-tuning service pages. The complete page/query tables, supplied validation-link status, safe source fix, and owner checklist are in [`GSC-RECOVERY-RUNBOOK-2027-01-01.md`](GSC-RECOVERY-RUNBOOK-2027-01-01.md).
+
 ### Bing Webmaster — supplied 2027-01-01 (≈88 imp / 2 clicks; positions mostly 1–10)
 
 Top queries (imp/clicks/avg pos): `bowden heavy duty` 6/0/1.67 · `what issues will an engine with a performance problem potentially have` 5/0/5.60 · `bowden heavy duty, panama city` 4/0/1.50 · `mobile diesel refueling panama city, fl` 3/0/2.00 · `welding panama city fl` 3/0/5.67 · `rv roof repair in panama city florida` 3/0/7.00 · `mobile diagnostics and electrical repair panama city` **2/1/1.00** · `diesel equipment services and inspections` 2/0/2.50 · `diesel equipment services` 2/0/2.00 · `ford chassis rv drive train repair in the panama city beach area panama city` **2/1/3.00** · `bowden mechanical` 2/0/2.50 · `what causes deformation of a dpf` 2/0/10.00 · plus ~50 one-impression queries (tire near-me variants, `dot truck inspection in panama city fl on hwy 77` @3.0, `farm equipment repair florida panhandle` @5.0, `hydraulic repair near youngstown florida` @3.0, `bulk lube services in panama city florida` @2.0, `diesel mechanic near me` @4.0, several DPF queries to ignore).
 
 **Reading:** Bing constraint is clicks, not rank. Branded queries sit at pos 1.5–2.5 with 0 clicks — snippet/brand work (and the owner-side GBP/Bing Places claim) matters more than new pages for those.
 
-### Site inventory (2027-01-01): 88 HTML pages · 71 JSON-LD blocks · 64 sitemap URLs · 22 articles · 133 image-sitemap entries.
+### Site inventory (2027-01-01, after latest-main integration): 88 HTML pages · 72 JSON-LD blocks · 65 sitemap URLs · 22 articles · 134 image-sitemap entries.
+
+**Current PR status (2027-01-01):** PR #93 merged at `a89f575`. PR #94 is the authorized merge target for this optimization pass; use the PR and subsequent Pages build for final merge/deployment state. Earlier “unmerged” labels in this dated baseline and session log describe the snapshot when recorded.
 
 ## 3. Monitoring cadence
 
@@ -73,16 +79,17 @@ Top queries (imp/clicks/avg pos): `bowden heavy duty` 6/0/1.67 · `what issues w
 - Schema spot-check: `#business` AutoRepair entity (sameAs, ContactPoint, OpeningHoursSpecification) verified complete 2027-01-01 — re-verify after any schema edit.
 
 **Every 28 days after a merge**
-- Re-measure GSC + Bing vs §2 baselines (apex properties, not legacy/`www`).
+- Re-measure GSC + Bing vs the matching §2 baseline. Keep apex measurements separate from the `www` recovery addendum; never mix properties when calculating a trend.
 - Record: impressions, clicks, CTR, top movers, zero-click pages. Update §2 with a dated addendum (never overwrite the original baseline — add "Re-measure YYYY-MM-DD" lines).
 - Decide next snippet/content pass from the data, not hunches.
 
 ## 4. Improvement backlog (dated, priority order)
 
-**P0 — unblock when owner merges PR #93**
+**P0 — owner actions after PR #93 merged (`a89f575`)**
 - Request indexing (GSC apex + Bing apex): `/services/mobile-diesel-repair-gulf-county`, the 3 rewritten articles (HVAC, engine-performance, suspension), and the 6 phone-sweep pages (§2 flags). Owner-side, but agents must track and remind.
-- Verify live: DPF-failure alias resolves to `/repairs/egr-repair`; Gulf page 200 with correct title; footer Gulf link sitewide.
 - GSC removals for legacy URLs + `www.` variants (list in FOLLOW-UP); confirm www→apex 301 at host (owner).
+- PR #94 merge handoff: the owner authorized the merge on 2027-01-01; after the merge, confirm the Pages build and then request indexing for changed URLs. No other PR is authorized by this entry.
+- Use `docs/GSC-RECOVERY-RUNBOOK-2027-01-01.md` for the new `www` baseline and the repeatable production/GSC recovery procedure. Both supplied validation links required Google sign-in when fetched; their status is unknown, not passed.
 
 **P1 — blocked on owner service confirmation (ask once, then track; do not build without it)**
 - Welding page — Bing: `welding panama city fl` 3 imp @5.67 + `welding shops in panama city florida` 1 @10. Note: legacy `/services/welding-fabrication` stub exists; a real page needs approved welding copy first.
@@ -117,7 +124,7 @@ Top queries (imp/clicks/avg pos): `bowden heavy duty` 6/0/1.67 · `what issues w
 
 | # | Question | Why it matters | Asked |
 |---|---|---|---|
-| 1 | Merge PR #93? (GSC pass + Gulf page + phone sweep) | Nothing in it is live until merged | 2027-01-01 |
+| 1 | PR #94 merge handoff (integration, booking hardening, trust-sensitive copy, and photo optimization) | Owner authorized the merge on 2027-01-01; execute only after final gates and push | 2027-01-01 |
 | 2 | Are welding, RV roof/paint, diesel refueling, farm equipment offered services? | Real Bing demand exists; pages need approved copy | 2027-01-01 |
 | 3 | Is DEF service offered? (site copy mentions it) | Remove mentions or confirm | 2026-12-31 |
 | 4 | MVAC-certified claim accurate + in scope? | Shared copy sitewide | 2026-12-31 |
@@ -141,7 +148,7 @@ python3 scripts/site_audit.py
 python3 scripts/qa_check.py
 node scripts/build_components.cjs --check   # after edits: node scripts/build_components.cjs first
 node --check assets/main.js
-for t in scripts/test_*.cjs; do node "$t"; done   # 32 tests
+for t in scripts/test_*.cjs; do node "$t"; done   # 39 tests
 python3 scripts/test_indexnow.py            # 8 tests
 git diff --check
 ```
@@ -165,11 +172,19 @@ Preview: extensionless URLs need the custom server (plain `python3 -m http.serve
 - **2027-01-01 — Phone-in-snippet sweep (PR #93, unmerged):** `(850) 740-8081` appended to descriptions on auto-repair, axle-repair, hydraulics-repair, oil-fluid, coolant-system-repair, fleet (all 0-click pages lacking phone; titles unchanged; JSON-LD descriptions differ by design, untouched). Verified same pass: tire-repair/RV/diagnostics/PM/trailer/heavy-equipment snippets already carry phone (no churn); weak anchors = 0 sitewide; homepage `#business` schema complete (sameAs ×5, ContactPoint, OpeningHoursSpecification); engine-performance article already covers poor fuel economy.
 - **2027-01-01 — Playbook created** (this document) + Google Doc 17th log. Baselines §2 frozen for 28-day re-measure.
 - **2027-01-01 — Brief folded into `AGENTS.md`** (owner request): condensed mission, baselines, routine, priority queue, methods, and gate set now live in AGENTS.md's "Continuous-improvement brief" so any agent told to "just work on things" self-directs without specific instructions; this playbook remains the detailed companion (keep them in sync). Google Doc 18th log appended.
-- **Next scheduled:** 28 days post-merge re-measure (GSC vs 907/17; Bing vs ~88/2). Until merge, weekly snippet/anchor sweeps on any fresh owner-supplied data.
+- **2027-01-01 — PR #93 merged:** current main is `a89f575`; the Gulf page, rewritten articles, legacy-URL alias, snippets, and agent brief are no longer pending a PR #93 merge. Owner indexing, GSC removals, and www→apex checks remain separate.
+- **2027-01-01 — Trust-sensitive copy pass (PR #94 current branch):** qualified unsupported absolute claims about on-site scope, towing, timing, frequency, costs, tooling, and outcomes across 15 existing pages; synchronized visible FAQs with JSON-LD and updated only changed-page modification metadata/sitemap lastmod. Canonical URLs and protected coverage/dispatch/certification wording preserved. No new pages. Gates: audit/deep QA/components/syntax, Node 39/39, IndexNow 8/8, and focused canonical/FAQ parity checks passed. PR #94 is not merged or live.
+- **2027-01-01 — Trust-sensitive follow-up (PR #94 current branch):** expanded the claim-safety review to the branch diff’s 40 changed HTML pages, qualifying unsupported frequency, cost, tooling, timing, on-site repair/towing, and outcome claims while preserving approved coverage/dispatch/certification wording and canonical URLs. Exact visible/JSON-LD FAQ parity passed on 43 pages; modification dates changed only on changed articles, with 40 canonical sitemap and 39 existing image-sitemap lastmod updates. Final audit/deep-QA/components/syntax, Node 39/39, IndexNow 8/8, canonical/protected-copy, FAQ, containment, and diff checks passed. PR #94 remains open and unmerged; no production, ranking, indexing, or delivery outcome is claimed. Google Doc twenty-first log appended.
+- **2027-01-01 — Rebuild/`www` GSC recovery:** added the owner-supplied 3-month `www` baseline (90 clicks / 21.2K impressions / 0.4% CTR / position 27) and a repeatable recovery runbook. Added a neutral dispatch-phone fallback to all 21 registered noindex legacy aliases and an audit guard requiring it; no canonical, sitemap, redirect-target, booking, or service-scope changes. Live text fetches reached expected current content on tested apex/`www` and legacy routes but did not prove HTTP 301s; both validation links required sign-in. Site audit passed (88 pages/71 JSON-LD/64 sitemap URLs/47 responsive images). PR #94 remains open and unmerged; no deployment, indexing, ranking, validation, or call outcome is claimed.
+- **2027-01-01 — HVAC FAQ discovery pass:** added three visible FAQs to the existing high-impression weak-airflow article using answers already supported by its body copy, with matching `FAQPage` JSON-LD and a relevant mobile-truck link. This addresses the supplied Bing weak-AC query without changing the canonical URL, title, meta/social descriptions, modification dates, sitemap `lastmod`, or approved service scope. Focused visible/schema parity and the full gate set passed (site audit 88/71/64/47; deep QA 5,846 targets/762 fragments; components 88/88; Node 39/39; IndexNow 8/8). PR #92 is merged at `e182bfb`, PR #93 at `a89f575`, and PR #94 remains open and unmerged; no production or search-outcome claim is made.
+- **2027-01-01 — Tire, bus, and RV article question pass (PR #94 current branch):** added three body-supported visible FAQs and matching `FAQPage` JSON-LD to each existing canonical guide: semi-truck tires, buses, and RVs. Covered safety, dispatch intake, and shop/emergency limits without adding new URLs, metadata churn, or unsupported business claims. Exact visible/schema parity passed on 12 FAQ pairs across the four edited articles including HVAC; title/description/H1 uniqueness and substantive-paragraph checks were clean. Full gates passed (site audit 88/71/64/47; deep QA 5,846 targets/762 fragments; components 88/88; Node 39/39; IndexNow 8/8; diff check). PR #94 remains open and unmerged; no production or search-outcome claim is made.
+- **2027-01-01 — Pre-merge FAQ parity hardening:** strengthened `scripts/site_audit.py` to require non-empty FAQ entries and exact visible/schema parity for both questions and answers, not just answers. Sitewide validation passed 47 FAQPage nodes/235 pairs; a schema-only question drift negative test failed as expected and the article was restored byte-for-byte. No public page content changed in this QA-only follow-up. Full gates passed (site audit 88/71/64/47; deep QA 5,846 targets/762 fragments; components 88/88; Node 39/39; IndexNow 8/8; anti-slop report; diff check), and the corrected accessibility scan found no issues across 277 images, 130 controls, and 5,025 links. Google Doc twenty-fourth log appended and verified. No commit, push, merge, deployment, or production/search outcome is claimed.
+- **2027-01-01 — PR #94 optimization prepared:** integrated latest `main` (`e182bfb`) while preserving the branch’s recovery/FAQ/alias/booking/audit work; retained the existing brake landing page with safer on-site/certification wording; optimized 48 referenced images by **2,217,369 bytes (22.76%)** with unchanged URLs/dimensions. Full per-file results: `docs/PHOTO-OPTIMIZATION-2027-01-01.md`. Image visual QA, format/dimension checks, site audit/deep QA/components/JavaScript/Node 39/IndexNow 8/diff checks, and extensionless HTTP smoke passed. No browser renderer was available for page-level visual QA. PR #94 is the sole authorized merge target at this entry; production deployment, indexing, ranking, and call outcomes remain unverified.
+- **Next scheduled:** the owner is considering an interim performance review around **2027-01-03**; the regular 28-day re-measure remains around 2027-01-29 (GSC vs 907/17; Bing vs ~88/2). Weekly snippet/anchor sweeps continue on any fresh owner-supplied data. Use the recovery runbook for the separate `www` baseline and owner validation checklist.
 
 ## 11. Data sources & access
 
-- Google Search Console: **apex property** `bowdenheavyduty.com` (ignore `www`/legacy-property numbers — they lag the cleanup). Owner supplies exports; agents cannot pull GSC/BWT directly.
+- Google Search Console: use the **apex property** `bowdenheavyduty.com` for the ongoing canonical baseline. Treat `www`/legacy-property numbers as separate recovery evidence, not as a substitute for apex measurements. Owner supplies exports; agents cannot pull GSC/BWT directly.
 - Bing Webmaster Tools: owner-supplied query/page exports.
 - Repo truth: `site-config.json` (NAP/coverage), `docs/FOLLOW-UP.md` (queue/history), `docs/SEO-CTR-PLAN-2026-12-31.md` (prior CTR plan), `docs/BING-VISIBILITY-RESEARCH-2026-12-31.md` (Bing research + owner checklist).
-- Google Doc mirror ID: `1iLHEHMgjVUREREe9FlhuHseyjbErcxgUkbaHXyL4HrM` (append numbered progress logs; 16 logs through 2027-01-01).
+- Google Doc mirror ID: `1iLHEHMgjVUREREe9FlhuHseyjbErcxgUkbaHXyL4HrM` (append numbered progress logs; twenty-fourth entry appended and verified 2027-01-01).
