@@ -67,6 +67,10 @@ The contact form and booking service map now include these options alongside the
 Ten titles and nine descriptions were refined across sixteen existing pages, with matching Open Graph and Twitter metadata. Affected article modification dates and visible Updated labels use 2027-01-01; published dates were not changed. Sitemap lastmod values were synchronized where needed. All 63 indexable pages have unique titles and descriptions, and every description is 120–155 characters. The only titles over 60 characters are on the six owner-approved county/corridor pages, which remain unchanged. Existing certification-related text was not changed.
 
 ## High-impression phrase alignment — 2027-01-01
+### Mobile-truck supporting query variants
+
+On `/services/mobile-truck-repair`, the first-screen answer now explicitly covers “mobile semi truck repair,” “heavy duty truck repair,” and “mobile truck mechanic near me” alongside the existing “mobile truck repair near me” and I-10 diagnostics intent. The Service description was kept accurate with the same existing services; no new coverage or business claim was added.
+
 
 | Existing destination | Action |
 |---|---|
