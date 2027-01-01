@@ -4,6 +4,47 @@
 
 This is the current actionable list. Completed history remains in `AI-AGENT-ROADMAP.md`; `APPROVAL-HOLD.md` remains controlling for business claims and owner decisions. Daily monitoring cadence, dated baselines (GSC 907/17 + Bing ~88/2, both 2027-01-01), the improvement backlog, and agent guardrails live in `docs/AGENT-MONITORING-PLAYBOOK.md` — read it before each session.
 
+## 2027-01-01 audit checklist — company, website, repository
+
+Added after the full audit of 2027-01-01 (company + website + repository). Work in order; tick `- [x]` only when done — and, for live/production items, only after verification on production. Sources: this file’s P0–P3 queues, `docs/SEO-CTR-PLAN-2026-12-31.md`, `docs/GSC-RECOVERY-RUNBOOK-2027-01-01.md`, `docs/BING-VISIBILITY-RESEARCH-2026-12-31.md`, and the owner’s “Bowden Heavy Duty — Search Visibility Plan (Dec 31, 2026)” Google Doc. The 28-day apex-property re-measure gates further snippet churn.
+
+### P0 — merge & live pipeline (owner authorization / owner-side accounts)
+
+- [ ] Open the PR for branch `arena/39332d3a-bowdenheavyduty-com` (commits `cb6850d` refactor, `7476aad` title trims) and merge on owner approval; production publishes from `main` via GitHub Pages.
+- [ ] After merge, in GSC **apex** property: confirm `/` is canonical (not www/extensionless dups); request indexing in priority order (mobile-truck-repair, roadside-assistance, tire-repair, rv-repair, bus-repair, services, repairs, fleet, contact, about → rest of rewritten set → the three new articles → `/articles/`); file removal requests for legacy/stale URLs (www variants, extensionless `/services/auto-repair`, `/services/mobile-truck-repair`, `/contact`, `company/*`, pre-cleanup DPF/tuning URLs); confirm `sitemap.xml` (65 URLs), `image-sitemap.xml`, and `feed.xml` are read with 0 errors.
+- [ ] www → apex decision and execution (GitHub Pages cannot 301 by itself — needs GoDaddy/DNS/Cloudflare or a redirect service; owner action). First `curl -sI https://www.bowdenheavyduty.com` to confirm it serves pre-cleanup content; it is currently indexed separately and drags domain reputation. This cannot be cleared from the repo.
+- [ ] Send one marked test lead through the contact-page wizard and the fleet form; confirm delivery to `bowdenheavyduty@outlook.com` (Web3Forms path unverified since build).
+- [ ] GBP execution per the Dec 31 plan: categories (Truck repair shop first; never Towing), 750-char approved description, services list matching the site, **no 24/7 shop hours** (dispatch is the 24/7 line), 10–15 real photos, pre-seeded Q&A (incl. “Do you offer DPF cleaning? No …”), 1–2 posts/week, reply to all 11 existing reviews, end-of-job review ask (2–4 per month).
+- [ ] Bing Places + Apple Business Connect claims; citation sweep (Yelp “Established 2019” → 2025; thetrucksavers.com stale “EGR/DPF systems” wording — claim and correct; NeoTires hours; MapQuest http → https; phone/address byte-identical everywhere).
+- [ ] 28-day apex re-measure (clicks / CTR / position per target query vs the 2027-01-01 baselines) **before** any further snippet edits; the 15 re-trimmed titles reset that clock. Revert underperforming swaps after two bad windows.
+
+### P1 — repo-side fixes (unblocked, small)
+
+- [x] Trim the 15 indexable titles >60 chars (Google truncates near 55–60; gate remains 30–70). Done 2027-01-01 in `7476aad`; `og:`/`twitter:` parity kept; query phrases and uniqueness preserved.
+- [ ] Bump the `fleet.html` `fleet.js` cache-buster (`?v=20261230e` → current key) — `assets/fleet.js` changed in `cb6850d` but the stamp did not; one-line fix, then re-run gates.
+- [ ] Post-merge browser verification (none of the following is browser-verified): homepage hero (merged pill, CALL primary, demoted secondary links), `/fleet` tier names, `/services/roadside-assistance` hero scene, contact wizard → `/thanks`, mobile layout (the drivers’ channel).
+- [ ] (Optional CTR polish) Lengthen the two indexable sub-150-char descriptions that still pass the gate: `contact.html` (126), `terms.html` (127).
+- [ ] Fix the two logged `og:image:alt` mismatches (DeFuniak Springs corridor page; fleet preventive-maintenance article) to match visible content — metadata-only.
+
+### P2 — repo hygiene (owner OK where destructive)
+
+- [ ] Remove 8 unreferenced photos (~0.2 MB): `assets/photos/logo/logo-hero.webp`, `logo-mark-white.webp`, `logo-transparent.webp`, `logo-white-v2.webp`, `logo-white.webp`, `work/responsive/work-005-400.webp`, `work-008-400.webp`, `work-012-600.webp` (full-size siblings stay). Needs owner OK.
+- [ ] Decide on `docs/previews/` (~2.1 MB mock JPGs) — keep as history or move out of the repo.
+- [ ] Resolve the two-host ambiguity: `_redirects`, `_headers`, `netlify.toml`, `functions/api/bookings.js`, `service/` are all inert on GitHub Pages (documented). Either formally accept “GitHub Pages is the only production host” and prune/archive, or pick an option from the P3 dispatch-backend project — stop implying two production hosts.
+- [ ] Keep `feed.xml` / `llms.txt` “last updated” lines in sync manually (both are hand-maintained).
+- [ ] Decide on analytics (privacy/consent review required first) — until then GSC/BWT/GBP exports are the only measurement.
+
+### P3 — business confirmation & prominence (owner facts required)
+
+- [ ] Confirm or remove the one remaining MVAC-certified claim instance and the DEF-service mention; no invented credentials or services.
+- [ ] Yelp “Established 2019” → founded 2025; verify BBB/Chamber eligibility; consider Washington/Bay County Chamber membership for local prominence + PR.
+- [ ] Quarterly citation-sweep cadence (calendar it) — phone/address/hours/site drift across directories.
+- [ ] If 90-day data stalls: fleet case studies / permissioned testimonials, local press, Chamber PR — prominence work, not more pages.
+- [ ] Decide on a GBP-only call-tracking number (never on site/citations) to attribute GBP calls; keep site NAP canonical.
+- [ ] Keep DPF / ECM-tuning out of copy and GBP (not offered; audit-enforced).
+
+Notes: repo gates were green at audit time (site_audit, qa_check, 88/88 components, unit tests). No live claim is verified from the audit — live rendering, indexing, GBP, DNS, CWV, and form delivery are owner-verifiable only. Titles were trimmed 2027-01-01: hold them steady for the full 28-day apex window.
+
 ## Current status — 2027-01-01
 
 - **Indexable titles trimmed to ≤60 characters (current branch, 2027-01-01):** owner approved title-only CTR refinement for the 15 pages whose titles exceeded 60 characters (Google truncates near 55–60; audit gate remains 30–70). `<title>`, `og:title`, and `twitter:title` were updated together on each page; query phrases and local modifiers preserved (e.g. "Truck EGR Service Near Me | Panama City"), all titles remain unique (gate PASS). County pages lost only the redundant "24/7" prefix, not the county or brand; no meta descriptions, H1s, canonicals, copy, or schema changed. NOTE: this resets the measurement baseline for these 15 titles — hold titles steady through the next 28-day apex-property window; revert any underperforming swap after two windows, per docs/SEO-CTR-PLAN-2026-12-31.md. Gates re-run clean: site_audit PASS, qa_check PASS, components 88/88, `git diff --check` clean.

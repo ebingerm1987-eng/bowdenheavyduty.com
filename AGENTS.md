@@ -21,7 +21,7 @@
 
 ### Routine
 
-**Every session:** `git status --short --branch` + open-PR state; read top of `docs/FOLLOW-UP.md`, §6 owner-decision queue in the playbook, and this brief's queue. Triage any fresh owner-supplied GSC/BWT export the same day (§7 method in the playbook). After any edit: full gate set below. Log the session at the top of `docs/FOLLOW-UP.md` and in playbook §10; append a numbered log to the Google Doc mirror (ID in playbook §11) after meaningful passes.
+**Every session:** `git status --short --branch` + open-PR state; read top of `docs/FOLLOW-UP.md` (including the **2027-01-01 audit checklist** — the company/website/repository action list, worked in order and ticked with dates as items complete), §6 owner-decision queue in the playbook, and this brief's queue. Triage any fresh owner-supplied GSC/BWT export the same day (§7 method in the playbook). After any edit: full gate set below. Log the session at the top of `docs/FOLLOW-UP.md` and in playbook §10; append a numbered log to the Google Doc mirror (ID in playbook §11) after meaningful passes.
 
 **Weekly:** snippet CTR sweep — any indexable page with ≥20 impressions, ~0 clicks, and a generic/non-local or phone-less description is a rewrite candidate. Weak-anchor sweep — link text in {“click here”, “here”, “learn more”, “more”, “details”, “read more”, “this page”} must stay at **0** (verified 0 on 2027-01-01). Inbound-link check — every indexable page ≥3 inbound internal links. Schema spot-check — homepage `#business` AutoRepair entity (sameAs, ContactPoint, OpeningHoursSpecification) verified complete 2027-01-01; re-verify after schema edits.
 
