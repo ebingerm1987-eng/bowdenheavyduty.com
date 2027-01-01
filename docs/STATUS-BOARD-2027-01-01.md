@@ -11,6 +11,8 @@ Legend: **[DONE]** verified · **[BLOCKED]** waiting on merge/owner ·
 
 ## A. DONE & VERIFIED this cycle (branch arena/2b46a2f4, PR #103)
 
+| inputmode/enterkeyhint on tel inputs + sitewide fact-consistency verification | committed f38fabd; gates green |
+
 | Item | Evidence |
 |---|---|
 | Whole site strict-HTML parse | 88/88 clean; dup ids/attrs none; ≤1 h1 |
@@ -48,7 +50,7 @@ Budget caution: nothing in §A touches titles/H1s (28-day snippet hold intact).
 
 | # | Decision | Needed by |
 |---|---|---|
-| C1 | **Merge PR #103?** (18 commits, CI green, MERGEABLE/CLEAN) — or "merge it" and I'll do it + live verification | whenever ready |
+| C1 | **Merge PR #103?** (19 commits, CI green, MERGEABLE/CLEAN) — or "merge it" and I'll do it + live verification | whenever ready |
 | C2 | **MVAC**: (a) credential holds — keep all / (b) not held — scripted scrub / (c) partial — scope it | soon |
 | C3 | **Web-dev/PC cross-promo**: off this site vs one footer credit; same or separate brand | soon |
 | C4 | **3 "Website testimonial" reviews** on /reviews — genuine? | soon |
