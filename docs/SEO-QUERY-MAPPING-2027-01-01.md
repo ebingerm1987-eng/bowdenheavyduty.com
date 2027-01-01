@@ -70,6 +70,10 @@ Ten titles and nine descriptions were refined across sixteen existing pages, wit
 
 Removed the unsupported “number-one free fix” wording from `/articles/whats-causing-weak-airflow-in-your-semi-trucks-hvac-system`. On `/repairs/oil-fluid` and `/repairs/express-lube`, replaced frequency claims with a neutral list of covered fluid services, replaced an absolute “far cheaper than a breakdown” claim with a qualified maintenance benefit, and made the dispatch wording explicitly conditional on confirming availability, timing, and pricing. No service scope or owner-approved certification, fleet, county/corridor, or approval-hold copy was changed.
 
+## Contextual internal-link pass — 2027-01-01
+
+Added nine contextual links within existing service-page content: RV guides from RV repair and roadside assistance; skid-steer guides from heavy-equipment repair and hydraulics; a bus-down guide from bus repair; an EGR guide from electrical diagnostics; tire-repair service and semi-blowout guide links from mobile truck repair; and two dispatch-process links to `/why-choose-us` from mobile truck and roadside assistance. These changes improve discovery of existing destinations without introducing new URLs or changing service, county/corridor, homepage, certification, fleet, or approval-hold copy. Affected sitemap lastmod values were synchronized.
+
 ## Scope decisions
 
 - Improved existing canonical URLs instead of creating look-alike city or service doorway pages.
