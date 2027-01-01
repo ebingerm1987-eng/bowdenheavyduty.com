@@ -51,6 +51,7 @@ Primary specialty: heavy-duty vehicle repair, especially semi-trucks and commerc
 - Drivetrain & Chassis — /repairs#drivetrain-chassis
   Transmission & clutch work, driveline/axle repair, brake systems (air & hydraulic), suspension repair (air ride, springs, shocks)
   - Axle & Driveline Repair — /repairs/axle-repair
+  - Brake Repair (air & hydraulic) — /repairs/brake-repair
 - Hydraulics — /repairs/hydraulics-repair
   Hydraulic hose repair, cylinder service, pump diagnosis, heavy equipment hydraulics
 - Tires & Wheels — /repairs/tire-repair
@@ -107,8 +108,9 @@ Pages:
   - /services/mobile-diesel-repair-jackson-county (Mobile diesel & truck repair across Jackson County — Marianna county seat, towns and ZIPs from Alford to Sneads, yard/job site/I-10 shoulder coverage)
   - /services/mobile-diesel-repair-holmes-county (Mobile diesel & truck repair across Holmes County — Bonifay county seat, I-10 Exit 96 (SR 81) and Exit 112 (SR 79), Ponce de Leon, Westville, Noma, Esto coverage)
   - /services/mobile-diesel-repair-walton-county (Mobile diesel & truck repair across Walton County — DeFuniak Springs county seat, Freeport and the I-10 corridor, yard/job site/shoulder coverage)
-- /repairs — Detailed repair capabilities (6 repair categories linking to 8 dedicated subpages under /repairs/)
+- /repairs — Detailed repair capabilities (6 repair categories linking to 9 dedicated subpages under /repairs/)
   - /repairs/axle-repair
+  - /repairs/brake-repair
   - /repairs/coolant-system-repair
   - /repairs/diagnostics-electrical-repair
   - /repairs/egr-repair

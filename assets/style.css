@@ -4632,6 +4632,7 @@ main > .section:nth-of-type(even) {
 
 /* Landing pages — one unique background each (non-office photos only). */
 .page-hero-bg[data-scene="trailer-truck"] { --page-hero-photo: url("/assets/photos/shop/shop-002.webp"); }
+.page-hero-bg[data-scene="brake-wheel"] { --page-hero-photo: url("/assets/photos/roadside/tire-repair-action.webp"); }
 .page-hero-bg[data-scene="cooling-bay"]   { --page-hero-photo: url("/assets/photos/field/coolant-radiator-service.webp"); }
 .page-hero-bg[data-scene="diagnostics-bay"] { --page-hero-photo: url("/assets/photos/field/ac-pressure-diagnostics.webp"); }
 .page-hero-bg[data-scene="egr-bay"]      { --page-hero-photo: url("/assets/photos/field/motorhome-engine-repair.webp"); }
@@ -4683,6 +4684,7 @@ main > .section:nth-of-type(even) {
   .page-hero-bg[data-scene="tires"] { --page-hero-photo: url("/assets/photos/work/responsive/work-015-600.webp"); }
   .page-hero-bg[data-scene="equipment"] { --page-hero-photo: url("/assets/photos/work/responsive/work-008-600.webp"); }
   .page-hero-bg[data-scene="trailer-truck"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-002-600.webp"); }
+  .page-hero-bg[data-scene="brake-wheel"] { --page-hero-photo: url("/assets/photos/roadside/responsive/tire-repair-action-600.webp"); }
   .page-hero-bg[data-scene="cooling-bay"]   { --page-hero-photo: url("/assets/photos/field/responsive/coolant-radiator-service-600.webp"); }
   .page-hero-bg[data-scene="diagnostics-bay"] { --page-hero-photo: url("/assets/photos/field/responsive/ac-pressure-diagnostics-600.webp"); }
   .page-hero-bg[data-scene="egr-bay"]      { --page-hero-photo: url("/assets/photos/field/responsive/motorhome-engine-repair-600.webp"); }
@@ -4750,6 +4752,7 @@ main > .section:nth-of-type(even) {
   .page-hero-bg[data-scene="fluid-bay"] { --page-hero-photo: url("/assets/photos/field/responsive/engine-bay-battery-check-800.webp"); }
   .page-hero-bg[data-scene="lube-bay"] { --page-hero-photo: url("/assets/photos/field/responsive/shop-engine-inspection-800.webp"); }
   .page-hero-bg[data-scene="trailer-truck"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-002-800.webp"); }
+  .page-hero-bg[data-scene="brake-wheel"] { --page-hero-photo: url("/assets/photos/roadside/responsive/tire-repair-action-800.webp"); }
   .page-hero-bg[data-scene="cottondale-route"] { --page-hero-photo: url("/assets/photos/field/responsive/roadside-customer-assist-800.webp"); }
   .page-hero-bg[data-scene="equipment-shop"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-015-800.webp"); }
   .page-hero-bg[data-scene="holmes-county"] { --page-hero-photo: url("/assets/photos/roadside/responsive/roadside-team-800.webp"); }
