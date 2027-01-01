@@ -6270,3 +6270,200 @@ p, .lead, .faq-a p, .excerpt { text-wrap: pretty; }
 /* Footer county guide links (inside footer-coverage sentence) — 2026-12-31 */
 .footer-coverage a { color: var(--yellow); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 210, 63, .35); }
 .footer-coverage a:hover { text-decoration-color: var(--yellow); }
+
+/* ===== Header dropdown navigation (Services / About) =====
+   Four clean top-level items: Services (dropdown), Fleet Accounts,
+   I-10 Guides, About (dropdown). Panels open on hover (desktop, JS- or
+   CSS-driven), on toggle click/tap, and stay keyboard reachable via
+   focus-within. On <=1339px the collapsed hamburger menu renders each
+   dropdown as a tap-to-expand group with 48px tap targets. */
+
+.nav-item {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+}
+
+.nav-dropdown-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  height: 100%;
+  padding: 0 var(--sp-4);
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  font-family: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  cursor: pointer;
+  position: relative;
+  transition: color var(--t-fast);
+}
+.nav-dropdown-toggle:hover { color: #fff; }
+
+.nav-caret {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  transition: transform var(--t-base);
+}
+.nav-item.open .nav-caret,
+.nav-dropdown-toggle[aria-expanded="true"] .nav-caret { transform: rotate(180deg); }
+
+.nav-dropdown-toggle.nav-parent-active { color: var(--text); }
+.nav-dropdown-toggle.nav-parent-active::after {
+  content: "";
+  position: absolute;
+  right: var(--sp-4);
+  left: var(--sp-4);
+  bottom: 0;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--red);
+}
+.site-header .nav-links .nav-dropdown-toggle:focus-visible {
+  outline-offset: -4px;
+  box-shadow: none;
+}
+
+.nav-dropdown {
+  position: absolute;
+  top: calc(100% + 1px);
+  left: 0;
+  z-index: 1001;
+  min-width: 248px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--sp-2);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  box-shadow: var(--shadow-lg);
+  /* closed by default; opened via .nav-item.open (JS) or focus-within */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity var(--t-base), transform var(--t-base), visibility var(--t-base);
+}
+.nav-item.open .nav-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Keyboard users on desktop: reveal the panel while focus is inside the
+   item. Scoped to desktop so tapping a toggle again collapses on mobile. */
+@media (min-width: 1340px) {
+  .nav-item:focus-within .nav-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+}
+
+.nav-dropdown a {
+  display: flex;
+  align-items: center;
+  height: auto;
+  min-height: 42px;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r);
+  color: var(--text-dim);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.nav-dropdown a:hover { color: #fff; background: rgba(255, 255, 255, 0.04); }
+.nav-dropdown a[aria-current="page"] {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+}
+/* The red current-page underline only applies to top-level nav rows. */
+.nav-dropdown a[aria-current="page"]::after { content: none; }
+
+/* No-JS fallback: keep every dropdown link reachable (hover/focus) and the
+   toggle caret meaningful without the shared script. */
+html:not(.js-enabled) .nav-item:hover .nav-dropdown,
+html:not(.js-enabled) .nav-item:focus-within .nav-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+@media (max-width: 1339px) {
+  .nav-item { height: auto; display: block; }
+  .nav-item + .nav-item { border-top: 1px solid rgba(177, 196, 218, 0.08); }
+
+  .nav-dropdown-toggle {
+    width: 100%;
+    height: auto;
+    min-height: 48px;
+    padding: var(--sp-3) var(--sp-5);
+    justify-content: space-between;
+    gap: var(--sp-3);
+  }
+  .nav-dropdown-toggle.nav-parent-active::after { display: none; }
+  .nav-dropdown-toggle.nav-parent-active { color: var(--yellow); }
+
+  .nav-dropdown {
+    position: static;
+    display: none;
+    width: 100%;
+    min-width: 0;
+    padding: 0 0 var(--sp-2);
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+  }
+  .nav-item.open .nav-dropdown { display: flex; }
+
+  .nav-dropdown a {
+    min-height: 48px;
+    padding: var(--sp-3) var(--sp-5) var(--sp-3) calc(var(--sp-5) + var(--sp-4));
+    border-radius: 0;
+    white-space: normal;
+  }
+  .nav-dropdown a[aria-current="page"] { background: rgba(255, 255, 255, 0.05); }
+}
+
+/* No-JS fallback for the collapsed (hamburger-hidden) nav: expand the full
+   menu and every dropdown inline so all links stay reachable. */
+@media (max-width: 1439px) {
+  html:not(.js-enabled) .nav-item { height: auto; display: block; }
+  html:not(.js-enabled) .nav-dropdown {
+    position: static;
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    padding: 0 0 var(--sp-2);
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  html:not(.js-enabled) .nav-dropdown a {
+    min-height: 44px;
+    padding: var(--sp-2) var(--sp-5) var(--sp-2) calc(var(--sp-5) + var(--sp-4));
+    white-space: normal;
+  }
+  html:not(.js-enabled) .nav-dropdown-toggle {
+    height: auto;
+    min-height: 44px;
+    width: 100%;
+    padding: var(--sp-2) var(--sp-5);
+    justify-content: space-between;
+  }
+  html:not(.js-enabled) .nav-caret { display: none; }
+}

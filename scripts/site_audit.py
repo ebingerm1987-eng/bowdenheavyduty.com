@@ -1569,7 +1569,7 @@ def main() -> int:
                 ('class="subpage-lead-grid"', ".subpage-lead-grid layout"),
                 ('class="subpage-related"', ".subpage-related navigation block"),
                 ('class="steps-grid--3"', "3-column .steps-grid--3 block"),
-                ('class="nav-parent-active"', "active parent navigation marker"),
+                ('nav-parent-active', "active parent navigation marker"),
                 ('/contact?service=', "preselected ?service= contact CTA"),
             ):
                 if marker not in sub_text:
