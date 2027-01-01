@@ -4726,12 +4726,12 @@ main > .section:nth-of-type(even) {
 .page-hero-bg[data-focus="low"]   { background-position: center, center, center 82%; }
 .page-hero-bg[data-focus="right"] { background-position: center, center, 74% 54%; }
 
-/* Branded landing-page background: each page keeps its own owner job photo, while
-   a subtle technical overlay and the slogan lockup (BHD badge + "We're already on
-   the way." + Bowden Heavy Duty, built from the site fonts as vector outlines by
-   scripts/build_brand_svgs.py) give the series a custom, consistent identity.
-   Decorative only: the hero background is aria-hidden and the slogan is real text
-   on the homepage hero. */
+/* Branded landing-page background: each page keeps its own owner job photo, with a
+   subtle technical overlay and a slogan plate ("We're already on the way.") set in
+   the site display font. The header directly above already carries the real logo,
+   the business name, and the tagline, so the plate deliberately repeats none of
+   them. Decorative only: the hero background is aria-hidden and the slogan is
+   live text on the homepage hero. */
 .page-hero-bg.bhd-branded::before {
   content: "";
   position: absolute;
@@ -4743,37 +4743,63 @@ main > .section:nth-of-type(even) {
 }
 
 .page-hero-bg.bhd-branded::after {
-  content: "";
+  content: "We\2019re already on the way.";
   position: absolute;
+  z-index: 2;
   right: clamp(1.25rem, 4vw, 3.5rem);
   bottom: clamp(1.25rem, 3vw, 2.5rem);
-  width: clamp(250px, 31vw, 420px);
-  aspect-ratio: 658 / 132;
+  box-sizing: content-box;
+  width: max-content;
+  max-width: 12ch; /* breaks after "already": two balanced lines in Archivo Black */
+  padding: 1rem 1.5rem 1.5rem 1.4rem;
   border: 1px solid rgba(237, 189, 104, .22);
   border-radius: 12px;
   background:
-    url("/assets/slogan-lockup.svg?v=1") center / 100% auto no-repeat,
-    linear-gradient(135deg, rgba(10, 16, 25, .88), rgba(16, 25, 37, .74));
+    linear-gradient(var(--red), var(--red)) 1.4rem calc(100% - .85rem) / 2.25rem 3px no-repeat,
+    linear-gradient(135deg, rgba(10, 16, 25, .9), rgba(16, 25, 37, .78));
   box-shadow: 0 12px 32px rgba(0, 0, 0, .38), inset 0 1px rgba(255, 255, 255, .06);
-  opacity: .78;
+  color: rgba(255, 255, 255, .94);
+  font-family: "Archivo Black", "Archivo Black Fallback", "Arial Black", Impact, sans-serif;
+  font-size: clamp(1.25rem, 1.9vw, 1.75rem);
+  line-height: 1.12;
+  letter-spacing: -.02em;
+  text-wrap: balance;
   pointer-events: none;
 }
 
 @media (max-width: 1023px) {
-  .page-hero-bg.bhd-branded::after {
-    right: 1rem;
-    bottom: 1rem;
-    width: 230px;
-    border: 0;
-    border-radius: 0;
-    background: url("/assets/slogan-lockup.svg?v=1") center / contain no-repeat;
-    box-shadow: none;
-    opacity: .26;
+  /* Below the desktop breakpoint the hero copy spans the full width, so the floating
+     plate would sit on top of text. Browsers with :has() reserve room and show the
+     slogan as a full-width ribbon at the foot of the hero; older browsers hide it. */
+  .page-hero-bg.bhd-branded::after { display: none; }
+
+  @supports selector(.page-hero:has(.bhd-branded)) {
+    .page-hero:has(> .page-hero-bg.bhd-branded) { padding-bottom: calc(clamp(2.5rem, 4vw, 4rem) + 3.6rem); }
+    .page-hero-bg.bhd-branded::after {
+      display: block;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      box-sizing: border-box;
+      width: auto;
+      max-width: none;
+      padding: .9rem 1.25rem 1rem;
+      border: 0;
+      border-top: 1px solid rgba(237, 189, 104, .22);
+      border-radius: 0;
+      background: rgba(8, 13, 20, .76);
+      box-shadow: none;
+      font-size: clamp(1.05rem, 3.4vw, 1.3rem);
+      text-align: center;
+      text-wrap: wrap;
+    }
   }
 }
 
-@media (max-width: 700px) {
-  .page-hero-bg.bhd-branded::after { display: none; }
+@media (max-width: 599px) {
+  @supports selector(.page-hero:has(.bhd-branded)) {
+    .page-hero:has(> .page-hero-bg.bhd-branded) { padding-bottom: calc(2rem + 3.4rem); }
+  }
 }
 
 .page-hero-grid { z-index: 1; opacity: .34; }

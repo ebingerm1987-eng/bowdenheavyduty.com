@@ -4,22 +4,27 @@
 Every piece of text is converted to vector outlines (Archivo Black for display,
 Inter 700 for the small caps lines), so the graphics render identically on every
 device — including as CSS background images, where web fonts are not available.
-The BHD badge geometry is the same one used by assets/logo-mark.svg.
+The mark is the owner's real logo (assets/photos/logo/bowden-heavy-duty-real-logo.webp),
+embedded as a small PNG so each SVG is self-contained.
 
 Outputs:
   assets/slogan-lockup.svg   horizontal slogan lockup used by .page-hero-bg.bhd-branded
   assets/slogan-card.svg     1200x630 shareable slogan card (social posts, GBP, print)
 
-Optional dev tooling, not part of CI (run only when the slogan or fonts change):
+Optional dev tooling, not part of CI (run only when the slogan, logo, or fonts change):
   python3 -m venv /tmp/fontenv && /tmp/fontenv/bin/pip install fonttools brotli uharfbuzz
+  (ImageMagick `convert` is used once to downscale the logo WebP to an embedded PNG)
   /tmp/fontenv/bin/python scripts/build_brand_svgs.py
   node scripts/render_brand_pngs.cjs      # rasterizes the PNG copies with @resvg/resvg-js
 """
 from __future__ import annotations
 
+import base64
 from io import BytesIO
 from pathlib import Path
+import subprocess
 import sys
+import tempfile
 
 try:
     import uharfbuzz as hb
@@ -33,6 +38,7 @@ except ImportError as exc:  # pragma: no cover - tooling guard
 ROOT = Path(__file__).resolve().parents[1]
 FONTS = ROOT / "assets" / "fonts"
 ASSETS = ROOT / "assets"
+REAL_LOGO = ASSETS / "photos" / "logo" / "bowden-heavy-duty-real-logo.webp"
 
 SLOGAN = "We\u2019re already on the way."
 BRAND = "Bowden Heavy Duty"
@@ -99,27 +105,25 @@ def path(d: str, fill: str, extra: str = "") -> str:
     return f'<path d="{d}" fill="{fill}"{extra}/>'
 
 
-def badge(x: float, y: float, scale: float, display: Face) -> str:
-    """The BHD mark from assets/logo-mark.svg, with the 'BHD' letters as outlines."""
-    letters, width = display.text_path("BHD", 21, 0, 37, tracking=0.5)
-    letters_x = 32 - width / 2
-    # Nudge to the mark's centre, matching text-anchor="middle" in logo-mark.svg
-    letters, _ = display.text_path("BHD", 21, letters_x, 37, tracking=0.5)
-    return (
-        f'<g transform="translate({fmt(x)},{fmt(y)}) scale({fmt(scale)})">'
-        f'<rect x="2" y="2" width="60" height="60" rx="14" fill="{NAVY}" stroke="{RED}" stroke-width="3"/>'
-        + path(letters, WHITE)
-        + f'<rect x="15" y="43" width="34" height="5" rx="2.5" fill="{RED}"/>'
-        '<g transform="translate(45,7) scale(0.55)" fill="#fbbf24">'
-        '<path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/>'
-        "</g></g>"
-    )
+def logo_data_uri(pixels: int = 192) -> str:
+    """The real logo, downscaled and palette-quantized (about 8 KB) for embedding."""
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp) / "logo.png"
+        subprocess.run(
+            ["convert", str(REAL_LOGO), "-resize", f"{pixels}x{pixels}", "-strip", "-colors", "64", f"PNG8:{out}"],
+            check=True,
+        )
+        return "data:image/png;base64," + base64.b64encode(out.read_bytes()).decode("ascii")
 
 
-def build_lockup(display: Face, caps: Face) -> tuple[str, int, int]:
+def logo(x: float, y: float, size: float, data_uri: str) -> str:
+    return f'<image href="{data_uri}" x="{fmt(x)}" y="{fmt(y)}" width="{fmt(size)}" height="{fmt(size)}"/>'
+
+
+def build_lockup(display: Face, caps: Face, logo_uri: str) -> tuple[str, int, int]:
     height = 132
-    badge_size = 96
-    text_x = 18 + badge_size + 24
+    logo_size = 96
+    text_x = 16 + logo_size + 22
 
     slogan_size = 36
     slogan_d, slogan_w = display.text_path(SLOGAN, slogan_size, text_x, 68, tracking=-0.3)
@@ -136,7 +140,7 @@ def build_lockup(display: Face, caps: Face) -> tuple[str, int, int]:
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" '
         f'aria-labelledby="bhd-slogan-title">'
         f"<title id=\"bhd-slogan-title\">Bowden Heavy Duty — We're already on the way. 24/7 mobile heavy-duty repair.</title>"
-        + badge(18, 18, badge_size / 64, display)
+        + logo(16, 18, logo_size, logo_uri)
         + path(slogan_d, WHITE)
         + f'<rect x="{fmt(text_x)}" y="84" width="30" height="4" rx="2" fill="{RED}"/>'
         + path(brand_d, AMBER)
@@ -146,7 +150,7 @@ def build_lockup(display: Face, caps: Face) -> tuple[str, int, int]:
     return svg, width, height
 
 
-def build_card(display: Face, caps: Face) -> str:
+def build_card(display: Face, caps: Face, logo_uri: str) -> str:
     width, height = 1200, 630
     margin = 80
     parts = [
@@ -166,11 +170,13 @@ def build_card(display: Face, caps: Face) -> str:
         f'<rect x="0" y="0" width="{width}" height="8" fill="{RED}"/>',
     ]
 
-    # Header lockup: badge + brand name + tagline
-    parts.append(badge(margin, 64, 84 / 64, display))
-    name_d, _ = display.text_path(BRAND, 34, margin + 84 + 26, 104, tracking=-0.5)
+    # Header lockup, same as the site header: real logo + brand name + tagline
+    logo_size = 92
+    parts.append(logo(margin, 56, logo_size, logo_uri))
+    name_x = margin + logo_size + 24
+    name_d, _ = display.text_path(BRAND, 34, name_x, 104, tracking=-0.5)
     parts.append(path(name_d, WHITE))
-    tag_d, _ = caps.text_path("MOBILE HEAVY-DUTY REPAIR", 14, margin + 84 + 26, 132, 14 * 0.18)
+    tag_d, _ = caps.text_path("MOBILE HEAVY-DUTY REPAIR", 14, name_x, 132, 14 * 0.18)
     parts.append(path(tag_d, SLATE))
 
     # Slogan, two lines, with a red rule on the left
@@ -202,9 +208,11 @@ def main() -> None:
     display = Face("archivo-black-v5.3.1-latin-400-normal.woff2")
     caps = Face("inter-v5.3.1-latin-wght-normal.woff2", {"wght": 700})
 
-    lockup, width, height = build_lockup(display, caps)
+    logo_uri = logo_data_uri()
+
+    lockup, width, height = build_lockup(display, caps, logo_uri)
     (ASSETS / "slogan-lockup.svg").write_text(lockup, encoding="utf-8")
-    (ASSETS / "slogan-card.svg").write_text(build_card(display, caps), encoding="utf-8")
+    (ASSETS / "slogan-card.svg").write_text(build_card(display, caps, logo_uri), encoding="utf-8")
     print(f"wrote assets/slogan-lockup.svg ({width}x{height}, aspect-ratio {width} / {height}) and assets/slogan-card.svg (1200x630)")
 
 
