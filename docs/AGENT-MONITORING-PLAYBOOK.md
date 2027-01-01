@@ -80,7 +80,7 @@ Top queries (imp/clicks/avg pos): `bowden heavy duty` 6/0/1.67 · `what issues w
 ## 4. Improvement backlog (dated, priority order)
 
 **P0 — unblock when owner merges PR #93**
-- Request indexing (GSC apex + Bing apex): `/services/mobile-diesel-repair-gulf-county`, the 3 rewritten articles (HVAC, engine-performance, suspension), and the 6 phone-sweep pages (§2 flags). Owner-side, but agents must track and remind.
+- Indexing: IndexNow auto-submitted changed URLs on the merge push (verified 2027-01-01, PR #93) — still request manually in GSC apex (URL Inspection) for `/services/mobile-diesel-repair-gulf-county`, the 3 rewritten articles (HVAC, engine-performance, suspension), and the 6 phone-sweep pages (§2 flags). Owner-side, but agents must track and remind.
 - Verify live: DPF-failure alias resolves to `/repairs/egr-repair`; Gulf page 200 with correct title; footer Gulf link sitewide.
 - GSC removals for legacy URLs + `www.` variants (list in FOLLOW-UP); confirm www→apex 301 at host (owner).
 
@@ -166,6 +166,7 @@ Preview: extensionless URLs need the custom server (plain `python3 -m http.serve
 - **2027-01-01 — Playbook created** (this document) + Google Doc 17th log. Baselines §2 frozen for 28-day re-measure.
 - **2027-01-01 — Brief folded into `AGENTS.md`** (owner request): condensed mission, baselines, routine, priority queue, methods, and gate set now live in AGENTS.md's "Continuous-improvement brief" so any agent told to "just work on things" self-directs without specific instructions; this playbook remains the detailed companion (keep them in sync). Google Doc 18th log appended.
 - **Next scheduled:** 28 days post-merge re-measure (GSC vs 907/17; Bing vs ~88/2). Until merge, weekly snippet/anchor sweeps on any fresh owner-supplied data.
+- **2027-01-01 — PR #93 merged + live-verified:** merge commit `a89f575` on owner authorization; Site integrity / Pages build / IndexNow runs green on `main`; live fetches confirm the Gulf County page, new HVAC title + hero sentence, DOT Highway 77 sentence, and the DPF alias resolving to EGR Repair. 28-day re-measure due ≈2027-01-29. Manual GSC indexing requests, legacy removals, and www→apex remain owner-side (§6).
 
 ## 11. Data sources & access
 
