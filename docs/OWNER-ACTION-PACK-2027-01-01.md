@@ -7,8 +7,9 @@ Every fact below comes from `site-config.json`, approved repo copy, or `docs/FOL
 
 **NAP (byte-identical everywhere):** `(850) 740-8081` · `bowdenheavyduty@outlook.com` · `748 Greyhound Ln, Youngstown, FL 32466`
 
-Prepared 2027-01-01 while the `services.html` “What We Work On” coverage section awaits your
-keep/drop decision. Repo state for this pack: branch `arena/2b46a2f4-bowdenheavyduty-com`, no PR, no deploy.
+**Update 2027-01-01 (same day):** the owner answered — coverage section **kept** (committed; carried in the open PR, unmerged); coverage scope locked to **class-based only** (no makes/logos); DEF service **confirmed offered**; GitHub Pages formally accepted as the **only production host** (inert files kept — no deletions without a separate explicit owner OK).
+
+Prepared 2027-01-01. Repo state for this pack: branch `arena/2b46a2f4-bowdenheavyduty-com`.
 
 ---
 
@@ -136,11 +137,18 @@ framing · no `Review`/`AggregateRating` schema · no doorway/county expansion w
 query demand · no merges/deploys without your explicit request · repo gates are not production
 proof — the live checks above are.
 
-## I. Still-open owner decisions (block nothing in A–G)
+## I. Owner decisions — answered 2027-01-01 (previously open)
 
-Keep/drop the uncommitted `/services` coverage section · name makes or stay class-based ·
-EV/hybrid scope · motorcycles/boats scope · MVAC-certified wording · DEF-service mention
-(~8 pages, flagged since 2026-12-31) · welding / RV-roof / diesel-refueling / farm-equipment pages
-(need your approved copy) · article `datePublished` values · two-host prune (option C above) ·
-Yelp “Established 2019” (see §E) · DPF “we take the call, we don’t do the work” guard loosening
-(only with your exact approved scope sentence).
+- ~~Keep/drop the `/services` “What We Work On” section~~ — **kept**; committed; unmerged PR open.
+- ~~Name makes or stay class-based~~ — **class-based only** (no logos, no makes, no “all vehicles”).
+- ~~EV/hybrid scope · motorcycles/boats scope~~ — not pursued; class-based copy only.
+- ~~DEF-service mention (~8 pages)~~ — **DEF service confirmed offered** (2027-01-01); mentions stay; no DPF wording added.
+- ~~Two-host prune option~~ — **GitHub Pages accepted as the only production host** (2027-01-01); inert files kept; prune/archive deferred — no deletions without a separate explicit owner OK.
+
+## J. Still open (unchanged)
+
+Makes/logos only if you revisit scope with an approved list · MVAC-certified claim (1 instance,
+owner confirmed keep 2027-01-01) · welding / RV-roof / diesel-refueling / farm-equipment pages
+(need your approved copy) · article `datePublished` values · Yelp “Established 2019” (§E1) ·
+www→apex 301 execution (§C) · GSC removals sign-off (§B) · the test lead (§A) · DPF “we take the
+call, we don’t do the work” guard loosening (only with your exact approved scope sentence).
