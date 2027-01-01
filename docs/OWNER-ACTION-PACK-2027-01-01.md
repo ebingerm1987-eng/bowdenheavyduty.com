@@ -18,6 +18,8 @@ Prepared 2027-01-01. Repo state for this pack: branch `arena/2b46a2f4-bowdenheav
 1. On the live site, open the contact-page request wizard **and** the fleet form (`/fleet`).
 2. Submit **one** request each with the word **TEST LEAD** first line of the message, e.g.
    `TEST LEAD — please disregard; checking form delivery.`
+   (Agent note, 2027-01-01: attempted from the build workspace — `api.web3forms.com` is unreachable
+   from there (egress-restricted), so this remains a 2-minute in-browser action for you.)
 3. Confirm both arrive at `bowdenheavyduty@outlook.com`. (Delivery path is Web3Forms —
    unverified since build; the on-page phone/mailto fallbacks work regardless.)
 4. If nothing arrives: check the Web3Forms dashboard for the form key/forwarding status, or tell
@@ -109,11 +111,13 @@ stale aggregators own the listing). Optional: BBB / Chamber of Commerce eligibil
 
 ## F. Review cadence (ongoing, 2–4 asks per month)
 
-At the end of each job, ask the happy ones. Template (paste **your** GBP review link — none is
-stored in the repo):
+At the end of each job, ask the happy ones. Your Google review link — already used sitewide
+(homepage CTA, `/reviews`, footers): `https://g.page/r/CVWGVFjChJe6EBM/review`
+
+Template (link included — ready to send):
 
 > “Thanks for letting Bowden Heavy Duty take care of it. If we earned a review, it helps other
-> drivers find us: \<your GBP review link\> — dispatch (850) 740-8081.”
+> drivers find us: https://g.page/r/CVWGVFjChJe6EBM/review — dispatch (850) 740-8081.”
 
 Reply to every new review within a week, even if it’s one line. Two to four a month beats a
 one-time push.
