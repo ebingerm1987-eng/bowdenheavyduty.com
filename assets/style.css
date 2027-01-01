@@ -4787,6 +4787,15 @@ main > .section:nth-of-type(even) {
   .page-hero-bg[data-scene="casual-diagnostics"] { --page-hero-photo: url("/assets/photos/casual/responsive/engine-diagnostics-launch-tablet-800.webp"); }
   .page-hero-bg[data-scene="winterize-bay"] { --page-hero-photo: url("/assets/photos/field/responsive/coolant-service-800.webp"); }
   .page-hero-bg[data-scene="tire-roadside"] { --page-hero-photo: url("/assets/photos/field/responsive/roadside-trailer-service-800.webp"); }
+  .page-hero-bg[data-scene="bus-bay"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-002-800.webp"); }
+  .page-hero-bg[data-scene="company"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-017-800.webp"); }
+  .page-hero-bg[data-scene="egr-inspect"] { --page-hero-photo: url("/assets/photos/field/responsive/shop-engine-inspection-800.webp"); }
+  .page-hero-bg[data-scene="fleet-bay"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-005-800.webp"); }
+  .page-hero-bg[data-scene="fuel-bay"] { --page-hero-photo: url("/assets/photos/field/responsive/engine-scan-diagnostics-800.webp"); }
+  .page-hero-bg[data-scene="inspection-bay"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-001-800.webp"); }
+  .page-hero-bg[data-scene="pm-bay"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-030-800.webp"); }
+  .page-hero-bg[data-scene="why-bay"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-016-800.webp"); }
+  .page-hero-bg[data-scene="workshop"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-033-800.webp"); }
 }
 
 /* Hero photo focal-point variants — cycle so landing pages differ in how the
