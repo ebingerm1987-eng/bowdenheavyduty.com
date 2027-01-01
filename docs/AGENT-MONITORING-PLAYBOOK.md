@@ -3,6 +3,8 @@
 **Created:** 2027-01-01. **Owner:** site agents working daily on bowdenheavyduty.com.
 **Purpose:** one standing document so every agent knows (1) the performance baselines with dates, (2) what to check and how often, (3) the improvement backlog in priority order, (4) the hard guardrails, and (5) how to log work so the next agent picks up cleanly.
 
+**Entry point:** `AGENTS.md` (repo root) carries a condensed, self-contained version of this playbook in its "Continuous-improvement brief" section — agents read AGENTS.md automatically, so a bare "just work on things" prompt is enough to start. This playbook remains the detailed companion (full tables, methods, decision queue, session log). Keep the two in sync: when baselines, queue priorities, or methods change, update AGENTS.md's brief the same day.
+
 **Source-of-truth hierarchy (highest first):** `AGENTS.md` (repo rules) → `docs/APPROVAL-HOLD.md` (owner-approved vs held claims) → `docs/FOLLOW-UP.md` (current queue + history) → this playbook (baselines, cadence, backlog) → Google Doc mirror (below). If anything conflicts, the higher document wins.
 
 **Mirror:** Google Doc "Bowden Heavy Duty - Search Visibility Plan (Dec 31, 2026)" — ID `1iLHEHMgjVUREREe9FlhuHseyjbErcxgUkbaHXyL4HrM`. Append a numbered progress log after every meaningful pass. Never rewrite earlier logs.
@@ -162,6 +164,7 @@ Preview: extensionless URLs need the custom server (plain `python3 -m http.serve
 - **2027-01-01 — Bing pass + Gulf County page (PR #93, unmerged):** new `/services/mobile-diesel-repair-gulf-county` (completes six-county coverage; footer slot existed as plain text); Highway 77 sentences on DOT + Panama City pages; welding/RV-roof/refueling/farm pages deliberately not built (no approved copy) → §6 Q2.
 - **2027-01-01 — Phone-in-snippet sweep (PR #93, unmerged):** `(850) 740-8081` appended to descriptions on auto-repair, axle-repair, hydraulics-repair, oil-fluid, coolant-system-repair, fleet (all 0-click pages lacking phone; titles unchanged; JSON-LD descriptions differ by design, untouched). Verified same pass: tire-repair/RV/diagnostics/PM/trailer/heavy-equipment snippets already carry phone (no churn); weak anchors = 0 sitewide; homepage `#business` schema complete (sameAs ×5, ContactPoint, OpeningHoursSpecification); engine-performance article already covers poor fuel economy.
 - **2027-01-01 — Playbook created** (this document) + Google Doc 17th log. Baselines §2 frozen for 28-day re-measure.
+- **2027-01-01 — Brief folded into `AGENTS.md`** (owner request): condensed mission, baselines, routine, priority queue, methods, and gate set now live in AGENTS.md's "Continuous-improvement brief" so any agent told to "just work on things" self-directs without specific instructions; this playbook remains the detailed companion (keep them in sync). Google Doc 18th log appended.
 - **Next scheduled:** 28 days post-merge re-measure (GSC vs 907/17; Bing vs ~88/2). Until merge, weekly snippet/anchor sweeps on any fresh owner-supplied data.
 
 ## 11. Data sources & access
