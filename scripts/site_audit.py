@@ -363,6 +363,7 @@ def main() -> int:
     # third-party or cached link can 404.
     static_redirects = {
         "repairs/egr-dpf-repair.html": "/repairs/egr-repair",
+        "articles/what-causes-dpf-failure-in-heavy-duty-trucks.html": "/repairs/egr-repair",
         "services/welding-fabrication.html": "/services",
         "repairs/brake-repair.html": "/repairs#drivetrain-chassis",
         "repairs/diesel-engine-repair.html": "/repairs#engine-emissions",
@@ -1105,6 +1106,8 @@ def main() -> int:
         rel_art = article_path.relative_to(ROOT).as_posix()
         if rel_art in article_cta_targets:
             continue
+        if rel_art in static_redirects:
+            continue  # noindex legacy aliases are not articles
         article_source = article_path.read_text(encoding="utf-8", errors="replace")
         article_ctas = set(article_cta_pattern.findall(article_source))
         if "tel:+18507408081" not in article_ctas:
@@ -1587,6 +1590,8 @@ def main() -> int:
         if article_path.name == "index.html":
             continue
         rel_art = article_path.relative_to(ROOT).as_posix()
+        if rel_art in static_redirects:
+            continue  # noindex legacy aliases are not articles
         art_text = article_path.read_text(encoding="utf-8", errors="replace")
         art_bc = re.search(r'<nav class="breadcrumb"[^>]*>(.*?)</nav>', art_text, flags=re.S)
         if not art_bc or "/articles/" not in art_bc.group(1):
