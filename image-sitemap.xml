@@ -129,11 +129,15 @@
     </image:image>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/roadside/responsive/night-roadside-service-600.webp</image:loc>
-      <image:caption>Nighttime truck and trailer scene with amber lights</image:caption>
+      <image:caption>Bowden Heavy Duty mobile truck with amber beacon lights at a nighttime roadside call</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/responsive/damaged-trailer-tire-400.webp</image:loc>
-      <image:caption>Close-up of a damaged trailer tire with a torn sidewall</image:caption>
+      <image:caption>Shredded trailer tire after a nighttime blowout</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://bowdenheavyduty.com/assets/photos/field/responsive/trailer-blowout-tire-change-night-600.webp</image:loc>
+      <image:caption>Trailer tire removed during a nighttime blowout repair</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/shop/responsive/pickup-on-lift-600.webp</image:loc>
@@ -429,7 +433,15 @@
     <lastmod>2027-01-01</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/damaged-trailer-tire-3x2.webp</image:loc>
-      <image:caption>Close-up of a damaged trailer tire with a torn sidewall</image:caption>
+      <image:caption>Shredded trailer tire after a nighttime blowout</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://bowdenheavyduty.com/assets/photos/roadside/night-roadside-service-3x2.webp</image:loc>
+      <image:caption>Bowden Heavy Duty mobile truck with amber beacon lights at a nighttime roadside call</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://bowdenheavyduty.com/assets/photos/field/responsive/trailer-blowout-tire-change-night-600.webp</image:loc>
+      <image:caption>Trailer tire removed during a nighttime blowout repair</image:caption>
     </image:image>
   </url>
   <url>
@@ -445,7 +457,7 @@
     <lastmod>2027-01-01</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/roadside/responsive/night-roadside-service-600.webp</image:loc>
-      <image:caption>Nighttime truck and trailer scene with amber lights</image:caption>
+      <image:caption>Bowden Heavy Duty mobile truck with amber beacon lights at a nighttime roadside call</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/field/responsive/motorhome-engine-service-600.webp</image:loc>
@@ -537,7 +549,7 @@
     <lastmod>2027-01-01</lastmod>
     <image:image>
       <image:loc>https://bowdenheavyduty.com/assets/photos/roadside/night-roadside-service-3x2.webp</image:loc>
-      <image:caption>Nighttime truck and trailer scene with amber lights</image:caption>
+      <image:caption>Bowden Heavy Duty mobile truck with amber beacon lights at a nighttime roadside call</image:caption>
     </image:image>
   </url>
   <url>
