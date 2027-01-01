@@ -26,8 +26,14 @@ function setup(fetch, search = '') {
     { value: 'emergency-roadside' },
     { value: 'truck-trailer-lockout' },
     { value: 'diesel-repair' },
+    { value: 'electrical-repair' },
+    { value: 'egr-repair' },
+    { value: 'axle-repair' },
+    { value: 'brake-repair' },
+    { value: 'hydraulics-repair' },
     { value: 'tire-repair' },
     { value: 'bus-repair' },
+    { value: 'oil-change' },
     { value: 'other' },
   ];
   const date = field('2027-01-02');
@@ -73,6 +79,9 @@ test('contact page hosts the wizard and shared Web3Forms config; homepage links 
     assert.match(contactHtml, new RegExp(`name="${name}"`));
   }
   assert.match(contactHtml, /<option value="truck-trailer-lockout">Truck &amp; Trailer Lockout Assistance<\/option>/);
+  for (const value of ['electrical-repair', 'egr-repair', 'axle-repair', 'brake-repair', 'hydraulics-repair', 'tire-repair', 'bus-repair', 'oil-change']) {
+    assert.ok(contactHtml.includes(`<option value="${value}">`), `missing service option: ${value}`);
+  }
   assert.match(source, /const WEB3FORMS_ENDPOINT = 'https:\/\/api\.web3forms\.com\/submit'/);
   assert.match(source, /const WEB3FORMS_ACCESS_KEY = '[0-9a-f-]+'/);
 
@@ -97,20 +106,29 @@ test('lockout page preselects only the requested service in the inquiry wizard',
   assert.equal(unknown.service.value, 'diesel-repair');
 });
 
-test('tire and bus article and landing-page requests preselect their matching service', () => {
+test('priority article and landing-page requests preselect their matching service', () => {
   const pages = {
-    'articles/mobile-tire-repair-semi-trucks.html': 'tire-repair',
-    'repairs/tire-repair.html': 'tire-repair',
-    'articles/mobile-bus-repair-near-me.html': 'bus-repair',
-    'services/bus-repair.html': 'bus-repair',
+    'articles/mobile-tire-repair-semi-trucks.html': { service: 'tire-repair', previous: 'diesel-repair' },
+    'repairs/tire-repair.html': { service: 'tire-repair', previous: 'diesel-repair' },
+    'articles/mobile-bus-repair-near-me.html': { service: 'bus-repair', previous: 'diesel-repair' },
+    'services/bus-repair.html': { service: 'bus-repair', previous: 'diesel-repair' },
+    'repairs/diagnostics-electrical-repair.html': { service: 'electrical-repair', previous: 'diesel-repair' },
+    'repairs/egr-repair.html': { service: 'egr-repair', previous: 'diesel-repair' },
+    'repairs/axle-repair.html': { service: 'axle-repair', previous: 'diesel-repair' },
+    'repairs/hydraulics-repair.html': { service: 'hydraulics-repair', previous: 'diesel-repair' },
+    'repairs/oil-fluid.html': { service: 'oil-change', previous: 'fleet-maintenance' },
+    'repairs/express-lube.html': { service: 'oil-change', previous: 'fleet-maintenance' },
+    // The repairs hub retains its general diesel request alongside the brake-specific action.
+    'repairs.html': { service: 'brake-repair' },
   };
-  for (const [filename, service] of Object.entries(pages)) {
+  for (const [filename, { service, previous }] of Object.entries(pages)) {
     const app = setup(async () => { throw new Error('request should not be sent'); }, `?service=${service}`);
     assert.equal(app.service.value, service);
     const html = fs.readFileSync(filename, 'utf8');
     assert.ok(html.includes(`/contact?service=${service}#service-form`), filename);
-    assert.doesNotMatch(html, /\/contact\?service=diesel-repair#service-form/, filename);
+    if (previous) assert.ok(!html.includes(`/contact?service=${previous}#service-form`), filename);
   }
+  assert.ok(fs.readFileSync('repairs.html', 'utf8').includes('/contact?service=diesel-repair#service-form'));
 });
 
 test('validates steps, submits all fields, and handles success', async () => {

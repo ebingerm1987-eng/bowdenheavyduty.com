@@ -37,6 +37,35 @@
 
 The article `datePublished` values were not changed. Only `dateModified`, `article:modified_time`, and the visible “Updated” labels were advanced to 2027-01-01 to reflect these edits. Existing secondary dispatch cards were retained where present; the I-10 guide moved its former closing CTA into the hero. The contact form now has explicit tire and bus options, and the matching article and landing-page request links preselect the correct service. The contact page’s sitemap lastmod was also advanced to 2027-01-01.
 
+## Priority request-routing pass — 2027-01-01
+
+| Existing destination | New request value | Action |
+|---|---|---|
+| `/repairs/diagnostics-electrical-repair` | `electrical-repair` | Preselected truck electrical diagnostics and repair instead of general diesel repair. |
+| `/repairs/egr-repair` | `egr-repair` | Preselected EGR diagnostics and repair instead of general diesel repair. |
+| `/repairs/axle-repair` | `axle-repair` | Preselected axle and drivetrain repair instead of general diesel repair. |
+| `/repairs/hydraulics-repair` | `hydraulics-repair` | Preselected mobile hydraulic repair instead of general diesel repair. |
+| `/repairs/oil-fluid`, `/repairs/express-lube` | `oil-change` | Added one shared oil, lube, and fluid request category instead of routing both to general fleet maintenance. |
+| `/repairs#drivetrain-chassis` | `brake-repair` | Added a brake-request action beside the existing brake-details link; retained the general truck-repair request and moved-brake redirect. |
+
+The contact form and booking service map now include these options alongside the existing tire and bus categories. No new landing page or unsupported service was added; each option corresponds to copy already on the site.
+
+## Search-snippet refinement — 2027-01-01
+
+| Existing destination | Action |
+|---|---|
+| `/articles/mobile-tire-repair-semi-trucks` | Shortened the title to lead with “Semi Truck Tire Repair Near Me.” |
+| `/repairs/oil-fluid` | Shortened the title to “Mobile Oil Change Panama City” while retaining the local service description. |
+| `/services/mobile-truck-repair` | Reduced the description to 146 characters without losing the exact query, location, services, or phone number. |
+| `/services/roadside-assistance` | Shortened the title to lead with “Roadside Truck Repair Near Me.” |
+| `/articles/mobile-rv-repair-near-me` | Added a concise query-led title and tightened the description’s dispatch instruction. |
+| Fleet PM, semi-overheating, weak-airflow, and suspension articles | Shortened their titles; clarified the fleet-PM and overheating descriptions. |
+| `/why-choose-us` | Shortened the description and added the dispatch phone number. |
+| `/about`, `/service-area` | Shortened the titles while preserving the brand and local intent. |
+| Mobile-diesel article, express-lube, bus-repair, and DOT-inspection pages | Refined descriptions to 144–153 characters and added a phone action to the DOT description. |
+
+Ten titles and nine descriptions were refined across sixteen existing pages, with matching Open Graph and Twitter metadata. Affected article modification dates and visible Updated labels use 2027-01-01; published dates were not changed. Sitemap lastmod values were synchronized where needed. All 63 indexable pages have unique titles and descriptions, and every description is 120–155 characters. The only titles over 60 characters are on the six owner-approved county/corridor pages, which remain unchanged. Existing certification-related text was not changed.
+
 ## Scope decisions
 
 - Improved existing canonical URLs instead of creating look-alike city or service doorway pages.
