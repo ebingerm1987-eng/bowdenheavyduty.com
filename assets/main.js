@@ -188,6 +188,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!lb || !img || !cap) return;
     if (trigger) lastTrigger = trigger;
     if (img.getAttribute('src') !== src) { img.setAttribute('src', src); }
+    if (trigger && trigger.dataset.width && trigger.dataset.height) {
+      img.setAttribute('width', trigger.dataset.width);
+      img.setAttribute('height', trigger.dataset.height);
+    }
     img.decoding = 'async';
     img.alt = caption || '';
     cap.textContent = caption || '';

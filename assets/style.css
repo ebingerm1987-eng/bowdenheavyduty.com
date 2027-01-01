@@ -4631,7 +4631,7 @@ main > .section:nth-of-type(even) {
 .page-hero-bg[data-scene="diagnostics"] { --page-hero-photo: url("/assets/photos/team/employee-1.webp"); }
 
 /* Landing pages — one unique background each (non-office photos only). */
-.page-hero-bg[data-scene="trailer-truck"] { --page-hero-photo: url("/assets/photos/shop/shop-002.webp"); }
+.page-hero-bg[data-scene="trailer-truck"] { --page-hero-photo: url("/assets/photos/field/trailer-wheel-end-service.webp"); }
 .page-hero-bg[data-scene="brake-wheel"] { --page-hero-photo: url("/assets/photos/roadside/tire-repair-action.webp"); }
 .page-hero-bg[data-scene="cooling-bay"]   { --page-hero-photo: url("/assets/photos/field/coolant-radiator-service.webp"); }
 .page-hero-bg[data-scene="diagnostics-bay"] { --page-hero-photo: url("/assets/photos/field/ac-pressure-diagnostics.webp"); }
@@ -4669,7 +4669,7 @@ main > .section:nth-of-type(even) {
 .page-hero-bg[data-scene="fuel-bay"] { --page-hero-photo: url("/assets/photos/field/engine-scan-diagnostics.webp"); }
 .page-hero-bg[data-scene="egr-inspect"] { --page-hero-photo: url("/assets/photos/field/shop-engine-inspection.webp"); }
 .page-hero-bg[data-scene="winterize-bay"] { --page-hero-photo: url("/assets/photos/field/coolant-service.webp"); }
-.page-hero-bg[data-scene="tire-roadside"] { --page-hero-photo: url("/assets/photos/roadside/tire-repair-action.webp"); }
+.page-hero-bg[data-scene="tire-roadside"] { --page-hero-photo: url("/assets/photos/field/roadside-trailer-service.webp"); }
 .page-hero-bg[data-scene="truck"] { --page-hero-photo: url("/assets/photos/work/work-013-md.webp"); }
 .page-hero-bg[data-scene="fleet-bay"] { --page-hero-photo: url("/assets/photos/shop/shop-005.webp"); }
 .page-hero-bg[data-scene="why-bay"] { --page-hero-photo: url("/assets/photos/shop/shop-016.webp"); }
@@ -4684,7 +4684,7 @@ main > .section:nth-of-type(even) {
   .page-hero-bg[data-scene="workshop"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-033-600.webp"); }
   .page-hero-bg[data-scene="tires"] { --page-hero-photo: url("/assets/photos/work/responsive/work-015-600.webp"); }
   .page-hero-bg[data-scene="equipment"] { --page-hero-photo: url("/assets/photos/work/responsive/work-008-600.webp"); }
-  .page-hero-bg[data-scene="trailer-truck"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-002-600.webp"); }
+  .page-hero-bg[data-scene="trailer-truck"] { --page-hero-photo: url("/assets/photos/field/responsive/trailer-wheel-end-service-600.webp"); }
   .page-hero-bg[data-scene="brake-wheel"] { --page-hero-photo: url("/assets/photos/roadside/responsive/tire-repair-action-600.webp"); }
   .page-hero-bg[data-scene="cooling-bay"]   { --page-hero-photo: url("/assets/photos/field/responsive/coolant-radiator-service-600.webp"); }
   .page-hero-bg[data-scene="diagnostics-bay"] { --page-hero-photo: url("/assets/photos/field/responsive/ac-pressure-diagnostics-600.webp"); }
@@ -4722,7 +4722,7 @@ main > .section:nth-of-type(even) {
   .page-hero-bg[data-scene="fuel-bay"] { --page-hero-photo: url("/assets/photos/field/responsive/engine-scan-diagnostics-600.webp"); }
   .page-hero-bg[data-scene="egr-inspect"] { --page-hero-photo: url("/assets/photos/field/responsive/shop-engine-inspection-600.webp"); }
   .page-hero-bg[data-scene="winterize-bay"] { --page-hero-photo: url("/assets/photos/field/responsive/coolant-service-600.webp"); }
-  .page-hero-bg[data-scene="tire-roadside"] { --page-hero-photo: url("/assets/photos/roadside/responsive/tire-repair-action-600.webp"); }
+  .page-hero-bg[data-scene="tire-roadside"] { --page-hero-photo: url("/assets/photos/field/responsive/roadside-trailer-service-600.webp"); }
   .page-hero-bg[data-scene="truck"]   { --page-hero-photo: url("/assets/photos/work/responsive/work-013-600.webp"); }
   .page-hero-bg[data-scene="fleet-bay"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-005-600.webp"); }
   .page-hero-bg[data-scene="why-bay"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-016-600.webp"); }
@@ -4753,7 +4753,7 @@ main > .section:nth-of-type(even) {
   .page-hero-bg[data-scene="lockout-bay"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-004-800.webp"); }
   .page-hero-bg[data-scene="fluid-bay"] { --page-hero-photo: url("/assets/photos/field/responsive/engine-bay-battery-check-800.webp"); }
   .page-hero-bg[data-scene="lube-bay"] { --page-hero-photo: url("/assets/photos/field/responsive/shop-engine-inspection-800.webp"); }
-  .page-hero-bg[data-scene="trailer-truck"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-002-800.webp"); }
+  .page-hero-bg[data-scene="trailer-truck"] { --page-hero-photo: url("/assets/photos/field/responsive/trailer-wheel-end-service-800.webp"); }
   .page-hero-bg[data-scene="brake-wheel"] { --page-hero-photo: url("/assets/photos/roadside/responsive/tire-repair-action-800.webp"); }
   .page-hero-bg[data-scene="cottondale-route"] { --page-hero-photo: url("/assets/photos/field/responsive/roadside-customer-assist-800.webp"); }
   .page-hero-bg[data-scene="equipment-shop"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-015-800.webp"); }
@@ -4761,7 +4761,7 @@ main > .section:nth-of-type(even) {
   .page-hero-bg[data-scene="gulf-county"] { --page-hero-photo: url("/assets/photos/shop/responsive/shop-007-800.webp"); }
   .page-hero-bg[data-scene="rv-article-bay"] { --page-hero-photo: url("/assets/photos/roadside/responsive/mobile-team-800.webp"); }
   .page-hero-bg[data-scene="winterize-bay"] { --page-hero-photo: url("/assets/photos/field/responsive/coolant-service-800.webp"); }
-  .page-hero-bg[data-scene="tire-roadside"] { --page-hero-photo: url("/assets/photos/roadside/responsive/tire-repair-action-800.webp"); }
+  .page-hero-bg[data-scene="tire-roadside"] { --page-hero-photo: url("/assets/photos/field/responsive/roadside-trailer-service-800.webp"); }
 }
 
 /* Hero photo focal-point variants — cycle so landing pages differ in how the
