@@ -4,6 +4,13 @@
 
 This is the current actionable list. Completed history remains in `AI-AGENT-ROADMAP.md`; `APPROVAL-HOLD.md` remains controlling for business claims and owner decisions. Daily monitoring cadence, dated baselines (GSC 907/17 + Bing ~88/2, both 2027-01-01), the improvement backlog, and agent guardrails live in `docs/AGENT-MONITORING-PLAYBOOK.md` — read it before each session.
 
+## PR handoff — 2027-01-02
+
+- **PR #106:** opened `arena/8af182c1-bowdenheavyduty-com` → `main` at https://github.com/ebingerm1987-eng/bowdenheavyduty.com/pull/106. The branch includes the earlier branding/mobile commit `281ddfc` and the content/audit commit `10a6dd2`; this documentation-only handoff is pushed to the same branch.
+- **Scope:** existing-page content and customer-path improvements, audit reports, and the axle guide draft for owner review only. No merge or deployment has occurred.
+- **Draft guardrail:** `drafts/truck-axle-repair-near-me.html` remains `noindex, nofollow`, has no canonical URL, and is absent from discovery wiring. It must not be published or wired into discovery without separate owner approval.
+- **Validation:** the final local gates passed on `10a6dd2` (93 HTML pages, 77 JSON-LD blocks, 69 sitemap URLs, 6,783 internal targets/817 fragments, components 93/93, 39 Node tests, and 8 IndexNow tests). PR check status is available on #106. No production indexing, ranking, form-delivery, or call outcome is claimed.
+
 ## Current status — 2027-01-02 page-purpose and customer-path audit
 
 - **Sitewide purpose audit:** reviewed all 93 HTML files and the 69 indexable sitemap pages for purpose, unique content, inbound links, and customer next steps. Every indexable page had at least three inbound internal links and a telephone or service-request path; no duplicate titles/H1s or weak anchor text were found. The anti-slop report found no indexable page below 120 words, and its worst displayed 8-gram containment was 21% versus the 60% failure threshold.

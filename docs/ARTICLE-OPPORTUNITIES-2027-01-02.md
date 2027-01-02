@@ -89,7 +89,7 @@ Obtain owner review of the axle/drivetrain draft described below before any publ
 
 Following the audit, the owner selected the axle guide for drafting. A review-only draft now exists at `drafts/truck-axle-repair-near-me.html` (809 visible words). It is marked `noindex, nofollow`, has no canonical or OG URL while in drafts, and is absent from the sitemap, image sitemap, feed, article index, and `llms.txt`. The hydraulic guide remains a proposal only.
 
-The draft uses two existing owner photos with reviewed visible-subject alt text, four FAQs with matching schema, and links to the existing axle, suspension, brake, and tire pages. Chromium preview checks at 320, 390, 820, and 1366 pixels found no horizontal overflow or browser errors; both photos loaded, including the lazy-loaded second photo after scrolling. Final repository gates passed with 93 HTML files and 77 JSON-LD blocks, while the sitemap remains at 69 URLs. The draft has not been published, wired into discovery, committed, pushed, merged, or deployed.
+The draft uses two existing owner photos with reviewed visible-subject alt text, four FAQs with matching schema, and links to the existing axle, suspension, brake, and tire pages. Chromium preview checks at 320, 390, 820, and 1366 pixels found no horizontal overflow or browser errors; both photos loaded, including the lazy-loaded second photo after scrolling. Final repository gates passed with 93 HTML files and 77 JSON-LD blocks, while the sitemap remains at 69 URLs. At the time of this audit the draft had not been committed or pushed. It is now included in PR #106 on the current branch for owner review; it remains unpublished, undiscovery-wired, unmerged, and undeployed.
 
 ## Verification limits
 
