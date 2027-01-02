@@ -150,6 +150,9 @@ Pages:
   - /articles/spring-truck-prep-florida-panhandle (Post-winter checklist for the Panhandle — batteries, coolant strength, belts, hoses, tires, grounds, pollen-season wipers — before summer heat returns)
   - /articles/locked-out-of-your-truck-on-i-10 (Locked out of your truck or trailer on I-10 — first five minutes, what never to force, what a lockout call actually involves, and when to call 911 first)
   - /articles/trailer-down-on-i-10 (Trailer down on I-10 — air brakes, ABS, wheel-end bearings/seals, lighting, doors and liftgates; what roadside trailer repair covers and what needs a shop)
+  - /articles/rv-roof-paint-repair-near-me (RV roof or paint problem on a motorhome — leak checks, roof sealing, paint and finish repair; what mobile service covers on site)
+  - /articles/mobile-diesel-refueling-near-me (Out of diesel on I-10 or US 231 — how 24/7 mobile diesel refueling and fuel delivery coordination works and what to tell dispatch)
+  - /articles/farm-equipment-repair-near-me (Tractor or field equipment diesel down — engine, hydraulic, electrical and cooling diagnostics and repair on site across the Panhandle)
   - /articles/skid-steer-down-at-the-jobsite (Skid steer or tracked diesel down on the jobsite — hydraulics, fault codes, cooling, charging and tracks; what field diagnostics covers and what stays shop-side)
   - /articles/semi-truck-brake-problems-i-10 (Semi truck brake problems on the I-10 corridor — dragging brakes, air-line/chamber faults, brake fade on the grade, ABS lamps; first moves and roadside-capable scope)
 - /thanks — Thank you confirmation page
