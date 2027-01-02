@@ -1,5 +1,9 @@
 # Route landing-page drafts — trimmed 2026-12-30
 
+## Current article review draft — 2027-01-02
+
+- `truck-axle-repair-near-me.html` is an owner-requested axle article draft, not a published page. It is marked `noindex, nofollow`, is unlinked, and is absent from the sitemap, image sitemap, feed, article index, and `llms.txt`. It has no canonical or OG URL while in drafts. Do not publish or wire it into discovery until the owner approves the final copy, byline, photos, dates, metadata, canonical URL, and internal links.
+
 Status: **trimmed — 2026-12-30**. The two working drafts (`i-10-truck-repair-gretna.html`,
 `i-10-truck-repair-midway.html`) were removed per the owner's request to trim unnecessary
 pages. They were noindex, nofollow, unlinked, and absent from `sitemap.xml`. The page content
